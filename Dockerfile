@@ -16,11 +16,13 @@ WORKDIR /app
 COPY --from=build /app/publish .
 
 # Download the real database from GitHub Releases at build time
-# (bypasses Git LFS pointer issue)
+# (bypasses Git LFS pointer issue). The build fails - and Railway keeps the last good
+# deploy running - if the download fails or the file is not a SQLite database.
 RUN mkdir -p /app/Data && \
     apt-get update && apt-get install -y curl && \
-    curl -L -o /app/Data/connectors.db \
+    curl -fL --retry 3 -o /app/Data/connectors.db \
     "https://github.com/majbummer/molly-connector/releases/download/v1.0/connectors.db?v=13" && \
+    head -c 15 /app/Data/connectors.db | grep -q "SQLite format 3" && \
     apt-get remove -y curl && apt-get autoremove -y && \
     rm -rf /var/lib/apt/lists/*
 
