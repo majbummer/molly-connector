@@ -29,14 +29,7 @@ public static class PartNumberDecoder
         return pn switch
         {
             _ when pn.StartsWith("D38999/") => DecodeD38999(pn),
-            _ when pn.StartsWith("MS27466") => DecodeMS274xx(pn, "MS27466"),
-            _ when pn.StartsWith("MS27467") => DecodeMS274xx(pn, "MS27467"),
-            _ when pn.StartsWith("MS27468") => DecodeMS274xx(pn, "MS27468"),
-            _ when pn.StartsWith("MS27472") => DecodeMS274xx(pn, "MS27472"),
-            _ when pn.StartsWith("MS27473") => DecodeMS274xx(pn, "MS27473"),
-            _ when pn.StartsWith("MS27474") => DecodeMS274xx(pn, "MS27474"),
-            _ when pn.StartsWith("MS27496") => DecodeMS274xx(pn, "MS27496"),
-            _ when pn.StartsWith("MS27513") => DecodeMS274xx(pn, "MS27513"),
+            _ when pn.Length > 7 && MS38999Sheets.ContainsKey(pn[..7]) => DecodeMS274xx(pn, pn[..7]),
             _ when pn.StartsWith("MS3110")  => DecodeMS26482(pn, "MS3110"),
             _ when pn.StartsWith("MS3111")  => DecodeMS26482(pn, "MS3111"),
             _ when pn.StartsWith("MS3112")  => DecodeMS26482(pn, "MS3112"),
@@ -156,69 +149,101 @@ public static class PartNumberDecoder
     // ── MIL-DTL-38999 Series I/II (MS27466, MS27467 etc.) ───────────────────
     // Pattern: MS27466  W  9  N  03  P
     //          prefix  class shell-num keying insert contact-type
+    // MIL-DTL-38999 Series I / II MS part numbers.
+    // PIN: MS<sheet> <class> <shell> <finish> <arrangement> <contact> [polarization]   e.g. MS27466T23B35SD
+    // Sources: MIL-C-38999J 1.2.1 and 3.4.3a; Conesys and TE DEUTSCH Series I catalogs; NASA NEPP Series I & II page.
+    private static readonly Dictionary<string, (string series, string style)> MS38999Sheets = new()
+    {
+        ["MS27466"] = ("Series I", "Wall mount receptacle, front panel mount"),
+        ["MS27467"] = ("Series I", "Straight plug with EMI grounding fingers"),
+        ["MS27468"] = ("Series I", "Jam nut receptacle"),
+        ["MS27656"] = ("Series I", "Wall mount receptacle, rear panel mount"),
+        ["MS27496"] = ("Series I", "Box mount receptacle, front panel mount"),
+        ["MS27505"] = ("Series I", "Box mount receptacle, rear panel mount"),
+        ["MS27470"] = ("Series I", "Jam nut receptacle, hermetic"),
+        ["MS27471"] = ("Series I", "Solder mount receptacle, hermetic"),
+        ["MS27472"] = ("Series II", "Wall mount receptacle"),
+        ["MS27473"] = ("Series II", "Straight plug"),
+        ["MS27474"] = ("Series II", "Jam nut receptacle"),
+        ["MS27484"] = ("Series II", "Straight plug with EMI grounding fingers"),
+        ["MS27497"] = ("Series II", "Wall mount receptacle, rear panel mount"),
+        ["MS27508"] = ("Series II", "Box mount receptacle, rear panel mount"),
+        ["MS27477"] = ("Series II", "Jam nut receptacle, hermetic"),
+        ["MS27478"] = ("Series II", "Solder mount receptacle, hermetic"),
+    };
+
     private static DecodeResult DecodeMS274xx(string pn, string prefix)
     {
-        var fields = new List<DecodedField>();
-        var seriesInfo = MS27xxxSeriesInfo(prefix);
+        var (series, style) = MS38999Sheets[prefix];
+        var fields = new List<DecodedField> { new(prefix, "MS Sheet / Shell Style", style, $"MIL-DTL-38999 {series}") };
+        var m = System.Text.RegularExpressions.Regex.Match(pn[prefix.Length..], @"^([A-Z])(\d{1,2})([A-Z])(\d{1,3})([A-Z])([A-Z])?$");
+        if (!m.Success)
+            return new DecodeResult(pn, "MIL-DTL-38999", $"MIL-DTL-38999 {series}", fields,
+                "Does not follow the Series I/II pattern MS<sheet> class shell finish arrangement contact [polarization], e.g. MS27466T23B35SD");
 
-        fields.Add(new DecodedField(prefix, "Prefix / Shell Style",
-            seriesInfo.shellStyle, $"MIL-DTL-38999 {seriesInfo.series}"));
+        string cls = m.Groups[1].Value, shell = m.Groups[2].Value, fin = m.Groups[3].Value,
+               ins = m.Groups[4].Value, ct = m.Groups[5].Value, key = m.Groups[6].Value;
+        bool box = prefix is "MS27496" or "MS27505" or "MS27508";
+        var warn = new List<string>();
 
-        var rest = pn[prefix.Length..];
-
-        // Class (1 letter)
-        if (rest.Length > 0 && char.IsLetter(rest[0]))
+        fields.Add(new(cls, "Class", cls switch
         {
-            var cls = rest[0].ToString();
-            fields.Add(new DecodedField(cls, "Class", D38999Class(cls)));
-            rest = rest[1..];
-        }
+            "T" => "Environment resisting, with rear accessory thread",
+            "E" => box ? "Environment resisting, box mount (no accessory thread)"
+                       : "Environment resisting; same as T but not approved for new design (E-nut not included)",
+            "G" => "Environment resisting, space grade",
+            "H" => "Hermetically sealed, space grade",
+            "P" => "For potting (inactive for new design for Air Force)",
+            "Y" => "Hermetically sealed",
+            _ => "Unknown class"
+        }));
+        if ("TEGHPY".IndexOf(cls) < 0) warn.Add($"class {cls} is not a Series I/II class");
 
-        // Shell size numeric (1-2 digits)
-        var snMatch = System.Text.RegularExpressions.Regex.Match(rest, @"^(\d{1,2})");
-        if (snMatch.Success)
-        {
-            var sn = snMatch.Value;
-            fields.Add(new DecodedField(sn, "Shell Size",
-                $"Shell size {sn} — {D38999ShellLetter(D38999NumericToLetter(sn))} shell"));
-            rest = rest[sn.Length..];
-        }
+        bool s1 = series == "Series I";
+        int sn = int.Parse(shell);
+        bool shellOk = s1 ? sn is >= 9 and <= 25 && sn % 2 == 1 : sn is >= 8 and <= 24 && sn % 2 == 0;
+        fields.Add(new(shell, "Shell Size", $"Shell size {shell}", s1 ? "Series I: 9-25 (odd)" : "Series II: 8-24 (even)"));
+        if (!shellOk) warn.Add($"shell {shell} is not a {series} size");
 
-        // Keying (letter before insert, if present and not N with digits following)
-        if (rest.Length > 0 && char.IsLetter(rest[0]) && !(rest.Length > 1 && char.IsDigit(rest[1])))
+        fields.Add(new(fin, "Finish", fin switch
         {
-            // skip — absorbed into insert field in some series
-        }
-        else if (rest.Length > 0 && char.IsLetter(rest[0]))
-        {
-            var key = rest[0].ToString();
-            fields.Add(new DecodedField(key, "Keying", D38999Keying(key)));
-            rest = rest[1..];
-        }
+            "A" => "Bright (silver to light iridescent yellow) cadmium over nickel, conductive, -65 to +150 C (inactive for new design)",
+            "B" => "Olive drab cadmium over a suitable underplate, conductive, -65 to +175 C",
+            "C" => "Hard anodic, nonconductive, -65 to +200 C",
+            "D" => "Fused tin, carbon steel, conductive, -65 to +150 C",
+            "E" => "Corrosion resistant steel, passivated, conductive, -65 to +200 C",
+            "F" => "Electroless nickel, conductive, -65 to +200 C",
+            "N" => "Hermetic seal or environment resisting, corrosion resistant steel, electrodeposited nickel, -65 to +200 C",
+            _ => "Unknown finish"
+        }));
+        if ("ABCDEFN".IndexOf(fin) < 0) warn.Add($"finish {fin} is not a Series I/II finish");
 
-        // Insert (2 digits)
-        var insMatch = System.Text.RegularExpressions.Regex.Match(rest, @"^(\d{2})");
-        if (insMatch.Success)
-        {
-            var ins = insMatch.Value;
-            fields.Add(new DecodedField(ins, "Insert Arrangement",
-                $"Insert code {ins} — determines pin count and layout"));
-            rest = rest[ins.Length..];
-        }
+        fields.Add(new(ins, "Insert Arrangement", $"Arrangement {shell}-{ins}", "Contact layout per MIL-STD-1560"));
 
-        // Contact type
-        if (rest.Length > 0 && (rest[0] == 'P' || rest[0] == 'S'))
+        fields.Add(new(ct, "Contact Style", ct switch
         {
-            var ct = rest[0].ToString();
-            fields.Add(new DecodedField(ct, "Contact Type",
-                ct == "P" ? "Pin contacts (male)" : "Socket contacts (female)"));
-        }
+            "P" => "Pin, 500-cycle (hermetic: solder cup)",
+            "S" => "Socket, 500-cycle (hermetic: solder cup)",
+            "H" => "Pin, 1500-cycle",
+            "J" => "Socket, 1500-cycle",
+            "X" => "Pin with eyelet (hermetic)",
+            "Z" => "Socket with eyelet (hermetic)",
+            "C" => "Pin, PC tail / feedthrough (hermetic)",
+            "D" => "Socket, PC tail (hermetic)",
+            "A" => "Pin insert, supplied less contacts (non-standard contacts)",
+            "B" => "Socket insert, supplied less contacts (non-standard contacts)",
+            _ => "Unknown contact style"
+        }));
 
-        return new DecodeResult(pn, "MIL-DTL-38999", $"MIL-DTL-38999 {seriesInfo.series}", fields);
+        fields.Add(new(key == "" ? "(none)" : key, "Polarization",
+            key == "" ? "Normal (N is omitted from the part number)" : $"Alternate key position {key}"));
+        if (key != "" && "ABCD".IndexOf(key) < 0) warn.Add($"polarization {key} is not A, B, C or D");
+        if (s1 && sn == 9 && key is "B" or "C") warn.Add("positions B and C are not available in shell size 9");
+
+        return new DecodeResult(pn, "MIL-DTL-38999", $"MIL-DTL-38999 {series}", fields,
+            warn.Count > 0 ? "Check this part number: " + string.Join("; ", warn) + "." : null);
     }
 
-    // ── MIL-DTL-26482 (MS3110, MS3112 etc.) ──────────────────────────────────
-    // Pattern: MS3110  E  8-3  P  N
     //          prefix class insert contact keying
     private static DecodeResult DecodeMS26482(string pn, string prefix)
     {
@@ -564,18 +589,6 @@ public static class PartNumberDecoder
         _ => $"Keying {key}"
     };
 
-    private static (string series, string shellStyle) MS27xxxSeriesInfo(string prefix) => prefix switch
-    {
-        "MS27466" => ("Series I", "Box Mount Receptacle (Series I)"),
-        "MS27467" => ("Series I", "Straight Plug (Series I)"),
-        "MS27468" => ("Series I", "Jam Nut Receptacle (Series I)"),
-        "MS27472" => ("Series II", "Box Mount Receptacle (Series II)"),
-        "MS27473" => ("Series II", "Straight Plug (Series II)"),
-        "MS27474" => ("Series II", "Jam Nut Receptacle (Series II)"),
-        "MS27496" => ("Series II", "Wall Mount Receptacle (Series II)"),
-        "MS27513" => ("Series II", "Right Angle Plug (Series II)"),
-        _ => ("Series I/II", prefix)
-    };
 
     private static string MS26482PrefixInfo(string prefix) => prefix switch
     {

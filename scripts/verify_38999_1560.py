@@ -52,8 +52,9 @@ def describe(a):
 
 con = sqlite3.connect(DB); cur = con.cursor()
 cols = [r[1] for r in cur.execute("pragma table_info(connectors)")]
-live = cur.execute("select rowid, part_number from connectors where spec='MIL-DTL-38999'").fetchall()
-hidden = cur.execute("select rowid, part_number, hidden_reason from connectors_unverified where spec='MIL-DTL-38999'").fetchall()
+# Series I MS part numbers are rule-built by gen_38999_s1.py; only D38999/ rows are checked here.
+live = cur.execute("select rowid, part_number from connectors where spec='MIL-DTL-38999' and part_number like 'D38999/%'").fetchall()
+hidden = cur.execute("select rowid, part_number, hidden_reason from connectors_unverified where spec='MIL-DTL-38999' and part_number like 'D38999/%'").fetchall()
 
 restore, still, newly_bad, reasons = [], Counter(), [], Counter()
 for rid, pn, old in hidden:

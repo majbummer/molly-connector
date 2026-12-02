@@ -64,7 +64,8 @@ if "--restore" in sys.argv:
     n = cur.execute(f"insert or ignore into connectors ({','.join(cols)}) select {','.join(cols)} from connectors_unverified {w}", p).rowcount
     cur.execute(f"delete from connectors_unverified {w}", p); con.commit(); print("restored", n); sys.exit()
 
-rows = cur.execute("select rowid, part_number, series, contact_count, contact_size from connectors where spec='MIL-DTL-38999'").fetchall()
+# Series I MS part numbers are rule-built by gen_38999_s1.py; only D38999/ rows are checked here.
+rows = cur.execute("select rowid, part_number, series, contact_count, contact_size from connectors where spec='MIL-DTL-38999' and part_number like 'D38999/%'").fetchall()
 fixtures = {r[0] for r in cur.execute("select assembly_connector from fixtures union select mating_connector from fixtures")}
 good, bad, reasons, changed = [], [], Counter(), Counter()
 for rid, pn, series, cnt, csz in rows:
