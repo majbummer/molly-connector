@@ -215,14 +215,17 @@ public static class PartNumberDecoder
         if (fam is "CT" or "CU")
             f.Add(new(code == "" ? "-" : code, "Plating & Grounding", code switch
             {
-                "G" => "Nickel plated, grounded", "D" => "Cadmium plated, ungrounded", _ => "Nickel plated, ungrounded"
+                "G" => "Nickel plated, grounded", "D" => "Cadmium plated, ungrounded",
+                "C" => "Cadmium plated, grounded (CT plug only)", _ => "Nickel plated, ungrounded"
             }));
+        if (code == "C" && fam != "CT")
+            return new DecodeResult(pn, "BACC63", "Boeing BACC63", f, "Finish code C (cadmium, grounded) is listed for the CT plug only.");
         f.Add(new(lay, "Contact Layout", $"Layout {shell}-{lay} (per BACC63)"));
         f.Add(new(ct, "Contact Type", ct == "P" ? "Pin" : "Socket"));
         f.Add(new(ori, "Orientation", ori == "N" ? "Normal" : $"Alternate position {ori}"));
         f.Add(new(h == "" ? "(none)" : "H", "Contacts", h == "" ? "Supplied with contacts" : "Without contacts and without filler plugs"));
         return new DecodeResult(pn, "BACC63", "Boeing BACC63 (Souriau 8D family)", f,
-            "Decoded from the Souriau 8D catalog's BACC63 page. Confirm the exact equivalent part against the Boeing BACC63 standard.");
+            "Decoded from the BACC63 ordering pages in the Souriau 8D and Amphenol Aerospace 38999 catalogs. Confirm the exact part against the Boeing BACC63 standard.");
     }
 
     // Molex Mini-Fit Jr. / MLX (commercial). Molex part numbers carry no field codes, so the decoder reads the

@@ -85,8 +85,8 @@ public static class CrossReference
         return list;
     }
 
-    // BACC63 (Boeing) as printed in the 8D catalog: BACC63CT 13 - 98 P N H
-    public static readonly Regex Bacc63 = new(@"^BACC63(CT|CU|DB|DC)(\d{2})(-|G|D)?-?(\d{2})([PS])([NA-E])(H)?$");
+    // BACC63 (Boeing) as printed in the Souriau 8D catalog (BACC63CT 13 - 98 P N H) and the Amphenol Aerospace 38999 catalog p.48
+    public static readonly Regex Bacc63 = new(@"^BACC63(CT|CU|DB|DC)(\d{2})(-|G|D|C)?-?(\d{2})([PS])([NA-E])(H)?$");
     public static readonly Dictionary<string, string> BaccFamilies = new()
     {
         ["CT"] = "Composite plug (Souriau 8D5 composite)",
