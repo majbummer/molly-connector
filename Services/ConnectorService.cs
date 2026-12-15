@@ -69,9 +69,13 @@ public class ConnectorService
         if (!string.IsNullOrWhiteSpace(q))
         {
             var uq = q.Trim().ToUpperInvariant();
-            where.Add("(UPPER(part_number) LIKE @q OR UPPER(insert_arrangement) = @exact OR UPPER(prefix) LIKE @q)");
+            // Molex numbers are often written without dashes and with leading zeros (39-01-2020 = 39012020 = 0039012020)
+            var digits = System.Text.RegularExpressions.Regex.IsMatch(uq, @"^\d{8,10}$") ? uq.TrimStart('0') : null;
+            where.Add("(UPPER(part_number) LIKE @q OR UPPER(insert_arrangement) = @exact OR UPPER(prefix) LIKE @q" +
+                      (digits != null ? " OR (spec IN ('Molex Mini-Fit Jr.','Molex MLX') AND REPLACE(part_number,'-','') LIKE @digits)" : "") + ")");
             parms.Add("q", $"%{uq}%");
             parms.Add("exact", uq);
+            if (digits != null) parms.Add("digits", $"%{digits}");
         }
         if (!string.IsNullOrWhiteSpace(spec))   { where.Add("spec = @spec");             parms.Add("spec", spec); }
         if (!string.IsNullOrWhiteSpace(series))  { where.Add("series = @series");         parms.Add("series", series); }

@@ -1,0 +1,100 @@
+@page "/molex"
+@{
+    ViewData["Title"] = "Molex Mini-Fit Jr. and MLX Guide";
+    ViewData["Description"] = "Molex Mini-Fit Jr. (4.20 mm) and Molex MLX (2.13 mm) connector reference: receptacle, plug and cap housings by circuit count, male and female terminals, crimp and extraction tool Molex part numbers, and which parts mate.";
+    ViewData["BodyClass"] = "page-scroll";
+}
+
+<div class="g38">
+  <div class="g38-hero">
+    <h1>Molex Mini-Fit Jr. &amp; MLX</h1>
+    <p>Housings, terminals and tools for two common Molex wire-to-wire families, listed by Molex part number. These are
+       <b>commercial parts, not mil-spec</b>. Molex part numbers carry no field codes, so this page lists the parts
+       themselves. Molex makes more sizes than the ones listed here.</p>
+    <nav class="g38-toc" aria-label="On this page">
+      <a href="#mfj">Mini-Fit Jr.</a>
+      <a href="#mlx">MLX</a>
+      <a href="#search">Searching</a>
+      <a href="#sources">Sources</a>
+    </nav>
+  </div>
+
+  <section id="mfj" class="g38-sec">
+    <h2>Mini-Fit Jr. (4.20 mm pitch)</h2>
+    <p class="g38-intro">High-current wire-to-wire, dual row, fully polarized housings with a positive locking thumb latch.
+       6/6 nylon, UL 94V-2, -40 to +105 °C, 600 VDC, 13 A. <b>Receptacle housings take female terminals; plug housings take male terminals.</b></p>
+    <div class="g38-scroll"><table class="ref-table">
+      <thead><tr><th>Circuits</th><th>Receptacle housing</th><th>Panel mount plug housing</th><th>Free hanging plug housing</th></tr></thead>
+      <tbody>
+        <tr><td class="amber">2 (dual row)</td><td><a href="/connector/39-01-2020">39-01-2020</a></td><td><a href="/connector/39-01-2021">39-01-2021</a></td><td><a href="/connector/39-01-3023">39-01-3023</a></td></tr>
+        <tr><td class="amber">4 (dual row)</td><td><a href="/connector/39-01-2040">39-01-2040</a></td><td><a href="/connector/39-01-2041">39-01-2041</a></td><td><a href="/connector/39-01-3043">39-01-3043</a></td></tr>
+        <tr><td class="amber">6 (dual row)</td><td><a href="/connector/39-01-2060">39-01-2060</a></td><td>-</td><td>-</td></tr>
+        <tr><td class="amber">8 (dual row)</td><td><a href="/connector/39-01-2080">39-01-2080</a></td><td><a href="/connector/39-01-2081">39-01-2081</a></td><td>-</td></tr>
+        <tr><td class="amber">10 (dual row)</td><td><a href="/connector/39-01-2100">39-01-2100</a></td><td>-</td><td>-</td></tr>
+      </tbody>
+    </table></div>
+    <div class="g38-grid">
+      <div class="g38-scroll"><table class="ref-table">
+        <thead><tr><th>Terminal</th><th>Molex no.</th><th>Wire</th><th>Goes in</th></tr></thead>
+        <tbody>
+          <tr><td class="amber">Female</td><td>39-00-0039</td><td>24-18 AWG</td><td>Receptacle housings</td></tr>
+          <tr><td class="amber">Male</td><td>39-00-0041</td><td>24-18 AWG</td><td>Plug housings</td></tr>
+        </tbody>
+      </table></div>
+      <div class="g38-scroll"><table class="ref-table">
+        <thead><tr><th>Tool</th><th>Molex no.</th></tr></thead>
+        <tbody>
+          <tr><td class="amber">Hand crimp tool</td><td>63819-0900</td></tr>
+          <tr><td class="amber">Extraction tool</td><td>11-03-0044</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </section>
+
+  <section id="mlx" class="g38-sec">
+    <h2>MLX (2.13 mm terminals)</h2>
+    <p class="g38-intro">Interchangeable, intermateable and intermountable with industry-standard connectors such as
+       Mate-N-Lok. 600 VDC, 20 A. <b>The plug takes socket terminals; the cap takes pin terminals.</b> A plug mates with the
+       cap of the same circuit count.</p>
+    <div class="g38-scroll"><table class="ref-table">
+      <thead><tr><th>Circuits</th><th>Plug</th><th>Cap</th></tr></thead>
+      <tbody>
+        @foreach (var n in new[] { 1, 2, 3, 4, 6, 9, 12, 15 })
+        {
+            var plug = $"50-84-1{n:00}0"; var cap = $"50-84-2{n:00}0";
+            <tr><td class="amber">@n</td><td><a href="/connector/@plug">@plug</a></td><td><a href="/connector/@cap">@cap</a></td></tr>
+        }
+      </tbody>
+    </table></div>
+    <div class="g38-grid">
+      <div class="g38-scroll"><table class="ref-table">
+        <thead><tr><th>Terminal</th><th>Molex no.</th><th>Wire</th><th>Goes in</th></tr></thead>
+        <tbody>
+          <tr><td class="amber">Socket</td><td>02-08-1002</td><td>20-14 AWG</td><td>Plug</td></tr>
+          <tr><td class="amber">Pin</td><td>02-08-2004</td><td>20-14 AWG</td><td>Cap</td></tr>
+        </tbody>
+      </table></div>
+      <div class="g38-scroll"><table class="ref-table">
+        <thead><tr><th>Tool</th><th>Molex no.</th></tr></thead>
+        <tbody>
+          <tr><td class="amber">Crimping tool (20-14 AWG pin and socket)</td><td>64016-0204</td></tr>
+          <tr><td class="amber">Extraction tool</td><td>11-01-0168</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </section>
+
+  <section id="search" class="g38-sec">
+    <h2>Searching Molex numbers</h2>
+    <p class="g38-intro">Molex part numbers show up written several ways. Search and the decoder accept all of them:
+       <b>39-01-2020</b>, <b>39012020</b> and <b>0039012020</b> are the same part.</p>
+  </section>
+
+  <section id="sources" class="g38-sec">
+    <h2>Sources</h2>
+    <ul class="g38-intro">
+      <li>Waytek catalog page 90: Molex Mini-Fit Jr. connectors and Molex MLX 2.13 mm connectors. Only Molex part numbers are used.</li>
+      <li>Confirm current details at molex.com before ordering.</li>
+    </ul>
+  </section>
+</div>

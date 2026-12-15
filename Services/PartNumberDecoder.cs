@@ -29,6 +29,7 @@ public static class PartNumberDecoder
         return pn switch
         {
             _ when pn.StartsWith("D38999/") => DecodeD38999(pn),
+            _ when MolexRx.IsMatch(pn) => DecodeMolex(pn),
             _ when SamtecRx.IsMatch(pn) => DecodeSamtec(pn),
             _ when pn.Length > 7 && MS38999Sheets.ContainsKey(pn[..7]) => DecodeMS274xx(pn, pn[..7]),
             _ when pn.StartsWith("MS3110")  => DecodeMS26482(pn, "MS3110"),
@@ -150,6 +151,40 @@ public static class PartNumberDecoder
     // ── MIL-DTL-38999 Series I/II (MS27466, MS27467 etc.) ───────────────────
     // Pattern: MS27466  W  9  N  03  P
     //          prefix  class shell-num keying insert contact-type
+    // Molex Mini-Fit Jr. / MLX (commercial). Molex part numbers carry no field codes, so the decoder reads the
+    // listed part from the database. Accepts 39-01-2020, 39012020 or 0039012020.
+    private static readonly System.Text.RegularExpressions.Regex MolexRx =
+        new(@"^(00)?(39-?0[01]-?\d{4}|50-?84-?[12]\d{3}|02-?08-?[12]00[24])$");
+
+    private static DecodeResult DecodeMolex(string raw)
+    {
+        var d = raw.Replace("-", "");
+        if (d.Length == 10) d = d[2..];
+        var pn = $"{d[..2]}-{d[2..4]}-{d[4..]}";
+        var f = new List<DecodedField>();
+        string? warn = pn != raw ? $"Read as Molex {pn}." : null;
+        var terminals = new Dictionary<string, (string spec, string desc)>
+        {
+            ["39-00-0039"] = ("Molex Mini-Fit Jr.", "Female terminal, 24-18 AWG, for receptacle housings 39-01-20x0. Crimp tool 63819-0900, extraction tool 11-03-0044"),
+            ["39-00-0041"] = ("Molex Mini-Fit Jr.", "Male terminal, 24-18 AWG, for plug housings 39-01-20x1 and 39-01-30x3. Crimp tool 63819-0900, extraction tool 11-03-0044"),
+            ["02-08-1002"] = ("Molex MLX", "Socket terminal, 20-14 AWG, for plug bodies 50-84-1xx0. Crimp tool 64016-0204, extraction tool 11-01-0168"),
+            ["02-08-2004"] = ("Molex MLX", "Pin terminal, 20-14 AWG, for cap bodies 50-84-2xx0. Crimp tool 64016-0204, extraction tool 11-01-0168"),
+        };
+        if (terminals.TryGetValue(pn, out var t))
+        {
+            f.Add(new(pn, "Terminal", t.desc));
+            return new DecodeResult(pn, t.spec, t.spec + " - commercial part, not mil-spec", f, warn);
+        }
+        var c = ConnectorLookup?.Invoke(pn);
+        if (c == null)
+            return new DecodeResult(pn, "Molex", "Molex - commercial part", f,
+                $"Molex {pn} is not in the database. Molex part numbers have no field codes, so only listed parts can be decoded.");
+        f.Add(new(pn, "Part", $"{c.ConnectorType}: {c.ShellStyle}"));
+        f.Add(new(c.InsertArrangement ?? "", "Circuits", $"{c.ContactCount} circuits"));
+        f.Add(new(c.ContactType == "S" ? "Socket/female" : "Pin/male", "Terminals", c.ContactType == "S" ? "Female (socket) terminals" : "Male (pin) terminals"));
+        return new DecodeResult(pn, c.Spec ?? "Molex", (c.Spec ?? "Molex") + " - commercial part, not mil-spec", f, warn);
+    }
+
     // Samtec mini mate (.100" / 2.54 mm pitch) - commercial parts, from Samtec catalog F-226 ordering pages.
     private static readonly System.Text.RegularExpressions.Regex SamtecRx =
         new(@"^(IPD1|IPM1|IPR1|IPL1|IPT1|IPS1|MMSDT?|MMSST?|MMTDT?|MMTST?|MRTDT?|CC79[LR]|T1M74-[LR])-");
