@@ -32,6 +32,9 @@ public static class PartNumberDecoder
             _ when pn.Replace(" ", "").StartsWith("8D") => DecodeSouriau(pn.Replace(" ", "")),
             _ when pn.Replace(" ", "").StartsWith("BACC63") => DecodeBacc63(pn.Replace(" ", "")),
             _ when CrossReference.AmphenolTV.IsMatch(pn.Replace(" ", "")) => DecodeAmphenolTV(pn.Replace(" ", "")),
+            _ when CrossReference.IttKJB.IsMatch(pn.Replace(" ", "")) || CrossReference.IttKJL.IsMatch(pn.Replace(" ", ""))
+                   || CrossReference.IttKJ.IsMatch(pn.Replace(" ", "")) => DecodeItt(pn.Replace(" ", "")),
+            _ when ContactLookup?.Invoke(pn) is { } mc => DecodeMakerContact(pn, mc),
             _ when MolexRx.IsMatch(pn) => DecodeMolex(pn),
             _ when SamtecRx.IsMatch(pn) => DecodeSamtec(pn),
             _ when pn.Length > 7 && MS38999Sheets.ContainsKey(pn[..7]) => DecodeMS274xx(pn, pn[..7]),
@@ -248,6 +251,94 @@ public static class PartNumberDecoder
         }
         else warn = $"No MIL-DTL-38999 equivalent: {tr.WhyNot}.";
         return new DecodeResult(pn, "Amphenol TV", "Amphenol Aerospace TV (MIL-DTL-38999 Series III type) - commercial part", f, warn);
+    }
+
+
+    // ITT Cannon KJA / KJB / KJL / KJ (38999-style), translated per the ITT Cannon 38999-Style catalog
+    private static DecodeResult DecodeItt(string pn)
+    {
+        var f = new List<DecodedField>();
+        string series; System.Text.RegularExpressions.Match m;
+        if ((m = CrossReference.IttKJB.Match(pn)).Success)
+        {
+            series = "KJA / KJB - Series III type, scoop proof, threaded coupling";
+            f.Add(new($"KJ{m.Groups[1].Value}", "Series Prefix", series));
+            f.Add(new(m.Groups[2].Value, "Shell Style", m.Groups[2].Value switch
+            { "0" => "Wall mount receptacle (MIL: /20)", "5" => "Box mount receptacle (no MIL sheet)", "6" => "Straight plug (MIL: /26)", _ => "Jam nut receptacle (MIL: /24)" }));
+            f.Add(new("T", "Class", "Environment resistant (without rear accessory)"));
+            f.Add(new(m.Groups[3].Value, "Shell Size", $"Shell {m.Groups[3].Value}"));
+            f.Add(new(m.Groups[4].Value, "Hardware Finish", CrossReference.IttFinish[m.Groups[4].Value]));
+            f.Add(new(m.Groups[5].Value, "Contact Arrangement", $"{m.Groups[3].Value}-{m.Groups[5].Value}"));
+            f.Add(new(m.Groups[6].Value, "Contact Style", m.Groups[6].Value == "P" ? "Pin" : "Socket"));
+            f.Add(new(m.Groups[7].Value, "Polarizing Position", m.Groups[7].Value == "N" ? "Normal" : $"Alternate position {m.Groups[7].Value}"));
+        }
+        else
+        {
+            bool s1 = (m = CrossReference.IttKJL.Match(pn)).Success;
+            if (!s1) m = CrossReference.IttKJ.Match(pn);
+            series = s1 ? "KJL - Series I type, scoop proof, bayonet coupling" : "KJ - Series II type, low profile, bayonet coupling";
+            f.Add(new(s1 ? "KJL" : "KJ", "Series Prefix", series));
+            var st = m.Groups[1].Value;
+            f.Add(new(st, "Shell Style", st switch
+            {
+                "0" => "Wall mounting receptacle", "2" => "Box mounting receptacle", "3" => "Wall mounting receptacle (back panel mounting)",
+                "4" => "Thru bulkhead receptacle", "5" => "Box mounting receptacle (back panel mounting)", "6" => s1 ? "Straight plug, grounded" : "Straight plug",
+                "G6" => "Straight plug, grounded", _ => "Jam nut receptacle"
+            }));
+            f.Add(new(m.Groups[2].Value, "Class", m.Groups[2].Value switch
+            {
+                "E" => "Environment resistant with rear accessory", "F" => "Environment resistant with strain relief accessory",
+                "G" => "Environment resistant, space grade", "P" => "Environment resistant with straight potting cup accessory",
+                "R" => "Environment resistant with full grommet seal, without rear accessory", _ => "Environment resistant (without rear accessory)"
+            }));
+            f.Add(new(m.Groups[3].Value, "Shell Size", $"Shell {m.Groups[3].Value}"));
+            f.Add(new(m.Groups[4].Value, "Hardware Finish", CrossReference.IttFinish[m.Groups[4].Value]));
+            f.Add(new(m.Groups[5].Value, "Contact Arrangement", $"{m.Groups[3].Value}-{m.Groups[5].Value}"));
+            f.Add(new(m.Groups[6].Value, "Contact Style", m.Groups[6].Value switch { "P" => "Pin", "S" => "Socket", _ => "Pin-socket (thru bulkhead only)" }));
+            f.Add(new(m.Groups[7].Value, "Polarizing Position", m.Groups[7].Value == "N" ? "Normal" : $"Alternate position {m.Groups[7].Value}"));
+        }
+        var mod = m.Groups[8].Value;
+        if (mod != "") f.Add(new(mod, "Modification Code", mod switch
+        {
+            "L" => "Less contacts, not stamped on connector", "16" => "Outgassed, NASA space graded", "17" => "Clinch nuts installed",
+            "27" => "Outgassed, standard connector", _ => "Black zinc cobalt, RoHS compliant"
+        }));
+        var tr = CrossReference.FromItt(pn);
+        string? warn;
+        if (tr.MilPn != null)
+        {
+            var cn = ConnectorLookup?.Invoke(tr.MilPn);
+            string? baseNote = null;
+            if (cn == null && tr.MilPn.StartsWith("D38999") && tr.MilPn[^2] is 'A' or 'B')
+            {
+                var basePn = tr.MilPn[..^2] + (tr.MilPn[^2] == 'A' ? "P" : "S") + tr.MilPn[^1];
+                cn = ConnectorLookup?.Invoke(basePn);
+                if (cn != null) baseNote = $"The database lists the with-contacts version {basePn}.";
+            }
+            f.Add(new(tr.MilPn, "MIL Equivalent", cn != null ? $"{cn.ShellStyle}, {cn.ContactCount} x size {cn.ContactSize}" : "Not in the database",
+                      "Military nomenclature printed beside the Cannon nomenclature in the ITT catalog"));
+            var zNote = pn.StartsWith("KJA") || pn.StartsWith("KJB") ? (m.Groups[4].Value == "Z" ? " Finish Z is listed on the Cannon side only; matched to D38999 class Z by description." : "") : "";
+            bool seriesII = pn.StartsWith("KJ") && !pn.StartsWith("KJL") && !pn.StartsWith("KJA") && !pn.StartsWith("KJB");
+            warn = cn == null && seriesII
+                ? "Series II MS connectors are not in the database yet; the MS number is shown for reference."
+                : baseNote != null ? baseNote + zNote
+                : cn == null ? $"{tr.MilPn} is not in the database - check the layout and class." + zNote
+                : zNote == "" ? null : zNote.Trim();
+        }
+        else warn = $"No MIL equivalent: {tr.WhyNot}.";
+        return new DecodeResult(pn, "ITT Cannon", $"ITT Cannon {series} - commercial part", f, warn);
+    }
+
+    // Manufacturer contact part number (Amphenol / Glenair / ITT Cannon) -> AS39029
+    public static Func<string, (string Mil, string Maker, string Source)?>? ContactLookup { get; set; }
+    private static DecodeResult DecodeMakerContact(string pn, (string Mil, string Maker, string Source) c)
+    {
+        var f = new List<DecodedField>
+        {
+            new(pn, "Manufacturer Part", $"{c.Maker} contact"),
+            new(c.Mil, "AS39029 Equivalent", $"Open the Contacts page for {c.Mil} for wire range and tooling", c.Source),
+        };
+        return new DecodeResult(pn, "M39029", $"{c.Maker} contact - commercial part number", f, null);
     }
 
     // BACC63 (Boeing standard) as printed in the Souriau 8D catalog

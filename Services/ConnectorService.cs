@@ -466,12 +466,44 @@ public class ConnectorService
             new { spec = specFragment }).ToList();
     }
 
+    public (string Mil, string Maker, string Source)? FindContactByMakerPn(string pn)
+    {
+        try
+        {
+            using var db = Open();
+            var r = db.QueryFirstOrDefault("SELECT mil_pn, maker, source FROM contact_equivalents WHERE UPPER(maker_pn) = @pn",
+                                           new { pn = pn.Trim().ToUpperInvariant() });
+            return r == null ? null : ((string)r.mil_pn, (string)r.maker, (string)r.source);
+        }
+        catch { return null; }
+    }
+
+    public List<dynamic> GetContactEquivalents(string milPn)
+    {
+        try
+        {
+            using var db = Open();
+            return db.Query("SELECT maker AS Maker, maker_pn AS PartNumber, source AS Source FROM contact_equivalents WHERE mil_pn = @pn ORDER BY maker",
+                            new { pn = milPn }).ToList();
+        }
+        catch { return new(); }
+    }
+
     public dynamic? GetContact(string partNumber)
     {
         using var db = Open();
         var contact = db.QueryFirstOrDefault(@"
             SELECT * FROM contacts WHERE part_number = @pn",
             new { pn = partNumber });
+        object? fromMaker = null;
+        if (contact is null)
+        {
+            var u = partNumber.Trim().ToUpperInvariant();
+            if (u.StartsWith("AS39029/")) u = "M" + u[2..];
+            var mk = FindContactByMakerPn(u);
+            if (mk != null) fromMaker = new { maker_pn = partNumber.Trim(), maker = mk.Value.Maker, source = mk.Value.Source };
+            contact = db.QueryFirstOrDefault("SELECT * FROM contacts WHERE part_number = @pn", new { pn = mk?.Mil ?? u });
+        }
         if (contact is null) return null;
 
         // Find all connectors that use this contact
@@ -485,7 +517,7 @@ public class ConnectorService
             LIMIT 100",
             new { size = (string)contact.contact_size, type = (string)contact.contact_type });
 
-        return new { contact, connectors };
+        return new { contact, connectors, equivalents = GetContactEquivalents((string)contact.part_number), fromMaker };
     }
 
     // ── Corrections ───────────────────────────────────────────────────────────

@@ -129,6 +129,12 @@ async function loadContact(partNumber) {
         </div>
       </div>
 
+      ${data.fromMaker ? `<div class="cd-notes" style="margin:12px 0">You looked up <b>${data.fromMaker.maker_pn}</b> (${data.fromMaker.maker}). Per the ${data.fromMaker.source}, it is <b>${c.part_number}</b>.</div>` : ''}
+      ${(data.equivalents || []).length ? `<div class="cd-section" style="margin:12px 0">
+        <div class="cd-section-title">Manufacturer Part Numbers</div>
+        ${data.equivalents.map(e => `<div class="cd-row"><span class="cd-label">${e.Maker}</span><span class="cd-value highlight">${e.PartNumber}</span></div>`).join('')}
+        <div class="cd-row"><span class="cd-label" style="font-size:11px">Printed beside the AS39029 number in: ${[...new Set(data.equivalents.map(e => e.Source))].join('; ')}</span></div>
+      </div>` : ''}
       <div class="contact-detail-grid">
 
         <div class="cd-section">

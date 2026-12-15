@@ -83,6 +83,15 @@ public static class CrossReference
             if (ok) list.Add(($"8D{SheetToStyle[sheet]}-{shell}{cls}{lay}{ct}{key}", "Souriau (Eaton)", SouriauSource));
             var amph = AmphenolFromMil(sheet, cls, shell, lay, ct, key);
             if (amph != null) list.Add((amph, "Amphenol Aerospace", AmphenolSource));
+            if (cls is "F" or "G" or "W" && ct is "P" or "S")
+                list.Add(($"KJB{sheet switch { "20" => "0", "24" => "7", _ => "6" }}T{int.Parse(shell)}{cls}{lay}{ct}{key}", "ITT Cannon", IttSource));
+        }
+        var s1 = MsSeriesI.Match(milPn);
+        if (s1.Success)
+        {
+            var style = KjlToMs.First(kv => kv.Value == s1.Groups[1].Value).Key;
+            string f = s1.Groups[4].Value == "F" ? "N" : s1.Groups[4].Value, key = s1.Groups[7].Value == "" ? "N" : s1.Groups[7].Value;
+            list.Add(($"KJL{style}{s1.Groups[2].Value}{int.Parse(s1.Groups[3].Value)}{f}{s1.Groups[5].Value}{s1.Groups[6].Value}{key}", "ITT Cannon", IttSource));
         }
         return list;
     }
@@ -148,12 +157,84 @@ public static class CrossReference
         return $"{c}TV{(style == "P00" ? "P" + s + "00" : s + style)}{fin}-{int.Parse(shell)}-{int.Parse(lay)}{ct}{(key == "N" ? "" : key)}";
     }
 
+
+    // ---------------- ITT Cannon KJB / KJA (Series III), KJL (Series I), KJ (Series II) ----------------
+    // ITT Cannon "38999-Style Series I, II, III Connectors" catalog: each How To Order page prints the military nomenclature
+    // and the Cannon nomenclature side by side ("Mil-Spec part numbers are only for cross reference to the Commercial Equivalent"),
+    // and each product page pairs them (MS27466-Style = KJL0, D38999/20-Style = KJA0/KJB0, ...).
+    public const string IttSource = "ITT Cannon 38999-Style Series I, II, III catalog: military and Cannon nomenclature printed side by side";
+    public static readonly Regex IttKJB = new(@"^KJ([AB])([0567])T(\d{1,2})([FGWZ])(\d{1,3})([PS])([NA-E])(L|16|17|27|A296)?$");
+    public static readonly Regex IttKJL = new(@"^KJL([03-7])([EGFPT])(\d{1,2})([ABNZ])(\d{1,3})(PS|P|S)([NA-D])(L|16|17|27|A296)?$");
+    public static readonly Regex IttKJ  = new(@"^KJ(G6|[0235-7])([EFGPRT])(\d{1,2})([ABNZ])(\d{1,3})([PS])([NA-D])(L|16|17|27|A296)?$");
+    private static readonly Dictionary<string, string> KjlToMs = new() { ["0"] = "MS27466", ["3"] = "MS27656", ["5"] = "MS27505", ["6"] = "MS27467", ["7"] = "MS27468" };
+    private static readonly Dictionary<string, string> KjToMs = new()
+    {
+        ["0"] = "MS27472", ["6"] = "MS27473", ["7"] = "MS27474", ["G6"] = "MS27484", ["3"] = "MS27497",
+        ["2E"] = "MS27499", ["2R"] = "MS27513", ["5E"] = "MS27508",
+    };
+    public static readonly Dictionary<string, string> IttFinish = new()
+    {
+        ["A"] = "Bright cadmium over electroless nickel, -65 to +150 C", ["B"] = "Olive drab cadmium over electroless nickel, -65 to +175 C",
+        ["N"] = "Electroless nickel, -65 to +200 C", ["F"] = "Electroless nickel, -65 to +200 C",
+        ["G"] = "Electroless nickel, space grade", ["W"] = "Olive drab cadmium over electroless nickel, -65 to +175 C",
+        ["Z"] = "Zinc nickel, black",
+    };
+
+    public static Translation FromItt(string pn)
+    {
+        var u = pn.Replace(" ", "");
+        var m = IttKJB.Match(u);
+        if (m.Success)
+        {
+            string style = m.Groups[2].Value, shell = m.Groups[3].Value, fin = m.Groups[4].Value, lay = m.Groups[5].Value,
+                   ct = m.Groups[6].Value, key = m.Groups[7].Value, mod = m.Groups[8].Value;
+            var sheet = style switch { "0" => "20", "7" => "24", "6" => "26", _ => null };
+            if (sheet == null) return new(null, "shell style 5 (box mount receptacle) has no D38999 slash sheet in the catalog");
+            if (mod != "" && mod != "L") return new(null, $"modification code {mod} has no D38999 equivalent");
+            int idx = Array.IndexOf(Shells, int.Parse(shell));
+            if (idx < 0) return new(null, $"shell {shell} is not a Series III shell size");
+            var milCt = mod == "L" ? (ct == "P" ? "A" : "B") : ct;
+            return new($"D38999/{sheet}{fin}{Letters[idx]}{int.Parse(lay):00}{milCt}{key}", null);
+        }
+        m = IttKJL.Match(u);
+        if (m.Success)
+        {
+            string style = m.Groups[1].Value, cls = m.Groups[2].Value, shell = m.Groups[3].Value, fin = m.Groups[4].Value,
+                   lay = m.Groups[5].Value, ct = m.Groups[6].Value, key = m.Groups[7].Value, mod = m.Groups[8].Value;
+            if (!KjlToMs.TryGetValue(style, out var ms)) return new(null, "shell style 4 (thru bulkhead) has no MS sheet in the catalog");
+            if (cls == "F") return new(null, "class F (strain relief accessory) is a Cannon class with no MS class");
+            if (fin == "Z") return new(null, "finish Z (black zinc nickel) is not one of the catalog's MS finishes (A, B, F)");
+            if (ct == "PS") return new(null, "PS (pin-socket) is for the thru bulkhead receptacle only");
+            if (mod != "" && mod != "L") return new(null, $"modification code {mod} has no MS equivalent");
+            var msCt = mod == "L" ? (ct == "P" ? "A" : "B") : ct;
+            return new($"{ms}{cls}{int.Parse(shell):00}{(fin == "N" ? "F" : fin)}{int.Parse(lay)}{msCt}{(key == "N" ? "" : key)}", null);
+        }
+        m = IttKJ.Match(u);
+        if (m.Success)
+        {
+            string style = m.Groups[1].Value, cls = m.Groups[2].Value, shell = m.Groups[3].Value, fin = m.Groups[4].Value,
+                   lay = m.Groups[5].Value, ct = m.Groups[6].Value, key = m.Groups[7].Value, mod = m.Groups[8].Value;
+            var k = style is "2" or "5" ? style + cls : style;
+            if (!KjToMs.TryGetValue(k, out var ms)) return new(null, $"KJ{style} class {cls} has no MS sheet in the catalog");
+            if (style is "2" or "5") cls = "E";             // KJ2R is printed as MS27513E-Style
+            if (cls is "F" or "R") return new(null, $"class {cls} is a Cannon class with no MS class");
+            if (fin == "Z") return new(null, "finish Z (black zinc nickel) is not one of the catalog's MS finishes (A, B, F)");
+            if (mod != "" && mod != "L") return new(null, $"modification code {mod} has no MS equivalent");
+            var msCt = mod == "L" ? (ct == "P" ? "A" : "B") : ct;
+            return new($"{ms}{cls}{int.Parse(shell):00}{(fin == "N" ? "F" : fin)}{int.Parse(lay)}{msCt}{(key == "N" ? "" : key)}", null);
+        }
+        return new(null, "not an ITT Cannon KJ / KJL / KJA / KJB part number");
+    }
+
+    private static readonly Regex MsSeriesI = new(@"^(MS27466|MS27467|MS27468|MS27656|MS27505)([EGPT])(\d{2})([ABF])(\d{1,3})([PS])([A-D]?)$");
+
     /// <summary>Any supported manufacturer part number -> MIL part number, with the source name for display.</summary>
     public static (string? MilPn, string Source) ToMil(string pn)
     {
         var u = pn.ToUpperInvariant().Replace(" ", "");
         var s = FromSouriau(u); if (s.MilPn != null) return (s.MilPn, "the Souriau 8D catalog");
         var a = FromAmphenol(u); if (a.MilPn != null) return (a.MilPn, "the Amphenol Aerospace 38999 catalog (finish matched by description)");
+        var i = FromItt(u); if (i.MilPn != null) return (i.MilPn, "the ITT Cannon 38999-Style catalog" + (u.StartsWith("KJ") && Regex.IsMatch(u, @"^KJ[AB]\d+T\d+Z") ? " (finish Z matched by description)" : ""));
         return (null, "");
     }
 

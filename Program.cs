@@ -39,6 +39,7 @@ if (!app.Environment.IsDevelopment())
 // The decoder looks dash-numbered PINs (M24308) up in the database
 var lookupSvc = app.Services.GetRequiredService<ConnectorService>();
 PartNumberDecoder.ConnectorLookup = pn => lookupSvc.GetConnectorBasic(pn);
+PartNumberDecoder.ContactLookup = pn => lookupSvc.FindContactByMakerPn(pn);
 
 app.UseResponseCompression();
 app.UseStaticFiles();
