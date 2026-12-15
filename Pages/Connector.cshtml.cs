@@ -26,7 +26,7 @@ public class ConnectorPageModel : PageModel
         if (result is null)
         {
             // A Souriau 8D number goes to its MIL-DTL-38999 equivalent (per the 8D catalog)
-            var mil = CrossReference.FromSouriau(RequestedPN.ToUpperInvariant().Replace(" ", "")).MilPn;
+            var (mil, _) = CrossReference.ToMil(RequestedPN);
             if (mil != null && _svc.GetConnectorBasic(mil) != null)
                 return Redirect("/connector/" + Uri.EscapeDataString(mil).Replace("%2F", "/") + "?from=" + Uri.EscapeDataString(RequestedPN));
             Response.StatusCode = 404;

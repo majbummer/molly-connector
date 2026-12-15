@@ -76,8 +76,8 @@ public class ConnectorService
             parms.Add("q", $"%{uq}%");
             parms.Add("exact", uq);
             if (digits != null) parms.Add("digits", $"%{digits}");
-            // Souriau 8D numbers: also find the MIL-DTL-38999 equivalent
-            var mil = CrossReference.FromSouriau(uq.Replace(" ", "")).MilPn;
+            // Souriau 8D / Amphenol TV numbers: also find the MIL-DTL-38999 equivalent
+            var mil = CrossReference.ToMil(uq).MilPn;
             if (mil != null) { where[^1] = where[^1].TrimEnd(')') + " OR part_number = @mil)"; parms.Add("mil", mil); }
         }
         if (!string.IsNullOrWhiteSpace(spec))   { where.Add("spec = @spec");             parms.Add("spec", spec); }

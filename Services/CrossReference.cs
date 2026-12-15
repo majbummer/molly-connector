@@ -64,7 +64,7 @@ public static class CrossReference
         return new($"D38999/{sheet}{pl}{Letters[idx]}{lay}{ct}{ori}", null);
     }
 
-    private static readonly Regex D38999III = new(@"^D38999/(20|24|26)([WFZJMKS])([A-J])(\d{2})([PSABHJ])([NA-E])$");
+    private static readonly Regex D38999III = new(@"^D38999/(20|24|26)([WFZJMKSTL])([A-J])(\d{2})([PSABHJ])([NA-E])$");
 
     /// <summary>Commercial equivalents of a MIL part number, each with its source.</summary>
     public static List<(string Pn, string Maker, string Source)> Equivalents(string milPn)
@@ -76,13 +76,85 @@ public static class CrossReference
             string sheet = m.Groups[1].Value, cls = m.Groups[2].Value, shellL = m.Groups[3].Value, lay = m.Groups[4].Value,
                    ct = m.Groups[5].Value, key = m.Groups[6].Value;
             var shell = Shells[Letters.IndexOf(shellL[0])].ToString("00");
-            var mat = Platings[cls].Material;
-            bool ok = MilLayouts.Contains($"{shell}-{lay}")
+            var mat = Platings.TryGetValue(cls, out var pc) && pc.HasMil ? pc.Material : null;
+            bool ok = mat != null && MilLayouts.Contains($"{shell}-{lay}")
                       && !(mat == "Composite" && sheet == "24")
                       && !(ct is "H" or "J" && mat != "Composite");      // 1500-cycle contacts are listed for composite only
             if (ok) list.Add(($"8D{SheetToStyle[sheet]}-{shell}{cls}{lay}{ct}{key}", "Souriau (Eaton)", SouriauSource));
+            var amph = AmphenolFromMil(sheet, cls, shell, lay, ct, key);
+            if (amph != null) list.Add((amph, "Amphenol Aerospace", AmphenolSource));
         }
         return list;
+    }
+
+
+    // ---------------- Amphenol Aerospace TV (Series III) <-> D38999 ----------------
+    // Amphenol Aerospace "MIL-DTL-38999 Connectors" catalog (8-26): How to Order (Military) p.43, How to Order (Commercial) p.45-46,
+    // and the product pages that pair D38999/20 with TVP00/TVPS00/CTVP00/CTVPS00, /24 with TV07/TVS07/CTV07/CTVS07, /26 with TV06/TVS06/CTV06/CTVS06.
+    // The catalog does NOT pair finish codes one to one; the pairs below match the catalog's own descriptions (finish, material, rating).
+    public const string AmphenolSource = "Amphenol Aerospace MIL-DTL-38999 catalog: military/commercial product pages (shell style stated); finish matched by catalog description";
+
+    public static readonly Regex AmphenolTV = new(
+        @"^(C?)TV(P?)(S?)(00|07|06)(RKN|RGW|RGF|DSN|DSK|RW|DT|DZ|DW|RF|RB|DS|DB|RK|RS|RL)-?(\d{1,2})-(\d{1,3})([PSHJX])([A-E])?(-?LC)?$");
+
+    public static readonly Dictionary<string, string> AmphenolFinish = new()
+    {
+        ["RW"] = "Olive drab cadmium, 500 h salt spray", ["RGW"] = "Olive drab cadmium with ground plane",
+        ["DT"] = "Durmalon (nickel-PTFE), 500 h salt spray", ["DZ"] = "Black zinc (nickel), 500 h salt spray",
+        ["DW"] = "Corrosion resistant olive drab cadmium, 1000 h salt spray", ["RF"] = "Electroless nickel, 48 h salt spray",
+        ["RGF"] = "Electroless nickel with ground plane", ["RB"] = "Marine bronze, 2000 h salt spray",
+        ["DS"] = "AP-93 tri-nickel alloy, 1000 h salt spray", ["DB"] = "Black electroless nickel, 100 h salt spray",
+        ["RK"] = "Stainless steel, passivated (firewall)", ["RKN"] = "Stainless steel, passivated (non-firewall)",
+        ["RS"] = "Stainless steel, nickel plated (firewall)", ["RL"] = "Stainless steel, nickel plated (non-firewall)",
+        ["DSN"] = "Stainless steel, AP-93 tri-nickel (non-firewall)", ["DSK"] = "Stainless steel, AP-93 tri-nickel (firewall)",
+    };
+
+    // (composite C, 200-degree S, finish) -> D38999 class, matched by description
+    private static readonly Dictionary<(string, string, string), string> AmphToMilClass = new()
+    {
+        [("", "", "RW")] = "W", [("", "", "DT")] = "T", [("", "", "DZ")] = "Z",
+        [("", "S", "RF")] = "F", [("", "S", "RK")] = "K", [("", "S", "RS")] = "S", [("", "S", "RL")] = "L",
+        [("C", "", "RW")] = "J", [("C", "S", "RF")] = "M",
+    };
+    private static readonly Dictionary<string, string> AmphStyleToSheet = new() { ["00"] = "20", ["07"] = "24", ["06"] = "26" };
+
+    public static Translation FromAmphenol(string pn)
+    {
+        var m = AmphenolTV.Match(pn.Replace(" ", ""));
+        if (!m.Success) return new(null, "not an Amphenol TV part number");
+        string c = m.Groups[1].Value, p = m.Groups[2].Value, s = m.Groups[3].Value, style = m.Groups[4].Value, fin = m.Groups[5].Value,
+               shell = m.Groups[6].Value, lay = m.Groups[7].Value, ct = m.Groups[8].Value, key = m.Groups[9].Value, lc = m.Groups[10].Value;
+        if (style == "00" && p != "P") return new(null, "the catalog pairs D38999/20 with TVP00 / TVPS00 / CTVP00 / CTVPS00 (P = panel mounted)");
+        if (style != "00" && p == "P") return new(null, "P (panel mounted) is used with shell style 00 only");
+        if (!AmphToMilClass.TryGetValue((c, s, fin), out var cls))
+            return new(null, AmphToMilClass.ContainsKey((c, s == "S" ? "" : "S", fin))
+                ? $"finish {fin} is listed in the catalog as a {(s == "S" ? "175" : "200")} C finish ({c}TV{(s == "S" ? "" : "S")}...), not with {c}TV{s}"
+                : $"{(c == "C" ? "composite " : "")}{(s == "S" ? "200 C " : "")}finish {fin} has no matching D38999 class in the catalog descriptions");
+        if (ct == "X") return new(null, "X (eyelet contacts) is for hermetic connectors only");
+        int idx = Array.IndexOf(Shells, int.Parse(shell));
+        if (idx < 0) return new(null, $"shell {shell} is not a Series III shell size");
+        var milCt = lc != "" ? (ct == "P" ? "A" : ct == "S" ? "B" : null) : ct;
+        if (milCt == null) return new(null, "LC (less contacts) is listed with P and S contacts only");
+        return new($"D38999/{AmphStyleToSheet[style]}{cls}{Letters[idx]}{int.Parse(lay):00}{milCt}{(key == "" ? "N" : key)}", null);
+    }
+
+    private static string? AmphenolFromMil(string sheet, string cls, string shell, string lay, string ct, string key)
+    {
+        if (ct is not ("P" or "S" or "H" or "J")) return null;
+        var hit = AmphToMilClass.FirstOrDefault(kv => kv.Value == cls);
+        if (hit.Value == null) return null;
+        var (c, s, fin) = hit.Key;
+        var style = sheet switch { "20" => "P00", "24" => "07", _ => "06" };
+        return $"{c}TV{(style == "P00" ? "P" + s + "00" : s + style)}{fin}-{int.Parse(shell)}-{int.Parse(lay)}{ct}{(key == "N" ? "" : key)}";
+    }
+
+    /// <summary>Any supported manufacturer part number -> MIL part number, with the source name for display.</summary>
+    public static (string? MilPn, string Source) ToMil(string pn)
+    {
+        var u = pn.ToUpperInvariant().Replace(" ", "");
+        var s = FromSouriau(u); if (s.MilPn != null) return (s.MilPn, "the Souriau 8D catalog");
+        var a = FromAmphenol(u); if (a.MilPn != null) return (a.MilPn, "the Amphenol Aerospace 38999 catalog (finish matched by description)");
+        return (null, "");
     }
 
     // BACC63 (Boeing) as printed in the Souriau 8D catalog (BACC63CT 13 - 98 P N H) and the Amphenol Aerospace 38999 catalog p.48

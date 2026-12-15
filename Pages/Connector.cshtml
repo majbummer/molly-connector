@@ -103,7 +103,7 @@ else
 
     @if (!string.IsNullOrEmpty(Model.FromPN))
     {
-        <div class="cd-notes">You looked up <b>@Model.FromPN</b>. Per the Souriau 8D catalog, its MIL-DTL-38999 equivalent is <b>@pn</b>.</div>
+        <div class="cd-notes">You looked up <b>@Model.FromPN</b>. Per @ConnectorDB.Services.CrossReference.ToMil(Model.FromPN).Source, its MIL-DTL-38999 equivalent is <b>@pn</b>.</div>
     }
 
     @if (Model.Equivalents.Any())

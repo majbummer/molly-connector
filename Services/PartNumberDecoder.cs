@@ -31,6 +31,7 @@ public static class PartNumberDecoder
             _ when pn.StartsWith("D38999/") => DecodeD38999(pn),
             _ when pn.Replace(" ", "").StartsWith("8D") => DecodeSouriau(pn.Replace(" ", "")),
             _ when pn.Replace(" ", "").StartsWith("BACC63") => DecodeBacc63(pn.Replace(" ", "")),
+            _ when CrossReference.AmphenolTV.IsMatch(pn.Replace(" ", "")) => DecodeAmphenolTV(pn.Replace(" ", "")),
             _ when MolexRx.IsMatch(pn) => DecodeMolex(pn),
             _ when SamtecRx.IsMatch(pn) => DecodeSamtec(pn),
             _ when pn.Length > 7 && MS38999Sheets.ContainsKey(pn[..7]) => DecodeMS274xx(pn, pn[..7]),
@@ -199,6 +200,54 @@ public static class PartNumberDecoder
         }
         else warn = $"No MIL-DTL-38999 equivalent: {tr.WhyNot}.";
         return new DecodeResult(pn, "Souriau 8D", "Souriau 8D (Eaton) - commercial part", f, warn);
+    }
+
+
+    // Amphenol Aerospace TV / TVS / CTV (MIL-DTL-38999 Series III commercial numbering)
+    private static DecodeResult DecodeAmphenolTV(string pn)
+    {
+        var f = new List<DecodedField>();
+        var m = CrossReference.AmphenolTV.Match(pn);
+        string c = m.Groups[1].Value, p = m.Groups[2].Value, s = m.Groups[3].Value, style = m.Groups[4].Value, fin = m.Groups[5].Value,
+               shell = m.Groups[6].Value, lay = m.Groups[7].Value, ct = m.Groups[8].Value, key = m.Groups[9].Value, lc = m.Groups[10].Value;
+        var type = $"{c}TV{p}{s}";
+        f.Add(new(type, "Type", (c == "C" ? "Composite, " : "") + "tri-start (Series III type)" + (p == "P" ? ", panel mounted receptacle" : "")
+                  + (s == "S" ? ", rated 200 C" : ", rated 175 C")));
+        f.Add(new(style, "Shell Style", style switch
+        {
+            "00" => "Wall mount receptacle (MIL: /20)", "07" => "Jam nut receptacle (MIL: /24)", "06" => "Straight plug (MIL: /26)", _ => "Unknown"
+        }));
+        f.Add(new(fin, "Service Class / Finish", CrossReference.AmphenolFinish.TryGetValue(fin, out var fd) ? fd : "Unknown"));
+        f.Add(new($"{shell}-{lay}", "Shell Size - Insert", $"Shell {shell}, insert arrangement {shell}-{lay}"));
+        f.Add(new(ct, "Contact Type", ct switch
+        {
+            "P" => "Pin, 500 cycles", "S" => "Socket, 500 cycles", "H" => "Pin, 1500 cycles", "J" => "Socket, 1500 cycles",
+            "X" => "Eyelet contacts (hermetic only)", _ => "Unknown"
+        }));
+        f.Add(new(key == "" ? "(blank)" : key, "Alternate Position", key == "" ? "Normal" : $"Alternate position {key}"));
+        if (lc != "") f.Add(new("LC", "Less Contacts", "Supplied without contacts"));
+        var tr = CrossReference.FromAmphenol(pn);
+        string? warn;
+        if (tr.MilPn != null)
+        {
+            var cn = ConnectorLookup?.Invoke(tr.MilPn);
+            string? baseNote = null;
+            if (cn == null && tr.MilPn[^2] is 'A' or 'B' or 'H' or 'J')
+            {
+                // the database lists the 500-cycle, with-contacts versions (P/S) only
+                var basePn = tr.MilPn[..^2] + (tr.MilPn[^2] is 'A' or 'H' ? "P" : "S") + tr.MilPn[^1];
+                cn = ConnectorLookup?.Invoke(basePn);
+                if (cn != null) baseNote = $"The database lists the P/S version {basePn}; contact code {tr.MilPn[^2]} = "
+                    + (tr.MilPn[^2] is 'A' or 'B' ? "less contacts." : "1500-cycle contacts.");
+            }
+            f.Add(new(tr.MilPn, "MIL-DTL-38999 Equivalent", cn != null ? $"{cn.ShellStyle}, {cn.ContactCount} x size {cn.ContactSize}" : "Not in the database",
+                      "Shell style per the Amphenol catalog's military/commercial pages; finish matched by the catalog's descriptions"));
+            warn = baseNote != null ? baseNote + " Finish to MIL class is matched by the catalog's descriptions; confirm before substituting."
+                 : cn == null ? $"{tr.MilPn} is not in the database - check the layout and class."
+                              : "Finish to MIL class is matched by the catalog's descriptions, not a printed one-to-one table. Confirm before substituting.";
+        }
+        else warn = $"No MIL-DTL-38999 equivalent: {tr.WhyNot}.";
+        return new DecodeResult(pn, "Amphenol TV", "Amphenol Aerospace TV (MIL-DTL-38999 Series III type) - commercial part", f, warn);
     }
 
     // BACC63 (Boeing standard) as printed in the Souriau 8D catalog
