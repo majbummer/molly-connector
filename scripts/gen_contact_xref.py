@@ -1,4 +1,4 @@
-"""Manufacturer contact part numbers <-> AS39029 (M39029) - only pairs printed side by side in a catalog.
+﻿"""Manufacturer contact part numbers <-> AS39029 (M39029) - only pairs printed side by side in a catalog.
 Creates/refreshes table contact_equivalents(mil_pn, maker, maker_pn, source).
 Sources:
   Amphenol AMPHS12790 signal contacts data sheet, SAE39029 tables p.6 (the crimp-tool table on p.8 repeats 900045
@@ -50,7 +50,7 @@ db = sqlite3.connect(os.path.join(os.path.dirname(__file__), "..", "Data", "conn
 db.execute("""create table if not exists contact_equivalents (mil_pn text not null, maker text not null, maker_pn text not null,
               source text, primary key (maker, maker_pn))""")
 db.execute("create index if not exists ix_ce_mil on contact_equivalents(mil_pn)")
-db.execute("delete from contact_equivalents")
+db.execute("delete from contact_equivalents where maker in ('Amphenol', 'ITT Cannon', 'Glenair')")
 db.executemany("insert into contact_equivalents values (?,?,?,?)", rows)
 db.commit()
 have = {r[0] for r in db.execute("select part_number from contacts")}
