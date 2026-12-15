@@ -560,7 +560,8 @@ public static class PartNumberDecoder
 
     // MIL-DTL-38999 Series I / II MS part numbers.
     // PIN: MS<sheet> <class> <shell> <finish> <arrangement> <contact> [polarization]   e.g. MS27466T23B35SD
-    // Sources: MIL-C-38999J 1.2.1 and 3.4.3a; Conesys and TE DEUTSCH Series I catalogs; NASA NEPP Series I & II page.
+    // Sources: MIL-C-38999J 1.2.1 and 3.4.3a; MIL-DTL-38999M w/Amd 2 1.3a, 1.4.1, 6.1.1d; Conesys and TE DEUTSCH Series I
+    // catalogs; Amphenol, Socapex and ITT Cannon Series II military nomenclature pages; NASA NEPP Series I & II page.
     private static readonly Dictionary<string, (string series, string style)> MS38999Sheets = new()
     {
         ["MS27466"] = ("Series I", "Wall mount receptacle, front panel mount"),
@@ -575,7 +576,9 @@ public static class PartNumberDecoder
         ["MS27473"] = ("Series II", "Straight plug"),
         ["MS27474"] = ("Series II", "Jam nut receptacle"),
         ["MS27484"] = ("Series II", "Straight plug with EMI grounding fingers"),
-        ["MS27497"] = ("Series II", "Wall mount receptacle, rear panel mount"),
+        ["MS27497"] = ("Series II", "Wall mount receptacle, back panel mount"),
+        ["MS27499"] = ("Series II", "Box mount receptacle, front panel mount"),
+        ["MS27513"] = ("Series II", "Box mount receptacle with grommet"),
         ["MS27508"] = ("Series II", "Box mount receptacle, rear panel mount"),
         ["MS27477"] = ("Series II", "Jam nut receptacle, hermetic"),
         ["MS27478"] = ("Series II", "Solder mount receptacle, hermetic"),
@@ -592,7 +595,7 @@ public static class PartNumberDecoder
 
         string cls = m.Groups[1].Value, shell = m.Groups[2].Value, fin = m.Groups[3].Value,
                ins = m.Groups[4].Value, ct = m.Groups[5].Value, key = m.Groups[6].Value;
-        bool box = prefix is "MS27496" or "MS27505" or "MS27508";
+        bool box = prefix is "MS27496" or "MS27505" or "MS27508" or "MS27499" or "MS27513";
         var warn = new List<string>();
 
         fields.Add(new(cls, "Class", cls switch
@@ -623,9 +626,14 @@ public static class PartNumberDecoder
             "E" => "Corrosion resistant steel, passivated, conductive, -65 to +200 C",
             "F" => "Electroless nickel, conductive, -65 to +200 C",
             "N" => "Hermetic seal or environment resisting, corrosion resistant steel, electrodeposited nickel, -65 to +200 C",
+            "L" => "Corrosion resistant steel, electrodeposited nickel, -65 to +200 C",
+            "R" => "Electroless nickel, higher corrosion requirement, -65 to +200 C",
+            "T" => "Nickel fluorocarbon polymer, conductive, -65 to +175 C",
+            "U" => "Bright cadmium, higher corrosion requirement, -65 to +150 C",
+            "Z" => "Zinc nickel, conductive, -65 to +175 C",
             _ => "Unknown finish"
         }));
-        if ("ABCDEFN".IndexOf(fin) < 0) warn.Add($"finish {fin} is not a Series I/II finish");
+        if ("ABCDEFNLRTUZ".IndexOf(fin) < 0) warn.Add($"finish {fin} is not a Series I/II finish");
 
         fields.Add(new(ins, "Insert Arrangement", $"Arrangement {shell}-{ins}", "Contact layout per MIL-STD-1560"));
 
@@ -648,6 +656,9 @@ public static class PartNumberDecoder
             key == "" ? "Normal (N is omitted from the part number)" : $"Alternate key position {key}"));
         if (key != "" && "ABCD".IndexOf(key) < 0) warn.Add($"polarization {key} is not A, B, C or D");
         if (s1 && sn == 9 && key is "B" or "C") warn.Add("positions B and C are not available in shell size 9");
+        if (!s1 && sn == 8 && key is "B" or "C") warn.Add("positions B and C are not available in Series II shell size 8");
+        if (!s1 && cls == "T" && box) warn.Add("class T does not apply to Series II box mount receptacles (use E)");
+        if (!s1 && ct is "H" or "J") warn.Add("1500-cycle contacts (H/J) are not listed for Series II in the catalogs on file");
 
         return new DecodeResult(pn, "MIL-DTL-38999", $"MIL-DTL-38999 {series}", fields,
             warn.Count > 0 ? "Check this part number: " + string.Join("; ", warn) + "." : null);
