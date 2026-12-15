@@ -36,6 +36,10 @@ if (!app.Environment.IsDevelopment())
     app.UseHsts();
 }
 
+// The decoder looks dash-numbered PINs (M24308) up in the database
+var lookupSvc = app.Services.GetRequiredService<ConnectorService>();
+PartNumberDecoder.ConnectorLookup = pn => lookupSvc.GetConnectorBasic(pn);
+
 app.UseResponseCompression();
 app.UseStaticFiles();
 app.UseRouting();
@@ -144,8 +148,8 @@ app.MapMethods("/sitemap.xml", getHead, (ConnectorService svc) => Xml("index", (
 
 app.MapMethods("/sitemap-pages.xml", getHead, () => Xml("pages", () =>
 {
-    string[] paths = { "/", "/decode", "/d38999", "/builder", "/fai", "/contacts", "/reference", "/donate" };
-    string[] priorities = { "1.0", "0.9", "0.9", "0.9", "0.9", "0.8", "0.8", "0.5" };
+    string[] paths = { "/", "/decode", "/guides", "/d38999", "/dsub", "/samtec-minimate", "/builder", "/fai", "/contacts", "/reference", "/donate" };
+    string[] priorities = { "1.0", "0.9", "0.8", "0.9", "0.9", "0.8", "0.9", "0.9", "0.8", "0.8", "0.5" };
     var sb = new System.Text.StringBuilder(Head).Append($"<urlset {Ns}>");
     for (int i = 0; i < paths.Length; i++)
         sb.Append($"<url><loc>{SiteUrl}{paths[i]}</loc><lastmod>{sitemapDate}</lastmod><priority>{priorities[i]}</priority></url>");

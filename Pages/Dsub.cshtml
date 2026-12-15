@@ -1,0 +1,218 @@
+@page "/dsub"
+@model DsubModel
+@{
+    ViewData["Title"] = "MIL-DTL-24308 D-Sub Connector Guide";
+    ViewData["Description"] = "MIL-DTL-24308 (M24308) D-subminiature connector guide: part number breakdown, slash sheets /1 to /41, classes and finish codes, shell sizes and insert arrangements, every dash number for /1-/9 and /23, mounting details, M39029 contacts and tooling, and mating.";
+    ViewData["BodyClass"] = "page-scroll";
+    string Mount(string? style) { var p = (style ?? "").Split(", "); return p.Length > 2 ? string.Join(", ", p.Skip(2)) : (style ?? ""); }
+    string Kind(string? notes) => (notes ?? "").Contains("Connector kit") ? "Kit (with insertion/removal tool)"
+                                  : (notes ?? "").Contains("without contacts") ? "Less contacts" : "";
+    string Pcb(string? notes) { var m = System.Text.RegularExpressions.Regex.Match(notes ?? "", "board thickness ([.0-9]+\")?, nominal pin diameter ([.0-9]+\")?"); return m.Success ? $"board {m.Groups[1].Value}, pin Ø{m.Groups[2].Value}" : ""; }
+    var sheets = Model.Dash.GroupBy(d => (string)d.prefix).ToList();
+    var sheetTitle = new Dictionary<string, string> {
+        ["M24308/1"] = "Receptacle, solder cup (classes G, D)", ["M24308/2"] = "Receptacle, crimp (classes G, D)",
+        ["M24308/3"] = "Plug, solder cup (classes G, D)", ["M24308/4"] = "Plug, crimp (classes G, D)",
+        ["M24308/5"] = "Receptacle, solder cup, non-magnetic (classes N, M)", ["M24308/6"] = "Receptacle, crimp, non-magnetic (classes N, M)",
+        ["M24308/7"] = "Plug, solder cup, non-magnetic (classes N, M)", ["M24308/8"] = "Plug, crimp, non-magnetic (classes N, M)",
+        ["M24308/9"] = "Plug, hermetic (classes H, K)", ["M24308/23"] = "Receptacle, PCB (classes G, M, N, D)" };
+}
+
+<div class="g38">
+  <div class="g38-hero">
+    <h1>MIL-DTL-24308 D-Sub Guide</h1>
+    <p>Everything for M24308 D-subminiature connectors on one page: what every part of the part number means, which slash
+       sheet covers which connector, the finish codes allowed for each class, shell sizes and contact layouts, and the full
+       dash-number tables. Built from MIL-DTL-24308K and its slash sheets.</p>
+    <nav class="g38-toc" aria-label="On this page">
+      <a href="#pin">Part Number</a>
+      <a href="#sheets">Slash Sheets</a>
+      <a href="#finish">Classes &amp; Finishes</a>
+      <a href="#shells">Shell Sizes</a>
+      <a href="#mounting">Mounting</a>
+      <a href="#contacts">Contacts &amp; Tooling</a>
+      <a href="#mating">Mating</a>
+      <a href="#dash">Dash Numbers</a>
+      <a href="#sources">Sources</a>
+    </nav>
+  </div>
+
+  <section id="pin" class="g38-sec">
+    <h2>Part number breakdown</h2>
+    <div class="g38-pn">
+      <a class="seg s1" href="#sheets"><span>M24308/2</span><small>Slash sheet</small></a>
+      <a class="seg s2" href="#dash"><span>-3</span><small>Dash number</small></a>
+      <a class="seg s3" href="#finish"><span>F</span><small>Finish</small></a>
+    </div>
+    <p class="g38-intro"><b>M24308/2-3F</b> = crimp receptacle (socket contacts), dash 3 = shell size 3, 25 size 20 contacts,
+       rigid mount with .125" holes, class G, cadmium finish.</p>
+    <ul class="g38-intro">
+      <li><b>Slash sheet</b> sets the connector type: plug or receptacle, termination, and the class family.</li>
+      <li><b>Dash number</b> is an <b>assigned number</b> from the slash sheet's Table I. Unlike D38999 there is no pattern to it:
+          the same dash number means different things on different sheets. It sets the shell size, contact layout, mounting
+          style, and whether the part is a kit or supplied without contacts. See the <a href="#dash">dash tables</a>.</li>
+      <li><b>Finish letter</b> is only used for <b>classes G and N</b>. Classes D, M, H and K have their own dash numbers and
+          <b>no suffix</b>.</li>
+    </ul>
+    <p class="g38-note">Before 1 July 1987 no finish suffix was used, and the old blank suffix for zinc is superseded by Z.
+       Paste any M24308 number into the <a href="/decode">Decoder</a> to have it checked.</p>
+  </section>
+
+  <section id="sheets" class="g38-sec">
+    <h2>Slash sheets (MIL-DTL-24308K Table XIV)</h2>
+    <div class="g38-scroll"><table class="ref-table">
+      <thead><tr><th>Sheet</th><th>Classes</th><th>Type</th><th>Contacts</th><th>Termination</th><th>Layouts available</th></tr></thead>
+      <tbody>
+        <tr><td class="amber">/1</td><td>D, G</td><td>Receptacle</td><td>Socket</td><td>Solder cup</td><td>9, 15, 25, 37, 50</td></tr>
+        <tr><td class="amber">/2</td><td>D, G</td><td>Receptacle</td><td>Socket</td><td>Crimp</td><td>9, 15, 25, 37, 50 · HD 15, 26, 44, 62, 78, 104</td></tr>
+        <tr><td class="amber">/3</td><td>D, G</td><td>Plug</td><td>Pin</td><td>Solder cup</td><td>9, 15, 25, 37, 50</td></tr>
+        <tr><td class="amber">/4</td><td>D, G</td><td>Plug</td><td>Pin</td><td>Crimp</td><td>9, 15, 25, 37, 50 · HD 15, 26, 44, 62, 78, 104</td></tr>
+        <tr><td class="amber">/5</td><td>M, N</td><td>Receptacle, non-magnetic</td><td>Socket</td><td>Solder cup</td><td>9, 15, 25, 37, 50</td></tr>
+        <tr><td class="amber">/6</td><td>M, N</td><td>Receptacle, non-magnetic</td><td>Socket</td><td>Crimp</td><td>9, 15, 25, 37, 50 · HD 15, 26, 44, 62, 78, 104</td></tr>
+        <tr><td class="amber">/7</td><td>M, N</td><td>Plug, non-magnetic</td><td>Pin</td><td>Solder cup</td><td>9, 15, 25, 37, 50</td></tr>
+        <tr><td class="amber">/8</td><td>M, N</td><td>Plug, non-magnetic</td><td>Pin</td><td>Crimp</td><td>9, 15, 25, 37, 50 · HD 15, 26, 44, 62, 78, 104</td></tr>
+        <tr><td class="amber">/9</td><td>H, K</td><td>Plug, hermetic</td><td>Pin</td><td>Solder cup or eyelet</td><td>9, 15, 25, 37, 50</td></tr>
+        <tr><td class="amber">/23</td><td>G, M, N, D</td><td>Receptacle</td><td>Socket</td><td>PCB, straight or right angle</td><td>9, 15, 25, 37, 50 · HD 15, 26, 44, 62, 78</td></tr>
+        <tr><td class="amber">/24</td><td>G</td><td>Plug</td><td>Pin</td><td>PCB, straight or right angle</td><td>9, 15, 25, 37, 50 · HD 15, 26, 44, 62, 78</td></tr>
+        <tr><td class="amber">/25, /26</td><td>-</td><td colspan="4">Male and female screw locks (hardware)</td></tr>
+        <tr><td class="amber">/27, /28</td><td>G</td><td>Receptacle / plug</td><td>Socket / pin</td><td>IDC</td><td>9, 15, 25, 37</td></tr>
+        <tr><td class="amber">/29 - /41</td><td>D, G, M, N</td><td>Plug / receptacle</td><td>Pin / socket</td><td>Straight, right angle</td><td>Combination layouts with size 8 power or coax contacts: 2WK2, 5W1, 3W3, 3WK3, 7W2, 11W1, 5W5, 9W4, 13W3, 17W2, 21W1, 8W8 ... 47W1, 46W4, 8W2, 19W1, 45W2</td></tr>
+      </tbody>
+    </table></div>
+    <p class="g38-note">HD = high density (size 22D contacts). Plug = pin contacts, receptacle = socket contacts.
+       Part numbers in this database: /1 to /9 and /23. /24 and /25 to /41 are not built yet.</p>
+  </section>
+
+  <section id="finish" class="g38-sec">
+    <h2>Classes and finish codes</h2>
+    <div class="g38-grid">
+      <div class="g38-scroll"><table class="ref-table">
+        <thead><tr><th>Class</th><th>Meaning</th><th>Finish</th></tr></thead>
+        <tbody>
+          <tr><td class="amber">G</td><td>General purpose</td><td>Suffix A, F, K, P, T or Z</td></tr>
+          <tr><td class="amber">N</td><td>Non-magnetic</td><td>Suffix A, F, P or Z (K and T not allowed)</td></tr>
+          <tr><td class="amber">D</td><td>Same as G, for space missions</td><td>Nickel, no suffix</td></tr>
+          <tr><td class="amber">M</td><td>Same as N, for space missions</td><td>Gold, no suffix</td></tr>
+          <tr><td class="amber">H</td><td>Hermetic</td><td>Tin, no suffix</td></tr>
+          <tr><td class="amber">K</td><td>Hermetic</td><td>Nickel, no suffix</td></tr>
+        </tbody>
+      </table></div>
+      <div class="g38-scroll"><table class="ref-table">
+        <thead><tr><th>Suffix</th><th>Finish</th></tr></thead>
+        <tbody>
+          <tr><td class="amber">A</td><td>Pure electrodeposited aluminum</td></tr>
+          <tr><td class="amber">F</td><td>Cadmium (Navy-SH prohibits cadmium for shipboard use)</td></tr>
+          <tr><td class="amber">K</td><td>Zinc nickel (class G only)</td></tr>
+          <tr><td class="amber">P</td><td>Passivated stainless steel</td></tr>
+          <tr><td class="amber">T</td><td>Nickel fluorocarbon polymer (class G only)</td></tr>
+          <tr><td class="amber">Z</td><td>Zinc (replaces the old blank suffix)</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </section>
+
+  <section id="shells" class="g38-sec">
+    <h2>Shell sizes and insert arrangements (Appendix A)</h2>
+    <div class="g38-scroll"><table class="ref-table">
+      <thead><tr><th>Shell</th><th>Arrangement 1 (size 20)</th><th>Arrangement 2 (size 22D, high density)</th><th>Superseded MS</th></tr></thead>
+      <tbody>
+        <tr><td class="amber">1</td><td>A-1-1: 9</td><td>A-1-2: 15</td><td>MS18273</td></tr>
+        <tr><td class="amber">2</td><td>A-2-1: 15</td><td>A-2-2: 26</td><td>MS18274</td></tr>
+        <tr><td class="amber">3</td><td>A-3-1: 25</td><td>A-3-2: 44</td><td>MS18275</td></tr>
+        <tr><td class="amber">4</td><td>A-4-1: 37</td><td>A-4-2: 62</td><td>MS18276</td></tr>
+        <tr><td class="amber">5</td><td>A-5-1: 50</td><td>A-5-2: 78</td><td>MS18277</td></tr>
+        <tr><td class="amber">6</td><td>-</td><td>A-6-1: 104 (size 22D)</td><td>MS14004</td></tr>
+      </tbody>
+    </table></div>
+    <p class="g38-note">Arrangement reference A-3-1 = Appendix A, shell 3, arrangement 1. Commercial D-subs often call shells
+       1-5 by the letters E, A, B, C, D (DE-9, DA-15, DB-25, DC-37, DD-50); that naming is industry convention, not part of MIL-DTL-24308.</p>
+  </section>
+
+  <section id="mounting" class="g38-sec">
+    <h2>Mounting (shell detail)</h2>
+    <div class="g38-scroll"><table class="ref-table">
+      <thead><tr><th>Detail</th><th>Meaning</th><th>Status</th></tr></thead>
+      <tbody>
+        <tr><td class="amber">A</td><td>Rigid mount, .125" diameter mounting holes</td><td>Active</td></tr>
+        <tr><td class="amber">B</td><td>Floating mounting bushing (on /9: with lockpost)</td><td>Inactive for new design on /1 to /8</td></tr>
+        <tr><td class="amber">C</td><td>/1, /5: dual floating mounting bushing · /2, /6: reverse floating mounting bushing</td><td>Active on /1, /5 · inactive on /2, /6</td></tr>
+        <tr><td class="amber">D</td><td>Dual floating mounting bushing (/2, /3, /4, /6, /7, /8)</td><td>Active (replaces B and C)</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section id="contacts" class="g38-sec">
+    <h2>Contacts and tooling (crimp sheets)</h2>
+    <div class="g38-scroll"><table class="ref-table">
+      <thead><tr><th>Sheet</th><th>Size 20 contact</th><th>Size 22D contact</th><th>Insertion / removal tool (per slash sheet)</th></tr></thead>
+      <tbody>
+        <tr><td class="amber">/2 receptacle</td><td>M39029/63-368 socket</td><td>M39029/57-354 socket</td><td rowspan="4">Size 20: M81969/39-01 (plastic tips) or M81969/1-02 (metal tips)<br>Size 22D: M81969/14-01 (plastic tips) or M81969/1-04 (metal tips)</td></tr>
+        <tr><td class="amber">/4 plug</td><td>M39029/64-369 pin</td><td>M39029/58-360 pin</td></tr>
+        <tr><td class="amber">/6 receptacle, non-mag</td><td>M39029/63-928 socket</td><td>M39029/57-982 socket</td></tr>
+        <tr><td class="amber">/8 plug, non-mag</td><td>M39029/64-968 pin</td><td>M39029/58-986 pin</td></tr>
+      </tbody>
+    </table></div>
+    <p class="g38-note">Crimp tools and positioners for each contact are on the <a href="/contacts">Contacts</a> page. /6 contacts
+       supersede M39029/63-656 and /57-662. Solder cup, hermetic and PCB sheets have fixed (non-removable) contacts per Appendix B.</p>
+  </section>
+
+  <section id="mating" class="g38-sec">
+    <h2>Mating (per each slash sheet's note 1)</h2>
+    <div class="g38-scroll"><table class="ref-table">
+      <thead><tr><th>Sheet</th><th>Mates with</th></tr></thead>
+      <tbody>
+        <tr><td class="amber">/1, /2</td><td>/3, /4, /9, /24</td></tr>
+        <tr><td class="amber">/3, /4</td><td>/1, /2, /23</td></tr>
+        <tr><td class="amber">/5</td><td>/7, /8, /9, /24</td></tr>
+        <tr><td class="amber">/6</td><td>/7, /8</td></tr>
+        <tr><td class="amber">/7, /8</td><td>/5, /6</td></tr>
+        <tr><td class="amber">/9</td><td>/1, /2, /23</td></tr>
+        <tr><td class="amber">/23</td><td>/3, /4, /24 (the sheet also lists /6, a socket connector)</td></tr>
+      </tbody>
+    </table></div>
+    <p class="g38-note">A plug and receptacle mate when they have the same shell size and arrangement. Each connector page lists
+       matching part numbers.</p>
+  </section>
+
+  <section id="dash" class="g38-sec">
+    <h2>Dash numbers by slash sheet</h2>
+    <p class="g38-intro">Every dash number from the slash sheets on file. Class G and N part numbers are shown without
+       their finish letter: add A, F, K, P, T or Z (class N: A, F, P or Z). Struck-through rows are inactive for new design.</p>
+    @if (!sheets.Any())
+    { <p class="g38-note">Dash tables are unavailable right now.</p> }
+    @foreach (var g in sheets)
+    {
+        <details class="dsub-sheet">
+          <summary><b>@g.Key</b> · @(sheetTitle.TryGetValue(g.Key, out var t) ? t : "") · @g.Count() part numbers</summary>
+          <div class="g38-scroll"><table class="ref-table">
+            <thead><tr><th>Part number</th><th>Class</th><th>Shell</th><th>Arrangement</th><th>Contacts</th><th>Mounting / tails</th><th>Supplied as</th></tr></thead>
+            <tbody>
+            @foreach (var d in g)
+            {
+                string pn = d.pn; string cls = d.cls; string notes = d.notes ?? "";
+                var shown = (cls is "G" or "N") ? pn.TrimEnd('F') : pn;
+                bool inactive = notes.Contains("Inactive for new design");
+                <tr class="@(inactive ? "dsub-inactive" : "")">
+                  <td class="mono"><a href="/connector/@pn">@shown</a></td>
+                  <td>@cls</td><td>@d.shell</td><td>@d.arr</td><td>@d.cnt x @d.size</td>
+                  <td>@(((string)d.prefix) == "M24308/23" ? $"{((string)d.style).Split(", ").Last()} · {Pcb(notes)}" : Mount((string)d.style))</td>
+                  <td>@Kind(notes)</td>
+                </tr>
+            }
+            </tbody>
+          </table></div>
+        </details>
+    }
+  </section>
+
+  <section id="sources" class="g38-sec">
+    <h2>Sources</h2>
+    <ul class="g38-intro">
+      <li>MIL-DTL-24308K w/Amendment 1 (5 Dec 2022): PIN format 1.2, classes 1.3, Table XIV, Appendix A and B.</li>
+      <li>Slash sheets MIL-DTL-24308/1K, /2T, /3J, /4P, /5M, /6R, /7J, /8R, /9H, /23H: Table I dash numbers, finishes, shell details, mating notes.</li>
+      <li>All downloaded from ASSIST (assist.dla.mil) on 15 Dec 2026. Always confirm against the current revision and the QPL.</li>
+      <li>Known sheet errors: /6R lists class M PINs M24308/6-518 to -523 twice (for kits -17 to -22 and for -259 to -264);
+          only the -259 to -264 assignment is used here. /8R's kit text for -10 and -446 names a different base connector
+          than its "marked on connector" column; the marked column is used.</li>
+    </ul>
+  </section>
+</div>

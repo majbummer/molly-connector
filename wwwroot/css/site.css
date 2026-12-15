@@ -642,3 +642,20 @@ select option{background:var(--surface2)}
   .fai-sec p,.fai-sec li,.fai-sec .ref-table td{color:#000}
   .fai-sec h2,.fai-sec h3,.fai-sec strong{color:#000}
 }
+
+/* GUIDES (/guides, /dsub, /samtec-minimate) */
+.guide-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.guide-card{display:block;background:var(--surface);border:1px solid var(--border);border-radius:6px;padding:16px 18px;color:var(--text)}
+.guide-card:hover{border-color:var(--amber);text-decoration:none}
+.guide-card b{display:block;font-family:var(--mono);font-size:13px;color:var(--amber);letter-spacing:.04em;margin-bottom:6px}
+.guide-card span{font-size:12.5px;line-height:1.6;color:var(--text-dim)}
+.g38 ul.g38-intro{margin-left:20px}
+.g38 ul.g38-intro li{margin-bottom:5px}
+.dsub-sheet{border:1px solid var(--border);border-radius:5px;margin-bottom:8px;background:var(--surface2)}
+.dsub-sheet summary{cursor:pointer;padding:9px 12px;font-size:12.5px;color:var(--text)}
+.dsub-sheet summary b{font-family:var(--mono);color:var(--amber);margin-right:4px}
+.dsub-sheet[open] summary{border-bottom:1px solid var(--border)}
+.dsub-sheet .ref-table{margin-bottom:0}
+.dsub-inactive td{color:var(--text-dim)}
+.dsub-inactive td:first-child a{text-decoration:line-through;color:var(--text-dim)}
+@media print{.dsub-sheet{break-inside:auto}.dsub-sheet:not([open]){display:none}}

@@ -1,0 +1,172 @@
+@page "/samtec-minimate"
+@{
+    ViewData["Title"] = "Samtec Mini Mate Connector Guide";
+    ViewData["Description"] = "Samtec mini mate (.100\" / 2.54 mm pitch) part number guide: IPD1, IPM1, IPR1, IPL1, IPT1 and IPS1 ordering breakdowns, MMSD, MMTD and MRTD cable assemblies, CC79 and T1M74 crimp contacts, tooling, and which parts mate.";
+    ViewData["BodyClass"] = "page-scroll";
+}
+
+<div class="g38">
+  <div class="g38-hero">
+    <h1>Samtec Mini Mate Guide</h1>
+    <p>Part number breakdowns for Samtec's mini mate .100" (2.54 mm) pitch wire-to-board system: the crimp housings, board
+       headers, power strips, cable assemblies, contacts and tools. These are <b>commercial parts, not mil-spec</b>; everything
+       here comes from Samtec's F-226 ordering pages.</p>
+    <nav class="g38-toc" aria-label="On this page">
+      <a href="#system">How it fits</a>
+      <a href="#ipd1">IPD1</a>
+      <a href="#ipm1">IPM1 / IPR1</a>
+      <a href="#ipl1">IPL1</a>
+      <a href="#ipt1">IPT1 / IPS1</a>
+      <a href="#cables">Cable Assemblies</a>
+      <a href="#contacts">Contacts &amp; Tooling</a>
+      <a href="#sources">Sources</a>
+    </nav>
+  </div>
+
+  <section id="system" class="g38-sec">
+    <h2>How the parts fit together</h2>
+    <div class="g38-scroll"><table class="ref-table">
+      <thead><tr><th>Part</th><th>What it is</th><th>Contacts</th><th>Mates with</th></tr></thead>
+      <tbody>
+        <tr><td class="amber">IPD1</td><td>Socket housing, crimp (cable end of MMSD / MMSS)</td><td>CC79 sockets</td><td>IPL1 board header, IPM1, IPR1 (not IPT1)</td></tr>
+        <tr><td class="amber">IPM1</td><td>Pin housing, crimp (cable end of MMTD / MMTS)</td><td>T1M74 pins</td><td>IPD1 (MMSD / MMSS cable ends)</td></tr>
+        <tr><td class="amber">IPR1</td><td>Panel mount pin housing, crimp (cable end of MRTD)</td><td>T1M74 pins</td><td>IPD1 (MMSD cable ends)</td></tr>
+        <tr><td class="amber">IPL1</td><td>Wire-to-board terminal (pin) header</td><td>Fixed pins</td><td>IPD1 (MMSD / MMSS / MMSDT / MMSST)</td></tr>
+        <tr><td class="amber">IPT1</td><td>Shrouded power terminal strip, board-to-board</td><td>Fixed pins</td><td>IPS1</td></tr>
+        <tr><td class="amber">IPS1</td><td>Shrouded power socket strip, board-to-board</td><td>Fixed sockets</td><td>IPT1</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section id="ipd1" class="g38-sec">
+    <h2>IPD1 - socket housing</h2>
+    <div class="g38-pn">
+      <span class="seg s1"><span>IPD1</span><small>Series</small></span>
+      <span class="seg s2"><span>-08</span><small>Per row</small></span>
+      <span class="seg s3"><span>-D</span><small>Rows</small></span>
+      <span class="seg s4"><span>-K</span><small>Keyed</small></span>
+      <span class="seg s5"><span>-M</span><small>Latch</small></span>
+    </div>
+    <div class="g38-scroll"><table class="ref-table">
+      <thead><tr><th>Field</th><th>Codes</th></tr></thead>
+      <tbody>
+        <tr><td class="amber">Positions per row</td><td>02, 03, 04, 05, 06, 08, 10, 12, 15, 16, 20, 25 (standard sizes)</td></tr>
+        <tr><td class="amber">Row option</td><td>-S single row · -D double row</td></tr>
+        <tr><td class="amber">-K</td><td>Keyed polarization</td></tr>
+        <tr><td class="amber">Latch</td><td>-M metal latch · blank = plastic latch</td></tr>
+      </tbody>
+    </table></div>
+    <p class="g38-note">Nylon 66 insulator. 4.8 A (2 pins powered), 275 VAC / 389 VDC. Example: <a href="/connector/IPD1-08-D-K-M">IPD1-08-D-K-M</a>.</p>
+  </section>
+
+  <section id="ipm1" class="g38-sec">
+    <h2>IPM1 / IPR1 - pin housings</h2>
+    <div class="g38-grid">
+      <div>
+        <div class="g38-pn">
+          <span class="seg s1"><span>IPM1</span><small>Series</small></span>
+          <span class="seg s2"><span>-08</span><small>Per row</small></span>
+          <span class="seg s3"><span>-D</span><small>Rows</small></span>
+        </div>
+        <p class="g38-intro">Positions per row 02-25 (standard sizes as IPD1). -S single or -D double row.</p>
+      </div>
+      <div>
+        <div class="g38-pn">
+          <span class="seg s1"><span>IPR1</span><small>Series</small></span>
+          <span class="seg s2"><span>-06</span><small>Per row</small></span>
+          <span class="seg s3"><span>-D</span><small>Double row</small></span>
+        </div>
+        <p class="g38-intro">Panel mount. Positions per row 02, 03, 04, 05, 06, 08, 10, 12, 15; double row only.
+           Panel thickness .0329" to .0897" (0.84 to 2.28 mm).</p>
+      </div>
+    </div>
+    <p class="g38-note"><b>Position numbering</b> (Samtec drawing): on a double-row housing, row 1 is 01 to n and row 2 continues
+       n+1 to 2n. For example, a 10-per-row part has 01-10 in row 1 and 11-20 in row 2.</p>
+  </section>
+
+  <section id="ipl1" class="g38-sec">
+    <h2>IPL1 - board header</h2>
+    <div class="g38-pn">
+      <span class="seg s1"><span>IPL1</span><small>Series</small></span>
+      <span class="seg s2"><span>-110</span><small>1 + per row</small></span>
+      <span class="seg s3"><span>-01</span><small>Lead style</small></span>
+      <span class="seg s4"><span>-L</span><small>Plating</small></span>
+      <span class="seg s5"><span>-D</span><small>Rows</small></span>
+      <span class="seg s6"><span>-K</span><small>Options</small></span>
+    </div>
+    <div class="g38-scroll"><table class="ref-table">
+      <thead><tr><th>Field</th><th>Codes</th></tr></thead>
+      <tbody>
+        <tr><td class="amber">1 + positions per row</td><td>A fixed 1, then 02-25 (standard sizes): -110 = 10 per row</td></tr>
+        <tr><td class="amber">Lead style</td><td>-01 through-hole · -02 surface mount</td></tr>
+        <tr><td class="amber">Plating</td><td>-F gold flash on contact, matte tin on tail · -L 10 µin gold on contact, matte tin on tail</td></tr>
+        <tr><td class="amber">Row option</td><td>-S single row · -SH single row horizontal (-02 only) · -D double row</td></tr>
+        <tr><td class="amber">Tail option</td><td>-RA right-angle (-01 only) · -RE1 right-angle elevated (-01 only, -K required)</td></tr>
+        <tr><td class="amber">-K</td><td>Keyed polarization</td></tr>
+        <tr><td class="amber">Packaging</td><td>-TR tape &amp; reel · -FR full reel (-02 only, with pick &amp; place pad)</td></tr>
+      </tbody>
+    </table></div>
+    <p class="g38-note">Natural LCP insulator, -55 to +125 °C. 4.8 A per pin at 20 AWG (2 pins powered). Example:
+       <a href="/connector/IPL1-110-01-L-D-K">IPL1-110-01-L-D-K</a>.</p>
+  </section>
+
+  <section id="ipt1" class="g38-sec">
+    <h2>IPT1 / IPS1 - isolated power strips</h2>
+    <div class="g38-pn">
+      <span class="seg s1"><span>IPT1</span><small>Series</small></span>
+      <span class="seg s2"><span>-110</span><small>1 + per row</small></span>
+      <span class="seg s3"><span>-01</span><small>Lead style</small></span>
+      <span class="seg s4"><span>-L</span><small>Plating</small></span>
+      <span class="seg s5"><span>-D</span><small>Double row</small></span>
+      <span class="seg s6"><span>-VS</span><small>Tail / options</small></span>
+    </div>
+    <div class="g38-scroll"><table class="ref-table">
+      <thead><tr><th>Field</th><th>IPT1 (pins)</th><th>IPS1 (sockets)</th></tr></thead>
+      <tbody>
+        <tr><td class="amber">Positions per row</td><td colspan="2">1 + 05, 10, 15, 20 or 25 (standard sizes), always double row</td></tr>
+        <tr><td class="amber">Lead style</td><td>-01 to -09 (sets mated height, 11.05 to 35.00 mm); -RA and -VS need -01</td><td>-01 only</td></tr>
+        <tr><td class="amber">Plating</td><td colspan="2">-L 10 µin gold on contact, matte tin on tail</td></tr>
+        <tr><td class="amber">Tail</td><td colspan="2">blank through-hole · -RA right-angle · -VS surface mount</td></tr>
+        <tr><td class="amber">Options (-VS only)</td><td>-A alignment pin or -LC locking clip (not both) · -K pick &amp; place pad · -TR / -FR tape &amp; reel</td><td>-LC locking clip · -K pick &amp; place pad · -TR / -FR</td></tr>
+      </tbody>
+    </table></div>
+    <p class="g38-note">Black LCP, -55 to +125 °C, 6.2 A (2 pins powered), 700 VAC / 990 VDC. Creepage 2.54 mm, clearance 1.91 mm.</p>
+  </section>
+
+  <section id="cables" class="g38-sec">
+    <h2>Cable assemblies (decoded, not listed)</h2>
+    <p class="g38-intro">Cable assemblies have a free length field, so they are not listed one by one; paste one into the
+       <a href="/decode">Decoder</a> to break it down.</p>
+    <div class="g38-scroll"><table class="ref-table">
+      <thead><tr><th>Series</th><th>Pattern</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td class="amber">MMSD / MMSS (T)</td><td>MMSD-06-20-F-03.25-D-LUS</td><td>Socket ends (IPD1). Rows D/S, T = blue Teflon cable. Gauge 20-30 (C = color coded). Plating F/L. Length in inches (3.25" min). End -S/-D, -K, latch -M or -LUS/-LDS/-LUX/-LDX/-MUS/-MDS/-MUX/-MDX</td></tr>
+        <tr><td class="amber">MMTD / MMTS (T)</td><td>MMTD-06-20-F-03.25-D-TUS</td><td>Pin ends (IPM1). End -S/-D; -TUS / -TDS = socket on end 2, latch up / down</td></tr>
+        <tr><td class="amber">MRTD (T)</td><td>MRTD-06-24-L-03.3-L1</td><td>Panel mount pin end (IPR1). -L1 / -L4 transfer latch up / down; blank = single ended</td></tr>
+      </tbody>
+    </table></div>
+    <p class="g38-note">Color coded cable: pin 1 brown, 2 red, 3 orange, 4 yellow, 5 green, 6 blue, 7 violet, 8 gray, 9 white, 10 black, then repeat.</p>
+  </section>
+
+  <section id="contacts" class="g38-sec">
+    <h2>Contacts and tooling</h2>
+    <div class="g38-scroll"><table class="ref-table">
+      <thead><tr><th>Contact</th><th>Pattern</th><th>Wire</th><th>Hand tool</th><th>Mini applicator</th><th>Extraction</th></tr></thead>
+      <tbody>
+        <tr><td class="amber">CC79 socket (IPD1)</td><td>CC79L-2630-01-F (L loose / R reel of 12,000)</td><td>-2630: 26-30 AWG · -2024: 20-24 AWG</td><td>CAT-HT-179-2030-13</td><td>CAT-MC-179-2024-XX-01 · CAT-MC-179-2630-XX-01</td><td>CAT-EX-179-01</td></tr>
+        <tr><td class="amber">T1M74 pin (IPM1, IPR1)</td><td>T1M74-L-01-F (L loose / R reel of 15,300)</td><td>-01: 26-30 AWG · -02: 20-24 AWG</td><td>CAT-HT-174-2030-13</td><td>CAT-MC-174-2024-XX-01 · CAT-MC-174-2630-XX-01</td><td>CAT-EX-74-01</td></tr>
+      </tbody>
+    </table></div>
+    <p class="g38-note">Plating -F gold flash on contact, -L 10 µin gold on contact. Teflon cable is for crimp only.</p>
+  </section>
+
+  <section id="sources" class="g38-sec">
+    <h2>Sources</h2>
+    <ul class="g38-intro">
+      <li>Samtec F-226 mini mate wire to board assembly/components (Rev 16JUN26): MMSD/MMSS, IPD1, CC79.</li>
+      <li>Samtec F-226 supplements: MMTD/MMTS, IPM1, T1M74 and MRTD, IPR1.</li>
+      <li>Samtec F-226 mini mate wire to board terminal: IPL1. F-226 isolated power systems (Rev 20AUG26): IPT1, IPS1.</li>
+      <li>Samtec designs to its own specifications, which may change without notice; confirm at samtec.com before ordering.</li>
+    </ul>
+  </section>
+</div>

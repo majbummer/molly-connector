@@ -162,6 +162,33 @@ public class ConnectorService
         return row;
     }
 
+    // Lightweight lookup (no mates/fixtures/tooling) - used by the part number decoder
+    public Connector? GetConnectorBasic(string partNumber)
+    {
+        using var db = Open();
+        return db.QueryFirstOrDefault<Connector>(@"
+            SELECT part_number AS PartNumber, spec AS Spec, series AS Series, connector_type AS ConnectorType,
+                   shell_style AS ShellStyle, insert_arrangement AS InsertArrangement, contact_size AS ContactSize,
+                   contact_type AS ContactType, contact_count AS ContactCount, shell_size_numeric AS ShellSizeNumeric,
+                   class AS Class
+            FROM connectors WHERE part_number = @pn", new { pn = partNumber });
+    }
+
+    // M24308 dash-number tables for the D-sub guide: one row per PIN (class G/N shown once, with the F suffix stripped)
+    public IEnumerable<dynamic> GetM24308DashTable()
+    {
+        using var db = Open();
+        return db.Query(@"
+            SELECT prefix, part_number AS pn, class AS cls, shell_size_numeric AS shell,
+                   insert_arrangement AS arr, contact_count AS cnt, contact_size AS size,
+                   shell_style AS style, notes
+            FROM connectors
+            WHERE spec = 'MIL-DTL-24308'
+              AND (class IN ('D','M','H','K') OR part_number LIKE '%F')
+            ORDER BY CAST(substr(prefix, 8) AS INTEGER),
+                     CAST(substr(part_number, instr(part_number, '-') + 1) AS INTEGER), class").ToList();
+    }
+
     // ── Reference data ───────────────────────────────────────────────────────────
     public IEnumerable<dynamic> GetMilSpecs()
     {
@@ -361,13 +388,24 @@ public class ConnectorService
             mates = new List<dynamic>();
         }
 
-        // Get contact tooling
-        var tooling = connector.contactSize != null && connector.contactType != null
-            ? db.QueryFirstOrDefault(@"
-                SELECT * FROM contacts_tools
-                WHERE mapping_key = @key",
-                new { key = $"{connector.contactSize}|{connector.contactType}" })
-            : null;
+        // Contact tooling. Only for crimp connectors (solder, PCB and hermetic parts have fixed contacts).
+        // When the row names its exact contact (e.g. M24308 slash sheets: M39029/63-368), use that contact's tools;
+        // otherwise fall back to the size|type default.
+        dynamic? tooling = null;
+        string term = (string?)connector.terminationType ?? "";
+        if (term.Contains("Crimp", StringComparison.OrdinalIgnoreCase))
+        {
+            string exact = (string?)connector.compatibleContactSizes ?? "";
+            if (exact.StartsWith("M39029/"))
+                tooling = db.QueryFirstOrDefault(@"
+                    SELECT part_number AS contact_part_number, crimper_tool, positioner, locator,
+                           inserter_tool, extractor_tool, tool_family, notes
+                    FROM contacts WHERE part_number = @pn", new { pn = exact });
+            if (tooling == null && connector.contactSize != null && connector.contactType != null)
+                tooling = db.QueryFirstOrDefault(@"
+                    SELECT * FROM contacts_tools WHERE mapping_key = @key",
+                    new { key = $"{connector.contactSize}|{connector.contactType}" });
+        }
 
         return new { connector, mates, tooling };
     }

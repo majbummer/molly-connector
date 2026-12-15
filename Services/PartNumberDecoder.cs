@@ -593,23 +593,102 @@ public static class PartNumberDecoder
         return new DecodeResult(pn, "MIL-DTL-83723", "MIL-DTL-83723 Series III", fields);
     }
 
-    // ── MIL-DTL-24308 D-Sub (M24308/X-NNT) ──────────────────────────────────
+    // MIL-DTL-24308 D-subminiature: M24308/<sheet>-<dash>[finish]  (MIL-DTL-24308K w/Amd 1, 1.2 and Table XIV)
+    // The dash number is an assigned number from the slash sheet's Table I, so its meaning comes from the database
+    // (rule-built from the slash sheets by scripts/gen_24308.py) through ConnectorLookup, set at startup.
+    public static Func<string, ConnectorDB.Models.Connector?>? ConnectorLookup { get; set; }
+
+    private static readonly Dictionary<int, (string classes, string desc, bool built)> M24308Sheets = new()
+    {
+        [1]  = ("D, G", "Receptacle, socket contacts, solder cup", true),
+        [2]  = ("D, G", "Receptacle, socket contacts, crimp (removable)", true),
+        [3]  = ("D, G", "Plug, pin contacts, solder cup", true),
+        [4]  = ("D, G", "Plug, pin contacts, crimp (removable)", true),
+        [5]  = ("M, N", "Receptacle, socket contacts, solder cup, non-magnetic", true),
+        [6]  = ("M, N", "Receptacle, socket contacts, crimp (removable), non-magnetic", true),
+        [7]  = ("M, N", "Plug, pin contacts, solder cup, non-magnetic", true),
+        [8]  = ("M, N", "Plug, pin contacts, crimp (removable), non-magnetic", true),
+        [9]  = ("H, K", "Plug, pin contacts, hermetic, solder cup or eyelet", true),
+        [23] = ("G, M, N, D", "Receptacle, socket contacts, PCB tails (straight or right angle)", true),
+        [24] = ("G", "Plug, pin contacts, PCB tails (straight or right angle)", false),
+        [25] = ("-", "Male screw lock (hardware)", false),
+        [26] = ("-", "Female screw lock (hardware)", false),
+        [27] = ("G", "Receptacle, socket contacts, IDC", false),
+        [28] = ("G", "Plug, pin contacts, IDC", false),
+        [29] = ("D, G, M, N", "Plug, combination layout (2WK2, 5W1)", false),
+        [30] = ("D, G, M, N", "Receptacle, combination layout (2WK2, 5W1)", false),
+        [31] = ("D, G, M, N", "Plug, combination layout (3W3, 3WK3, 7W2, 11W1)", false),
+        [32] = ("D, G, M, N", "Receptacle, combination layout (3W3, 3WK3, 7W2, 11W1)", false),
+        [33] = ("D, G, M, N", "Plug, combination layout (5W5, 9W4, 13W3, 17W2, 21W1)", false),
+        [34] = ("D, G, M, N", "Receptacle, combination layout (5W5, 9W4, 13W3, 17W2, 21W1)", false),
+        [35] = ("D, G, M, N", "Plug, combination layout (8W8, 13W6, 17W5, 21W4, 25W3, 27W2)", false),
+        [36] = ("D, G, M, N", "Receptacle, combination layout (8W8, 13W6, 17W5, 21W4, 25W3, 27W2)", false),
+        [37] = ("D, G, M, N", "Plug, combination layout (24W7, 36W4, 43W2, 47W1)", false),
+        [38] = ("D, G, M, N", "Receptacle, combination layout (24W7, 36W4, 43W2, 47W1)", false),
+        [39] = ("D, G, M, N", "Plug, combination layout (46W4)", false),
+        [40] = ("D, G, M, N", "Receptacle, combination layout (46W4)", false),
+        [41] = ("D, G, M, N", "Plug or receptacle, combination layout (8W2, 19W1, 45W2)", false),
+    };
+
     private static DecodeResult DecodeM24308(string pn)
     {
+        const string spec = "MIL-DTL-24308";
+        const string name = "MIL-DTL-24308 D-subminiature";
         var fields = new List<DecodedField>();
-        var m = System.Text.RegularExpressions.Regex.Match(pn, @"^(M24308/\d+)-(\d+)([PFS])$");
-        if (!m.Success) return Unknown(pn, "MIL-DTL-24308");
+        var m = System.Text.RegularExpressions.Regex.Match(pn, @"^M24308/(\d+)-(\d+)([A-Z]?)$");
+        if (!m.Success)
+            return new DecodeResult(pn, spec, name, fields, "Does not follow the pattern M24308/[sheet]-[dash number][finish], e.g. M24308/2-3F.");
 
-        var prefix  = m.Groups[1].Value;
-        var insert  = m.Groups[2].Value;
-        var contact = m.Groups[3].Value;
+        int sheet = int.Parse(m.Groups[1].Value);
+        string dash = m.Groups[2].Value, fin = m.Groups[3].Value;
+        var warn = new List<string>();
 
-        fields.Add(new DecodedField(prefix, "Prefix / Slash Sheet", M24308SlashSheet(prefix), "MIL-DTL-24308 D-Sub"));
-        fields.Add(new DecodedField(insert, "Insert Arrangement", $"Insert code {insert} — contact count and arrangement"));
-        fields.Add(new DecodedField(contact, "Contact Type",
-            contact == "P" ? "Pin contacts (male)" : contact == "S" ? "Socket contacts (female)" : "Socket (F-style)"));
+        if (!M24308Sheets.TryGetValue(sheet, out var info))
+        {
+            fields.Add(new($"M24308/{sheet}", "Slash Sheet", "Not a MIL-DTL-24308 specification sheet"));
+            return new DecodeResult(pn, spec, name, fields, $"M24308/{sheet} is not listed in MIL-DTL-24308K Table XIV.");
+        }
+        fields.Add(new($"M24308/{sheet}", "Slash Sheet", info.desc, $"Classes {info.classes}"));
 
-        return new DecodeResult(pn, "MIL-DTL-24308", "MIL-DTL-24308 D-Subminiature", fields);
+        // the dash number's meaning: look the connector up (D/M/H/K PINs have no suffix; G/N PINs need one)
+        var c = ConnectorLookup?.Invoke(pn);
+        var any = c ?? (fin == "" ? ConnectorLookup?.Invoke(pn + "F") ?? ConnectorLookup?.Invoke(pn + "Z") : ConnectorLookup?.Invoke($"M24308/{sheet}-{dash}"));
+        if (any != null)
+        {
+            var cls = any.Class ?? "";
+            fields.Add(new(dash, "Dash Number",
+                $"Class {cls}, shell size {any.ShellSizeNumeric}, {any.ContactCount} x size {any.ContactSize} contacts (arrangement {any.InsertArrangement})",
+                any.ShellStyle));
+            if (fin == "" && cls is "G" or "N") warn.Add($"this dash number is class {cls}, which needs a finish letter (e.g. {pn}F)");
+            if (fin != "" && cls is "D" or "M" or "H" or "K") warn.Add($"class {cls} PINs take no finish letter");
+        }
+        else if (info.built)
+        {
+            fields.Add(new(dash, "Dash Number", "Not in this slash sheet's table"));
+            warn.Add($"dash number -{dash} is not listed in MIL-DTL-24308/{sheet} Table I");
+        }
+        else
+            fields.Add(new(dash, "Dash Number", $"Assigned number from the MIL-DTL-24308/{sheet} table (sheet not yet in the database)"));
+
+        if (fin != "")
+        {
+            fields.Add(new(fin, "Finish", fin switch
+            {
+                "A" => "Pure electrodeposited aluminum",
+                "F" => "Cadmium (Navy-SH prohibits cadmium for shipboard use)",
+                "K" => "Zinc nickel (class G only)",
+                "P" => "Passivated stainless steel",
+                "T" => "Nickel fluorocarbon polymer (class G only)",
+                "Z" => "Zinc (replaces the old blank suffix)",
+                _ => "Not a MIL-DTL-24308 finish code"
+            }));
+            if ("AFKPTZ".IndexOf(fin) < 0) warn.Add($"{fin} is not a finish code (A, F, K, P, T or Z)");
+            if (fin is "K" or "T" && (any?.Class == "N" || info.classes == "M, N")) warn.Add($"finish {fin} is not allowed for class N");
+        }
+        else
+            fields.Add(new("(none)", "Finish", "No suffix: classes D and K nickel, M gold, H tin"));
+
+        return new DecodeResult(pn, spec, name, fields, warn.Count > 0 ? "Check this part number: " + string.Join("; ", warn) + "." : null);
     }
 
     // ── MIL-DTL-22992 (MS90555 etc.) ─────────────────────────────────────────
@@ -827,19 +906,6 @@ public static class PartNumberDecoder
         _ => $"Slash sheet {prefix}"
     };
 
-    private static string M24308SlashSheet(string prefix) => prefix switch
-    {
-        "M24308/1" => "/1 — D-Sub Solder Cup, Standard Density",
-        "M24308/2" => "/2 — D-Sub PCB Right Angle, Standard Density",
-        "M24308/3" => "/3 — D-Sub PCB Vertical, Standard Density",
-        "M24308/4" => "/4 — D-Sub Crimp, Standard Density",
-        "M24308/5" => "/5 — D-Sub Solder Cup, High Density",
-        "M24308/6" => "/6 — D-Sub PCB Right Angle, High Density",
-        "M24308/7" => "/7 — D-Sub Solder Cup, Double Density",
-        "M24308/8" => "/8 — D-Sub PCB Vertical, High Density",
-        "M24308/9" => "/9 — D-Sub Crimp, High Density",
-        _ => $"Slash sheet {prefix}"
-    };
 
     private static string MS22992PrefixInfo(string prefix) => prefix switch
     {

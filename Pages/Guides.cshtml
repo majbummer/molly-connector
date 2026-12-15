@@ -1,0 +1,20 @@
+@page "/guides"
+@{
+    ViewData["Title"] = "Connector Guides";
+    ViewData["Description"] = "Connector part number guides: MIL-DTL-38999, MIL-DTL-24308 D-sub, and Samtec mini mate - part number breakdowns, codes, mating and tooling.";
+    ViewData["BodyClass"] = "page-scroll";
+}
+
+<div class="g38">
+  <div class="g38-hero">
+    <h1>Connector Guides</h1>
+    <p>One-page guides that break each connector family's part number down field by field, with the codes, shell sizes,
+       contacts, tooling and mating for each.</p>
+  </div>
+  <div class="guide-cards">
+    <a class="guide-card" href="/d38999"><b>MIL-DTL-38999</b><span>Series I-IV circular: classes, shell sizes, insert arrangements, polarization, contacts and tooling.</span></a>
+    <a class="guide-card" href="/dsub"><b>MIL-DTL-24308 D-Sub</b><span>M24308 slash sheets, classes and finishes, shell sizes, every dash number for /1-/9 and /23.</span></a>
+    <a class="guide-card" href="/samtec-minimate"><b>Samtec Mini Mate</b><span>Commercial .100" pitch: IPD1, IPM1, IPR1, IPL1, IPT1/IPS1, cable assemblies, contacts and tools.</span></a>
+    <a class="guide-card" href="/fai"><b>First Article Inspection</b><span>AS9102 Rev C FAI guide: Forms 1-3, ballooning, harnesses, reviewer checklist.</span></a>
+  </div>
+</div>
