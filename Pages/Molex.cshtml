@@ -1,8 +1,19 @@
 @page "/molex"
+@model MolexModel
 @{
     ViewData["Title"] = "Molex Mini-Fit Jr. and MLX Guide";
     ViewData["Description"] = "Molex Mini-Fit Jr. (4.20 mm) and Molex MLX (2.13 mm) connector reference: receptacle, plug and cap housings by circuit count, male and female terminals, crimp and extraction tool Molex part numbers, and which parts mate.";
     ViewData["BodyClass"] = "page-scroll";
+    string Opt(string eng) { var p = eng.Split('-'); return p.Length > 2 ? p[2] : ""; }
+    var rows = Model.MiniFit;
+    string Cell(string series, int n, string opt)
+    {
+        var r = rows.FirstOrDefault(x => (string)x.series == series && (int)(long)x.ckts == n && Opt((string)x.prefix) == opt);
+        if (r == null) return "-";
+        var star = ((string)r.notes ?? "").Contains("consult factory") ? " *" : "";
+        return $"<a href=\"/connector/{r.pn}\">{r.pn}</a><small class=\"mfj-eng\">{r.prefix}</small>{star}";
+    }
+    var ckts = new[] { 2, 4, 6, 8, 10, 12, 14, 16, 18, 20, 22, 24 };
 }
 
 <div class="g38">
@@ -10,7 +21,7 @@
     <h1>Molex Mini-Fit Jr. &amp; MLX</h1>
     <p>Housings, terminals and tools for two common Molex wire-to-wire families, listed by Molex part number. These are
        <b>commercial parts, not mil-spec</b>. Molex part numbers carry no field codes, so this page lists the parts
-       themselves. Molex makes more sizes than the ones listed here.</p>
+       themselves. Mini-Fit Jr. comes from Molex's own drawings; MLX from the Waytek catalog.</p>
     <nav class="g38-toc" aria-label="On this page">
       <a href="#mfj">Mini-Fit Jr.</a>
       <a href="#mlx">MLX</a>
@@ -23,16 +34,37 @@
     <h2>Mini-Fit Jr. (4.20 mm pitch)</h2>
     <p class="g38-intro">High-current wire-to-wire, dual row, fully polarized housings with a positive locking thumb latch.
        6/6 nylon, UL 94V-2, -40 to +105 °C, 600 VDC, 13 A. <b>Receptacle housings take female terminals; plug housings take male terminals.</b></p>
-    <div class="g38-scroll"><table class="ref-table">
-      <thead><tr><th>Circuits</th><th>Receptacle housing</th><th>Panel mount plug housing</th><th>Free hanging plug housing</th></tr></thead>
+    <p class="g38-intro">Each cell shows the Molex part number with the Molex engineering number under it.
+       V-2 / V-0 is the UL 94 flammability rating of the 6/6 nylon. * = Molex: consult factory for availability.</p>
+    <h3 class="mfj-h3">Receptacle housings, series 5557 (female terminals) - SD-5557-003</h3>
+    <div class="g38-scroll"><table class="ref-table mfj">
+      <thead><tr><th>Circuits</th><th>Natural V-2</th><th>Natural V-0</th><th>Black V-2</th><th>Black V-0</th><th>Red V-2</th><th>Blue V-2</th></tr></thead>
       <tbody>
-        <tr><td class="amber">2 (dual row)</td><td><a href="/connector/39-01-2020">39-01-2020</a></td><td><a href="/connector/39-01-2021">39-01-2021</a></td><td><a href="/connector/39-01-3023">39-01-3023</a></td></tr>
-        <tr><td class="amber">4 (dual row)</td><td><a href="/connector/39-01-2040">39-01-2040</a></td><td><a href="/connector/39-01-2041">39-01-2041</a></td><td><a href="/connector/39-01-3043">39-01-3043</a></td></tr>
-        <tr><td class="amber">6 (dual row)</td><td><a href="/connector/39-01-2060">39-01-2060</a></td><td>-</td><td>-</td></tr>
-        <tr><td class="amber">8 (dual row)</td><td><a href="/connector/39-01-2080">39-01-2080</a></td><td><a href="/connector/39-01-2081">39-01-2081</a></td><td>-</td></tr>
-        <tr><td class="amber">10 (dual row)</td><td><a href="/connector/39-01-2100">39-01-2100</a></td><td>-</td><td>-</td></tr>
+      @foreach (var n in ckts)
+      {
+          <tr><td class="amber">@n</td>
+            <td>@Html.Raw(Cell("5557 Receptacle", n, ""))</td><td>@Html.Raw(Cell("5557 Receptacle", n, "210"))</td>
+            <td>@Html.Raw(Cell("5557 Receptacle", n, "BL"))</td><td>@Html.Raw(Cell("5557 Receptacle", n, "400"))</td>
+            <td>@Html.Raw(Cell("5557 Receptacle", n, "RE"))</td><td>@Html.Raw(Cell("5557 Receptacle", n, "BU"))</td></tr>
+      }
       </tbody>
     </table></div>
+    <h3 class="mfj-h3">Plug housings with mounting ears (panel mount), series 5559 (male terminals) - 55590020-SD</h3>
+    <div class="g38-scroll"><table class="ref-table mfj">
+      <thead><tr><th>Circuits</th><th>Natural V-2</th><th>Natural V-0</th><th>Black V-2</th><th>Black V-0</th><th>Free hanging (Waytek)</th></tr></thead>
+      <tbody>
+      @foreach (var n in ckts)
+      {
+          <tr><td class="amber">@n</td>
+            <td>@Html.Raw(Cell("5559 Plug", n, ""))</td><td>@Html.Raw(Cell("5559 Plug", n, "210"))</td>
+            <td>@Html.Raw(Cell("5559 Plug", n, "BL"))</td><td>@Html.Raw(Cell("5559 Plug", n, "400"))</td>
+            <td>@Html.Raw(n == 2 ? "<a href=\"/connector/39-01-3023\">39-01-3023</a>" : n == 4 ? "<a href=\"/connector/39-01-3043\">39-01-3043</a>" : "-")</td></tr>
+      }
+      </tbody>
+    </table></div>
+    <p class="g38-note"><b>Mating:</b> a 5557 receptacle mates with a 5559 plug of the same circuit count (also Molex 172762 plugs and
+       5566 / 5569 headers). <b>Circuit numbering</b> (drawing layout): row 1 = 1 to n/2, row 2 = n/2+1 to n; numbers are molded on
+       the housing. Plug panel thickness 0.8-2.0 mm; cutout dimensions are on the 5559 drawing.</p>
     <div class="g38-grid">
       <div class="g38-scroll"><table class="ref-table">
         <thead><tr><th>Terminal</th><th>Molex no.</th><th>Wire</th><th>Goes in</th></tr></thead>
@@ -93,7 +125,8 @@
   <section id="sources" class="g38-sec">
     <h2>Sources</h2>
     <ul class="g38-intro">
-      <li>Waytek catalog page 90: Molex Mini-Fit Jr. connectors and Molex MLX 2.13 mm connectors. Only Molex part numbers are used.</li>
+      <li>Molex SD-5557-003 rev K1 (Mini-Fit Jr. receptacle housing, 2-24 ckt) and 55590020-SD rev A4 (plug housing with ears, 2-24 ckt).</li>
+      <li>Waytek catalog page 90: Mini-Fit Jr. free hanging plugs, terminals and tools; Molex MLX. Only Molex part numbers are used.</li>
       <li>Confirm current details at molex.com before ordering.</li>
     </ul>
   </section>

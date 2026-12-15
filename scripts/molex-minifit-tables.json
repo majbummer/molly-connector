@@ -1,0 +1,500 @@
+[
+{
+"edp": "39-02-7108",
+"eng": "5557-10R-BU",
+"ckts": 10,
+"consult": true
+},
+{
+"edp": "39-02-8040",
+"eng": "5557-04R-RE",
+"ckts": 4,
+"consult": true
+},
+{
+"edp": "39-01-2020",
+"eng": "5557-02R",
+"ckts": 2,
+"consult": false
+},
+{
+"edp": "39-01-2025",
+"eng": "5557-02R-210",
+"ckts": 2,
+"consult": false
+},
+{
+"edp": "39-01-2040",
+"eng": "5557-04R",
+"ckts": 4,
+"consult": false
+},
+{
+"edp": "39-01-2045",
+"eng": "5557-04R-210",
+"ckts": 4,
+"consult": false
+},
+{
+"edp": "39-01-2060",
+"eng": "5557-06R",
+"ckts": 6,
+"consult": false
+},
+{
+"edp": "39-01-2065",
+"eng": "5557-06R-210",
+"ckts": 6,
+"consult": false
+},
+{
+"edp": "39-01-2080",
+"eng": "5557-08R",
+"ckts": 8,
+"consult": false
+},
+{
+"edp": "39-01-2085",
+"eng": "5557-08R-210",
+"ckts": 8,
+"consult": false
+},
+{
+"edp": "39-01-2100",
+"eng": "5557-10R",
+"ckts": 10,
+"consult": false
+},
+{
+"edp": "39-01-2105",
+"eng": "5557-10R-210",
+"ckts": 10,
+"consult": false
+},
+{
+"edp": "39-01-2120",
+"eng": "5557-12R",
+"ckts": 12,
+"consult": false
+},
+{
+"edp": "39-01-2125",
+"eng": "5557-12R-210",
+"ckts": 12,
+"consult": false
+},
+{
+"edp": "39-01-2140",
+"eng": "5557-14R",
+"ckts": 14,
+"consult": false
+},
+{
+"edp": "39-01-2145",
+"eng": "5557-14R-210",
+"ckts": 14,
+"consult": false
+},
+{
+"edp": "39-01-2160",
+"eng": "5557-16R",
+"ckts": 16,
+"consult": false
+},
+{
+"edp": "39-01-2165",
+"eng": "5557-16R-210",
+"ckts": 16,
+"consult": false
+},
+{
+"edp": "39-01-2180",
+"eng": "5557-18R",
+"ckts": 18,
+"consult": false
+},
+{
+"edp": "39-01-2185",
+"eng": "5557-18R-210",
+"ckts": 18,
+"consult": false
+},
+{
+"edp": "39-01-2200",
+"eng": "5557-20R",
+"ckts": 20,
+"consult": false
+},
+{
+"edp": "39-01-2205",
+"eng": "5557-20R-210",
+"ckts": 20,
+"consult": false
+},
+{
+"edp": "39-01-2220",
+"eng": "5557-22R",
+"ckts": 22,
+"consult": false
+},
+{
+"edp": "39-01-2225",
+"eng": "5557-22R-210",
+"ckts": 22,
+"consult": false
+},
+{
+"edp": "39-01-2240",
+"eng": "5557-24R",
+"ckts": 24,
+"consult": false
+},
+{
+"edp": "39-01-2245",
+"eng": "5557-24R-210",
+"ckts": 24,
+"consult": false
+},
+{
+"edp": "39-01-3025",
+"eng": "5557-02R-BL",
+"ckts": 2,
+"consult": false
+},
+{
+"edp": "39-01-3045",
+"eng": "5557-04R-BL",
+"ckts": 4,
+"consult": false
+},
+{
+"edp": "39-01-3065",
+"eng": "5557-06R-BL",
+"ckts": 6,
+"consult": false
+},
+{
+"edp": "39-01-3085",
+"eng": "5557-08R-BL",
+"ckts": 8,
+"consult": false
+},
+{
+"edp": "39-01-3105",
+"eng": "5557-10R-BL",
+"ckts": 10,
+"consult": false
+},
+{
+"edp": "39-01-3125",
+"eng": "5557-12R-BL",
+"ckts": 12,
+"consult": false
+},
+{
+"edp": "39-01-3225",
+"eng": "5557-22R-BL",
+"ckts": 22,
+"consult": false
+},
+{
+"edp": "39-02-8060",
+"eng": "5557-06R-RE",
+"ckts": 6,
+"consult": false
+},
+{
+"edp": "39-03-9022",
+"eng": "5557-02R-400",
+"ckts": 2,
+"consult": false
+},
+{
+"edp": "39-03-9042",
+"eng": "5557-04R-400",
+"ckts": 4,
+"consult": false
+},
+{
+"edp": "39-03-9062",
+"eng": "5557-06R-400",
+"ckts": 6,
+"consult": false
+},
+{
+"edp": "39-03-9082",
+"eng": "5557-08R-400",
+"ckts": 8,
+"consult": false
+},
+{
+"edp": "39-03-9102",
+"eng": "5557-10R-400",
+"ckts": 10,
+"consult": false
+},
+{
+"edp": "39-03-9122",
+"eng": "5557-12R-400",
+"ckts": 12,
+"consult": false
+},
+{
+"edp": "39-03-9142",
+"eng": "5557-14R-400",
+"ckts": 14,
+"consult": false
+},
+{
+"edp": "39-03-9162",
+"eng": "5557-16R-400",
+"ckts": 16,
+"consult": false
+},
+{
+"edp": "39-03-9182",
+"eng": "5557-18R-400",
+"ckts": 18,
+"consult": false
+},
+{
+"edp": "39-03-9242",
+"eng": "5557-24R-400",
+"ckts": 24,
+"consult": false
+},
+{
+"edp": "39-01-2021",
+"eng": "5559-02P",
+"ckts": 2,
+"consult": false
+},
+{
+"edp": "39-01-2026",
+"eng": "5559-02P-210",
+"ckts": 2,
+"consult": false
+},
+{
+"edp": "39-01-2041",
+"eng": "5559-04P",
+"ckts": 4,
+"consult": false
+},
+{
+"edp": "39-01-2046",
+"eng": "5559-04P-210",
+"ckts": 4,
+"consult": false
+},
+{
+"edp": "39-01-2061",
+"eng": "5559-06P",
+"ckts": 6,
+"consult": false
+},
+{
+"edp": "39-01-2066",
+"eng": "5559-06P-210",
+"ckts": 6,
+"consult": false
+},
+{
+"edp": "39-01-2081",
+"eng": "5559-08P",
+"ckts": 8,
+"consult": false
+},
+{
+"edp": "39-01-2086",
+"eng": "5559-08P-210",
+"ckts": 8,
+"consult": false
+},
+{
+"edp": "39-01-2101",
+"eng": "5559-10P",
+"ckts": 10,
+"consult": false
+},
+{
+"edp": "39-01-2106",
+"eng": "5559-10P-210",
+"ckts": 10,
+"consult": false
+},
+{
+"edp": "39-01-2121",
+"eng": "5559-12P",
+"ckts": 12,
+"consult": false
+},
+{
+"edp": "39-01-2126",
+"eng": "5559-12P-210",
+"ckts": 12,
+"consult": false
+},
+{
+"edp": "39-01-2141",
+"eng": "5559-14P",
+"ckts": 14,
+"consult": false
+},
+{
+"edp": "39-01-2146",
+"eng": "5559-14P-210",
+"ckts": 14,
+"consult": false
+},
+{
+"edp": "39-01-2161",
+"eng": "5559-16P",
+"ckts": 16,
+"consult": false
+},
+{
+"edp": "39-01-2166",
+"eng": "5559-16P-210",
+"ckts": 16,
+"consult": false
+},
+{
+"edp": "39-01-2181",
+"eng": "5559-18P",
+"ckts": 18,
+"consult": false
+},
+{
+"edp": "39-01-2186",
+"eng": "5559-18P-210",
+"ckts": 18,
+"consult": false
+},
+{
+"edp": "39-01-2201",
+"eng": "5559-20P",
+"ckts": 20,
+"consult": false
+},
+{
+"edp": "39-01-2206",
+"eng": "5559-20P-210",
+"ckts": 20,
+"consult": false
+},
+{
+"edp": "39-01-2221",
+"eng": "5559-22P",
+"ckts": 22,
+"consult": false
+},
+{
+"edp": "39-01-2226",
+"eng": "5559-22P-210",
+"ckts": 22,
+"consult": false
+},
+{
+"edp": "39-01-2241",
+"eng": "5559-24P",
+"ckts": 24,
+"consult": false
+},
+{
+"edp": "39-01-2246",
+"eng": "5559-24P-210",
+"ckts": 24,
+"consult": false
+},
+{
+"edp": "39-02-8065",
+"eng": "5559-06P-BL",
+"ckts": 6,
+"consult": false
+},
+{
+"edp": "39-02-8205",
+"eng": "5559-20P-BL",
+"ckts": 20,
+"consult": false
+},
+{
+"edp": "46999-0157",
+"eng": "5559-24P-BL",
+"ckts": 24,
+"consult": false
+},
+{
+"edp": "46999-0293",
+"eng": "5559-02P-400",
+"ckts": 2,
+"consult": false
+},
+{
+"edp": "46999-0294",
+"eng": "5559-04P-400",
+"ckts": 4,
+"consult": false
+},
+{
+"edp": "46999-0295",
+"eng": "5559-06P-400",
+"ckts": 6,
+"consult": false
+},
+{
+"edp": "46999-0296",
+"eng": "5559-08P-400",
+"ckts": 8,
+"consult": false
+},
+{
+"edp": "46999-0297",
+"eng": "5559-10P-400",
+"ckts": 10,
+"consult": false
+},
+{
+"edp": "46999-0298",
+"eng": "5559-12P-400",
+"ckts": 12,
+"consult": false
+},
+{
+"edp": "46999-0299",
+"eng": "5559-14P-400",
+"ckts": 14,
+"consult": false
+},
+{
+"edp": "46999-0300",
+"eng": "5559-16P-400",
+"ckts": 16,
+"consult": false
+},
+{
+"edp": "46999-0301",
+"eng": "5559-18P-400",
+"ckts": 18,
+"consult": false
+},
+{
+"edp": "46999-0302",
+"eng": "5559-20P-400",
+"ckts": 20,
+"consult": false
+},
+{
+"edp": "46999-0303",
+"eng": "5559-22P-400",
+"ckts": 22,
+"consult": false
+},
+{
+"edp": "46999-0304",
+"eng": "5559-24P-400",
+"ckts": 24,
+"consult": false
+}
+]

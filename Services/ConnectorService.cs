@@ -209,6 +209,16 @@ public class ConnectorService
                      CAST(substr(part_number, instr(part_number, '-') + 1) AS INTEGER), class").ToList();
     }
 
+    // All rows of one spec (small commercial families) for guide pages
+    public List<dynamic> GetSpecRows(string spec)
+    {
+        using var db = Open();
+        return db.Query(@"SELECT part_number AS pn, series, prefix, connector_type AS type, contact_count AS ckts,
+                                 shell_material AS material, notes
+                          FROM connectors WHERE spec = @spec ORDER BY series, contact_count, part_number",
+                        new { spec }).ToList();
+    }
+
     // ── Reference data ───────────────────────────────────────────────────────────
     public IEnumerable<dynamic> GetMilSpecs()
     {

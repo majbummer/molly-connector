@@ -228,13 +228,13 @@ public static class PartNumberDecoder
     // Molex Mini-Fit Jr. / MLX (commercial). Molex part numbers carry no field codes, so the decoder reads the
     // listed part from the database. Accepts 39-01-2020, 39012020 or 0039012020.
     private static readonly System.Text.RegularExpressions.Regex MolexRx =
-        new(@"^(00)?(39-?0[01]-?\d{4}|50-?84-?[12]\d{3}|02-?08-?[12]00[24])$");
+        new(@"^(00)?(39-?0[0-3]-?\d{4}|50-?84-?[12]\d{3}|02-?08-?[12]00[24]|46999-?\d{4})$");
 
     private static DecodeResult DecodeMolex(string raw)
     {
         var d = raw.Replace("-", "");
-        if (d.Length == 10) d = d[2..];
-        var pn = $"{d[..2]}-{d[2..4]}-{d[4..]}";
+        if (d.Length == 10 && d.StartsWith("00")) d = d[2..];
+        var pn = d.StartsWith("46999") ? $"46999-{d[5..]}" : $"{d[..2]}-{d[2..4]}-{d[4..]}";
         var f = new List<DecodedField>();
         string? warn = pn != raw ? $"Read as Molex {pn}." : null;
         var terminals = new Dictionary<string, (string spec, string desc)>
@@ -253,7 +253,7 @@ public static class PartNumberDecoder
         if (c == null)
             return new DecodeResult(pn, "Molex", "Molex - commercial part", f,
                 $"Molex {pn} is not in the database. Molex part numbers have no field codes, so only listed parts can be decoded.");
-        f.Add(new(pn, "Part", $"{c.ConnectorType}: {c.ShellStyle}"));
+        f.Add(new(pn, "Part", $"{c.ConnectorType}: {c.ShellStyle}", c.Series));
         f.Add(new(c.InsertArrangement ?? "", "Circuits", $"{c.ContactCount} circuits"));
         f.Add(new(c.ContactType == "S" ? "Socket/female" : "Pin/male", "Terminals", c.ContactType == "S" ? "Female (socket) terminals" : "Male (pin) terminals"));
         return new DecodeResult(pn, c.Spec ?? "Molex", (c.Spec ?? "Molex") + " - commercial part, not mil-spec", f, warn);
