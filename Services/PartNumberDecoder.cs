@@ -29,6 +29,8 @@ public static class PartNumberDecoder
         return pn switch
         {
             _ when pn.StartsWith("D38999/") => DecodeD38999(pn),
+            _ when pn.Replace(" ", "").StartsWith("8D") => DecodeSouriau(pn.Replace(" ", "")),
+            _ when pn.Replace(" ", "").StartsWith("BACC63") => DecodeBacc63(pn.Replace(" ", "")),
             _ when MolexRx.IsMatch(pn) => DecodeMolex(pn),
             _ when SamtecRx.IsMatch(pn) => DecodeSamtec(pn),
             _ when pn.Length > 7 && MS38999Sheets.ContainsKey(pn[..7]) => DecodeMS274xx(pn, pn[..7]),
@@ -151,6 +153,78 @@ public static class PartNumberDecoder
     // ── MIL-DTL-38999 Series I/II (MS27466, MS27467 etc.) ───────────────────
     // Pattern: MS27466  W  9  N  03  P
     //          prefix  class shell-num keying insert contact-type
+    // Souriau 8D (Eaton) - commercial numbering for MIL-DTL-38999 Series III, translated per the 8D catalog
+    private static DecodeResult DecodeSouriau(string pn)
+    {
+        var f = new List<DecodedField>();
+        var m = CrossReference.Souriau8D.Match(pn);
+        if (!m.Success)
+            return new DecodeResult(pn, "Souriau 8D", "Souriau 8D (commercial)", f,
+                "Does not follow the 8D pattern 8D[style][type][shell][plating][layout][contact][orientation], e.g. 8D0-11W35PN.");
+        string style = m.Groups[1].Value, type = m.Groups[2].Value, shell = m.Groups[3].Value, pl = m.Groups[4].Value,
+               lay = m.Groups[5].Value, ct = m.Groups[6].Value, ori = m.Groups[7].Value, tail = m.Groups[8].Value;
+        f.Add(new("8D", "Series", "Souriau 8D (Eaton) - MIL-DTL-38999 Series III type, triple-start threaded coupling"));
+        f.Add(new(style, "Shell Style", style switch
+        {
+            "0" => "Square flange receptacle (MIL: /20)", "1" => "In-line receptacle (no MIL equivalent)",
+            "7" => "Jam nut receptacle (MIL: /24)", "5" => "Plug with RFI shielding (MIL: /26)", _ => "Unknown"
+        }));
+        f.Add(new(type, "Type", type switch
+        {
+            "-" => "Standard crimp contacts", "L" => "Receptacle, long PC tail", "C" => "Receptacle, short PC tail",
+            "S" => "Receptacle, specific PC tail", "W" => "Receptacle, #22D pins for wire wrap",
+            "T" => "Receptacle, #20 pins for wire wrap", "P" => "Receptacle, solder cup contacts", _ => "Unknown"
+        }));
+        f.Add(new(shell, "Shell Size", $"Shell {shell}"));
+        var plat = CrossReference.Platings.TryGetValue(pl, out var pv) ? $"{pv.Material}, {pv.Desc}" : "Unknown plating";
+        f.Add(new(pl, "Material / Plating", plat));
+        f.Add(new(lay, "Contact Layout", $"Layout {shell}-{lay}"));
+        f.Add(new(ct, "Contact Type", ct switch
+        {
+            "P" => "Pin", "S" => "Socket", "H" => "Pin, 1500 mating cycles", "J" => "Socket, 1500 mating cycles",
+            "A" => "Less pin contacts / specific contacts", "B" => "Less socket contacts / specific contacts", _ => "Unknown"
+        }));
+        f.Add(new(ori, "Orientation", ori == "N" ? "Normal" : ori is "T" or "V" ? $"{ori} (230 V qualified)" : $"Alternate position {ori}"));
+        if (tail != "")
+            f.Add(new(tail, "Options", tail == "L" ? "Delivered without contacts (marking keeps P/S + orientation)"
+                                                  : "Delivery / special custom / specification options (e.g. L, M antistatic cap, 046, 251, 022, 600)"));
+        var tr = CrossReference.FromSouriau(pn);
+        string? warn;
+        if (tr.MilPn != null)
+        {
+            var c = ConnectorLookup?.Invoke(tr.MilPn);
+            f.Add(new(tr.MilPn, "MIL-DTL-38999 Equivalent", c != null ? $"{c.ShellStyle}, {c.ContactCount} x size {c.ContactSize}" : "Not in the database",
+                      "Per the Souriau 8D catalog's MIL part number pages"));
+            warn = c == null ? $"{tr.MilPn} is not in the database - check the layout and class." : null;
+        }
+        else warn = $"No MIL-DTL-38999 equivalent: {tr.WhyNot}.";
+        return new DecodeResult(pn, "Souriau 8D", "Souriau 8D (Eaton) - commercial part", f, warn);
+    }
+
+    // BACC63 (Boeing standard) as printed in the Souriau 8D catalog
+    private static DecodeResult DecodeBacc63(string pn)
+    {
+        var f = new List<DecodedField>();
+        var m = CrossReference.Bacc63.Match(pn);
+        if (!m.Success)
+            return new DecodeResult(pn, "BACC63", "Boeing BACC63", f, "Does not follow the pattern BACC63[CT|CU|DB|DC][shell][code]-[layout][P|S][orientation][H], e.g. BACC63CT13-98PN.");
+        string fam = m.Groups[1].Value, shell = m.Groups[2].Value, code = m.Groups[3].Value, lay = m.Groups[4].Value,
+               ct = m.Groups[5].Value, ori = m.Groups[6].Value, h = m.Groups[7].Value;
+        f.Add(new($"BACC63{fam}", "Boeing Standard", CrossReference.BaccFamilies[fam]));
+        f.Add(new(shell, "Shell Size", $"Shell {shell}"));
+        if (fam is "CT" or "CU")
+            f.Add(new(code == "" ? "-" : code, "Plating & Grounding", code switch
+            {
+                "G" => "Nickel plated, grounded", "D" => "Cadmium plated, ungrounded", _ => "Nickel plated, ungrounded"
+            }));
+        f.Add(new(lay, "Contact Layout", $"Layout {shell}-{lay} (per BACC63)"));
+        f.Add(new(ct, "Contact Type", ct == "P" ? "Pin" : "Socket"));
+        f.Add(new(ori, "Orientation", ori == "N" ? "Normal" : $"Alternate position {ori}"));
+        f.Add(new(h == "" ? "(none)" : "H", "Contacts", h == "" ? "Supplied with contacts" : "Without contacts and without filler plugs"));
+        return new DecodeResult(pn, "BACC63", "Boeing BACC63 (Souriau 8D family)", f,
+            "Decoded from the Souriau 8D catalog's BACC63 page. Confirm the exact equivalent part against the Boeing BACC63 standard.");
+    }
+
     // Molex Mini-Fit Jr. / MLX (commercial). Molex part numbers carry no field codes, so the decoder reads the
     // listed part from the database. Accepts 39-01-2020, 39012020 or 0039012020.
     private static readonly System.Text.RegularExpressions.Regex MolexRx =

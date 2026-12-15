@@ -101,6 +101,25 @@ else
         </div>
     }
 
+    @if (!string.IsNullOrEmpty(Model.FromPN))
+    {
+        <div class="cd-notes">You looked up <b>@Model.FromPN</b>. Per the Souriau 8D catalog, its MIL-DTL-38999 equivalent is <b>@pn</b>.</div>
+    }
+
+    @if (Model.Equivalents.Any())
+    {
+        <div class="cd-compat">
+            <div class="cd-compat-title">Commercial Equivalents</div>
+            @foreach (var e in Model.Equivalents)
+            {
+                <div class="compat-spec-row">
+                    <span class="compat-pn-link">@e.Pn</span>
+                    <span class="compat-spec-name">@e.Maker · source: @e.Source</span>
+                </div>
+            }
+        </div>
+    }
+
     @if (Model.Tooling != null)
     {
         <div class="cd-compat">

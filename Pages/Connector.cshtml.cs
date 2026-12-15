@@ -14,6 +14,8 @@ public class ConnectorPageModel : PageModel
     public IEnumerable<dynamic>? Mates { get; private set; }
     public dynamic? Tooling { get; private set; }
     public string RequestedPN { get; private set; } = "";
+    public List<(string Pn, string Maker, string Source)> Equivalents { get; private set; } = new();
+    public string FromPN { get; private set; } = "";
 
     public IActionResult OnGet(string partNumber)
     {
@@ -23,13 +25,19 @@ public class ConnectorPageModel : PageModel
         var result = _svc.GetConnectorDetail(RequestedPN);
         if (result is null)
         {
+            // A Souriau 8D number goes to its MIL-DTL-38999 equivalent (per the 8D catalog)
+            var mil = CrossReference.FromSouriau(RequestedPN.ToUpperInvariant().Replace(" ", "")).MilPn;
+            if (mil != null && _svc.GetConnectorBasic(mil) != null)
+                return Redirect("/connector/" + Uri.EscapeDataString(mil).Replace("%2F", "/") + "?from=" + Uri.EscapeDataString(RequestedPN));
             Response.StatusCode = 404;
             return Page();
         }
 
-        Connector = result.connector;
-        Mates     = result.mates as IEnumerable<dynamic>;
-        Tooling   = result.tooling;
+        Connector   = result.connector;
+        Mates       = result.mates as IEnumerable<dynamic>;
+        Tooling     = result.tooling;
+        Equivalents = result.equivalents;
+        FromPN      = Request.Query["from"].ToString();
         return Page();
     }
 }

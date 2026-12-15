@@ -193,6 +193,22 @@ async function renderDetail(d) {
     </div>`;
   }
 
+  // Commercial equivalents (catalog cross-references)
+  let equivHtml = '';
+  if (d.commercialEquivalents?.length) {
+    equivHtml = `<div class="section">
+      <div class="section-header">
+        <span class="section-title">Commercial Equivalents</span>
+        <span class="section-badge">${d.commercialEquivalents.length}</span>
+      </div>
+      ${d.commercialEquivalents.map(e => `<div class="mate-card" style="cursor:default">
+        <div style="flex:1">
+          <div class="mate-pn">${e.partNumber}</div>
+          <div class="mate-meta"><span style="font-size:11px;color:var(--text-dim)">${e.maker} · source: ${e.source}</span></div>
+        </div></div>`).join('')}
+    </div>`;
+  }
+
   // Fixtures
   let fixtureHtml = '';
   if (d.fixtures?.length) {
@@ -292,6 +308,7 @@ async function renderDetail(d) {
     </div>
 
     ${matesHtml}
+    ${equivHtml}
     ${fixtureHtml}
     ${toolHtml}
   </div>`;

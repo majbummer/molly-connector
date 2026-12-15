@@ -76,6 +76,9 @@ public class ConnectorService
             parms.Add("q", $"%{uq}%");
             parms.Add("exact", uq);
             if (digits != null) parms.Add("digits", $"%{digits}");
+            // Souriau 8D numbers: also find the MIL-DTL-38999 equivalent
+            var mil = CrossReference.FromSouriau(uq.Replace(" ", "")).MilPn;
+            if (mil != null) { where[^1] = where[^1].TrimEnd(')') + " OR part_number = @mil)"; parms.Add("mil", mil); }
         }
         if (!string.IsNullOrWhiteSpace(spec))   { where.Add("spec = @spec");             parms.Add("spec", spec); }
         if (!string.IsNullOrWhiteSpace(series))  { where.Add("series = @series");         parms.Add("series", series); }
@@ -174,6 +177,8 @@ public class ConnectorService
                 FROM contacts_tools WHERE mapping_key = @key", new { key });
         }
 
+        row.CommercialEquivalents = CrossReference.Equivalents(row.PartNumber)
+            .Select(e => new CommercialEquivalent { PartNumber = e.Pn, Maker = e.Maker, Source = e.Source }).ToList();
         return row;
     }
 
@@ -422,7 +427,8 @@ public class ConnectorService
                     new { key = $"{connector.contactSize}|{connector.contactType}" });
         }
 
-        return new { connector, mates, tooling };
+        var equivalents = CrossReference.Equivalents((string)connector.partNumber);
+        return new { connector, mates, tooling, equivalents };
     }
 
     // ── Contacts ─────────────────────────────────────────────────────────────────
