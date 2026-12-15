@@ -223,7 +223,7 @@ async function renderDetail(d) {
     toolHtml = `<div class="section">
       <div class="section-header">
         <span class="section-title">Contact Tooling</span>
-        <span style="font-family:var(--mono);font-size:10px;color:var(--text-dim);margin-left:auto">${t.contactPartNumber || ''}</span>
+        <span style="font-family:var(--mono);font-size:11px;color:var(--text-dim);margin-left:auto">${t.contactPartNumber ? 'Contact ' + contactLinks(t.contactPartNumber) : ''}</span>
       </div>
       <div class="tooling-grid">
         <div class="tool-item"><div class="tool-label">Crimper</div><div class="tool-value bold">${t.crimperTool || '—'}</div></div>
@@ -286,7 +286,7 @@ async function renderDetail(d) {
         ${specCell('Shell Plating',         d.shellPlating)}
         ${specCell('Environment',           d.environmentType)}
         ${specCell('Shielding',            d.shielding)}
-        ${specCell('Compatible Sizes',     d.compatibleContactSizes)}
+        ${specCell('Compatible Sizes',     contactLinks(d.compatibleContactSizes))}
         ${specCell('Notes',                d.notes)}
       </div>
     </div>
@@ -356,6 +356,14 @@ function specCell(label, value, highlight = false) {
 }
 
 function esc(str) { return String(str).replace(/'/g, "\\'"); }
+
+// Turn contact part numbers in a string into links to that contact on the Contacts page
+const CONTACT_PN_RX = /(M39029\/\d+-\d+|CC79[LR]-\d{4}-01-[FL]|T1M74-[LR]-0[12]-[FL]|39-00-00(?:39|41)|02-08-(?:1002|2004))/g;
+function contactLinks(text) {
+  if (text === null || text === undefined || text === '') return text;
+  return String(text).replace(CONTACT_PN_RX,
+    pn => `<a class="contact-link" href="/contacts?pn=${encodeURIComponent(pn)}" title="Open ${pn} on the Contacts page">${pn}</a>`);
+}
 
 async function fetchJson(url) {
   try {

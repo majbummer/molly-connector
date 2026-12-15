@@ -10,6 +10,11 @@
         ? $"{pn} is a {c.spec} {c.connectorType}, {c.shellStyle}. {c.contactCount} contacts, size {c.contactSize}, insert arrangement {c.insertArrangement}. Search MIL-spec connectors at Molly Connector."
         : "Connector not found in the Molly Connector database.";
     ViewData["BodyClass"] = "page-scroll";
+    // Link contact part numbers to the Contacts page (HTML-encodes everything else)
+    string? ContactLinks(string? text) => text == null ? null :
+        System.Text.RegularExpressions.Regex.Replace(System.Net.WebUtility.HtmlEncode(text),
+            @"M39029/\d+-\d+|CC79[LR]-\d{4}-01-[FL]|T1M74-[LR]-0[12]-[FL]|39-00-00(?:39|41)|02-08-(?:1002|2004)",
+            m => $"<a class=\"compat-pn-link\" href=\"/contacts?pn={Uri.EscapeDataString(m.Value)}\">{m.Value}</a>");
     // One canonical URL per part number, encoded the same way as the sitemap (slashes kept literal)
     if (c != null) ViewData["Canonical"] = "/connector/" + Uri.EscapeDataString(pn).Replace("%2F", "/");
     else ViewData["Robots"] = "noindex, follow";
@@ -102,7 +107,7 @@ else
             <div class="cd-compat-title">Contact Tooling</div>
             <div class="compat-spec-row">
                 <span class="cd-label">Contact Part No.</span>
-                <span class="cd-value">@(Model.Tooling.contact_part_number ?? "—")</span>
+                <span class="cd-value">@Html.Raw(ContactLinks((string?)Model.Tooling.contact_part_number) ?? "—")</span>
             </div>
             <div class="compat-spec-row">
                 <span class="cd-label">Crimper</span>

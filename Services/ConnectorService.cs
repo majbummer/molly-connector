@@ -146,8 +146,19 @@ public class ConnectorService
             FROM fixtures WHERE assembly_connector = @pn OR mating_connector = @pn",
             new { pn = partNumber }).ToList();
 
-        // Contact tooling
-        if (!string.IsNullOrWhiteSpace(row.ContactSize) && !string.IsNullOrWhiteSpace(row.ContactType))
+        // Contact tooling: crimp connectors only; the connector's own contact first (e.g. M24308: M39029/63-368),
+        // then the size|type default - same rules as the server-rendered connector page
+        var isCrimp = (row.TerminationType ?? "").Contains("Crimp", StringComparison.OrdinalIgnoreCase);
+        if (isCrimp && (row.CompatibleContactSizes ?? "").StartsWith("M39029/"))
+            row.ContactTooling = db.QueryFirstOrDefault<ContactTooling>(@"
+                SELECT part_number AS ContactPartNumber, contact_size AS ContactSize, contact_type AS ContactType,
+                       wire_gauge_range AS WireGaugeRange, strip_length_min AS StripLengthMin,
+                       strip_length_max AS StripLengthMax, default_strip_length AS DefaultStripLength,
+                       crimper_tool AS CrimperTool, positioner AS Positioner, locator AS Locator,
+                       inserter_tool AS InserterTool, extractor_tool AS ExtractorTool, tool_family AS ToolFamily,
+                       notes AS Notes
+                FROM contacts WHERE part_number = @pn", new { pn = row.CompatibleContactSizes });
+        if (isCrimp && row.ContactTooling == null && !string.IsNullOrWhiteSpace(row.ContactSize) && !string.IsNullOrWhiteSpace(row.ContactType))
         {
             var key = $"{row.ContactSize}|{row.ContactType}";
             row.ContactTooling = db.QueryFirstOrDefault<ContactTooling>(@"

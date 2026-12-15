@@ -8,7 +8,7 @@
   <div class="contacts-hero">
     <h1 class="contacts-hero-title">Contact Reference</h1>
     <p class="contacts-hero-sub">
-      M39029 series crimp contacts — wire gauge ranges, strip lengths,
+      M39029 crimp contacts plus Samtec and Molex terminals — wire gauge ranges, strip lengths,
       crimper tools, positioners, insertion/extraction tools, and compatible connectors.
     </p>
   </div>
@@ -120,7 +120,7 @@ async function loadContact(partNumber) {
       <div class="contact-detail-header">
         <div>
           <div class="contact-detail-pn">${c.part_number}</div>
-          <div class="contact-detail-sub">${c.slash_sheet} · Size ${c.contact_size} · ${c.gender}</div>
+          <div class="contact-detail-sub">${c.slash_sheet ? c.slash_sheet + ' · ' : ''}Size ${c.contact_size} · ${c.gender}</div>
         </div>
         <div class="contact-detail-tags">
           <span class="ctag ctag-size">Size ${c.contact_size}</span>
