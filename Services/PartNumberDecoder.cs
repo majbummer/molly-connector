@@ -335,10 +335,11 @@ public static class PartNumberDecoder
     {
         var f = new List<DecodedField>
         {
-            new(pn, "Manufacturer Part", $"{c.Maker} contact"),
+            c.Maker == "Superseded number" ? new(pn, "Superseded Number", "Old MS / M39029 contact number, replaced by the AS39029 number below")
+                                           : new(pn, "Manufacturer Part", $"{c.Maker} contact"),
             new(c.Mil, "AS39029 Equivalent", $"Open the Contacts page for {c.Mil} for wire range and tooling", c.Source),
         };
-        return new DecodeResult(pn, "M39029", $"{c.Maker} contact - commercial part number", f, null);
+        return new DecodeResult(pn, "M39029", c.Maker == "Superseded number" ? "Superseded contact number" : $"{c.Maker} contact - commercial part number", f, null);
     }
 
     // BACC63 (Boeing standard) as printed in the Souriau 8D catalog

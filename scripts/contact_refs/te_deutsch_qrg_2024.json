@@ -1,0 +1,1341 @@
+[
+{
+"mil": "M39029/1-100",
+"pn": "2560-214-1631",
+"note": null,
+"size": "16/22",
+"cols": [
+"/14-10",
+"/14-10",
+"/2-01",
+"/2-11"
+],
+"family": "M39029/1 Pin Contacts (For AS81714 Series I Terminal System)"
+},
+{
+"mil": "M39029/1-101",
+"pn": "2560-215-1631L",
+"note": null,
+"size": "16/20",
+"cols": [
+"/14-10",
+"/14-10",
+"/1-01, /2-01",
+"/1-02, /2-11"
+],
+"family": "M39029/1 Pin Contacts (For AS81714 Series I Terminal System)"
+},
+{
+"mil": "M39029/1-102",
+"pn": "2560-216-1431",
+"note": null,
+"size": "14/16",
+"cols": [
+"/14-03",
+"/14-03",
+"/1-01",
+"/1-02"
+],
+"family": "M39029/1 Pin Contacts (For AS81714 Series I Terminal System)"
+},
+{
+"mil": "M39029/1-103",
+"pn": "2560-217-1231",
+"note": null,
+"size": "12",
+"cols": [
+"/14-04",
+"/14-04",
+"/1-01",
+"/1-02"
+],
+"family": "M39029/1 Pin Contacts (For AS81714 Series I Terminal System)"
+},
+{
+"mil": "M39029/1-507",
+"pn": "2560-218-2031",
+"note": null,
+"size": "20/22D",
+"cols": [
+"/14-01, /1-04, /8-01, /8-02",
+"/14-01, /1-04, /8-01, /8-02",
+"/1-01",
+"/2-32"
+],
+"family": "M39029/1 Pin Contacts (For AS81714 Series I Terminal System)"
+},
+{
+"mil": "M39029/4-110",
+"pn": "0641-1-2031L",
+"note": null,
+"size": "20",
+"cols": [
+"/14-11, /8-205",
+"/14-11, /8-206",
+"/1-01, /2-01, /7-01",
+"/1-02, /2-02, /7-02"
+],
+"family": "M39029/4 Pin Contacts (For MIL-DTL-26482 Series II, -83723 Series III, -83733, and AS81703 Connectors)"
+},
+{
+"mil": "M39029/4-111",
+"pn": "0641-2-1631L",
+"note": null,
+"size": "16",
+"cols": [
+"/14-03, /8-207",
+"/14-03, /8-208",
+"/1-01, /7-01",
+"/1-02, /7-03"
+],
+"family": "M39029/4 Pin Contacts (For MIL-DTL-26482 Series II, -83723 Series III, -83733, and AS81703 Connectors)"
+},
+{
+"mil": "M39029/4-112",
+"pn": "109026-31",
+"note": null,
+"size": "16/20",
+"cols": [
+"/14-03, /8-207",
+"/14-03, /8-208",
+"/1-01, /7-01",
+"/1-02, /7-03"
+],
+"family": "M39029/4 Pin Contacts (For MIL-DTL-26482 Series II, -83723 Series III, -83733, and AS81703 Connectors)"
+},
+{
+"mil": "M39029/4-113",
+"pn": "0641-3-1231L",
+"note": null,
+"size": "12",
+"cols": [
+"/14-04, /8-209",
+"/14-04, /8-210",
+"/1-01",
+"/1-02"
+],
+"family": "M39029/4 Pin Contacts (For MIL-DTL-26482 Series II, -83723 Series III, -83733, and AS81703 Connectors)"
+},
+{
+"mil": "M39029/4-114",
+"pn": "109028-31L",
+"note": null,
+"size": "12/16",
+"cols": [
+"/14-04, /8-209",
+"/14-04, /8-210",
+"/1-01",
+"/1-02"
+],
+"family": "M39029/4 Pin Contacts (For MIL-DTL-26482 Series II, -83723 Series III, -83733, and AS81703 Connectors)"
+},
+{
+"mil": "M39029/5-115",
+"pn": "100503L",
+"note": null,
+"size": "20",
+"cols": [
+"/14-11, /8-05",
+"/14-11, /8-06",
+"/1-01, /2-01, /7-01",
+"/1-02, /2-02, /7-02"
+],
+"family": "M39029/5 Socket Contacts (For MIL-DTL-26482 Series II, -83723 Series III, -83733, and AS81703 Connectors)"
+},
+{
+"mil": "M39029/5-116",
+"pn": "100504L",
+"note": null,
+"size": "16",
+"cols": [
+"/14-03, M91659/8-07",
+"/14-03, /8-08",
+"/1-01, /7-01",
+"/1-02, /7-03"
+],
+"family": "M39029/5 Socket Contacts (For MIL-DTL-26482 Series II, -83723 Series III, -83733, and AS81703 Connectors)"
+},
+{
+"mil": "M39029/5-117",
+"pn": "109027",
+"note": null,
+"size": "16/20",
+"cols": [
+"/14-03, /8-207",
+"/14-03, /8-208",
+"/1-01, /7-01",
+"/1-02, /7-03"
+],
+"family": "M39029/5 Socket Contacts (For MIL-DTL-26482 Series II, -83723 Series III, -83733, and AS81703 Connectors)"
+},
+{
+"mil": "M39029/5-118",
+"pn": "100505L",
+"note": null,
+"size": "12",
+"cols": [
+"/14-04, /8-09",
+"/14-04, /8-210",
+"/1-01",
+"/1-02"
+],
+"family": "M39029/5 Socket Contacts (For MIL-DTL-26482 Series II, -83723 Series III, -83733, and AS81703 Connectors)"
+},
+{
+"mil": "M39029/5-119",
+"pn": "109029",
+"note": null,
+"size": "12/16",
+"cols": [
+"/14-04, /8-209",
+"/14-04, /8-210",
+"/1-01",
+"/1-02"
+],
+"family": "M39029/5 Socket Contacts (For MIL-DTL-26482 Series II, -83723 Series III, -83733, and AS81703 Connectors)"
+},
+{
+"mil": "M39029/10-521",
+"pn": "7362-255-1601",
+"note": null,
+"size": "16",
+"cols": [
+"/14-03",
+"/14-03",
+"/1-01, /7-01",
+"/1-02, /7-03"
+],
+"family": "M39029/10 Socket Contacts \u2014 Thermocouples (For MIL-DTL-26482 Series II, -83723 Series III, -83733, and AS81703 Connectors)"
+},
+{
+"mil": "M39029/10-522",
+"pn": "7362-226-1601",
+"note": null,
+"size": "16",
+"cols": [
+"/14-03",
+"/14-03",
+"/1-01, /7-01",
+"/1-02, /7-03"
+],
+"family": "M39029/10 Socket Contacts \u2014 Thermocouples (For MIL-DTL-26482 Series II, -83723 Series III, -83733, and AS81703 Connectors)"
+},
+{
+"mil": "M39029/11-144",
+"pn": "2560-212-2231",
+"note": null,
+"size": "22",
+"cols": [
+"/1-01",
+"/1-01",
+"/2-01",
+"/2-23"
+],
+"family": "M39029/11 Pin Contacts (For AS81659 Series II Connectors)"
+},
+{
+"mil": "M39029/11-145",
+"pn": "2560-212-2031",
+"note": null,
+"size": "20",
+"cols": [
+"/1-02",
+"/1-02",
+"/2-01, /7-01",
+"/2-08, /7-02"
+],
+"family": "M39029/11 Pin Contacts (For AS81659 Series II Connectors)"
+},
+{
+"mil": "M39029/12-148",
+"pn": "2562-209-2231",
+"note": null,
+"size": "22",
+"cols": [
+"/1-01",
+"/1-01",
+"/2-01",
+"/2-23"
+],
+"family": "M39029/12 Socket Contacts (For AS81659 Series II Connectors)"
+},
+{
+"mil": "M39029/12-149",
+"pn": "2562-209-2031",
+"note": null,
+"size": "20",
+"cols": [
+"/1-02",
+"/1-02",
+"/2-01, /7-01",
+"/2-08, /7-02"
+],
+"family": "M39029/12 Socket Contacts (For AS81659 Series II Connectors)"
+},
+{
+"mil": "M39029/16-166",
+"pn": "81542-238L",
+"note": null,
+"size": "23/28",
+"cols": [
+"/16-04",
+"/16-04",
+"/2-01",
+"/2-13"
+],
+"family": "M39029/16 Socket Contacts (For AS81511 Series IV Connectors)"
+},
+{
+"mil": "M39029/16-167",
+"pn": "81542-23L",
+"note": null,
+"size": "23/22",
+"cols": [
+"/16-04",
+"/16-04",
+"/2-01",
+"/2-13"
+],
+"family": "M39029/16 Socket Contacts (For AS81511 Series IV Connectors)"
+},
+{
+"mil": "M39029/16-168",
+"pn": "81542-20L",
+"note": null,
+"size": "20",
+"cols": [
+"/16-01",
+"/16-01",
+"/2-01",
+"/2-14"
+],
+"family": "M39029/16 Socket Contacts (For AS81511 Series IV Connectors)"
+},
+{
+"mil": "M39029/16-169",
+"pn": "81542-16L",
+"note": null,
+"size": "16",
+"cols": [
+"/16-02",
+"/16-02",
+"/2-01",
+"/2-15"
+],
+"family": "M39029/16 Socket Contacts (For AS81511 Series IV Connectors)"
+},
+{
+"mil": "M39029/16-170",
+"pn": "81542-12L",
+"note": null,
+"size": "12",
+"cols": [
+"/16-03",
+"/16-03",
+"/1-01",
+"/1-09"
+],
+"family": "M39029/16 Socket Contacts (For AS81511 Series IV Connectors)"
+},
+{
+"mil": "M39029/17-171",
+"pn": "81543-238L",
+"note": null,
+"size": "23/28",
+"cols": [
+"/16-04",
+"/16-04",
+"/2-01",
+"/2-16"
+],
+"family": "M39029/17 Socket Contacts (For AS81511 Series III Connectors)"
+},
+{
+"mil": "M39029/17-172",
+"pn": "81543-23L",
+"note": null,
+"size": "23/22",
+"cols": [
+"/16-04",
+"/16-04",
+"/2-01",
+"/2-16"
+],
+"family": "M39029/17 Socket Contacts (For AS81511 Series III Connectors)"
+},
+{
+"mil": "M39029/17-173",
+"pn": "81543-20L",
+"note": null,
+"size": "20",
+"cols": [
+"/16-01",
+"/16-01",
+"/2-01",
+"/2-17"
+],
+"family": "M39029/17 Socket Contacts (For AS81511 Series III Connectors)"
+},
+{
+"mil": "M39029/17-174",
+"pn": "81543-16L",
+"note": null,
+"size": "16",
+"cols": [
+"/16-02",
+"/16-02",
+"/2-01",
+"/2-18"
+],
+"family": "M39029/17 Socket Contacts (For AS81511 Series III Connectors)"
+},
+{
+"mil": "M39029/17-175",
+"pn": "81543-12L",
+"note": null,
+"size": "12",
+"cols": [
+"/16-03",
+"/16-03",
+"/1-01",
+"/1-10"
+],
+"family": "M39029/17 Socket Contacts (For AS81511 Series III Connectors)"
+},
+{
+"mil": "M39029/18-176",
+"pn": "81541-238L",
+"note": null,
+"size": "23/28",
+"cols": [
+"/16-04",
+"/16-04",
+"/2-01",
+"/2-13"
+],
+"family": "M39029/18 Pin Contacts (For AS81511 Series III and IV Connectors)"
+},
+{
+"mil": "M39029/18-177",
+"pn": "81541-23L",
+"note": null,
+"size": "23/22",
+"cols": [
+"/16-04",
+"/16-04",
+"/2-01",
+"/2-13"
+],
+"family": "M39029/18 Pin Contacts (For AS81511 Series III and IV Connectors)"
+},
+{
+"mil": "M39029/18-178",
+"pn": "81541-20L",
+"note": null,
+"size": "20",
+"cols": [
+"/16-01",
+"/16-01",
+"/2-01, /7-01",
+"/2-14, /7-02"
+],
+"family": "M39029/18 Pin Contacts (For AS81511 Series III and IV Connectors)"
+},
+{
+"mil": "M39029/18-179",
+"pn": "81541-16L",
+"note": null,
+"size": "16",
+"cols": [
+"/16-02",
+"/16-02",
+"/2-01, /7-01",
+"/2-15, /7-03"
+],
+"family": "M39029/18 Pin Contacts (For AS81511 Series III and IV Connectors)"
+},
+{
+"mil": "M39029/18-180",
+"pn": "81541-12L",
+"note": null,
+"size": "12",
+"cols": [
+"/16-03",
+"/16-03",
+"/1-01",
+"/1-09"
+],
+"family": "M39029/18 Pin Contacts (For AS81511 Series III and IV Connectors)"
+},
+{
+"mil": "M39029/22-191",
+"pn": "CTS-S22/22",
+"note": null,
+"size": "22",
+"cols": [
+"",
+"\u2014",
+"/7-01",
+"/7-11"
+],
+"family": "M39029/22 Socket Contacts (For AS81714 Series II Terminal System and AS81511 Series III and IV Connectors)"
+},
+{
+"mil": "M39029/22-192",
+"pn": "CTS-S20/20",
+"note": null,
+"size": "20",
+"cols": [
+"/14-10",
+"\u2014",
+"/7-01",
+"/7-12"
+],
+"family": "M39029/22 Socket Contacts (For AS81714 Series II Terminal System and AS81511 Series III and IV Connectors)"
+},
+{
+"mil": "M39029/22-193",
+"pn": "CTS-S16/16",
+"note": null,
+"size": "16",
+"cols": [
+"/14-03",
+"\u2014",
+"/7-01",
+"/7-13"
+],
+"family": "M39029/22 Socket Contacts (For AS81714 Series II Terminal System and AS81511 Series III and IV Connectors)"
+},
+{
+"mil": "M39029/22-605",
+"pn": "CTS-S12/12",
+"note": null,
+"size": "12",
+"cols": [
+"/8-10, /16-03",
+"\u2014",
+"/1-01",
+"/2-34, /31-02"
+],
+"family": "M39029/22 Socket Contacts (For AS81714 Series II Terminal System and AS81511 Series III and IV Connectors)"
+},
+{
+"mil": "M39029/28-211",
+"pn": "6162-233-1277",
+"note": null,
+"size": "12",
+"cols": [
+"/8-09, /14-04",
+"/8-10, /14-04",
+"/2-01, /31-01",
+"/2-34, /31-02"
+],
+"family": "M39029/28 Pin Contacts \u2022 Coax (For MIL-DTL-38999 Series I, II, III, and IV Connectors)"
+},
+{
+"mil": "M39029/28-409",
+"pn": "6162-234-1277",
+"note": null,
+"size": "12",
+"cols": [
+"/8-09, /14-04",
+"/8-10, /14-04",
+"/2-01, /31-01",
+"/2-34, /31-02"
+],
+"family": "M39029/28 Pin Contacts \u2022 Coax (For MIL-DTL-38999 Series I, II, III, and IV Connectors)"
+},
+{
+"mil": "M39029/28-414",
+"pn": "6162-239-1277",
+"note": null,
+"size": "12",
+"cols": [
+"/8-09, /14-04",
+"/8-10, /14-04",
+"/2-01, /31-01",
+"/2-34, /31-02"
+],
+"family": "M39029/28 Pin Contacts \u2022 Coax (For MIL-DTL-38999 Series I, II, III, and IV Connectors)"
+},
+{
+"mil": "M39029/29-212",
+"pn": "0660-206-1631L",
+"note": null,
+"size": "16",
+"cols": [
+"/14-03",
+"/14-03",
+"/1-01, /7-01",
+"/1-02, /7-03"
+],
+"family": "M39029/29 Pin Contacts (For AS50151, MS5450, and MIL-DTL-83723 Series II Connectors)"
+},
+{
+"mil": "M39029/29-213",
+"pn": "0660-206-1282",
+"note": null,
+"size": "12",
+"cols": [
+"/14-04",
+"/14-04",
+"M22750/1-01",
+"/1-02"
+],
+"family": "M39029/29 Pin Contacts (For AS50151, MS5450, and MIL-DTL-83723 Series II Connectors)"
+},
+{
+"mil": "M39029/29-214",
+"pn": "0660-206-0882",
+"note": "Silver",
+"size": "8",
+"cols": [
+"\u2014",
+"/29-02",
+"/23-01",
+"\u2014"
+],
+"family": "M39029/29 Pin Contacts (For AS50151, MS5450, and MIL-DTL-83723 Series II Connectors)"
+},
+{
+"mil": "M39029/29-215",
+"pn": "0660-206-0482",
+"note": "Silver",
+"size": "4",
+"cols": [
+"\u2014",
+"/29-03",
+"/23-01",
+"\u2014"
+],
+"family": "M39029/29 Pin Contacts (For AS50151, MS5450, and MIL-DTL-83723 Series II Connectors)"
+},
+{
+"mil": "M39029/29-216",
+"pn": "0660-206-0082",
+"note": "Silver",
+"size": "0",
+"cols": [
+"\u2014",
+"/29-04",
+"/23-01",
+"\u2014"
+],
+"family": "M39029/29 Pin Contacts (For AS50151, MS5450, and MIL-DTL-83723 Series II Connectors)"
+},
+{
+"mil": "M39029/30-217",
+"pn": "0662-212-1631L",
+"note": null,
+"size": "16S/16",
+"cols": [
+"/14-03",
+"/14-03",
+"/1-01, /7-01",
+"/1-02, /7-03"
+],
+"family": "M39029/30 Socket Contacts (For AS50151, MS5450, and MIL-DTL-83723 Series II Connectors)"
+},
+{
+"mil": "M39029/30-218",
+"pn": "0662-207-1631L",
+"note": null,
+"size": "16",
+"cols": [
+"/14-03",
+"/14-03",
+"/1-01, /7-01",
+"/1-02, /7-03"
+],
+"family": "M39029/30 Socket Contacts (For AS50151, MS5450, and MIL-DTL-83723 Series II Connectors)"
+},
+{
+"mil": "M39029/30-219",
+"pn": "0662-207-1282",
+"note": "Silver",
+"size": "12",
+"cols": [
+"/14-04",
+"/14-04",
+"/1-01",
+"/1-02"
+],
+"family": "M39029/30 Socket Contacts (For AS50151, MS5450, and MIL-DTL-83723 Series II Connectors)"
+},
+{
+"mil": "M39029/30-220",
+"pn": "0662-207-0882",
+"note": "Silver",
+"size": "8",
+"cols": [
+"\u2014",
+"/29-02",
+"/23-01",
+"\u2014"
+],
+"family": "M39029/30 Socket Contacts (For AS50151, MS5450, and MIL-DTL-83723 Series II Connectors)"
+},
+{
+"mil": "M39029/30-221",
+"pn": "0662-207-0482",
+"note": "Silver",
+"size": "4",
+"cols": [
+"\u2014",
+"/29-03",
+"/23-01",
+"\u2014"
+],
+"family": "M39029/30 Socket Contacts (For AS50151, MS5450, and MIL-DTL-83723 Series II Connectors)"
+},
+{
+"mil": "M39029/30-222",
+"pn": "0662-207-0082",
+"note": "Silver",
+"size": "0",
+"cols": [
+"\u2014",
+"/29-04",
+"/23-01",
+"\u2014"
+],
+"family": "M39029/30 Socket Contacts (For AS50151, MS5450, and MIL-DTL-83723 Series II Connectors)"
+},
+{
+"mil": "M39029/31-228",
+"pn": "4160-203-1631L",
+"note": null,
+"size": "16",
+"cols": [
+"/14-03, /17-04",
+"/19-01",
+"/1-01, /7-01",
+"/1-02BLUE, /7-03"
+],
+"family": "M39029/31 Pin Contacts (For MIL-DTL-26482 Series I and -26500 Connectors)"
+},
+{
+"mil": "M39029/31-229",
+"pn": "4160-204-1631L",
+"note": null,
+"size": "16",
+"cols": [
+"/14-03, /17-04",
+"/19-01",
+"/1-01, /7-01",
+"/1-02BLUE, /7-03"
+],
+"family": "M39029/31 Pin Contacts (For MIL-DTL-26482 Series I and -26500 Connectors)"
+},
+{
+"mil": "M39029/31-240",
+"pn": "0004-058-100L",
+"note": null,
+"size": "20",
+"cols": [
+"/14-10, /17-03",
+"/19-06",
+"/1-01, /2-01, /7-01",
+"/1-02, /2-02, /7-02"
+],
+"family": "M39029/31 Pin Contacts (For MIL-DTL-26482 Series I and -26500 Connectors)"
+},
+{
+"mil": "M39029/31-627",
+"pn": "4160-202-2031L",
+"note": null,
+"size": "20",
+"cols": [
+"/14-10, /17-03",
+"/19-06",
+"/1-01, /2-01, /7-01",
+"/1-02, /2-02, /7-02"
+],
+"family": "M39029/31 Pin Contacts (For MIL-DTL-26482 Series I and -26500 Connectors)"
+},
+{
+"mil": "M39029/32-247",
+"pn": "4162-201-1631L",
+"note": null,
+"size": "16",
+"cols": [
+"/14-03, /17-04",
+"/19-01",
+"/1-01, /7-01",
+"/1-02, /7-03"
+],
+"family": "M39029/32 Socket Contacts (For MIL-DTL-26482 Series I and -26500 Connectors)"
+},
+{
+"mil": "M39029/32-248",
+"pn": "4162-202-1631L",
+"note": null,
+"size": "16",
+"cols": [
+"/14-03, /17-04",
+"/19-01",
+"/1-01, /7-01",
+"/1-02, /7-03"
+],
+"family": "M39029/32 Socket Contacts (For MIL-DTL-26482 Series I and -26500 Connectors)"
+},
+{
+"mil": "M39029/32-259",
+"pn": "0007-008-100L",
+"note": null,
+"size": "20",
+"cols": [
+"/14-10, /17-03",
+"/19-06",
+"/1-01, /2-01, /7-01",
+"/1-02, /2-02, /7-02"
+],
+"family": "M39029/32 Socket Contacts (For MIL-DTL-26482 Series I and -26500 Connectors)"
+},
+{
+"mil": "M39029/32-260",
+"pn": "4109-207-2000L",
+"note": null,
+"size": "20",
+"cols": [
+"/14-10, /17-03",
+"/19-06",
+"/1-01, /2-01, /7-01",
+"/1-02, /2-02, /7-02"
+],
+"family": "M39029/32 Socket Contacts (For MIL-DTL-26482 Series I and -26500 Connectors)"
+},
+{
+"mil": "M39029/63-368",
+"pn": "2562-201-2031L",
+"note": null,
+"size": "20",
+"cols": [
+"/39-01, /1-02",
+"/39-01, /1-02",
+"/2-01",
+"/2-08"
+],
+"family": "M39029/63 Socket Contacts (For MIL-DTL-24308 Connectors)"
+},
+{
+"mil": "M39029/64-369",
+"pn": "2560-201-2031L",
+"note": null,
+"size": "20",
+"cols": [
+"/39-01, /1-02",
+"/39-01, /1-02",
+"/2-01",
+"/2-08"
+],
+"family": "M39029/64 Pin Contacts (For MIL-DTL-24308 Connectors)"
+},
+{
+"mil": "M39029/75-416",
+"pn": "6162-217-1277",
+"note": "Au/Ni",
+"size": "12",
+"cols": [
+"/8-09, /14-04",
+"/8-10, /14-04",
+"/2-01, /31-01",
+"/2-34, /31-02"
+],
+"family": "M39029/75 Socket Contacts \u2022 Coax (For MIL-DTL-38999 Series I, III, and IV Connectors)"
+},
+{
+"mil": "M39029/75-417",
+"pn": "6162-218-1277",
+"note": "Au/Ni",
+"size": "12",
+"cols": [
+"/8-09, /14-04",
+"/8-10, /14-04",
+"/2-01, /31-01",
+"/2-34, /31-02"
+],
+"family": "M39029/75 Socket Contacts \u2022 Coax (For MIL-DTL-38999 Series I, III, and IV Connectors)"
+},
+{
+"mil": "M39029/75-418",
+"pn": "6162-219-1277",
+"note": "Au/Ni",
+"size": "12",
+"cols": [
+"/8-09, /14-04",
+"/8-10, /14-04",
+"/2-01, /31-01",
+"/2-34, /31-02"
+],
+"family": "M39029/75 Socket Contacts \u2022 Coax (For MIL-DTL-38999 Series I, III, and IV Connectors)"
+},
+{
+"mil": "M39029/75-419",
+"pn": "6162-220-1277",
+"note": "Au/Ni",
+"size": "12",
+"cols": [
+"/8-09, /14-04",
+"/8-10, /14-04",
+"/2-01, /31-01",
+"/2-34, /31-02"
+],
+"family": "M39029/75 Socket Contacts \u2022 Coax (For MIL-DTL-38999 Series I, III, and IV Connectors)"
+},
+{
+"mil": "M39029/75-421",
+"pn": "6162-222-1277",
+"note": "Au/Ni",
+"size": "12",
+"cols": [
+"/8-09, /14-04",
+"/8-10, /14-04",
+"/2-01, /31-01",
+"/2-34, /31-02"
+],
+"family": "M39029/75 Socket Contacts \u2022 Coax (For MIL-DTL-38999 Series I, III, and IV Connectors)"
+},
+{
+"mil": "M39029/75-422",
+"pn": "6162-223-1277",
+"note": "Au/Ni",
+"size": "12",
+"cols": [
+"/8-09, /14-04",
+"/8-10, /14-04",
+"/2-01, /31-01",
+"/2-34, /31-02"
+],
+"family": "M39029/75 Socket Contacts \u2022 Coax (For MIL-DTL-38999 Series I, III, and IV Connectors)"
+},
+{
+"mil": "M39029/75-423",
+"pn": "6162-224-1277",
+"note": "Au/Ni",
+"size": "12",
+"cols": [
+"/8-09, /14-04",
+"/8-10, /14-04",
+"/2-01, /31-01",
+"/2-34, /31-02"
+],
+"family": "M39029/75 Socket Contacts \u2022 Coax (For MIL-DTL-38999 Series I, III, and IV Connectors)"
+},
+{
+"mil": "M39029/76-424",
+"pn": "6162-229-1677",
+"note": "Au/Ni",
+"size": "16",
+"cols": [
+"/8-07, /14-03",
+"/8-08, /14-03",
+"/2-01, /4-01",
+"/2-35, /4-02"
+],
+"family": "M39029/76 Pin Contacts \u2022 Coax (For MIL-DTL-38999 Series I, II, III, and IV and -24308 Connectors)"
+},
+{
+"mil": "M39029/76-425",
+"pn": "6162-230-1677",
+"note": "Au/Ni",
+"size": "16",
+"cols": [
+"/8-07, /14-03",
+"/8-08, /14-03",
+"/2-01, /4-01",
+"/2-35, /4-02"
+],
+"family": "M39029/76 Pin Contacts \u2022 Coax (For MIL-DTL-38999 Series I, II, III, and IV and -24308 Connectors)"
+},
+{
+"mil": "M39029/76-426",
+"pn": "6162-231-1677",
+"note": "Au/Ni",
+"size": "16",
+"cols": [
+"/8-07, /14-03",
+"/8-08, /14-03",
+"/2-01, /4-01",
+"/2-35, /4-02"
+],
+"family": "M39029/76 Pin Contacts \u2022 Coax (For MIL-DTL-38999 Series I, II, III, and IV and -24308 Connectors)"
+},
+{
+"mil": "M39029/76-427",
+"pn": "6162-232-1677",
+"note": "Au/Ni",
+"size": "16",
+"cols": [
+"/8-07, /14-03",
+"/8-08, /14-03",
+"/2-01, /4-01",
+"/2-35, /4-02"
+],
+"family": "M39029/76 Pin Contacts \u2022 Coax (For MIL-DTL-38999 Series I, II, III, and IV and -24308 Connectors)"
+},
+{
+"mil": "M39029/77-428",
+"pn": "6162-213-1677",
+"note": "Au/Ni",
+"size": "16",
+"cols": [
+"/8-07, /14-03",
+"/8-08, 14-03",
+"/2-01, /4-01",
+"/2-35, /4-02"
+],
+"family": "M39029/77 Socket Contacts \u2022 Coax (For MIL-DTL-38999 Series I, III, and IV Connectors)"
+},
+{
+"mil": "M39029/77-429",
+"pn": "6162-214-1677",
+"note": "Au/Ni",
+"size": "16",
+"cols": [
+"/8-07, /14-03",
+"/8-08, 14-03",
+"/2-01, /4-01",
+"/2-35, /4-02"
+],
+"family": "M39029/77 Socket Contacts \u2022 Coax (For MIL-DTL-38999 Series I, III, and IV Connectors)"
+},
+{
+"mil": "M39029/77-430",
+"pn": "6162-215-1677",
+"note": "Au/Ni",
+"size": "16",
+"cols": [
+"/8-07, /14-03",
+"/8-08, 14-03",
+"/2-01, /4-01",
+"/2-35, /4-02"
+],
+"family": "M39029/77 Socket Contacts \u2022 Coax (For MIL-DTL-38999 Series I, III, and IV Connectors)"
+},
+{
+"mil": "M39029/77-431",
+"pn": "6162-216-1677",
+"note": "Au/Ni",
+"size": "16",
+"cols": [
+"/8-07, /14-03",
+"/8-08, 14-03",
+"/2-01, /4-01",
+"/2-35, /4-02"
+],
+"family": "M39029/77 Socket Contacts \u2022 Coax (For MIL-DTL-38999 Series I, III, and IV Connectors)"
+},
+{
+"mil": "M39029/78-432",
+"pn": "6162-253-1677",
+"note": "Au/Ni",
+"size": "16",
+"cols": [
+"/8-07, /14-03",
+"/8-08, 14-03",
+"/2-01, /4-01",
+"/2-35, /4-02"
+],
+"family": "M39029/78 Socket Contacts \u2022 Coax (For MIL-DTL-38999 Series II and -24308 Connectors)"
+},
+{
+"mil": "M39029/78-433",
+"pn": "6162-254-1677",
+"note": "Au/Ni",
+"size": "16",
+"cols": [
+"/8-07, /14-03",
+"/8-08, 14-03",
+"/2-01, /4-01",
+"/2-35, /4-02"
+],
+"family": "M39029/78 Socket Contacts \u2022 Coax (For MIL-DTL-38999 Series II and -24308 Connectors)"
+},
+{
+"mil": "M39029/78-434",
+"pn": "6162-255-1677",
+"note": "Au/Ni",
+"size": "16",
+"cols": [
+"/8-07, /14-03",
+"/8-08, 14-03",
+"/2-01, /4-01",
+"/2-35, /4-02"
+],
+"family": "M39029/78 Socket Contacts \u2022 Coax (For MIL-DTL-38999 Series II and -24308 Connectors)"
+},
+{
+"mil": "M39029/78-435",
+"pn": "6162-256-1677",
+"note": null,
+"size": "16",
+"cols": [
+"/8-07, /14-03",
+"/8-08, 14-03",
+"/2-01, /4-01",
+"/2-35, /4-02"
+],
+"family": "M39029/78 Socket Contacts \u2022 Coax (For MIL-DTL-38999 Series II and -24308 Connectors)"
+},
+{
+"mil": "M39029/83-450",
+"pn": "2560-221-2031L",
+"note": null,
+"size": "20/22",
+"cols": [
+"/33-01",
+"/34-01",
+"/34-01",
+"/34-02"
+],
+"family": "M39029/83 Pin Contacts (For MIL-DTL-28840 Connectors)"
+},
+{
+"mil": "M39029/83-451",
+"pn": "2560-222-2031L",
+"note": null,
+"size": "20/28",
+"cols": [
+"/33-01",
+"/34-01",
+"/34-01",
+"/34-02"
+],
+"family": "M39029/83 Pin Contacts (For MIL-DTL-28840 Connectors)"
+},
+{
+"mil": "M39029/83-508",
+"pn": "2560-220-2031L",
+"note": null,
+"size": "20",
+"cols": [
+"/33-01",
+"/34-01",
+"/34-01",
+"/34-02"
+],
+"family": "M39029/83 Pin Contacts (For MIL-DTL-28840 Connectors)"
+},
+{
+"mil": "M39029/84-452",
+"pn": "2562-214-2031L",
+"note": null,
+"size": "20/22",
+"cols": [
+"/33-01",
+"/34-01",
+"/34-01",
+"/34-02"
+],
+"family": "M39029/84 Socket Contacts (For MIL-DTL-28840 Connectors)"
+},
+{
+"mil": "M39029/84-453",
+"pn": "2562-215-2031L",
+"note": null,
+"size": "20/28",
+"cols": [
+"/33-01",
+"/34-01",
+"/34-01",
+"/34-02"
+],
+"family": "M39029/84 Socket Contacts (For MIL-DTL-28840 Connectors)"
+},
+{
+"mil": "M39029/84-509",
+"pn": "2562-213-2031L",
+"note": null,
+"size": "20",
+"cols": [
+"/33-01",
+"/34-01",
+"/34-01",
+"/34-02"
+],
+"family": "M39029/84 Socket Contacts (For MIL-DTL-28840 Connectors)"
+},
+{
+"mil": "M39029/90-529",
+"pn": "6162-283-0877",
+"note": null,
+"size": "8",
+"cols": [
+"/14-12",
+"/14-12",
+"/2-01, /5-01",
+"/2-37, /5-105"
+],
+"family": "M39029/90 Pin Contacts \u2022 Twinax (For MIL-DTL-38999 Series III and IV Connectors)"
+},
+{
+"mil": "M39029/91-530",
+"pn": "6162-284-0877",
+"note": null,
+"size": "8",
+"cols": [
+"/14-12",
+"/14-12",
+"/2-01, /5-01",
+"/2-37, /5-105"
+],
+"family": "M39029/91 Socket Contacts \u2022 Twinax (For MIL-DTL-38999 Series III and IV Connectors)"
+},
+{
+"mil": "M39029/101-553",
+"pn": "1662-213-2031L",
+"note": null,
+"size": "20",
+"cols": [
+"/16-01",
+"/16-01",
+"/7-01, /1-01",
+"/7-12"
+],
+"family": "M39029/101 Socket Contacts (For MIL-DTL-12883 Sockets and MIL-PRF-Relays)"
+},
+{
+"mil": "M39029/101-554",
+"pn": "1662-213-1631L",
+"note": null,
+"size": "16",
+"cols": [
+"/16-02",
+"/16-02",
+"/7-01",
+"/7-13"
+],
+"family": "M39029/101 Socket Contacts (For MIL-DTL-12883 Sockets and MIL-PRF-Relays)"
+},
+{
+"mil": "M39029/102-558",
+"pn": "6162-324-1231",
+"note": null,
+"size": "12",
+"cols": [
+"/8-09, /14-04",
+"/8-10, /14-04",
+"/5-01",
+"\u2014"
+],
+"family": "M39029/102 Pin Contacts \u2022 Coax (For MIL-DTL-38999 Series III and IV Connectors)"
+},
+{
+"mil": "M39029/103-559",
+"pn": "6162-325-1231",
+"note": null,
+"size": "12",
+"cols": [
+"/8-09, /14-04",
+"/8-10, /14-04",
+"/5-01",
+"\u2014"
+],
+"family": "M39029/103 Socket Contacts \u2022 Coax (For MIL-DTL-38999 Series III and IV Connectors)"
+},
+{
+"mil": "M39029/106-614",
+"pn": "12333-22",
+"note": null,
+"size": "22/22D",
+"cols": [
+"/14-01, /8-01",
+"/14-01, /8-02",
+"/2-01, /7-01",
+"/2-07, /7-05"
+],
+"family": "M39029/106 Socket Contacts (For MIL-DTL-38999 Series III and IV, AS29600 Series A, and EN3645 Connectors)"
+},
+{
+"mil": "M39029/106-615",
+"pn": "12333-20",
+"note": null,
+"size": "20",
+"cols": [
+"/14-10, /8-05",
+"/14-10, /8-06",
+"/1-01, /2-01, /7-01",
+"/1-04, /2-10, /7-08"
+],
+"family": "M39029/106 Socket Contacts (For MIL-DTL-38999 Series III and IV, AS29600 Series A, and EN3645 Connectors)"
+},
+{
+"mil": "M39029/106-616",
+"pn": "12333-16",
+"note": null,
+"size": "16",
+"cols": [
+"/14-03, /8-07",
+"/14-03, /8-08",
+"/1-01, /7-01",
+"/1-04, /7-04"
+],
+"family": "M39029/106 Socket Contacts (For MIL-DTL-38999 Series III and IV, AS29600 Series A, and EN3645 Connectors)"
+},
+{
+"mil": "M39029/106-617",
+"pn": "12333-12",
+"note": null,
+"size": "12",
+"cols": [
+"/14-04, /8-09",
+"/14-04, /8-10",
+"/1-01",
+"/1-04"
+],
+"family": "M39029/106 Socket Contacts (For MIL-DTL-38999 Series III and IV, AS29600 Series A, and EN3645 Connectors)"
+},
+{
+"mil": "M39029/107-620",
+"pn": "12331-22",
+"note": null,
+"size": "22/22D",
+"cols": [
+"/14-01, /8-01",
+"/14-01, /8-02",
+"/2-01, /7-01",
+"/2-07, /7-05"
+],
+"family": "M39029/107 Pin Contacts (For MIL-DTL-38999 Series III and IV, AS29600 Series A, and EN3645 Connectors)"
+},
+{
+"mil": "M39029/107-621",
+"pn": "12331-20",
+"note": null,
+"size": "20",
+"cols": [
+"/14-10, /8-05",
+"/14-10, 8-06",
+"/1-01, /2-01, /7-01",
+"/1-04, /2-10, /7-08"
+],
+"family": "M39029/107 Pin Contacts (For MIL-DTL-38999 Series III and IV, AS29600 Series A, and EN3645 Connectors)"
+},
+{
+"mil": "M39029/107-622",
+"pn": "12331-16",
+"note": null,
+"size": "16",
+"cols": [
+"/14-03, /8-07",
+"/14-10, 8-06",
+"/1-01, /7-01",
+"/1-04, /7-04"
+],
+"family": "M39029/107 Pin Contacts (For MIL-DTL-38999 Series III and IV, AS29600 Series A, and EN3645 Connectors)"
+},
+{
+"mil": "M39029/107-623",
+"pn": "12331-12",
+"note": null,
+"size": "12",
+"cols": [
+"/14-04, /8-09",
+"/14-04, /8-10",
+"/1-01",
+"/1-04"
+],
+"family": "M39029/107 Pin Contacts (For MIL-DTL-38999 Series III and IV, AS29600 Series A, and EN3645 Connectors)"
+}
+]

@@ -74,6 +74,28 @@ async function loadContacts() {
   if (urlPn) loadContact(urlPn);
 }
 
+function toolingRefsHtml(refs) {
+  if (!refs.length) return '';
+  const esc = s => (s ?? '').toString().replace(/[&<>]/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;'}[ch]));
+  const dmc = refs.filter(r => r.source.startsWith('DMC'));
+  const te = refs.filter(r => r.source.startsWith('TE'));
+  let h = '<div class="cd-section" style="margin:12px 0"><div class="cd-section-title">Tooling by Connector Family</div>';
+  if (dmc.length) {
+    h += `<div class="g38-scroll"><table class="ref-table tref"><thead><tr><th>Connector family</th><th>Superseded</th><th>Mating / Barrel</th><th>Wire</th>
+          <th>AF8</th><th>AFM8</th><th>MH860</th><th>Other</th><th>Insertion</th><th>Removal</th></tr></thead><tbody>` +
+      dmc.map(r => `<tr><td>${esc(r.connector)}</td><td>${esc(r.superseded)}</td><td>${esc(r.mating_end)} / ${esc(r.wire_barrel)}</td>
+          <td>${esc(r.wire_range)}</td><td>${esc(r.af8)}</td><td>${esc(r.afm8)}</td><td>${esc(r.mh860)}</td>
+          <td>${[r.p1716 && '1716P-1: ' + r.p1716, r.p39000 && '39-000: ' + r.p39000, r.wa23_locator && 'WA23: ' + r.wa23_locator + (r.wa23_die ? ' / die ' + r.wa23_die : '')].filter(Boolean).map(esc).join('<br>')}</td>
+          <td>${esc(r.insertion)}</td><td>${esc(r.removal)}</td></tr>`).join('') +
+      `</tbody></table></div><div class="cd-row"><span class="cd-label" style="font-size:11px">Columns AF8 / AFM8 / MH860 are the Daniels positioner for that crimp tool (AF8 = M22520/1-01, AFM8 = M22520/2-01, MH860 = M22520/7-01). Source: ${esc(dmc[0].source)}.</span></div>`;
+  }
+  te.forEach(r => {
+    h += `<div class="cd-row"><span class="cd-label">TE DEUTSCH ${esc(r.maker_pn)}</span><span class="cd-value">Crimp ${esc(r.m22520_crimp) || '-'} / positioner ${esc(r.m22520_positioner) || '-'}; insertion ${esc(r.m81969_insertion) || '-'}, withdraw ${esc(r.m81969_withdraw) || '-'}</span></div>`;
+  });
+  if (te.length) h += `<div class="cd-row"><span class="cd-label" style="font-size:11px">Source: ${esc(te[0].source)}</span></div>`;
+  return h + '</div>';
+}
+
 async function loadContact(partNumber) {
   window.history.pushState({ pn: partNumber }, '', `/contacts?pn=${encodeURIComponent(partNumber)}`);
   document.title = `${partNumber} — Molly Connector`;
@@ -135,6 +157,7 @@ async function loadContact(partNumber) {
         ${data.equivalents.map(e => `<div class="cd-row"><span class="cd-label">${e.Maker}</span><span class="cd-value highlight">${e.PartNumber}</span></div>`).join('')}
         <div class="cd-row"><span class="cd-label" style="font-size:11px">Printed beside the AS39029 number in: ${[...new Set(data.equivalents.map(e => e.Source))].join('; ')}</span></div>
       </div>` : ''}
+      ${toolingRefsHtml(data.toolingRefs || [])}
       <div class="contact-detail-grid">
 
         <div class="cd-section">

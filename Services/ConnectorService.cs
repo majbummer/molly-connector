@@ -471,8 +471,10 @@ public class ConnectorService
         try
         {
             using var db = Open();
-            var r = db.QueryFirstOrDefault("SELECT mil_pn, maker, source FROM contact_equivalents WHERE UPPER(maker_pn) = @pn",
-                                           new { pn = pn.Trim().ToUpperInvariant() });
+            var u = pn.Trim().ToUpperInvariant();
+            // TE DEUTSCH: a trailing L = localized gold; the same contact with full plating drops the L
+            var r = db.QueryFirstOrDefault("SELECT mil_pn, maker, source FROM contact_equivalents WHERE UPPER(maker_pn) IN (@a, @b, @c) ORDER BY UPPER(maker_pn) = @a DESC",
+                                           new { a = u, b = u + "L", c = u.EndsWith("L") ? u[..^1] : u });
             return r == null ? null : ((string)r.mil_pn, (string)r.maker, (string)r.source);
         }
         catch { return null; }
@@ -485,6 +487,16 @@ public class ConnectorService
             using var db = Open();
             return db.Query("SELECT maker AS Maker, maker_pn AS PartNumber, source AS Source FROM contact_equivalents WHERE mil_pn = @pn ORDER BY maker",
                             new { pn = milPn }).ToList();
+        }
+        catch { return new(); }
+    }
+
+    public List<dynamic> GetContactToolingRefs(string milPn)
+    {
+        try
+        {
+            using var db = Open();
+            return db.Query("SELECT * FROM contact_tooling_refs WHERE mil_pn = @pn ORDER BY source, section", new { pn = milPn }).ToList();
         }
         catch { return new(); }
     }
@@ -517,7 +529,8 @@ public class ConnectorService
             LIMIT 100",
             new { size = (string)contact.contact_size, type = (string)contact.contact_type });
 
-        return new { contact, connectors, equivalents = GetContactEquivalents((string)contact.part_number), fromMaker };
+        return new { contact, connectors, equivalents = GetContactEquivalents((string)contact.part_number), fromMaker,
+                     toolingRefs = GetContactToolingRefs((string)contact.part_number) };
     }
 
     // ── Corrections ───────────────────────────────────────────────────────────
