@@ -321,7 +321,7 @@ public class ConnectorService
                    contact_count AS contactCount,
                    shell_size_letter AS shellSizeLetter,
                    shell_size_numeric AS shellSizeNumeric,
-                   keying AS keying, class AS class,
+                   keying AS keying, class AS shellClass, verified_source AS source,
                    shell_material AS shellMaterial, shell_plating AS shellPlating,
                    termination_type AS terminationType,
                    environment_type AS environmentType,

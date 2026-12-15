@@ -51,6 +51,8 @@ else
             <div class="cd-row"><span class="cd-label">Connector Type</span><span class="cd-value">@c.connectorType</span></div>
             <div class="cd-row"><span class="cd-label">Shell Style</span><span class="cd-value">@c.shellStyle</span></div>
             <div class="cd-row"><span class="cd-label">Mounting Type</span><span class="cd-value">@(c.mountingType ?? "—")</span></div>
+            @if (!string.IsNullOrEmpty((string?)c.source))
+            { <div class="cd-row"><span class="cd-label">Source</span><span class="cd-value">@c.source</span></div> }
         </div>
 
         <div class="cd-section">
@@ -110,6 +112,13 @@ else
                 <span class="cd-label">Positioner</span>
                 <span class="cd-value">@(Model.Tooling.positioner ?? "—")</span>
             </div>
+            @if (!string.IsNullOrEmpty((string?)Model.Tooling.extractor_tool))
+            {
+                <div class="compat-spec-row">
+                    <span class="cd-label">Extraction Tool</span>
+                    <span class="cd-value">@Model.Tooling.extractor_tool</span>
+                </div>
+            }
         </div>
     }
 

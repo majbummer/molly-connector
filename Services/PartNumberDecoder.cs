@@ -29,6 +29,7 @@ public static class PartNumberDecoder
         return pn switch
         {
             _ when pn.StartsWith("D38999/") => DecodeD38999(pn),
+            _ when SamtecRx.IsMatch(pn) => DecodeSamtec(pn),
             _ when pn.Length > 7 && MS38999Sheets.ContainsKey(pn[..7]) => DecodeMS274xx(pn, pn[..7]),
             _ when pn.StartsWith("MS3110")  => DecodeMS26482(pn, "MS3110"),
             _ when pn.StartsWith("MS3111")  => DecodeMS26482(pn, "MS3111"),
@@ -149,6 +150,161 @@ public static class PartNumberDecoder
     // ── MIL-DTL-38999 Series I/II (MS27466, MS27467 etc.) ───────────────────
     // Pattern: MS27466  W  9  N  03  P
     //          prefix  class shell-num keying insert contact-type
+    // Samtec mini mate (.100" / 2.54 mm pitch) - commercial parts, from Samtec catalog F-226 ordering pages.
+    private static readonly System.Text.RegularExpressions.Regex SamtecRx =
+        new(@"^(IPD1|IPM1|IPR1|IPL1|IPT1|IPS1|MMSDT?|MMSST?|MMTDT?|MMTST?|MRTDT?|CC79[LR]|T1M74-[LR])-");
+
+    private static DecodeResult DecodeSamtec(string pn)
+    {
+        const string spec = "Samtec Mini Mate";
+        var f = new List<DecodedField>();
+        var p = pn.Split('-').ToList();
+        string Plate(string c) => c switch
+        {
+            "F" => "Gold flash on contact, tin on tail",
+            "L" => "10 µin (0.25 µm) gold on contact, tin on tail",
+            _ => "Unknown plating option"
+        };
+        string Rows(string c) => c switch { "S" => "Single row", "D" => "Double row", "SH" => "Single row horizontal (-02 lead style only)", _ => "Unknown row option" };
+        DecodeResult Done(string? warn = null) =>
+            new(pn, spec, "Samtec mini mate (.100\" pitch) - commercial part, not mil-spec", f, warn);
+        DecodeResult Bad(string pattern) => Done($"Does not follow the Samtec ordering pattern {pattern}.");
+        bool Size(string n, params string[] ok) => ok.Contains(n);
+        string[] std = { "02", "03", "04", "05", "06", "08", "10", "12", "15", "16", "20", "25" };
+
+        var series = p[0];
+        if (series == "T1M74") series = $"T1M74-{p[1]}";
+
+        switch (series)
+        {
+            case "IPD1":
+            {
+                // IPD1-nn-S|D[-K][-M]
+                if (p.Count < 3 || p.Count > 5) return Bad("IPD1-[positions]-[S|D][-K][-M]");
+                f.Add(new("IPD1", "Series", "Socket housing, crimp, loose body (cable end of MMSD/MMSS)", "Uses CC79 socket contacts; mates with IPL1 board headers (not IPT1)"));
+                f.Add(new(p[1], "Positions per Row", $"{p[1].TrimStart('0')} per row", Size(p[1], std) ? null : "Not a standard size - confirm with Samtec"));
+                f.Add(new(p[2], "Row Option", Rows(p[2])));
+                foreach (var o in p.Skip(3))
+                    f.Add(new(o, o == "K" ? "Polarization" : o == "M" ? "Latch" : "Option",
+                        o == "K" ? "Keyed polarization" : o == "M" ? "Metal latch (blank = plastic latch)" : "Unknown option"));
+                return Done(p[2] is "S" or "D" ? null : "Row option must be S or D.");
+            }
+            case "IPM1":
+            case "IPR1":
+            {
+                if (p.Count != 3) return Bad($"{series}-[positions]-{(series == "IPR1" ? "D" : "[S|D]")}");
+                f.Add(new(series, "Series", series == "IPM1" ? "Pin housing, crimp, loose body (cable end of MMTD/MMTS)"
+                                                             : "Panel mount pin housing, crimp, loose body (cable end of MRTD)",
+                          "Uses T1M74 pin contacts; mates with IPD1 (MMSD) cable ends"));
+                f.Add(new(p[1], "Positions per Row", $"{p[1].TrimStart('0')} per row"));
+                f.Add(new(p[2], "Row Option", Rows(p[2])));
+                return Done(series == "IPR1" && p[2] != "D" ? "IPR1 is double row only." : null);
+            }
+            case "IPL1":
+            {
+                // IPL1-1nn-01|02-F|L-S|SH|D[-RA|-RE1][-K][-TR|-FR]
+                if (p.Count < 5 || p[1].Length != 3 || p[1][0] != '1') return Bad("IPL1-1[positions]-[01|02]-[F|L]-[S|SH|D][-RA|-RE1][-K][-TR|-FR]");
+                f.Add(new("IPL1", "Series", "Wire-to-board terminal (pin) header", "Cable mates MMSD/MMSS/MMSDT/MMSST (IPD1 housing)"));
+                f.Add(new(p[1], "Positions per Row", $"{p[1][1..].TrimStart('0')} per row", "Leading 1 is fixed in the part number"));
+                f.Add(new(p[2], "Lead Style", p[2] == "01" ? "Through-hole" : p[2] == "02" ? "Surface mount" : "Unknown lead style"));
+                f.Add(new(p[3], "Plating", Plate(p[3])));
+                f.Add(new(p[4], "Row Option", Rows(p[4])));
+                var warn = new List<string>();
+                foreach (var o in p.Skip(5))
+                {
+                    f.Add(new(o, "Option", o switch
+                    {
+                        "RA" => "Right-angle (-01 lead style only)",
+                        "RE1" => "Right-angle elevated (-01 lead style only; -K required)",
+                        "K" => "Keyed polarization",
+                        "TR" => "Tape & reel with pick & place pad (-02 lead style only)",
+                        "FR" => "Full reel tape & reel with pick & place pad (-02 lead style only)",
+                        _ => "Unknown option"
+                    }));
+                    if (o is "RA" or "RE1" && p[2] != "01") warn.Add($"-{o} requires the -01 lead style");
+                    if (o is "TR" or "FR" && p[2] != "02") warn.Add($"-{o} requires the -02 lead style");
+                }
+                if (p[4] == "SH" && p[2] != "02") warn.Add("-SH requires the -02 lead style");
+                if (p.Contains("RE1") && !p.Contains("K")) warn.Add("-K is a required callout with -RE1");
+                return Done(warn.Count > 0 ? "Check this part number: " + string.Join("; ", warn) + "." : null);
+            }
+            case "IPT1":
+            case "IPS1":
+            {
+                if (p.Count < 5 || p[1].Length != 3 || p[1][0] != '1') return Bad($"{series}-1[positions]-[lead style]-L-D[-RA|-VS][options]");
+                f.Add(new(series, "Series", series == "IPT1" ? "Shrouded power terminal strip (pins), board-to-board" : "Shrouded power socket strip, board-to-board",
+                          series == "IPT1" ? "Board mate IPS1" : "Board mate IPT1"));
+                f.Add(new(p[1], "Positions per Row", $"{p[1][1..].TrimStart('0')} per row, double row", "Leading 1 is fixed in the part number"));
+                f.Add(new(p[2], "Lead Style", series == "IPS1" ? "Fixed (-01)" : $"Lead style -{p[2]} (sets mated height; see Samtec chart)"));
+                int i = 3;
+                if (p.Count > i && p[i] is "L") { f.Add(new("L", "Plating", Plate("L"))); i++; }
+                if (p.Count > i && p[i] is "D") { f.Add(new("D", "Row", "Double row (fixed)")); i++; }
+                var warn = new List<string>();
+                bool vs = p.Contains("VS");
+                foreach (var o in p.Skip(i))
+                {
+                    f.Add(new(o, "Option", o switch
+                    {
+                        "RA" => "Right-angle", "VS" => "Surface mount (vertical)",
+                        "A" => "Alignment pin (-VS only, not with -LC)", "LC" => "Locking clip (-VS only)",
+                        "K" => "Polyimide pick & place pad (-VS only)", "TR" => "Tape & reel (-VS only)", "FR" => "Full reel tape & reel (-VS only)",
+                        _ => "Unknown option"
+                    }));
+                    if (o is "A" or "LC" or "K" or "TR" or "FR" && !vs) warn.Add($"-{o} is -VS only");
+                }
+                if (p.Contains("A") && p.Contains("LC")) warn.Add("-A and -LC cannot be combined");
+                if ((p.Contains("RA") || vs) && p[2] != "01") warn.Add("-RA and -VS require the -01 lead style");
+                return Done(warn.Count > 0 ? "Check this part number: " + string.Join("; ", warn) + "." : null);
+            }
+            case "CC79L":
+            case "CC79R":
+            {
+                if (p.Count != 4) return Bad("CC79L|CC79R-[2630|2024]-01-[F|L]");
+                f.Add(new(series, "Contact", series == "CC79L" ? "Socket contact, loose" : "Socket contact, full reel (12,000 per reel)", "For IPD1 housings (MMSD/MMSS)"));
+                f.Add(new(p[1], "Wire Gauge", p[1] == "2630" ? "26 to 30 AWG" : p[1] == "2024" ? "20 to 24 AWG" : "Unknown"));
+                f.Add(new(p[2], "Fixed", "01"));
+                f.Add(new(p[3], "Plating", Plate(p[3])));
+                return Done();
+            }
+            case "T1M74-L":
+            case "T1M74-R":
+            {
+                if (p.Count != 4) return Bad("T1M74-L|R-[01|02]-[F|L]");
+                f.Add(new(series, "Contact", p[1] == "L" ? "Pin contact, loose" : "Pin contact, full reel (15,300 per reel)", "For IPM1 / IPR1 housings (MMTD/MMTS, MRTD)"));
+                f.Add(new(p[2], "Wire Gauge", p[2] == "01" ? "26 to 30 AWG" : p[2] == "02" ? "20 to 24 AWG" : "Unknown"));
+                f.Add(new(p[3], "Plating", Plate(p[3])));
+                return Done();
+            }
+            default:
+            {
+                // Cable assemblies: MMSD/MMSS(T), MMTD/MMTS(T): series-nn-gauge-plating-length-S|D[-option]; MRTD(T): no end option
+                bool mrt = series.StartsWith("MRT");
+                if (p.Count < (mrt ? 5 : 6)) return Bad($"{series}-[positions]-[AWG]-[plating]-[length]{(mrt ? "[-L1|-L4]" : "-[S|D][-options]")}");
+                bool dbl = series[3] == 'D';
+                bool teflon = series.EndsWith("T");
+                string end = series.StartsWith("MMS") ? "socket ends (IPD1 housing)" : series.StartsWith("MMT") ? "pin ends (IPM1 housing)" : "panel mount pin end (IPR1 housing)";
+                f.Add(new(series, "Series", $"Cable assembly, {(dbl ? "double" : "single")} row, {(teflon ? "blue Teflon fluoropolymer" : "PVC")} cable, {end}"));
+                f.Add(new(p[1], "Positions per Row", $"{p[1].TrimStart('0')} per row"));
+                f.Add(new(p[2], "Wire Gauge", p[2].EndsWith("C") ? $"{p[2][..^1]} AWG, color coded cable (pin 1 brown, 2 red, 3 orange ... 10 black, repeat)" : $"{p[2]} AWG"));
+                f.Add(new(p[3], "Plating", Plate(p[3])));
+                f.Add(new(p[4], "Assembly Length", $"{p[4]} in", "±.125\" (3.18 mm)"));
+                foreach (var o in p.Skip(5))
+                    f.Add(new(o, "Option", o switch
+                    {
+                        "S" => "Single ended", "D" => "Double ended", "K" => "Keyed polarization", "M" => "Metal latches (single ended)",
+                        "LUS" => "Plastic latch up, straight", "LDS" => "Plastic latch down, straight",
+                        "LUX" => "Plastic latch up, crossed", "LDX" => "Plastic latch down, crossed",
+                        "MUS" => "Metal latch up, straight", "MDS" => "Metal latch down, straight",
+                        "MUX" => "Metal latch up, crossed", "MDX" => "Metal latch down, crossed",
+                        "TUS" => "Socket on end 2, latch up", "TDS" => "Socket on end 2, latch down",
+                        "L1" => "Plastic transfer latch up, straight", "L4" => "Plastic transfer latch down, straight",
+                        _ => "Unknown option"
+                    }));
+                return Done();
+            }
+        }
+    }
+
     // MIL-DTL-38999 Series I / II MS part numbers.
     // PIN: MS<sheet> <class> <shell> <finish> <arrangement> <contact> [polarization]   e.g. MS27466T23B35SD
     // Sources: MIL-C-38999J 1.2.1 and 3.4.3a; Conesys and TE DEUTSCH Series I catalogs; NASA NEPP Series I & II page.
