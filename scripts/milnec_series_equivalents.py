@@ -68,6 +68,18 @@ T = [
  (["MS3404"], "MIL-DTL-5015 (crimp)", "TF07", "MIL-DTL-5015 Crimp", {}),
  (["MS3406"], "MIL-DTL-5015 (crimp)", "TF06", "MIL-DTL-5015 Crimp", {}),
  (["MS3409"], "MIL-DTL-5015 (crimp)", "TF09", "MIL-DTL-5015 Crimp", {}),
+ # MIL-DTL-5015 solder (Milnec PM, MIL-C-5015 catalog)
+ (["MS3100"], "MIL-DTL-5015 (solder)", "PM00", "MIL-C-5015", {"Amphenol": ["97-3100"], "Array": ["AC3100"]}),
+ (["MS3101"], "MIL-DTL-5015 (solder)", "PM01", "MIL-C-5015", {"Amphenol": ["97-3101"], "Array": ["AC3101"]}),
+ (["MS3102"], "MIL-DTL-5015 (solder)", "PM02", "MIL-C-5015", {"Amphenol": ["97-3102"], "Array": ["AC3102"]}),
+ (["MS3106"], "MIL-DTL-5015 (solder)", "PM06", "MIL-C-5015", {"Amphenol": ["97-3106"], "Array": ["AC3106"]}),
+ (["MS3108"], "MIL-DTL-5015 (solder)", "PM08", "MIL-C-5015", {"Amphenol": ["97-3108"], "Array": ["AC3108"]}),
+ # MIL-DTL-5015 crimp, rear release (Milnec TM, MIL-DTL-5015 catalog)
+ (["MS3450"], "MIL-DTL-5015 (crimp, MS3450 family)", "TM00", "MIL-DTL-5015", {"Amphenol / Matrix": ["9440"], "J-Tech / Conesys": ["DC60", "DC61"], "ITT Cannon": ["CV3450"]}),
+ (["MS3451"], "MIL-DTL-5015 (crimp, MS3450 family)", "TM01", "MIL-DTL-5015", {"Amphenol / Matrix": ["9441"], "ITT Cannon": ["CV3451"]}),
+ (["MS3452"], "MIL-DTL-5015 (crimp, MS3450 family)", "TM02", "MIL-DTL-5015", {"Amphenol / Matrix": ["9442"], "ITT Cannon": ["CV3452"]}),
+ (["MS3456"], "MIL-DTL-5015 (crimp, MS3450 family)", "TM06", "MIL-DTL-5015", {"Amphenol / Matrix": ["9446"], "J-Tech / Conesys": ["DC62", "DC63"], "ITT Cannon": ["CV3456"]}),
+ (["MS3454"], "MIL-DTL-5015 (crimp, MS3450 family)", "TM07", "MIL-DTL-5015", {"Amphenol / Matrix": ["9444"], "ITT Cannon": ["CV3454"]}),
 ]
 db = sqlite3.connect(os.path.join(here, "..", "Data", "connectors.db"))
 db.execute("""create table if not exists series_equivalents (mil_prefix text not null, family text, maker text not null,
