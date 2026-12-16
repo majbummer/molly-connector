@@ -66,6 +66,8 @@ public static class PartNumberDecoder
             _ when pn.StartsWith("MS3402")  => DecodeMS5015(pn, "MS3402"),
             _ when pn.StartsWith("MS3406")  => DecodeMS5015(pn, "MS3406"),
             _ when pn.StartsWith("MS3404")  => DecodeMS5015(pn, "MS3404"),
+            _ when pn.StartsWith("MS3103")  => DecodeMS5015(pn, "MS3103"),
+            _ when pn.StartsWith("MS3107")  => DecodeMS5015(pn, "MS3107"),
             _ when pn.StartsWith("MS3409")  => DecodeMS5015(pn, "MS3409"),
             _ when pn.StartsWith("MS3451")  => DecodeMS5015(pn, "MS3451"),
             _ when pn.StartsWith("MS3408")  => DecodeMS5015(pn, "MS3408"),
@@ -740,42 +742,39 @@ public static class PartNumberDecoder
     //          prefix class insert contact
     private static DecodeResult DecodeMS5015(string pn, string prefix)
     {
-        var fields = new List<DecodedField>();
-        var info = MS5015PrefixInfo(prefix);
-        fields.Add(new DecodedField(prefix, "Prefix / Shell Style", info, "MIL-DTL-5015"));
-
-        var rest = pn[prefix.Length..];
-
-        // Class (1 letter)
-        if (rest.Length > 0 && char.IsLetter(rest[0]))
+        // MIL-DTL-5015H 6.6: MS<sheet> <class> [material S/T] <shell>-<insert> <contact> [position]   e.g. MS3400D18-10PW
+        var fields = new List<DecodedField> { new(prefix, "MS Sheet / Shell Style", MS5015PrefixInfo(prefix), "MIL-DTL-5015H 6.3") };
+        string series = prefix.StartsWith("MS310") ? "I (solder)" : prefix.StartsWith("MS345") ? "III (rear release crimp)" : "II (front release crimp)";
+        var m = System.Text.RegularExpressions.Regex.Match(pn[prefix.Length..],
+            @"^(DJ|[A-Z])([ST])?(\d{1,2}(?:SL|S)?)([-CY])(\d{1,3})([PSCDEAB])([WXYZ])?$");
+        if (!m.Success)
+            return new DecodeResult(pn, "MIL-DTL-5015", $"MIL-DTL-5015 Series {series}", fields,
+                "Does not follow the pattern MS<sheet> class [S/T] shell-insert contact [W/X/Y/Z], e.g. MS3400D18-10PW.");
+        var warn = new List<string>();
+        string cls = m.Groups[1].Value;
+        fields.Add(new(cls, "Class", MS5015Class(cls), "MIL-DTL-5015H table XIX"));
+        if (!"A B C D DJ E F H K L P R U W".Split(' ').Contains(cls)) warn.Add($"class {cls} is not a MIL-DTL-5015 class");
+        bool solderSheet = prefix.StartsWith("MS310");
+        if (solderSheet && cls is "L" or "U" or "W" or "DJ") warn.Add($"class {cls} is a crimp-contact class but {prefix} is a solder sheet");
+        if (!solderSheet && cls is "A" or "B" or "C" or "E" or "F" or "P") warn.Add($"class {cls} is a solder-contact class but {prefix} is a crimp sheet");
+        if (m.Groups[2].Value != "")
+            fields.Add(new(m.Groups[2].Value, "Shell Material", m.Groups[2].Value == "S" ? "Stainless steel" : "Ferrous alloy (cadmium, or fused tin for class H)"));
+        fields.Add(new(m.Groups[3].Value, "Shell Size", $"Shell size {m.Groups[3].Value}"));
+        if (m.Groups[4].Value != "-")
+            fields.Add(new(m.Groups[4].Value, "Termination (class H)", m.Groups[4].Value == "C" ? "Solder cup" : "Eyelet"));
+        fields.Add(new(m.Groups[5].Value, "Insert Arrangement", $"Arrangement {m.Groups[3].Value}-{m.Groups[5].Value}", "MIL-STD-1651"));
+        fields.Add(new(m.Groups[6].Value, "Contact Designator", m.Groups[6].Value switch
         {
-            var cls = rest[0].ToString();
-            fields.Add(new DecodedField(cls, "Class", MS5015Class(cls)));
-            rest = rest[1..];
-        }
-
-        // Insert: shell-insert (e.g. 12-10) or just digits
-        var insMatch = System.Text.RegularExpressions.Regex.Match(rest, @"^(\d+-\d+|\d+)");
-        if (insMatch.Success)
-        {
-            var ins = insMatch.Value;
-            var parts = ins.Split('-');
-            fields.Add(new DecodedField(parts[0], "Shell Size", $"Shell size {parts[0]}"));
-            if (parts.Length > 1)
-                fields.Add(new DecodedField(parts[1], "Insert Arrangement",
-                    $"Insert code {parts[1]} — determines pin count and layout"));
-            rest = rest[ins.Length..];
-        }
-
-        // Contact type
-        if (rest.Length > 0 && (rest[0] == 'P' || rest[0] == 'S'))
-        {
-            var ct = rest[0].ToString();
-            fields.Add(new DecodedField(ct, "Contact Type",
-                ct == "P" ? "Pin contacts (male)" : "Socket contacts (female)"));
-        }
-
-        return new DecodeResult(pn, "MIL-DTL-5015", "MIL-DTL-5015", fields);
+            "P" => "Pin contacts", "S" => "Socket contacts", "C" => "Feed through",
+            "D" => "16-22 pin contacts in lieu of 16-16 (or 12-16 in lieu of 12-12, series II)",
+            "E" => "16-22 socket contacts in lieu of 16-16 (or 12-16 in lieu of 12-12, series II)",
+            "A" => "Less pin contacts", _ => "Less socket contacts"
+        }));
+        var pos = m.Groups[7].Value;
+        fields.Add(new(pos == "" ? "(none)" : pos, "Insert Position", pos == "" ? "Normal" : $"Alternate insert position {pos} (MIL-STD-1651)"));
+        if (series.StartsWith("I ")) warn.Add("all series I (solder) classes are cancelled or inactive for new design (MIL-DTL-5015H 6.3k) - check the MS sheet");
+        return new DecodeResult(pn, "MIL-DTL-5015", $"MIL-DTL-5015 Series {series}", fields,
+            warn.Count > 0 ? "Check: " + string.Join("; ", warn) + "." : null);
     }
 
     // ── MIL-DTL-83513 Micro-D (M83513/XX-NNT) ────────────────────────────────
@@ -1176,16 +1175,29 @@ public static class PartNumberDecoder
         "MS3452" => "Box mount receptacle (crimp, rear release)",
         "MS3454" => "Jam nut receptacle (crimp, rear release)",
         "MS3456" => "Straight plug (crimp, rear release)",
+        "MS3103" => "Receptacle for potted seal around wires (solder)",
+        "MS3107" => "Quick disconnect plug (solder)",
         _ => prefix
     };
 
     private static string MS5015Class(string cls) => cls switch
     {
-        "A" => "A — Aluminum alloy / Olive drab cadmium",
-        "B" => "B — Aluminum alloy / Electroless nickel",
-        "C" => "C — Stainless steel",
-        "E" => "E — Aluminum alloy / Zinc-nickel",
-        _ => $"Class {cls}"
+        // MIL-DTL-5015H 1.2.1 and table XIX
+        "A" => "A - solid shell, solder contacts (aluminum, olive drab cadmium; limited environment resistance)",
+        "B" => "B - split shell, solder contacts (aluminum, olive drab cadmium)",
+        "C" => "C - pressurized, solder contacts for pressurized equipment",
+        "D" => "D - high impact shock, crimp and solder contacts (wrought aluminum, olive drab cadmium)",
+        "DJ" => "DJ - high impact shock, crimp contacts, with backshell connector assembly",
+        "E" => "E - environment resistant, solder contacts (aluminum, olive drab cadmium)",
+        "F" => "F - environment resistant, solder contacts, with clamp",
+        "H" => "H - hermetic, solder contacts (ferrous alloy, electroless nickel)",
+        "K" => "K - firewall, crimp and solder contacts (ferrous alloy)",
+        "L" => "L - fluid resistant, crimp contacts (aluminum, electroless nickel, 200 C)",
+        "P" => "P - environment resistant, potted, solder contacts",
+        "R" => "R - crimp and solder contacts, grommet seal without clamp",
+        "U" => "U - fluid resistant, crimp contacts (aluminum, electroless nickel, 200 C)",
+        "W" => "W - general purpose, crimp contacts (aluminum, olive drab cadmium over nickel)",
+        _ => $"Class {cls} - not a MIL-DTL-5015 class"
     };
 
     private static string M83513SlashSheet(string prefix) => prefix switch
