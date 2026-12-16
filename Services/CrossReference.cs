@@ -253,9 +253,20 @@ public static class CrossReference
     };
     private static readonly Dictionary<string, string> EvFinish = new() { ["N"] = "R", ["W"] = "W", ["B"] = "A", ["S"] = "G" };
 
+    // BM (MIL-DTL-26482 Series 2): shell style per the BM cross-reference tables and MIL-DTL-26482H Supplement 1
+    // (BM05 RFI plug = MS3475, BM06 plug = MS3476); finish N electroless nickel = class L, W cadmium = class W (table I).
+    public static readonly Regex MilnecBM = new(@"^BM(0\d)([NW])(\d{1,2})-(\d{1,3})([PSAB])([NWXYZ])(?:-.*)?$");
+    private static readonly Dictionary<string, string> BmSheet = new() { ["00"] = "MS3470", ["01"] = "MS3471", ["07"] = "MS3474", ["06"] = "MS3476", ["05"] = "MS3475" };
+
     public static Translation FromMilnec(string pn)
     {
         var u = pn.Replace(" ", "");
+        var bm = MilnecBM.Match(u);
+        if (bm.Success)
+        {
+            if (!BmSheet.TryGetValue(bm.Groups[1].Value, out var ms)) return new(null, $"BM{bm.Groups[1].Value} has no MS sheet in the cross-reference table");
+            return new($"{ms}{(bm.Groups[2].Value == "N" ? "L" : "W")}{int.Parse(bm.Groups[3].Value)}-{int.Parse(bm.Groups[4].Value)}{bm.Groups[5].Value}{(bm.Groups[6].Value == "N" ? "" : bm.Groups[6].Value)}", null);
+        }
         var m = MilnecTX.Match(u);
         if (m.Success)
         {
@@ -315,6 +326,13 @@ public static class CrossReference
             if (style == null || g.Groups[2].Value != (box ? "E" : "T") || g.Groups[4].Value is not ("B" or "F")) return null;
             return $"{(m.Success ? "DL" : "DS")}{style}{(g.Groups[4].Value == "F" ? "N" : "W")}{g.Groups[3].Value}-{g.Groups[5].Value}{g.Groups[6].Value}{(g.Groups[7].Value == "" ? "N" : g.Groups[7].Value)}";
         }
+        var b = Regex.Match(pn, @"^(MS347[01456])([LW])(\d{1,2})-(\d{1,3})([PSAB])([WXYZ]?)$");
+        if (b.Success)
+        {
+            var st = BmSheet.FirstOrDefault(kv => kv.Value == b.Groups[1].Value).Key;
+            if (st == null) return null;
+            return $"BM{st}{(b.Groups[2].Value == "L" ? "N" : "W")}{b.Groups[3].Value}-{b.Groups[4].Value}{b.Groups[5].Value}{(b.Groups[6].Value == "" ? "N" : b.Groups[6].Value)}";
+        }
         m = M83723Rx.Match(pn);
         if (m.Success)
         {
@@ -333,7 +351,7 @@ public static class CrossReference
         var u = pn.ToUpperInvariant().Replace(" ", "");
         var s = FromSouriau(u); if (s.MilPn != null) return (s.MilPn, "the Souriau 8D catalog");
         var a = FromAmphenol(u); if (a.MilPn != null) return (a.MilPn, "the Amphenol Aerospace 38999 catalog (finish matched by description)");
-        var mn = FromMilnec(u); if (mn.MilPn != null) return (mn.MilPn, u.StartsWith("EV") ? "the Milnec EV catalog's Mil-Spec Conversion page" : "the Milnec catalog (finish matched by description" + (u.StartsWith("TX") ? ")" : "; MS class assumed)"));
+        var mn = FromMilnec(u); if (mn.MilPn != null) return (mn.MilPn, u.StartsWith("EV") ? "the Milnec EV catalog's Mil-Spec Conversion page" : u.StartsWith("BM") ? "the Milnec BM catalog (finish matched by description)" : "the Milnec catalog (finish matched by description" + (u.StartsWith("TX") ? ")" : "; MS class assumed)"));
         var i = FromItt(u); if (i.MilPn != null) return (i.MilPn, "the ITT Cannon 38999-Style catalog" + (u.StartsWith("KJ") && Regex.IsMatch(u, @"^KJ[AB]\d+T\d+Z") ? " (finish Z matched by description)" : ""));
         return (null, "");
     }

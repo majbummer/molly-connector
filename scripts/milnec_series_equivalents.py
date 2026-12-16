@@ -68,6 +68,7 @@ T = [
  (["MS3404"], "MIL-DTL-5015 (crimp)", "TF07", "MIL-DTL-5015 Crimp", {}),
  (["MS3406"], "MIL-DTL-5015 (crimp)", "TF06", "MIL-DTL-5015 Crimp", {}),
  (["MS3409"], "MIL-DTL-5015 (crimp)", "TF09", "MIL-DTL-5015 Crimp", {}),
+ (["MS3408"], "MIL-DTL-5015 (crimp)", "TF08", "MIL-DTL-5015 Crimp", {}),
  # MIL-DTL-5015 solder (Milnec PM, MIL-C-5015 catalog)
  (["MS3100"], "MIL-DTL-5015 (solder)", "PM00", "MIL-C-5015", {"Amphenol": ["97-3100"], "Array": ["AC3100"]}),
  (["MS3101"], "MIL-DTL-5015 (solder)", "PM01", "MIL-C-5015", {"Amphenol": ["97-3101"], "Array": ["AC3101"]}),

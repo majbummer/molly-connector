@@ -33,7 +33,7 @@ public static class PartNumberDecoder
             _ when pn.Replace(" ", "").StartsWith("BACC63") => DecodeBacc63(pn.Replace(" ", "")),
             _ when CrossReference.AmphenolTV.IsMatch(pn.Replace(" ", "")) => DecodeAmphenolTV(pn.Replace(" ", "")),
             _ when CrossReference.MilnecTX.IsMatch(pn.Replace(" ", "")) || CrossReference.MilnecDLDS.IsMatch(pn.Replace(" ", ""))
-                   || CrossReference.MilnecEV.IsMatch(pn.Replace(" ", "")) => DecodeMilnec(pn.Replace(" ", "")),
+                   || CrossReference.MilnecEV.IsMatch(pn.Replace(" ", "")) || CrossReference.MilnecBM.IsMatch(pn.Replace(" ", "")) => DecodeMilnec(pn.Replace(" ", "")),
             _ when CrossReference.IttKJB.IsMatch(pn.Replace(" ", "")) || CrossReference.IttKJL.IsMatch(pn.Replace(" ", ""))
                    || CrossReference.IttKJ.IsMatch(pn.Replace(" ", "")) => DecodeItt(pn.Replace(" ", "")),
             _ when ContactLookup?.Invoke(pn) is { } mc => DecodeMakerContact(pn, mc),
@@ -52,6 +52,9 @@ public static class PartNumberDecoder
             _ when pn.StartsWith("MS3126")  => DecodeMS26482(pn, "MS3126"),
             _ when pn.StartsWith("MS3470")  => DecodeMS26482(pn, "MS3470"),
             _ when pn.StartsWith("MS3474")  => DecodeMS26482(pn, "MS3474"),
+            _ when pn.StartsWith("MS3471")  => DecodeMS26482(pn, "MS3471"),
+            _ when pn.StartsWith("MS3472")  => DecodeMS26482(pn, "MS3472"),
+            _ when pn.StartsWith("MS3475")  => DecodeMS26482(pn, "MS3475"),
             _ when pn.StartsWith("MS3476")  => DecodeMS26482(pn, "MS3476"),
             _ when pn.StartsWith("MS3100")  => DecodeMS5015(pn, "MS3100"),
             _ when pn.StartsWith("MS3101")  => DecodeMS5015(pn, "MS3101"),
@@ -62,6 +65,9 @@ public static class PartNumberDecoder
             _ when pn.StartsWith("MS3401")  => DecodeMS5015(pn, "MS3401"),
             _ when pn.StartsWith("MS3402")  => DecodeMS5015(pn, "MS3402"),
             _ when pn.StartsWith("MS3406")  => DecodeMS5015(pn, "MS3406"),
+            _ when pn.StartsWith("MS3404")  => DecodeMS5015(pn, "MS3404"),
+            _ when pn.StartsWith("MS3409")  => DecodeMS5015(pn, "MS3409"),
+            _ when pn.StartsWith("MS3451")  => DecodeMS5015(pn, "MS3451"),
             _ when pn.StartsWith("MS3408")  => DecodeMS5015(pn, "MS3408"),
             _ when pn.StartsWith("MS3450")  => DecodeMS5015(pn, "MS3450"),
             _ when pn.StartsWith("MS3452")  => DecodeMS5015(pn, "MS3452"),
@@ -338,7 +344,7 @@ public static class PartNumberDecoder
         var f = new List<DecodedField>();
         var tr = CrossReference.FromMilnec(pn);
         string fam = pn[..2] switch { "TX" => "TX - MIL-DTL-38999 Series III type", "DL" => "DL - MIL-DTL-38999 Series I type",
-                                      "DS" => "DS - MIL-DTL-38999 Series II type", _ => "EV - MIL-DTL-83723 Series III type" };
+                                      "DS" => "DS - MIL-DTL-38999 Series II type", "BM" => "BM - MIL-DTL-26482 Series 2 type", _ => "EV - MIL-DTL-83723 Series III type" };
         f.Add(new(pn[..(pn.StartsWith("EV") ? 4 : 4)], "Series / Shell Style", fam));
         var dash = pn.IndexOf("-R", StringComparison.Ordinal) > 0 || pn.Count(c => c == '-') > 1;
         if (dash) f.Add(new(pn[(pn.IndexOf('-', pn.IndexOf('-') + 1))..], "Kit Options", "Backshell / accessory kit suffix (not part of the connector equivalence)"));
@@ -350,6 +356,7 @@ public static class PartNumberDecoder
                       pn.StartsWith("EV") ? CrossReference.MilnecEvSource : CrossReference.MilnecSource));
             warn = cn == null ? $"{tr.MilPn} is not in the database - check the layout and class."
                  : pn.StartsWith("EV") ? null
+                 : pn.StartsWith("BM") ? "Finish matched by the catalog's descriptions (N electroless nickel = class L, W cadmium = class W). Class L is for space applications only per MIL-DTL-26482H."
                  : "Finish matched by the catalog's descriptions" + (pn.StartsWith("TX") ? "." : "; the MS class (T, or E for box mount) is not in the Milnec number and is assumed.");
         }
         else warn = $"No MIL equivalent: {tr.WhyNot}.";
@@ -694,56 +701,42 @@ public static class PartNumberDecoder
     //          prefix class insert contact keying
     private static DecodeResult DecodeMS26482(string pn, string prefix)
     {
-        var fields = new List<DecodedField>();
-        var info = MS26482PrefixInfo(prefix);
-        fields.Add(new DecodedField(prefix, "Prefix / Shell Style", info, "MIL-DTL-26482"));
-
-        var rest = pn[prefix.Length..];
-
-        // Class (1 letter)
-        if (rest.Length > 0 && char.IsLetter(rest[0]))
+        // MIL-DTL-26482H 1.1.1: series 1  MS<sheet><class><shell>-<insert><contact>[position][finish]  e.g. MS3114E12-10PYT
+        //                       series 2  MS<sheet><class><shell>-<insert><contact>[position]          e.g. MS3470L12-10PY
+        var fields = new List<DecodedField> { new(prefix, "MS Sheet / Shell Style", MS26482PrefixInfo(prefix), "MIL-DTL-26482H Supplement 1") };
+        bool s2 = prefix.StartsWith("MS347");
+        var m = System.Text.RegularExpressions.Regex.Match(pn[prefix.Length..], s2 ? @"^([A-Z])(\d{1,2})-(\d{1,3})([PSABC])([WXYZ])?$"
+                                                                                : @"^([A-Z])(\d{1,2})-(\d{1,3})([PSABC])([WXYZ])?([DTK])?$");
+        if (!m.Success)
+            return new DecodeResult(pn, "MIL-DTL-26482", "MIL-DTL-26482", fields,
+                s2 ? "Does not follow the series 2 pattern MS<sheet> class shell-insert contact [W/X/Y/Z], e.g. MS3470L12-10PY."
+                   : "Does not follow the series 1 pattern MS<sheet> class shell-insert contact [W/X/Y/Z] [D/T/K], e.g. MS3114E12-10PYT.");
+        var warn = new List<string>();
+        string cls = m.Groups[1].Value;
+        fields.Add(new(cls, "Class", MS26482Class(cls)));
+        var ok = s2 ? "ALWKTDSN" : "EPJFH";
+        if (!ok.Contains(cls)) warn.Add($"class {cls} is not a series {(s2 ? "2" : "1")} class");
+        fields.Add(new(m.Groups[2].Value, "Shell Size", $"Shell size {m.Groups[2].Value}"));
+        fields.Add(new(m.Groups[3].Value, "Insert Arrangement", $"Arrangement {m.Groups[2].Value}-{m.Groups[3].Value}", "MIL-STD-1669"));
+        fields.Add(new(m.Groups[4].Value, "Contact Style", m.Groups[4].Value switch
         {
-            var cls = rest[0].ToString();
-            fields.Add(new DecodedField(cls, "Class", MS26482Class(cls)));
-            rest = rest[1..];
-        }
-
-        // Insert arrangement (digits-digits, e.g. 8-3 or 12-10)
-        var insMatch = System.Text.RegularExpressions.Regex.Match(rest, @"^(\d+-\d+|\d+)");
-        if (insMatch.Success)
+            "P" => "Pin contacts", "S" => "Socket contacts", "C" => "Feedthrough contacts",
+            "A" => "Less pin contacts (non-standard complement)", _ => "Less socket contacts (non-standard complement)"
+        }));
+        var pos = m.Groups[5].Value;
+        fields.Add(new(pos == "" ? "(none)" : pos, "Insert Position", pos == "" ? "Normal (no letter)" : MS26482Keying(pos)));
+        if (!s2)
         {
-            var ins = insMatch.Value;
-            var parts = ins.Split('-');
-            var shellNum = parts[0];
-            var insertNum = parts.Length > 1 ? parts[1] : "?";
-            fields.Add(new DecodedField(shellNum, "Shell Size", $"Shell size {shellNum}"));
-            if (parts.Length > 1)
-                fields.Add(new DecodedField(insertNum, "Insert Arrangement",
-                    $"Insert code {insertNum} — determines pin count and layout"));
-            rest = rest[ins.Length..];
+            var fin = m.Groups[6].Value;
+            fields.Add(new(fin == "" ? "(none)" : fin, "Finish", fin switch
+            {
+                "" => "W - cadmium (default, no letter)", "D" => "D - pure electrodeposited aluminum",
+                "T" => "T - nickel fluorocarbon polymer", _ => "K - zinc-nickel"
+            }, "MIL-DTL-26482H 3.3.9.4"));
         }
-
-        // Contact type
-        if (rest.Length > 0 && (rest[0] == 'P' || rest[0] == 'S'))
-        {
-            var ct = rest[0].ToString();
-            fields.Add(new DecodedField(ct, "Contact Type",
-                ct == "P" ? "Pin contacts (male)" : "Socket contacts (female)"));
-            rest = rest[1..];
-        }
-
-        // Keying
-        if (rest.Length > 0)
-        {
-            var key = rest[0].ToString();
-            fields.Add(new DecodedField(key, "Keying", MS26482Keying(key)));
-        }
-
-        return new DecodeResult(pn, "MIL-DTL-26482", "MIL-DTL-26482", fields);
+        return new DecodeResult(pn, "MIL-DTL-26482", $"MIL-DTL-26482 Series {(s2 ? "2" : "1")}", fields,
+            warn.Count > 0 ? "Check this part number: " + string.Join("; ", warn) + "." : null);
     }
-
-    // ── MIL-DTL-5015 (MS3100, MS3102 etc.) ───────────────────────────────────
-    // Pattern: MS3102  A  12-10  P
     //          prefix class insert contact
     private static DecodeResult DecodeMS5015(string pn, string prefix)
     {
@@ -1118,56 +1111,71 @@ public static class PartNumberDecoder
 
     private static string MS26482PrefixInfo(string prefix) => prefix switch
     {
-        "MS3110" => ("Box Mount Receptacle"),
-        "MS3111" => ("Box Mount Receptacle — Solder"),
-        "MS3112" => ("Straight Plug"),
-        "MS3114" => ("Straight Plug — Solder"),
-        "MS3116" => ("Jam Nut Receptacle"),
-        "MS3120" => ("Box Mount Receptacle — ENV Resistant"),
-        "MS3121" => ("Box Mount Receptacle — ENV Resistant Solder"),
-        "MS3122" => ("Straight Plug — ENV Resistant"),
-        "MS3124" => ("Straight Plug — ENV Resistant Solder"),
-        "MS3126" => ("Jam Nut Receptacle — ENV Resistant"),
-        "MS3470" => ("Wall Mount Receptacle — Series II"),
-        "MS3474" => ("Straight Plug — Series II"),
-        "MS3476" => ("Jam Nut Receptacle — Series II"),
+        // MIL-DTL-26482H Supplement 1 (14 Aug 2007) sheet titles
+        "MS3110" => "Series 1 solder - wall mount receptacle",
+        "MS3111" => "Series 1 solder - cable connecting (in-line) receptacle; classes E, F, J, P",
+        "MS3112" => "Series 1 solder - box mount (flange) receptacle",
+        "MS3114" => "Series 1 solder - jam nut receptacle; classes E, F, H, P",
+        "MS3116" => "Series 1 solder - straight plug",
+        "MS3120" => "Series 1 crimp - wall mount (flange, 4 holes) receptacle; classes E, F, P",
+        "MS3121" => "Series 1 crimp - cable connecting (in-line) receptacle; classes E, F, P",
+        "MS3122" => "Series 1 crimp - box mount (flange, 4 holes) receptacle",
+        "MS3124" => "Series 1 crimp - jam nut receptacle (rear mounting); classes E, F, P",
+        "MS3126" => "Series 1 crimp - straight plug",
+        "MS3470" => "Series 2 crimp - narrow flange (wall) mount receptacle; classes A, L, W",
+        "MS3471" => "Series 2 crimp - cable connecting (in-line) receptacle; classes A, L, W",
+        "MS3472" => "Series 2 crimp - wide flange mount receptacle; classes A, L, S, W",
+        "MS3474" => "Series 2 crimp - jam nut receptacle (rear mounting); classes A, L, W",
+        "MS3475" => "Series 2 crimp - straight plug, RFI shielded; classes L, W",
+        "MS3476" => "Series 2 crimp - straight plug; classes A, L, S, W",
         _ => prefix
     };
 
     private static string MS26482Class(string cls) => cls switch
     {
-        "E" => "E — Aluminum alloy / Olive drab cadmium",
-        "R" => "R — Aluminum alloy / Electroless nickel",
-        "L" => "L — Stainless steel",
-        "W" => "W — Aluminum alloy / Zinc-nickel",
-        _ => $"Class {cls}"
+        // MIL-DTL-26482H w/Amd 2, table I
+        "A" => "A - grommet seal, nonconductive (series 2, 200 C)",
+        "E" => "E - grommet seal, conductive (series 1; finish W, D, T or K)",
+        "P" => "P - potted seal, conductive (series 1)",
+        "H" => "H - hermetic seal, conductive",
+        "J" => "J - insert seal with gland seal for jacketed cable, conductive (series 1 solder)",
+        "L" => "L - fluid resistant, conductive electroless nickel (series 2, 200 C; space applications only; replaces class E for series 2)",
+        "N" => "N - hermetic seal, crimp termination, conductive (series 2)",
+        "F" => "F - grommet seal with strain relief clamp, conductive (series 1)",
+        "W" => "W - cadmium plate, corrosion and fluid resistant, conductive (series 2, 175 C)",
+        "K" => "K - zinc-nickel, corrosion and fluid resistant, conductive (series 2, 175 C)",
+        "T" => "T - nickel fluorocarbon polymer, corrosion and fluid resistant, conductive (series 2, 175 C)",
+        "D" => "D - pure electrodeposited aluminum, corrosion and fluid resistant, conductive (series 2, 175 C)",
+        _ => $"Class {cls} - not a MIL-DTL-26482 class"
     };
 
     private static string MS26482Keying(string key) => key switch
     {
-        "N" => "N — No keying",
-        "W" => "W — Keying position W",
-        "X" => "X — Keying position X",
-        "Y" => "Y — Keying position Y",
-        _ => $"Keying {key}"
+        // MIL-DTL-26482H 1.2.6 / MIL-STD-1669: normal position has no letter
+        "W" or "X" or "Y" or "Z" => $"Alternate insert position {key} (MIL-STD-1669)",
+        _ => $"{key} - not a MIL-DTL-26482 position letter (W, X, Y, Z; normal has no letter)"
     };
 
     private static string MS5015PrefixInfo(string prefix) => prefix switch
     {
-        "MS3100" => "Box Mount Receptacle",
-        "MS3101" => "Box Mount Receptacle — Solder",
-        "MS3102" => "Cable Receptacle",
-        "MS3106" => "Straight Plug",
-        "MS3108" => "Angle Plug",
-        "MS3400" => "Box Mount Receptacle — ENV Resistant",
-        "MS3401" => "Box Mount Receptacle — ENV Resistant Solder",
-        "MS3402" => "Cable Receptacle — ENV Resistant",
-        "MS3406" => "Straight Plug — ENV Resistant",
-        "MS3408" => "Angle Plug — ENV Resistant",
-        "MS3450" => "Wall Mount Receptacle",
-        "MS3452" => "Cable Plug",
-        "MS3454" => "Angle Plug",
-        "MS3456" => "Jam Nut Receptacle",
+        // shell styles per the Milnec 5015 catalogs' cross-reference tables (PM / TF / TM datasheets)
+        "MS3100" => "Wall mount receptacle (solder)",
+        "MS3101" => "Cable connecting (in-line) receptacle (solder)",
+        "MS3102" => "Box mount receptacle (solder)",
+        "MS3106" => "Straight plug (solder)",
+        "MS3108" => "90 degree plug (solder)",
+        "MS3400" => "Wall mount receptacle (crimp)",
+        "MS3401" => "Cable connecting (in-line) receptacle (crimp)",
+        "MS3402" => "Box mount receptacle (crimp)",
+        "MS3404" => "Jam nut receptacle (crimp)",
+        "MS3406" => "Straight plug (crimp)",
+        "MS3408" => "Plug with 90 degree strain relief (crimp)",
+        "MS3409" => "Plug with 45 degree strain relief (crimp)",
+        "MS3450" => "Wall mount receptacle (crimp, rear release)",
+        "MS3451" => "Cable connecting (in-line) receptacle (crimp, rear release)",
+        "MS3452" => "Box mount receptacle (crimp, rear release)",
+        "MS3454" => "Jam nut receptacle (crimp, rear release)",
+        "MS3456" => "Straight plug (crimp, rear release)",
         _ => prefix
     };
 
