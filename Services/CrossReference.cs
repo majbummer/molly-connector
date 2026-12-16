@@ -87,7 +87,7 @@ public static class CrossReference
                 list.Add(($"KJB{sheet switch { "20" => "0", "24" => "7", _ => "6" }}T{int.Parse(shell)}{cls}{lay}{ct}{key}", "ITT Cannon", IttSource));
         }
         var mil = MilnecFromMil(milPn);
-        if (mil != null) list.Add((mil, "Milnec", milPn.StartsWith("M83723") ? MilnecEvSource : MilnecSource));
+        if (mil != null) list.Add((mil, "Milnec", milPn.StartsWith("M83723") ? MilnecEvSource : milPn.StartsWith("AS95234") ? MilnecRsSource : MilnecSource));
         var s1 = MsSeriesI.Match(milPn);
         if (s1.Success)
         {
@@ -258,9 +258,37 @@ public static class CrossReference
     public static readonly Regex MilnecBM = new(@"^BM(0\d)([NW])(\d{1,2})-(\d{1,3})([PSAB])([NWXYZ])(?:-.*)?$");
     private static readonly Dictionary<string, string> BmSheet = new() { ["00"] = "MS3470", ["01"] = "MS3471", ["07"] = "MS3474", ["06"] = "MS3476", ["05"] = "MS3475" };
 
+    // RS (solder) / RC (crimp) reverse bayonet = SAE-AS95234. Shell style per each datasheet's Cross-Reference & Compatibility
+    // table in the Milnec RS Series catalog (RS06 plug = /6, RS05 plug with RFI fingers = /9, RS00 = /4, RS04 = /5, RS02 = /2,
+    // RS03 = /3, RS07 jam nut = /8, RS09 jam nut box mount = /7, RS01 cable receptacle = /1; RS22 thru-bulkhead lists none).
+    // Finish W (olive drab cadmium) is the same code; T (nickel fluorocarbon polymer) is matched to AS95234 X by description.
+    public const string MilnecRsSource = "Milnec RS Series (AS95234) catalog Rev. 1926: part builder + Cross-Reference & Compatibility tables";
+    public static readonly Regex MilnecRS = new(@"^R([SC])(0[0-79]|22)(CA|CB|CC|BA|NA|W|C|B|N|T)([NVF])(10SL|14S|16S|\d{2})-(\d{1,2})([PSHXY])([NWXYZ])(?:-.*)?$");
+    private static readonly Dictionary<string, string> RsSheet = new() { ["06"] = "6", ["05"] = "9", ["00"] = "4", ["04"] = "5", ["02"] = "2", ["03"] = "3", ["07"] = "8", ["09"] = "7", ["01"] = "1" };
+    // Arrangements in the Milnec RS selection chart that MIL-STD-1651B w/Chg 2 rules out for SAE-AS95234
+    public static readonly Dictionary<string, string> MilnecRsChartConflicts = new()
+    {
+        ["16S-5"] = "MIL-STD-1651B marks 16S-5 \"Not applicable to SAE-AS95234\" (inactive for new design since 1954)",
+        ["16S-8"] = "MIL-STD-1651B marks 16S-8 \"Not applicable to SAE-AS95234\"",
+        ["18-19"] = "MIL-STD-1651B lists 18-19 as cancelled after 6 November 2015",
+        ["24-19"] = "MIL-STD-1651B lists 24-19 as cancelled after 26 June 1945",
+    };
+
     public static Translation FromMilnec(string pn)
     {
         var u = pn.Replace(" ", "");
+        var rs = MilnecRS.Match(u);
+        if (rs.Success)
+        {
+            if (!RsSheet.TryGetValue(rs.Groups[2].Value, out var sl)) return new(null, $"R{rs.Groups[1].Value}{rs.Groups[2].Value} (thru-bulkhead) has no AS95234 equivalent in the cross-reference table");
+            var fin = rs.Groups[3].Value switch { "W" => "W", "T" => "X", _ => null };
+            if (fin == null) return new(null, $"finish {rs.Groups[3].Value} has no SAE-AS95234 finish equivalent");
+            if (rs.Groups[4].Value != "N") return new(null, $"insert material {rs.Groups[4].Value} (Viton / flame retardant) is a Milnec option with no AS95234 code confirmed");
+            bool crimp = rs.Groups[1].Value == "C";
+            var ct = rs.Groups[7].Value switch { "P" => crimp ? "P" : "C", "S" => crimp ? "S" : "D", _ => null };
+            if (ct == null) return new(null, "high-amperage and PC tail contacts (H / X / Y) have no AS95234 contact code");
+            return new($"AS95234/{sl}{fin}{rs.Groups[5].Value}-{int.Parse(rs.Groups[6].Value)}{ct}{(rs.Groups[8].Value == "N" ? "" : rs.Groups[8].Value)}", null);
+        }
         var bm = MilnecBM.Match(u);
         if (bm.Success)
         {
@@ -297,7 +325,7 @@ public static class CrossReference
             var sheet = m.Groups[6].Value == "P" ? sh.P : sh.S;
             return new($"M83723/{sheet}{EvFinish[m.Groups[3].Value]}{int.Parse(m.Groups[4].Value)}{m.Groups[5].Value}{m.Groups[7].Value}", null);
         }
-        return new(null, "not a Milnec TX / DL / DS / EV part number");
+        return new(null, "not a Milnec TX / DL / DS / EV / BM / RS / RC part number");
     }
 
     private static readonly Regex MsSeriesII = new(@"^(MS27472|MS27473|MS27474|MS27484|MS27497|MS27499|MS27508)([ET])(\d{1,2})([BF])(\d{1,3})([PS])([A-D]?)$");
@@ -333,6 +361,15 @@ public static class CrossReference
             if (st == null) return null;
             return $"BM{st}{(b.Groups[2].Value == "L" ? "N" : "W")}{b.Groups[3].Value}-{b.Groups[4].Value}{b.Groups[5].Value}{(b.Groups[6].Value == "" ? "N" : b.Groups[6].Value)}";
         }
+        var a95 = Regex.Match(pn, @"^AS95234/(\d)([WX])(10SL|14S|16S|\d{2})-(\d{1,2})([PSCD])([WXYZ]?)$");
+        if (a95.Success)
+        {
+            var st = RsSheet.FirstOrDefault(kv => kv.Value == a95.Groups[1].Value).Key;
+            if (st == null) return null;
+            bool crimp = a95.Groups[5].Value is "P" or "S";
+            var ct = a95.Groups[5].Value switch { "C" => "P", "D" => "S", var c => c };
+            return $"R{(crimp ? "C" : "S")}{st}{(a95.Groups[2].Value == "X" ? "T" : "W")}N{a95.Groups[3].Value}-{a95.Groups[4].Value}{ct}{(a95.Groups[6].Value == "" ? "N" : a95.Groups[6].Value)}";
+        }
         m = M83723Rx.Match(pn);
         if (m.Success)
         {
@@ -351,7 +388,7 @@ public static class CrossReference
         var u = pn.ToUpperInvariant().Replace(" ", "");
         var s = FromSouriau(u); if (s.MilPn != null) return (s.MilPn, "the Souriau 8D catalog");
         var a = FromAmphenol(u); if (a.MilPn != null) return (a.MilPn, "the Amphenol Aerospace 38999 catalog (finish matched by description)");
-        var mn = FromMilnec(u); if (mn.MilPn != null) return (mn.MilPn, u.StartsWith("EV") ? "the Milnec EV catalog's Mil-Spec Conversion page" : u.StartsWith("BM") ? "the Milnec BM catalog (finish matched by description)" : "the Milnec catalog (finish matched by description" + (u.StartsWith("TX") ? ")" : "; MS class assumed)"));
+        var mn = FromMilnec(u); if (mn.MilPn != null) return (mn.MilPn, u.StartsWith("EV") ? "the Milnec EV catalog's Mil-Spec Conversion page" : u.StartsWith("RS") || u.StartsWith("RC") ? "the Milnec RS Series (AS95234) catalog" + (Regex.IsMatch(u, @"^R[SC]\d\dT") ? " (finish T matched to X by description)" : "") : u.StartsWith("BM") ? "the Milnec BM catalog (finish matched by description)" : "the Milnec catalog (finish matched by description" + (u.StartsWith("TX") ? ")" : "; MS class assumed)"));
         var i = FromItt(u); if (i.MilPn != null) return (i.MilPn, "the ITT Cannon 38999-Style catalog" + (u.StartsWith("KJ") && Regex.IsMatch(u, @"^KJ[AB]\d+T\d+Z") ? " (finish Z matched by description)" : ""));
         return (null, "");
     }

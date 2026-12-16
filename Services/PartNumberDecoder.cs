@@ -33,7 +33,7 @@ public static class PartNumberDecoder
             _ when pn.Replace(" ", "").StartsWith("BACC63") => DecodeBacc63(pn.Replace(" ", "")),
             _ when CrossReference.AmphenolTV.IsMatch(pn.Replace(" ", "")) => DecodeAmphenolTV(pn.Replace(" ", "")),
             _ when CrossReference.MilnecTX.IsMatch(pn.Replace(" ", "")) || CrossReference.MilnecDLDS.IsMatch(pn.Replace(" ", ""))
-                   || CrossReference.MilnecEV.IsMatch(pn.Replace(" ", "")) || CrossReference.MilnecBM.IsMatch(pn.Replace(" ", "")) => DecodeMilnec(pn.Replace(" ", "")),
+                   || CrossReference.MilnecEV.IsMatch(pn.Replace(" ", "")) || CrossReference.MilnecBM.IsMatch(pn.Replace(" ", "")) || CrossReference.MilnecRS.IsMatch(pn.Replace(" ", "")) => DecodeMilnec(pn.Replace(" ", "")),
             _ when CrossReference.IttKJB.IsMatch(pn.Replace(" ", "")) || CrossReference.IttKJL.IsMatch(pn.Replace(" ", ""))
                    || CrossReference.IttKJ.IsMatch(pn.Replace(" ", "")) => DecodeItt(pn.Replace(" ", "")),
             _ when ContactLookup?.Invoke(pn) is { } mc => DecodeMakerContact(pn, mc),
@@ -311,7 +311,7 @@ public static class PartNumberDecoder
         var f = new List<DecodedField>();
         var tr = CrossReference.FromMilnec(pn);
         string fam = pn[..2] switch { "TX" => "TX - MIL-DTL-38999 Series III type", "DL" => "DL - MIL-DTL-38999 Series I type",
-                                      "DS" => "DS - MIL-DTL-38999 Series II type", "BM" => "BM - MIL-DTL-26482 Series 2 type", _ => "EV - MIL-DTL-83723 Series III type" };
+                                      "DS" => "DS - MIL-DTL-38999 Series II type", "BM" => "BM - MIL-DTL-26482 Series 2 type", "RS" => "RS - SAE-AS95234 reverse bayonet type (solder)", "RC" => "RC - SAE-AS95234 reverse bayonet type (crimp)", _ => "EV - MIL-DTL-83723 Series III type" };
         f.Add(new(pn[..(pn.StartsWith("EV") ? 4 : 4)], "Series / Shell Style", fam));
         var dash = pn.IndexOf("-R", StringComparison.Ordinal) > 0 || pn.Count(c => c == '-') > 1;
         if (dash) f.Add(new(pn[(pn.IndexOf('-', pn.IndexOf('-') + 1))..], "Kit Options", "Backshell / accessory kit suffix (not part of the connector equivalence)"));
@@ -320,13 +320,20 @@ public static class PartNumberDecoder
         {
             var cn = ConnectorLookup?.Invoke(tr.MilPn);
             f.Add(new(tr.MilPn, "MIL Equivalent", cn != null ? $"{cn.ShellStyle}, {cn.ContactCount} x size {cn.ContactSize}" : "Not in the database",
-                      pn.StartsWith("EV") ? CrossReference.MilnecEvSource : CrossReference.MilnecSource));
+                      pn.StartsWith("EV") ? CrossReference.MilnecEvSource : pn[0] == 'R' ? CrossReference.MilnecRsSource : CrossReference.MilnecSource));
             warn = cn == null ? $"{tr.MilPn} is not in the database - check the layout and class."
+                 : pn[0] == 'R' ? (pn[4] == 'T' ? "Finish T (nickel fluorocarbon polymer) matched to AS95234 finish X by description." : null)
                  : pn.StartsWith("EV") ? null
                  : pn.StartsWith("BM") ? "Finish matched by the catalog's descriptions (N electroless nickel = class L, W cadmium = class W). Class L is for space applications only per MIL-DTL-26482H."
                  : "Finish matched by the catalog's descriptions" + (pn.StartsWith("TX") ? "." : "; the MS class (T, or E for box mount) is not in the Milnec number and is assumed.");
         }
         else warn = $"No MIL equivalent: {tr.WhyNot}.";
+        if (pn[0] == 'R')
+        {
+            var am = System.Text.RegularExpressions.Regex.Match(pn, @"(10SL|14S|16S|\d{2})-(\d{1,2})");
+            if (am.Success && CrossReference.MilnecRsChartConflicts.TryGetValue($"{am.Groups[1].Value}-{int.Parse(am.Groups[2].Value)}", out var cf2))
+                warn = (warn == null ? "" : warn + " ") + $"{cf2}, although the Milnec RS chart offers it.";
+        }
         return new DecodeResult(pn, "Milnec", $"Milnec {fam} - commercial part", f, warn);
     }
 
