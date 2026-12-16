@@ -1,0 +1,98 @@
+[
+ {
+  "mil_pn": "M39029/34-272",
+  "size": "16",
+  "nominal": 0.23,
+  "tol": 0.02,
+  "strip_page": 4,
+  "pdf_page": 5
+ },
+ {
+  "mil_pn": "M39029/34-273",
+  "size": "16",
+  "nominal": 0.23,
+  "tol": 0.02,
+  "strip_page": 4,
+  "pdf_page": 5
+ },
+ {
+  "mil_pn": "M39029/35-275",
+  "size": "16",
+  "nominal": 0.23,
+  "tol": 0.02,
+  "strip_page": 4,
+  "pdf_page": 5
+ },
+ {
+  "mil_pn": "M39029/35-276",
+  "size": "16",
+  "nominal": 0.23,
+  "tol": 0.02,
+  "strip_page": 4,
+  "pdf_page": 5
+ },
+ {
+  "mil_pn": "M39029/34-271",
+  "size": "20",
+  "nominal": 0.23,
+  "tol": 0.02,
+  "strip_page": 6,
+  "pdf_page": 7
+ },
+ {
+  "mil_pn": "M39029/35-274",
+  "size": "20",
+  "nominal": 0.23,
+  "tol": 0.02,
+  "strip_page": 6,
+  "pdf_page": 7
+ },
+ {
+  "mil_pn": "M39029/63-368",
+  "size": "20",
+  "nominal": 0.16,
+  "tol": 0.02,
+  "strip_page": 6,
+  "pdf_page": 7
+ },
+ {
+  "mil_pn": "M39029/64-369",
+  "size": "20",
+  "nominal": 0.16,
+  "tol": 0.02,
+  "strip_page": 6,
+  "pdf_page": 7
+ },
+ {
+  "mil_pn": "M39029/34-440",
+  "size": "22",
+  "nominal": 0.125,
+  "tol": 0.02,
+  "strip_page": 8,
+  "pdf_page": 9
+ },
+ {
+  "mil_pn": "M39029/35-441",
+  "size": "22",
+  "nominal": 0.125,
+  "tol": 0.02,
+  "strip_page": 8,
+  "pdf_page": 9
+ },
+ {
+  "mil_pn": "M39029/57-354",
+  "size": "22",
+  "nominal": 0.15,
+  "tol": 0.01,
+  "strip_page": 8,
+  "pdf_page": 9
+ },
+ {
+  "mil_pn": "M39029/58-360",
+  "size": "22",
+  "nominal": 0.15,
+  "tol": 0.01,
+  "strip_page": 8,
+  "pdf_page": 9
+ }
+]
