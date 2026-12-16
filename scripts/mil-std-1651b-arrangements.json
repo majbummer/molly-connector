@@ -210,7 +210,8 @@
   "40-62": "active",
   "44-1": "active",
   "44-52": "active",
-  "48-62": "active"
+  "48-62": "active",
+  "10S-2": "active"
  },
  "removed": {
   "12S-1": "Cancelled after 6 November 2015",
@@ -3650,6 +3651,16 @@
     "Y",
     "Z"
    ]
+  },
+  "10S-2": {
+   "contacts": [
+    {
+     "count": 1,
+     "size": "16"
+    }
+   ],
+   "total": 1,
+   "alternates": []
   }
  }
 }
