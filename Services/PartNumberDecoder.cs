@@ -50,6 +50,8 @@ public static class PartNumberDecoder
             _ when pn.StartsWith("MS3122")  => DecodeMS26482(pn, "MS3122"),
             _ when pn.StartsWith("MS3124")  => DecodeMS26482(pn, "MS3124"),
             _ when pn.StartsWith("MS3126")  => DecodeMS26482(pn, "MS3126"),
+            _ when pn.StartsWith("MS3127")  => DecodeMS26482(pn, "MS3127"),
+            _ when pn.StartsWith("MS3128")  => DecodeMS26482(pn, "MS3128"),
             _ when pn.StartsWith("MS3470")  => DecodeMS26482(pn, "MS3470"),
             _ when pn.StartsWith("MS3474")  => DecodeMS26482(pn, "MS3474"),
             _ when pn.StartsWith("MS3471")  => DecodeMS26482(pn, "MS3471"),
@@ -75,6 +77,7 @@ public static class PartNumberDecoder
             _ when pn.StartsWith("MS3452")  => DecodeMS5015(pn, "MS3452"),
             _ when pn.StartsWith("MS3454")  => DecodeMS5015(pn, "MS3454"),
             _ when pn.StartsWith("MS3456")  => DecodeMS5015(pn, "MS3456"),
+            _ when pn.StartsWith("MS3459")  => DecodeMS5015(pn, "MS3459"),
             _ when pn.StartsWith("M83513/") => DecodeM83513(pn),
             _ when pn.StartsWith("M83723/") => DecodeM83723(pn),
             _ when pn.StartsWith("M24308/") => DecodeM24308(pn),
@@ -93,75 +96,37 @@ public static class PartNumberDecoder
     //          prefix  dash class shell-letter shell-num insert contact-type keying
     private static DecodeResult DecodeD38999(string pn)
     {
-        // e.g. D38999/26WJ35SN  or  D38999/20WA09N03P
+        // MIL-DTL-38999M w/Amd 2, 1.3b: D38999/<sheet><class><shell letter><arrangement><contact><polarization>  e.g. D38999/20WJ30PN
         var fields = new List<DecodedField>();
-
-        if (pn.Length < 10) return Unknown(pn, "MIL-DTL-38999");
-
-        // Extract shell style code (2 digits after the slash)
-        var afterSlash = pn[7..]; // everything after "D38999/"
-        if (afterSlash.Length < 2) return Unknown(pn, "MIL-DTL-38999");
-
-        var styleCode = afterSlash[..2];
-        fields.Add(new DecodedField(
-            $"D38999/{styleCode}",
-            "Prefix / Shell Style",
-            D38999ShellStyle(styleCode),
-            "MIL-DTL-38999"
-        ));
-
-        var rest = afterSlash[2..];
-        if (rest.Length == 0) return new DecodeResult(pn, "MIL-DTL-38999", "MIL-DTL-38999 Series III/IV", fields);
-
-        // Class (1 letter)
-        var cls = rest[0].ToString();
-        fields.Add(new DecodedField(cls, "Class", D38999Class(cls)));
-        rest = rest[1..];
-
-        // Shell size letter (1 letter A-J)
-        if (rest.Length > 0 && char.IsLetter(rest[0]))
+        var m = System.Text.RegularExpressions.Regex.Match(pn, @"^D38999/(\d{2})([A-Z])([A-Z])(\d{1,3})([A-Z])([A-Z])$");
+        if (!m.Success)
+            return new DecodeResult(pn, "MIL-DTL-38999", "MIL-DTL-38999 Series III / IV", fields,
+                "Does not follow the pattern D38999/<sheet><class><shell letter><arrangement><contact><polarization>, e.g. D38999/20WJ30PN. "
+                + "The polarization letter is required, including N for normal.");
+        string sheet = m.Groups[1].Value, cls = m.Groups[2].Value, sl = m.Groups[3].Value, arr = m.Groups[4].Value, ct = m.Groups[5].Value, key = m.Groups[6].Value;
+        bool s4 = sheet.StartsWith("4");
+        var warn = new List<string>();
+        fields.Add(new($"D38999/{sheet}", "Slash Sheet / Shell Style", D38999ShellStyle(sheet), s4 ? "Series IV (breech coupling)" : "Series III (threaded coupling)"));
+        fields.Add(new(cls, "Class", D38999Class(cls), "MIL-DTL-38999M table II"));
+        if (!"CFGHJKLMNRSTWYZ".Contains(cls)) warn.Add($"class {cls} is not a series III / IV class");
+        if (sheet is "21" or "23" or "25" or "27" && !"HNY".Contains(cls)) warn.Add($"/{sheet} is a hermetic receptacle - class should be H, N or Y");
+        if (sheet is not ("21" or "23" or "25" or "27") && "HNY".Contains(cls)) warn.Add($"class {cls} is a hermetic class, /{sheet} is not a hermetic sheet");
+        var shell = D38999LetterToNumeric(sl);
+        fields.Add(new(sl, "Shell Size", shell == "?" ? "Not a shell size letter (A-H, J)" : $"Shell size {int.Parse(shell)}", "MIL-DTL-38999M table I"));
+        if (shell == "?") warn.Add($"shell letter {sl} is not A-H or J");
+        fields.Add(new(arr, "Insert Arrangement", shell == "?" ? arr : $"Arrangement {int.Parse(shell)}-{arr}", "MIL-STD-1560"));
+        fields.Add(new(ct, "Contact Style", ct switch
         {
-            var sl = rest[0].ToString();
-            var impliedNumeric = D38999LetterToNumeric(sl);
-            fields.Add(new DecodedField(sl, "Shell Size",
-                $"{D38999ShellLetter(sl)} (implies shell size {impliedNumeric})"));
-            rest = rest[1..];
-        }
-
-        // Shell size numeric (2 digits)
-        if (rest.Length >= 2 && char.IsDigit(rest[0]) && char.IsDigit(rest[1]))
-        {
-            var sn = rest[..2];
-            fields.Add(new DecodedField(sn, "Shell Size (Numeric)", $"Shell size {int.Parse(sn)}"));
-            rest = rest[2..];
-        }
-
-        // Insert arrangement (2 digits)
-        if (rest.Length >= 2 && char.IsDigit(rest[0]))
-        {
-            var ins = rest[..2];
-            fields.Add(new DecodedField(ins, "Insert Arrangement",
-                $"Insert code {ins} — determines pin count and contact layout"));
-            rest = rest[2..];
-        }
-
-        // Contact type (P or S)
-        if (rest.Length >= 1 && (rest[0] == 'P' || rest[0] == 'S'))
-        {
-            var ct = rest[0].ToString();
-            fields.Add(new DecodedField(ct, "Contact Type",
-                ct == "P" ? "Pin contacts (male)" : "Socket contacts (female)"));
-            rest = rest[1..];
-        }
-
-        // Keying (N, A-E)
-        if (rest.Length >= 1)
-        {
-            var key = rest[0].ToString();
-            fields.Add(new DecodedField(key, "Keying", D38999Keying(key)));
-        }
-
-        return new DecodeResult(pn, "MIL-DTL-38999", "MIL-DTL-38999 Series III / IV", fields);
+            "P" => "Pin, 500 cycles", "S" => "Socket, 500 cycles", "H" => "Pin, 1500 cycles", "J" => "Socket, 1500 cycles",
+            "A" => "Less pin contacts", "B" => "Less socket contacts", "X" => "Pin with eyelet (hermetic only)",
+            "Z" => "Socket with eyelet (hermetic only)", "C" => "Pin, feed-thru (hermetic only)", "D" => "Socket, feed-thru (hermetic only)",
+            "R" => "Pin, rhodium plating", "M" => "Socket, rhodium plating", "G" => "Pin, heavy gold plating", "U" => "Socket, heavy gold plating",
+            _ => "Not a MIL-DTL-38999 contact style"
+        }, "MIL-DTL-38999M 1.4.2"));
+        fields.Add(new(key, "Polarization", D38999Keying(key, s4), s4 ? "MIL-DTL-38999M figure 7" : "MIL-DTL-38999M figure 6"));
+        if (s4 ? !"NABCDKLMR".Contains(key) : !"NABCDE".Contains(key)) warn.Add($"polarization {key} is not a series {(s4 ? "IV" : "III")} position");
+        return new DecodeResult(pn, "MIL-DTL-38999", $"MIL-DTL-38999 Series {(s4 ? "IV" : "III")}", fields,
+            warn.Count > 0 ? "Check this part number: " + string.Join("; ", warn) + "." : null);
     }
 
     // ── MIL-DTL-38999 Series I/II (MS27466, MS27467 etc.) ───────────────────
@@ -782,35 +747,23 @@ public static class PartNumberDecoder
     //          prefix     dash contacts type
     private static DecodeResult DecodeM83513(string pn)
     {
+        // Slash sheet groups and shell size codes per the Milnec micro-D catalog cross-reference and PCB datasheets
+        // (e.g. "9 Pin MDP4 (M83513/10-A Type)"). The full PIN suffix needs the MIL-DTL-83513 slash sheets (not on file).
         var fields = new List<DecodedField>();
-
-        var slashIdx = pn.IndexOf('-');
-        if (slashIdx < 0) return Unknown(pn, "MIL-DTL-83513");
-
-        var prefix = pn[..slashIdx];
-        var rest   = pn[(slashIdx + 1)..];
-
-        fields.Add(new DecodedField(prefix, "Prefix / Slash Sheet",
-            M83513SlashSheet(prefix), "MIL-DTL-83513 Micro-D"));
-
-        // Contact count (digits)
-        var cntMatch = System.Text.RegularExpressions.Regex.Match(rest, @"^(\d+)");
-        if (cntMatch.Success)
+        var m = System.Text.RegularExpressions.Regex.Match(pn, @"^M83513/(\d{2})-([A-H])(.*)$");
+        if (!m.Success)
+            return new DecodeResult(pn, "MIL-DTL-83513", "MIL-DTL-83513 Micro-D", fields,
+                "Does not follow M83513/<sheet>-<size letter A-H>... The size is a letter (A = 9 ... H = 100 contacts), not a contact count.");
+        fields.Add(new($"M83513/{m.Groups[1].Value}", "Slash Sheet", M83513SlashSheet(m.Groups[1].Value), "Milnec micro-D catalog cross-reference"));
+        fields.Add(new(m.Groups[2].Value, "Size", m.Groups[2].Value switch
         {
-            var cnt = cntMatch.Value;
-            fields.Add(new DecodedField(cnt, "Contact Count", $"{cnt} contacts"));
-            rest = rest[cnt.Length..];
-        }
-
-        // Contact type
-        if (rest.Length > 0 && (rest[0] == 'P' || rest[0] == 'S'))
-        {
-            var ct = rest[0].ToString();
-            fields.Add(new DecodedField(ct, "Contact Type",
-                ct == "P" ? "Pin contacts (male)" : "Socket contacts (female)"));
-        }
-
-        return new DecodeResult(pn, "MIL-DTL-83513", "MIL-DTL-83513 Micro-D", fields);
+            "A" => "9 contacts", "B" => "15 contacts", "C" => "21 contacts", "D" => "25 contacts",
+            "E" => "31 contacts", "F" => "37 contacts", "G" => "51 contacts", _ => "100 contacts"
+        }));
+        if (m.Groups[3].Value != "")
+            fields.Add(new(m.Groups[3].Value, "Remaining Codes", "Termination / finish / hardware codes - see the slash sheet"));
+        return new DecodeResult(pn, "MIL-DTL-83513", "MIL-DTL-83513 Micro-D", fields,
+            "Only the sheet and size are decoded; the MIL-DTL-83513 slash sheets are not on file yet.");
     }
 
     // ── MIL-DTL-83723 (M83723/71...) ─────────────────────────────────────────
@@ -818,62 +771,35 @@ public static class PartNumberDecoder
     //          prefix    class shell insert type keying
     private static DecodeResult DecodeM83723(string pn)
     {
+        // MIL-DTL-83723G 3.7.1: M83723/<sheet><class><shell><insert 2 digits><position>   e.g. M83723/72W808N
         var fields = new List<DecodedField>();
-
-        // Find prefix (up through /XX)
-        var m = System.Text.RegularExpressions.Regex.Match(pn, @"^(M83723/\d+)(.*)");
-        if (!m.Success) return Unknown(pn, "MIL-DTL-83723");
-
-        var prefix = m.Groups[1].Value;
-        var rest   = m.Groups[2].Value;
-
-        fields.Add(new DecodedField(prefix, "Prefix / Slash Sheet",
-            M83723SlashSheet(prefix), "MIL-DTL-83723 Series III"));
-
-        // Class
-        if (rest.Length > 0 && char.IsLetter(rest[0]))
+        var m = System.Text.RegularExpressions.Regex.Match(pn, @"^M83723/(\d{2})([A-Z])(\d{1,2})(\d{2})([N1-9Y])$");
+        if (!m.Success)
+            return new DecodeResult(pn, "MIL-DTL-83723", "MIL-DTL-83723 Series III", fields,
+                "Does not follow the pattern M83723/<sheet><class><shell><insert 2 digits><position>, e.g. M83723/72W808N.");
+        string sheet = m.Groups[1].Value, cls = m.Groups[2].Value, shell = m.Groups[3].Value, ins = m.Groups[4].Value, pos = m.Groups[5].Value;
+        var warn = new List<string>();
+        fields.Add(new($"M83723/{sheet}", "Slash Sheet", M83723SlashSheet(sheet), "MIL-DTL-83723G"));
+        fields.Add(new(cls, "Class", cls switch
         {
-            var cls = rest[0].ToString();
-            fields.Add(new DecodedField(cls, "Class", D38999Class(cls)));
-            rest = rest[1..];
-        }
-
-        // Shell + insert (digits e.g. 103 = shell 10, insert 3)
-        var snm = System.Text.RegularExpressions.Regex.Match(rest, @"^(\d{2,3})");
-        if (snm.Success)
+            "A" => "A - aluminum, anodize (nonconductive)", "G" => "G - stainless steel, passivated",
+            "K" => "K - stainless steel, passivated, firewall (threaded sheets)", "M" => "M - aluminum, electrodeposited aluminum",
+            "R" => "R - aluminum, electroless nickel", "T" => "T - aluminum, nickel fluorocarbon polymer",
+            "W" => "W - aluminum, olive drab cadmium", "Z" => "Z - aluminum, zinc-nickel",
+            "H" or "J" or "L" or "N" or "P" or "S" or "Y" => $"{cls} - hermetic or firewall class; depends on the spec sheet",
+            _ => $"Class {cls} - not a MIL-DTL-83723 class"
+        }, "MIL-DTL-83723G 1.2 / table I"));
+        fields.Add(new(shell, "Shell Size", $"Shell size {shell}"));
+        fields.Add(new(ins, "Insert Arrangement", $"Arrangement {shell}-{ins}", "MIL-STD-1554"));
+        fields.Add(new(pos, "Position", pos switch
         {
-            var digits = snm.Value;
-            if (digits.Length >= 3)
-            {
-                var shell  = digits[..^1];
-                var insert = digits[^1..];
-                fields.Add(new DecodedField(shell, "Shell Size", $"Shell size {shell}"));
-                fields.Add(new DecodedField(insert, "Insert Arrangement", $"Insert code {insert}"));
-            }
-            else
-            {
-                fields.Add(new DecodedField(digits, "Shell / Insert", digits));
-            }
-            rest = rest[digits.Length..];
-        }
-
-        // Contact type
-        if (rest.Length > 0 && (rest[0] == 'P' || rest[0] == 'S'))
-        {
-            var ct = rest[0].ToString();
-            fields.Add(new DecodedField(ct, "Contact Type",
-                ct == "P" ? "Pin contacts (male)" : "Socket contacts (female)"));
-            rest = rest[1..];
-        }
-
-        // Keying
-        if (rest.Length > 0)
-        {
-            var key = rest[0].ToString();
-            fields.Add(new DecodedField(key, "Keying", D38999Keying(key)));
-        }
-
-        return new DecodeResult(pn, "MIL-DTL-83723", "MIL-DTL-83723 Series III", fields);
+            "N" => "Normal", "6" or "7" or "8" or "9" or "Y" => $"Alternate shell key position {pos}",
+            _ => $"Insert rotation {pos} (inactive for new design)"
+        }, "MIL-STD-1554A"));
+        if (shell == "8" && pos is "1" or "2" or "3" or "4" or "5" or "Y") warn.Add($"position {pos} is not available in shell size 8");
+        if (M83723SlashSheet(sheet).StartsWith("Slash sheet")) warn.Add($"/{sheet} is not one of the sheets the decoder knows (71-78, 82-87, 91, 92, 95, 96)");
+        return new DecodeResult(pn, "MIL-DTL-83723", "MIL-DTL-83723 Series III", fields,
+            warn.Count > 0 ? "Check this part number: " + string.Join("; ", warn) + "." : null);
     }
 
     // MIL-DTL-24308 D-subminiature: M24308/<sheet>-<dash>[finish]  (MIL-DTL-24308K w/Amd 1, 1.2 and Table XIV)
@@ -977,58 +903,64 @@ public static class PartNumberDecoder
     // ── MIL-DTL-22992 (MS90555 etc.) ─────────────────────────────────────────
     private static DecodeResult DecodeMS22992(string pn, string prefix)
     {
-        var fields = new List<DecodedField>();
-        fields.Add(new DecodedField(prefix, "Prefix / Shell Style", MS22992PrefixInfo(prefix), "MIL-DTL-22992"));
-
-        var rest = pn[prefix.Length..];
-
-        if (rest.Length > 0 && char.IsLetter(rest[0]))
+        // MIL-DTL-22992H 1.1.1b, MS90555G / MS90558G: MS<sheet><finish C|N><shell><key><insert 2 digits><P|S>[rotation]  e.g. MS90555C32412SY
+        var fields = new List<DecodedField> { new(prefix, "MS Sheet", MS22992PrefixInfo(prefix), "MIL-DTL-22992H class L") };
+        var m = System.Text.RegularExpressions.Regex.Match(pn[prefix.Length..], @"^([CN])(\d{2})(\w)(\d{2})([PS])([WXYZ])?$");
+        if (prefix == "MS17344" || !m.Success)
+            return new DecodeResult(pn, "MIL-DTL-22992", "MIL-DTL-22992", fields, prefix == "MS17344"
+                ? "MS17344 is a class C / J / R sheet - its MS sheet is not on file, so it is not decoded."
+                : "Does not follow the class L pattern MS<sheet><C|N><shell><key><insert><P|S>[rotation], e.g. MS90555C32412SY.");
+        var warn = new List<string>();
+        fields.Add(new(m.Groups[1].Value, "Finish", m.Groups[1].Value == "C" ? "C - conductive (grounding), for AC" : "N - non-conductive, for 28 V DC"));
+        fields.Add(new(m.Groups[2].Value, "Shell Size", $"Shell size {m.Groups[2].Value}"));
+        fields.Add(new(m.Groups[3].Value, "Master Key (voltage)", m.Groups[3].Value switch
         {
-            var cls = rest[0].ToString();
-            fields.Add(new DecodedField(cls, "Class", MS22992Class(cls)));
-            rest = rest[1..];
-        }
-
-        var insMatch = System.Text.RegularExpressions.Regex.Match(rest, @"^(\d+-\d+|\d+)");
-        if (insMatch.Success)
-        {
-            var ins = insMatch.Value;
-            var parts = ins.Split('-');
-            fields.Add(new DecodedField(parts[0], "Shell Size", $"Shell size {parts[0]}"));
-            if (parts.Length > 1)
-                fields.Add(new DecodedField(parts[1], "Insert Arrangement", $"Insert code {parts[1]}"));
-            rest = rest[ins.Length..];
-        }
-
-        if (rest.Length > 0 && (rest[0] == 'P' || rest[0] == 'S'))
-        {
-            var ct = rest[0].ToString();
-            fields.Add(new DecodedField(ct, "Contact Type",
-                ct == "P" ? "Pin contacts (male)" : "Socket contacts (female)"));
-        }
-
-        return new DecodeResult(pn, "MIL-DTL-22992", "MIL-DTL-22992", fields);
+            "1" => "1 - 450/480 VAC (Navy ground support)", "4" => "4 - 120/208 VAC 3-phase (or 120 VAC 1-phase)",
+            "5" => "5 - 240/416 VAC 3-phase (or 240 VAC 1-phase)", "6" => "6 - 277/480 VAC", "N" => "N - 28 VDC",
+            var k => $"Key {k}"
+        }, "Amphenol and Milnec class L catalogs"));
+        fields.Add(new(m.Groups[4].Value, "Insert Arrangement", $"Arrangement {m.Groups[2].Value}-{m.Groups[4].Value}"));
+        var ct = m.Groups[5].Value;
+        fields.Add(new(ct, "Contact Type", ct == "P" ? "Pin" : "Socket"));
+        if ((prefix is "MS90555" or "MS90557") && ct != "S") warn.Add($"{prefix} is socket only");
+        if ((prefix is "MS90556" or "MS90558") && ct != "P") warn.Add($"{prefix} is pin only");
+        var rot = m.Groups[6].Value;
+        fields.Add(new(rot == "" ? "(none)" : rot, "Insert Rotation", rot == "" ? "Normal" : $"Rotation {rot} (400 Hz)"));
+        return new DecodeResult(pn, "MIL-DTL-22992", "MIL-DTL-22992 Class L", fields,
+            warn.Count > 0 ? "Check this part number: " + string.Join("; ", warn) + "." : null);
     }
 
     // ── AS95234 Reverse Bayonet ───────────────────────────────────────────────
     private static DecodeResult DecodeAS95234(string pn)
     {
+        // Spacecraft Catalog 802 ordering information: AS95234/<sheet><finish><shell>-<insert><contact>[position]  e.g. AS95234/1W18-10PW
         var fields = new List<DecodedField>();
-        var m = System.Text.RegularExpressions.Regex.Match(pn, @"^(AS95234/\d+)-(\d+)-(\d+)([PS])$");
-        if (!m.Success) return Unknown(pn, "AS95234");
-
-        var prefix = m.Groups[1].Value;
-        var shell  = m.Groups[2].Value;
-        var insert = m.Groups[3].Value;
-        var ct     = m.Groups[4].Value;
-
-        fields.Add(new DecodedField(prefix, "Prefix / Shell Style", AS95234SlashSheet(prefix), "AS95234 Reverse Bayonet"));
-        fields.Add(new DecodedField(shell,  "Shell Size", $"Shell size {shell}"));
-        fields.Add(new DecodedField(insert, "Insert Arrangement", $"Insert code {insert}"));
-        fields.Add(new DecodedField(ct,     "Contact Type",
-            ct == "P" ? "Pin contacts (male)" : "Socket contacts (female)"));
-
-        return new DecodeResult(pn, "AS95234", "AS95234 Reverse Bayonet", fields);
+        var m = System.Text.RegularExpressions.Regex.Match(pn, @"^AS95234/(\d{1,2})(XS|YS|ZS|[ABSWXYZ])(10SL|14S|16S|\d{2})-(\d{1,3})([A-H]|[PS])([WXYZ])?$");
+        if (!m.Success)
+            return new DecodeResult(pn, "AS95234", "SAE-AS95234 Reverse Bayonet", fields,
+                "Does not follow the pattern AS95234/<sheet><finish><shell>-<insert><contact>[position], e.g. AS95234/1W18-10PW.");
+        string sheet = m.Groups[1].Value, fin = m.Groups[2].Value, ct = m.Groups[5].Value;
+        fields.Add(new($"AS95234/{sheet}", "Slash Sheet", AS95234SlashSheet(sheet)));
+        fields.Add(new(fin, "Finish", fin switch
+        {
+            "A" => "Aluminum, black anodize", "B" => "Stainless steel, black cadmium", "S" => "Stainless steel, passivate",
+            "W" => "Aluminum, olive drab cadmium", "X" => "Aluminum, nickel fluorocarbon", "XS" => "Stainless steel, nickel fluorocarbon",
+            "Y" => "Aluminum, electrodeposited aluminum", "YS" => "Stainless steel, electrodeposited aluminum",
+            "Z" => "Aluminum, zinc-nickel", _ => "Stainless steel, zinc-nickel"
+        }));
+        fields.Add(new(m.Groups[3].Value, "Shell Size", $"Shell size {m.Groups[3].Value}"));
+        fields.Add(new(m.Groups[4].Value, "Insert Arrangement", $"Arrangement {m.Groups[3].Value}-{m.Groups[4].Value}", "MIL-STD-1651"));
+        fields.Add(new(ct, "Contact", ct switch
+        {
+            "P" => "Pin, crimp (M39029/44)", "S" => "Socket, crimp (M39029/45)", "C" => "Pin, solder cup", "D" => "Socket, solder cup",
+            "A" => "Less pin contacts", "B" => "Less socket contacts", "E" => "Thru-bulkhead, pin-pin", "F" => "Thru-bulkhead, socket-socket",
+            "G" => "Thru-bulkhead, pin-socket", _ => "Thru-bulkhead, socket-pin"
+        }));
+        var pos = m.Groups[6].Value;
+        fields.Add(new(pos == "" ? "(none)" : pos, "Insert Position", pos == "" ? "Normal" : $"Alternate position {pos}"));
+        string? warn = (sheet == "13") != (ct is "E" or "F" or "G" or "H") ? "Contact codes E-H are for the /13 thru-bulkhead receptacle only (and /13 uses only E-H)." : null;
+        return new DecodeResult(pn, "AS95234", "SAE-AS95234 Reverse Bayonet", fields,
+            warn ?? "Decoded from the Spacecraft catalog 802 ordering page; the SAE-AS95234 standard itself is not on file.");
     }
 
     private static DecodeResult Unknown(string pn, string spec) =>
@@ -1039,33 +971,37 @@ public static class PartNumberDecoder
 
     private static string D38999ShellStyle(string code) => code switch
     {
-        "20" => "Wall Mount Receptacle",
-        "21" => "Hermetic Box Mount Receptacle",
-        "23" => "Hermetic Jam Nut Receptacle",
-        "24" => "Jam Nut Receptacle",
-        "25" => "Hermetic Straight Plug",
-        "26" => "Straight Plug",
-        "27" => "Hermetic Right Angle Plug",
-        "46" => "Series IV Wall Mount Receptacle",
-        "47" => "Series IV Straight Plug",
-        _ => $"Shell style code {code}"
+        // series III: Amphenol Aerospace and Amphenol Socapex military pages; series IV: sheets built in this database
+        "20" => "Wall mount (square flange) receptacle", "21" => "Hermetic box mount receptacle",
+        "23" => "Hermetic jam nut receptacle", "24" => "Jam nut receptacle", "25" => "Hermetic solder mount receptacle",
+        "26" => "Straight plug", "27" => "Hermetic weld mount receptacle",
+        "29" => "Lanyard release plug, pin contacts", "30" => "Lanyard release plug, socket contacts",
+        "31" => "Lanyard release plug for MIL-STD-1760",
+        "40" => "Wall mount receptacle (series IV)", "42" => "Box mount receptacle (series IV)",
+        "44" => "Jam nut receptacle (series IV)", "46" => "Receptacle (series IV) - see slash sheet",
+        "47" => "Straight plug (series IV)",
+        _ => $"Slash sheet /{code} - not in the decoder; check the slash sheet"
     };
 
     private static string D38999Class(string cls) => cls switch
     {
-        "W" => "W — Aluminum alloy / Olive drab cadmium",
-        "G" => "G — Aluminum alloy / Electroless nickel",
-        "T" => "T — Titanium alloy",
-        "Z" => "Z — Aluminum alloy / Zinc-nickel",
-        "J" => "J — Aluminum alloy / Nickel-PTFE",
-        "K" => "K — Aluminum alloy / Electroless nickel + PTFE",
-        "M" => "M — Aluminum alloy / Black zinc-cobalt",
-        "P" => "P — Aluminum alloy / Passivate",
-        "R" => "R — Aluminum alloy / Bright dip",
-        "Y" => "Y — Stainless steel",
-        "H" => "H — Aluminum alloy / Electroless nickel (Hermetic)",
-        "N" => "N — Aluminum alloy / Olive drab cadmium (Hermetic)",
-        _ => $"Class {cls}"
+        // MIL-DTL-38999M w/Amd 2, table II
+        "C" => "C - aluminum, anodic (nonconductive), -65 to +200 C",
+        "F" => "F - aluminum, electroless nickel, -65 to +200 C",
+        "G" => "G - aluminum, electroless nickel, space grade, -65 to +200 C",
+        "H" => "H - hermetic, corrosion resistant steel, passivated, space grade, -65 to +200 C",
+        "J" => "J - composite, olive drab cadmium, -65 to +175 C",
+        "K" => "K - corrosion resistant steel, passivated, firewall, -65 to +200 C",
+        "L" => "L - corrosion resistant steel, electrodeposited nickel, -65 to +200 C",
+        "M" => "M - composite, electroless or electrodeposited nickel, -65 to +200 C",
+        "N" => "N - hermetic, corrosion resistant steel, electrodeposited nickel, -65 to +200 C",
+        "R" => "R - aluminum, electroless nickel, higher corrosion requirement, -65 to +200 C",
+        "S" => "S - corrosion resistant steel, electrodeposited nickel, firewall, -65 to +200 C",
+        "T" => "T - aluminum, nickel fluorocarbon polymer, -65 to +175 C",
+        "W" => "W - aluminum, olive drab cadmium, -65 to +175 C",
+        "Y" => "Y - hermetic, corrosion resistant steel, passivated, -65 to +200 C",
+        "Z" => "Z - aluminum, zinc-nickel, -65 to +175 C",
+        _ => $"Class {cls} - not a series III / IV class"
     };
 
     private static string D38999ShellLetter(string letter) => letter switch
@@ -1096,15 +1032,10 @@ public static class PartNumberDecoder
         _ => "?"
     };
 
-    private static string D38999Keying(string key) => key switch
+    private static string D38999Keying(string key, bool s4 = false) => key switch
     {
-        "N" => "N — No keying (universal mating)",
-        "A" => "A — Keying position A",
-        "B" => "B — Keying position B",
-        "C" => "C — Keying position C",
-        "D" => "D — Keying position D",
-        "E" => "E — Keying position E",
-        _ => $"Keying {key}"
+        "N" => "N - normal position (the letter is required in the part number)",
+        _ => $"Alternate polarization position {key}"
     };
 
 
@@ -1121,6 +1052,8 @@ public static class PartNumberDecoder
         "MS3122" => "Series 1 crimp - box mount (flange, 4 holes) receptacle",
         "MS3124" => "Series 1 crimp - jam nut receptacle (rear mounting); classes E, F, P",
         "MS3126" => "Series 1 crimp - straight plug",
+        "MS3127" => "Series 1 crimp - box mount (flange, 4/6 holes) receptacle",
+        "MS3128" => "Series 1 crimp - wall mount (4/6 holes) receptacle; classes E, F, P",
         "MS3470" => "Series 2 crimp - narrow flange (wall) mount receptacle; classes A, L, W",
         "MS3471" => "Series 2 crimp - cable connecting (in-line) receptacle; classes A, L, W",
         "MS3472" => "Series 2 crimp - wide flange mount receptacle; classes A, L, S, W",
@@ -1175,6 +1108,7 @@ public static class PartNumberDecoder
         "MS3452" => "Box mount receptacle (crimp, rear release)",
         "MS3454" => "Jam nut receptacle (crimp, rear release)",
         "MS3456" => "Straight plug (crimp, rear release)",
+        "MS3459" => "Self-locking plug (crimp, rear release)",
         "MS3103" => "Receptacle for potted seal around wires (solder)",
         "MS3107" => "Quick disconnect plug (solder)",
         _ => prefix
@@ -1200,46 +1134,51 @@ public static class PartNumberDecoder
         _ => $"Class {cls} - not a MIL-DTL-5015 class"
     };
 
-    private static string M83513SlashSheet(string prefix) => prefix switch
+    private static string M83513SlashSheet(string sheet) => int.TryParse(sheet, out var n) ? n switch
     {
-        "M83513/01" => "/01 — PCB Right Angle Receptacle",
-        "M83513/02" => "/02 — PCB Vertical Receptacle",
-        "M83513/03" => "/03 — Panel Mount Receptacle (solder cup)",
-        "M83513/04" => "/04 — Cable Plug (solder cup)",
-        _ => $"Slash sheet {prefix}"
-    };
+        1 or 2 => "Solder cup, metal shell (Milnec MDS1 type)",
+        3 or 4 => "Pre-wired, metal shell (Milnec MDH1 type)",
+        >= 10 and <= 15 => "Condensed 90 degree PCB (Milnec MDP4 type)",
+        >= 16 and <= 21 => "90 degree PCB (Milnec MDP3 type)",
+        >= 22 and <= 27 => "PCB, straight (Milnec MDP1 type)",
+        >= 28 and <= 33 => "Condensed PCB, straight (Milnec MDP2 type)",
+        _ => $"Slash sheet /{sheet} - not in the Milnec cross-reference"
+    } : sheet;
 
-    private static string M83723SlashSheet(string prefix) => prefix switch
+    private static string M83723SlashSheet(string sheet) => sheet switch
     {
-        "M83723/71" => "/71 — Box Mount Receptacle (Series III)",
-        "M83723/75" => "/75 — Straight Plug (Series III)",
-        "M83723/82" => "/82 — Jam Nut Receptacle (Series III)",
-        _ => $"Slash sheet {prefix}"
+        // pin / socket is set by the sheet (MIL-DTL-83723G; Milnec EV catalog Mil-Spec Conversion page)
+        "71" => "Wall mount receptacle, socket contacts, bayonet", "72" => "Wall mount receptacle, pin contacts, bayonet",
+        "73" => "Jam nut receptacle, socket contacts, bayonet", "74" => "Jam nut receptacle, pin contacts, bayonet",
+        "75" => "Straight plug, socket contacts, bayonet", "76" => "Straight plug, pin contacts, bayonet",
+        "77" => "Straight plug, RFI grounding, socket contacts, bayonet", "78" => "Straight plug, RFI grounding, pin contacts, bayonet",
+        "82" => "Wall mount receptacle, socket contacts, threaded", "83" => "Wall mount receptacle, pin contacts, threaded",
+        "84" => "Jam nut receptacle, socket contacts, threaded", "85" => "Jam nut receptacle, pin contacts, threaded",
+        "86" => "Straight plug, socket contacts, threaded", "87" => "Straight plug, pin contacts, threaded",
+        "91" => "Straight plug, RFI grounding, socket contacts, threaded", "92" => "Straight plug, RFI grounding, pin contacts, threaded",
+        "95" => "Self-locking plug, socket contacts, threaded", "96" => "Self-locking plug, pin contacts, threaded",
+        _ => $"Slash sheet /{sheet}"
     };
 
 
     private static string MS22992PrefixInfo(string prefix) => prefix switch
     {
-        "MS90555" => "Box Mount Receptacle",
-        "MS90556" => "Cable Receptacle",
-        "MS90557" => "Straight Plug",
-        "MS90558" => "Angle Plug",
-        "MS17344" => "Jam Nut Receptacle",
+        // MS90555G / MS90558G and the class L catalogs; MS90555 mates MS90556, MS90558 mates MS90557
+        "MS90555" => "Wall mount receptacle (power source), socket contacts",
+        "MS90556" => "Straight plug, pin contacts",
+        "MS90557" => "Cable connecting receptacle, no coupling ring, socket contacts",
+        "MS90558" => "Wall mount plug with coupling ring (equipment), pin contacts",
+        "MS17344" => "Class C / J / R sheet (not on file)",
         _ => prefix
     };
 
-    private static string MS22992Class(string cls) => cls switch
-    {
-        "L" => "L — Aluminum alloy",
-        "Q" => "Q — Stainless steel",
-        _ => $"Class {cls}"
-    };
+    
 
-    private static string AS95234SlashSheet(string prefix) => prefix switch
+    private static string AS95234SlashSheet(string sheet) => sheet switch
     {
-        "AS95234/1" => "/1 — Receptacle (Reverse Bayonet coupling)",
-        "AS95234/2" => "/2 — Straight Plug (Reverse Bayonet coupling)",
-        "AS95234/3" => "/3 — Jam Nut Receptacle (Reverse Bayonet coupling)",
-        _ => $"Slash sheet {prefix}"
+        "1" => "In-line receptacle", "2" => "Box mount receptacle, front panel", "3" => "Box mount receptacle, rear panel",
+        "4" => "Wall mount receptacle, front panel", "5" => "Wall mount receptacle, rear panel", "6" => "Straight plug",
+        "7" => "Jam nut receptacle", "8" => "Jam nut receptacle with accessory threads", "9" => "Straight plug with grounding spring (EMI/RFI)",
+        "13" => "Thru-bulkhead receptacle", _ => $"Slash sheet /{sheet}"
     };
 }
