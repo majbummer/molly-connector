@@ -193,6 +193,15 @@ async function renderDetail(d) {
     </div>`;
   }
 
+  // Same connector type from other makers (shell style level)
+  let seriesEqHtml = '';
+  if (d.seriesEquivalents?.length) {
+    seriesEqHtml = `<div class="section">
+      <div class="section-header"><span class="section-title">Same Connector Type From Other Makers</span></div>
+      ${d.seriesEquivalents.map(e => `<div class="mate-meta" style="padding:3px 0"><b>${e.maker}</b>: ${e.series}</div>`).join('')}
+      <div class="mate-meta" style="font-size:11px;color:var(--text-dim);padding-top:4px">Shell style match only (not a full part number). Source: Milnec catalog cross-reference tables.</div>
+    </div>`;
+  }
   // Commercial equivalents (catalog cross-references)
   let equivHtml = '';
   if (d.commercialEquivalents?.length) {
@@ -308,7 +317,7 @@ async function renderDetail(d) {
     </div>
 
     ${matesHtml}
-    ${equivHtml}
+    ${equivHtml}${seriesEqHtml}
     ${fixtureHtml}
     ${toolHtml}
   </div>`;

@@ -86,6 +86,8 @@ public static class CrossReference
             if (cls is "F" or "G" or "W" && ct is "P" or "S")
                 list.Add(($"KJB{sheet switch { "20" => "0", "24" => "7", _ => "6" }}T{int.Parse(shell)}{cls}{lay}{ct}{key}", "ITT Cannon", IttSource));
         }
+        var mil = MilnecFromMil(milPn);
+        if (mil != null) list.Add((mil, "Milnec", milPn.StartsWith("M83723") ? MilnecEvSource : MilnecSource));
         var s1 = MsSeriesI.Match(milPn);
         if (s1.Success)
         {
@@ -228,12 +230,110 @@ public static class CrossReference
 
     private static readonly Regex MsSeriesI = new(@"^(MS27466|MS27467|MS27468|MS27656|MS27505)([EGPT])(\d{2})([ABF])(\d{1,3})([PS])([A-D]?)$");
 
+
+    // ---------------- Milnec TX (Series III), DL (Series I), DS (Series II), EV (MIL-DTL-83723) ----------------
+    // Milnec catalogs (2026 download): part builder page + Cross-Reference & Compatibility table on each datasheet.
+    // TX / DL / DS: shell style per the cross-reference table; finish matched by description (N electroless nickel = F,
+    // W olive drab cadmium = W (III) / B (I, II)); for DL / DS the MS class is not in the Milnec number - T assumed for
+    // wall, jam nut and plug (accessory thread), E for box mount.
+    // EV: the catalog's own "Mil-Spec Conversion" page (p. T-12/T-13) maps every field; its five worked examples check out.
+    public const string MilnecSource = "Milnec catalog: part builder + Cross-Reference & Compatibility table; finish matched by description";
+    public const string MilnecEvSource = "Milnec EV (MIL-DTL-83723) catalog: Mil-Spec Conversion page (p. T-12, T-13)";
+    public static readonly Regex MilnecTX = new(@"^TX(0\d)([NGWKLMJ])(\d{1,2})-(\d{1,3})([PSABFGXY])([NA-E])(?:-.*)?$");
+    public static readonly Regex MilnecDLDS = new(@"^(DL|DS)(0\d)([NGW])(\d{1,2})-(\d{1,3})([PSAB])([NA-D])(?:-.*)?$");
+    public static readonly Regex MilnecEV = new(@"^EV([BT])(\d)([NWBS])(\d{1,2})-(\d{2})([PSAB])([N1-9Y])(?:-.*)?$");
+    private static readonly Dictionary<string, string> TxSheet = new() { ["00"] = "20", ["07"] = "24", ["06"] = "26" };
+    private static readonly Dictionary<string, string> TxFinish = new() { ["N"] = "F", ["G"] = "G", ["W"] = "W", ["K"] = "K", ["L"] = "L", ["M"] = "M", ["J"] = "J" };
+    private static readonly Dictionary<string, string> DlSheet = new() { ["06"] = "MS27467", ["00"] = "MS27466", ["04"] = "MS27656", ["02"] = "MS27496", ["03"] = "MS27505", ["07"] = "MS27468" };
+    private static readonly Dictionary<string, string> DsSheet = new() { ["06"] = "MS27473", ["05"] = "MS27484", ["00"] = "MS27472", ["04"] = "MS27497", ["02"] = "MS27499", ["03"] = "MS27508", ["07"] = "MS27474" };
+    private static readonly Dictionary<string, (string S, string P)> EvSheet = new()
+    {
+        ["B0"] = ("71", "72"), ["B7"] = ("73", "74"), ["B6"] = ("75", "76"), ["B5"] = ("77", "78"),
+        ["T0"] = ("82", "83"), ["T7"] = ("84", "85"), ["T6"] = ("86", "87"), ["T5"] = ("91", "92"), ["T9"] = ("95", "96"),
+    };
+    private static readonly Dictionary<string, string> EvFinish = new() { ["N"] = "R", ["W"] = "W", ["B"] = "A", ["S"] = "G" };
+
+    public static Translation FromMilnec(string pn)
+    {
+        var u = pn.Replace(" ", "");
+        var m = MilnecTX.Match(u);
+        if (m.Success)
+        {
+            if (!TxSheet.TryGetValue(m.Groups[1].Value, out var sheet)) return new(null, $"TX{m.Groups[1].Value} has no D38999 slash sheet in the cross-reference table");
+            var ct = m.Groups[5].Value switch { "F" => "H", "G" => "J", "X" or "Y" => null, var c => c };
+            if (ct == null) return new(null, "PC tail contacts (X / Y) have no D38999 contact code");
+            int idx = Array.IndexOf(Shells, int.Parse(m.Groups[3].Value));
+            if (idx < 0) return new(null, $"shell {m.Groups[3].Value} is not a Series III shell size");
+            return new($"D38999/{sheet}{TxFinish[m.Groups[2].Value]}{Letters[idx]}{int.Parse(m.Groups[4].Value):00}{ct}{m.Groups[6].Value}", null);
+        }
+        m = MilnecDLDS.Match(u);
+        if (m.Success)
+        {
+            bool s1 = m.Groups[1].Value == "DL";
+            if (!(s1 ? DlSheet : DsSheet).TryGetValue(m.Groups[2].Value, out var ms)) return new(null, $"{m.Groups[1].Value}{m.Groups[2].Value} (cable mount) has no MS sheet in the cross-reference table");
+            if (m.Groups[3].Value == "G") return new(null, "finish G (space grade) is class G with finish F in the MS number - not translated");
+            int sh = int.Parse(m.Groups[4].Value);
+            if (s1 ? sh % 2 == 0 : sh % 2 == 1) return new(null, $"shell {sh} is not a Series {(s1 ? "I" : "II")} shell size");
+            var cls = m.Groups[2].Value is "02" or "03" ? "E" : "T";
+            var key = m.Groups[7].Value == "N" ? "" : m.Groups[7].Value;
+            return new($"{ms}{cls}{sh}{(m.Groups[3].Value == "N" ? "F" : "B")}{int.Parse(m.Groups[5].Value)}{m.Groups[6].Value}{key}", null);
+        }
+        m = MilnecEV.Match(u);
+        if (m.Success)
+        {
+            if (!EvSheet.TryGetValue(m.Groups[1].Value + m.Groups[2].Value, out var sh)) return new(null, $"EV{m.Groups[1].Value}{m.Groups[2].Value} is not a shell style on the conversion page");
+            if (m.Groups[6].Value is "A" or "B") return new(null, "inserts supplied without contacts (A / B) have no M83723 equivalent - the slash sheet sets pin or socket");
+            var sheet = m.Groups[6].Value == "P" ? sh.P : sh.S;
+            return new($"M83723/{sheet}{EvFinish[m.Groups[3].Value]}{int.Parse(m.Groups[4].Value)}{m.Groups[5].Value}{m.Groups[7].Value}", null);
+        }
+        return new(null, "not a Milnec TX / DL / DS / EV part number");
+    }
+
+    private static readonly Regex MsSeriesII = new(@"^(MS27472|MS27473|MS27474|MS27484|MS27497|MS27499|MS27508)([ET])(\d{1,2})([BF])(\d{1,3})([PS])([A-D]?)$");
+    private static readonly Regex M83723Rx = new(@"^M83723/(\d\d)([RWAG])(\d{1,2})(\d{2})([N1-9Y])$");
+
+    private static string? MilnecFromMil(string pn)
+    {
+        var m = D38999III.Match(pn);
+        if (m.Success)
+        {
+            var tx = TxSheet.FirstOrDefault(kv => kv.Value == m.Groups[1].Value).Key;
+            var fin = TxFinish.FirstOrDefault(kv => kv.Value == m.Groups[2].Value).Key;
+            if (tx == null || fin == null) return null;
+            var ct = m.Groups[5].Value switch { "H" => "F", "J" => "G", var c => c };
+            var shell = Shells[Letters.IndexOf(m.Groups[3].Value[0])];
+            return $"TX{tx}{fin}{shell}-{m.Groups[4].Value}{ct}{m.Groups[6].Value}";
+        }
+        m = MsSeriesI.Match(pn);
+        var s2 = MsSeriesII.Match(pn);
+        if (m.Success || s2.Success)
+        {
+            var g = m.Success ? m : s2;
+            var map = m.Success ? DlSheet : DsSheet;
+            var style = map.FirstOrDefault(kv => kv.Value == g.Groups[1].Value).Key;
+            bool box = style is "02" or "03";
+            if (style == null || g.Groups[2].Value != (box ? "E" : "T") || g.Groups[4].Value is not ("B" or "F")) return null;
+            return $"{(m.Success ? "DL" : "DS")}{style}{(g.Groups[4].Value == "F" ? "N" : "W")}{g.Groups[3].Value}-{g.Groups[5].Value}{g.Groups[6].Value}{(g.Groups[7].Value == "" ? "N" : g.Groups[7].Value)}";
+        }
+        m = M83723Rx.Match(pn);
+        if (m.Success)
+        {
+            var hit = EvSheet.FirstOrDefault(kv => kv.Value.S == m.Groups[1].Value || kv.Value.P == m.Groups[1].Value);
+            if (hit.Key == null) return null;
+            var ct = hit.Value.P == m.Groups[1].Value ? "P" : "S";
+            var fin = EvFinish.FirstOrDefault(kv => kv.Value == m.Groups[2].Value).Key;
+            return $"EV{hit.Key}{fin}{m.Groups[3].Value}-{m.Groups[4].Value}{ct}{m.Groups[5].Value}";
+        }
+        return null;
+    }
+
     /// <summary>Any supported manufacturer part number -> MIL part number, with the source name for display.</summary>
     public static (string? MilPn, string Source) ToMil(string pn)
     {
         var u = pn.ToUpperInvariant().Replace(" ", "");
         var s = FromSouriau(u); if (s.MilPn != null) return (s.MilPn, "the Souriau 8D catalog");
         var a = FromAmphenol(u); if (a.MilPn != null) return (a.MilPn, "the Amphenol Aerospace 38999 catalog (finish matched by description)");
+        var mn = FromMilnec(u); if (mn.MilPn != null) return (mn.MilPn, u.StartsWith("EV") ? "the Milnec EV catalog's Mil-Spec Conversion page" : "the Milnec catalog (finish matched by description" + (u.StartsWith("TX") ? ")" : "; MS class assumed)"));
         var i = FromItt(u); if (i.MilPn != null) return (i.MilPn, "the ITT Cannon 38999-Style catalog" + (u.StartsWith("KJ") && Regex.IsMatch(u, @"^KJ[AB]\d+T\d+Z") ? " (finish Z matched by description)" : ""));
         return (null, "");
     }

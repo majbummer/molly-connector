@@ -32,6 +32,8 @@ public static class PartNumberDecoder
             _ when pn.Replace(" ", "").StartsWith("8D") => DecodeSouriau(pn.Replace(" ", "")),
             _ when pn.Replace(" ", "").StartsWith("BACC63") => DecodeBacc63(pn.Replace(" ", "")),
             _ when CrossReference.AmphenolTV.IsMatch(pn.Replace(" ", "")) => DecodeAmphenolTV(pn.Replace(" ", "")),
+            _ when CrossReference.MilnecTX.IsMatch(pn.Replace(" ", "")) || CrossReference.MilnecDLDS.IsMatch(pn.Replace(" ", ""))
+                   || CrossReference.MilnecEV.IsMatch(pn.Replace(" ", "")) => DecodeMilnec(pn.Replace(" ", "")),
             _ when CrossReference.IttKJB.IsMatch(pn.Replace(" ", "")) || CrossReference.IttKJL.IsMatch(pn.Replace(" ", ""))
                    || CrossReference.IttKJ.IsMatch(pn.Replace(" ", "")) => DecodeItt(pn.Replace(" ", "")),
             _ when ContactLookup?.Invoke(pn) is { } mc => DecodeMakerContact(pn, mc),
@@ -327,6 +329,31 @@ public static class PartNumberDecoder
         }
         else warn = $"No MIL equivalent: {tr.WhyNot}.";
         return new DecodeResult(pn, "ITT Cannon", $"ITT Cannon {series} - commercial part", f, warn);
+    }
+
+
+    // Milnec TX / DL / DS / EV (commercial numbering for 38999 Series III / I / II and MIL-DTL-83723)
+    private static DecodeResult DecodeMilnec(string pn)
+    {
+        var f = new List<DecodedField>();
+        var tr = CrossReference.FromMilnec(pn);
+        string fam = pn[..2] switch { "TX" => "TX - MIL-DTL-38999 Series III type", "DL" => "DL - MIL-DTL-38999 Series I type",
+                                      "DS" => "DS - MIL-DTL-38999 Series II type", _ => "EV - MIL-DTL-83723 Series III type" };
+        f.Add(new(pn[..(pn.StartsWith("EV") ? 4 : 4)], "Series / Shell Style", fam));
+        var dash = pn.IndexOf("-R", StringComparison.Ordinal) > 0 || pn.Count(c => c == '-') > 1;
+        if (dash) f.Add(new(pn[(pn.IndexOf('-', pn.IndexOf('-') + 1))..], "Kit Options", "Backshell / accessory kit suffix (not part of the connector equivalence)"));
+        string? warn;
+        if (tr.MilPn != null)
+        {
+            var cn = ConnectorLookup?.Invoke(tr.MilPn);
+            f.Add(new(tr.MilPn, "MIL Equivalent", cn != null ? $"{cn.ShellStyle}, {cn.ContactCount} x size {cn.ContactSize}" : "Not in the database",
+                      pn.StartsWith("EV") ? CrossReference.MilnecEvSource : CrossReference.MilnecSource));
+            warn = cn == null ? $"{tr.MilPn} is not in the database - check the layout and class."
+                 : pn.StartsWith("EV") ? null
+                 : "Finish matched by the catalog's descriptions" + (pn.StartsWith("TX") ? "." : "; the MS class (T, or E for box mount) is not in the Milnec number and is assumed.");
+        }
+        else warn = $"No MIL equivalent: {tr.WhyNot}.";
+        return new DecodeResult(pn, "Milnec", $"Milnec {fam} - commercial part", f, warn);
     }
 
     // Manufacturer contact part number (Amphenol / Glenair / ITT Cannon) -> AS39029

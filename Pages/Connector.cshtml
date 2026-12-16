@@ -106,6 +106,20 @@ else
         <div class="cd-notes">You looked up <b>@Model.FromPN</b>. Per @ConnectorDB.Services.CrossReference.ToMil(Model.FromPN).Source, its MIL-DTL-38999 equivalent is <b>@pn</b>.</div>
     }
 
+    @if (Model.SeriesEquivalents.Any())
+    {
+        <div class="cd-compat">
+            <div class="cd-compat-title">Same Connector Type From Other Makers</div>
+            @foreach (var e in Model.SeriesEquivalents)
+            {
+                <div class="compat-spec-row">
+                    <span class="compat-spec-name"><b>@e.Maker</b>: @e.Series</span>
+                </div>
+            }
+            <div class="compat-spec-row"><span class="compat-spec-name" style="font-size:11px">Shell style match only (not a full part number). Source: Milnec catalog cross-reference tables.</span></div>
+        </div>
+    }
+
     @if (Model.Equivalents.Any())
     {
         <div class="cd-compat">

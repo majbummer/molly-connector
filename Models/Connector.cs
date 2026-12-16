@@ -36,6 +36,7 @@ public class Connector
     public List<InventoryItem> Fixtures { get; set; } = new();
     public ContactTooling? ContactTooling { get; set; }
     public List<CommercialEquivalent> CommercialEquivalents { get; set; } = new();
+    public List<SeriesEquivalent> SeriesEquivalents { get; set; } = new();
     public InventoryItem? Inventory { get; set; }
 }
 
@@ -88,6 +89,13 @@ public class Summary
     public int TotalConnectors { get; set; }
     public int CrossReferences { get; set; }
     public int Specs { get; set; }
+}
+
+public class SeriesEquivalent
+{
+    public string Maker { get; set; } = "";
+    public string Series { get; set; } = "";
+    public string Source { get; set; } = "";
 }
 
 public class CommercialEquivalent

@@ -15,6 +15,7 @@ public class ConnectorPageModel : PageModel
     public dynamic? Tooling { get; private set; }
     public string RequestedPN { get; private set; } = "";
     public List<(string Pn, string Maker, string Source)> Equivalents { get; private set; } = new();
+    public List<ConnectorDB.Models.SeriesEquivalent> SeriesEquivalents { get; private set; } = new();
     public string FromPN { get; private set; } = "";
 
     public IActionResult OnGet(string partNumber)
@@ -37,6 +38,7 @@ public class ConnectorPageModel : PageModel
         Mates       = result.mates as IEnumerable<dynamic>;
         Tooling     = result.tooling;
         Equivalents = result.equivalents;
+        SeriesEquivalents = result.seriesEquivalents;
         FromPN      = Request.Query["from"].ToString();
         return Page();
     }

@@ -179,6 +179,7 @@ public class ConnectorService
 
         row.CommercialEquivalents = CrossReference.Equivalents(row.PartNumber)
             .Select(e => new CommercialEquivalent { PartNumber = e.Pn, Maker = e.Maker, Source = e.Source }).ToList();
+            row.SeriesEquivalents = GetSeriesEquivalents(row.PartNumber);
         return row;
     }
 
@@ -438,7 +439,8 @@ public class ConnectorService
         }
 
         var equivalents = CrossReference.Equivalents((string)connector.partNumber);
-        return new { connector, mates, tooling, equivalents };
+        var seriesEquivalents = GetSeriesEquivalents((string)connector.partNumber);
+        return new { connector, mates, tooling, equivalents, seriesEquivalents };
     }
 
     // ── Contacts ─────────────────────────────────────────────────────────────────
@@ -487,6 +489,18 @@ public class ConnectorService
             using var db = Open();
             return db.Query("SELECT maker AS Maker, maker_pn AS PartNumber, source AS Source FROM contact_equivalents WHERE mil_pn = @pn ORDER BY maker",
                             new { pn = milPn }).ToList();
+        }
+        catch { return new(); }
+    }
+
+    /// <summary>Same connector TYPE from other makers (shell style level), from series_equivalents.</summary>
+    public List<SeriesEquivalent> GetSeriesEquivalents(string pn)
+    {
+        try
+        {
+            using var db = Open();
+            return db.Query<SeriesEquivalent>(@"SELECT maker AS Maker, group_concat(maker_series, ', ') AS Series, max(source) AS Source
+                FROM series_equivalents WHERE @pn LIKE mil_prefix || '%' GROUP BY maker ORDER BY maker = 'Milnec', maker", new { pn }).ToList();
         }
         catch { return new(); }
     }
