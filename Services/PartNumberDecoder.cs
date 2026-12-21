@@ -1153,7 +1153,26 @@ public static class PartNumberDecoder
     // The configurator refers to an Insert Configuration Table and a Capacitance Table that are not in it.
     public static readonly System.Text.RegularExpressions.Regex SpectrumFcRx =
         new(@"^FC-?([01])([A-HJ])([A-HJ])(\d{1,3})(PP|PS|SP|SS)([NA-E])([14])(\d{3})(?:-(\w+))?$");
-    private const string SpectrumSource = "Spectrum Control Filtered Circular Connector Part Configurator";
+    private const string SpectrumSource = "Spectrum Control Filtered Circular Connector Part Configurator, capacitance table, termination view and insert configurations";
+    // Spectrum insert configurations (all 18 match MIL-STD-1560C counts; Spectrum writes 22D as #22)
+    private static readonly Dictionary<string, (int n, string size)> SpectrumInserts = new()
+    {
+        ["A35"] = (6, "22D"), ["A98"] = (3, "20"), ["B35"] = (13, "22D"), ["B98"] = (6, "20"), ["C35"] = (22, "22D"), ["C98"] = (10, "20"),
+        ["D35"] = (37, "22D"), ["D18"] = (18, "20"), ["E35"] = (55, "22D"), ["E26"] = (26, "20"), ["F32"] = (32, "20"), ["F35"] = (66, "22D"),
+        ["G35"] = (79, "22D"), ["G41"] = (41, "20"), ["H35"] = (100, "22D"), ["H55"] = (55, "20"), ["J35"] = (128, "22D"), ["J61"] = (61, "20"),
+    };
+    // Spectrum capacitance table: code -> (pF printed, circuits offered). 120 and 122 do not follow the EIA rule.
+    private static readonly Dictionary<string, (int pf, string circuits)> SpectrumCaps = new()
+    {
+        ["251"] = (250, "C"), ["501"] = (500, "C, Pi"), ["120"] = (1000, "Pi"), ["122"] = (1250, "C"), ["252"] = (2500, "C, Pi"),
+        ["502"] = (5000, "C, Pi"), ["103"] = (10000, "C, Pi"), ["203"] = (20000, "Pi"), ["253"] = (25000, "C"), ["503"] = (50000, "Pi"),
+    };
+    // Termination view: PC tail diameter, solder cup ID (ref), recommended solder cup wire; PC tail length .150 +/- .030
+    private static readonly Dictionary<string, string> SpectrumTerm = new()
+    {
+        ["22D"] = "PC tail dia .020 ±.002, solder cup .056 ref, 22-26 AWG", ["20"] = "PC tail dia .030 ±.002, solder cup .076 ref, 18-22 AWG",
+        ["16"] = "PC tail dia .040 ±.002, solder cup .100 ref, 14-18 AWG", ["12"] = "PC tail dia .062 ±.002, solder cup .145 ref, 10-14 AWG",
+    };
 
     private static DecodeResult DecodeSpectrumFc(string pn)
     {
@@ -1173,19 +1192,28 @@ public static class PartNumberDecoder
         f.Add(new(mat, "Material / Finish", matDesc, milCls != null ? $"Closest D38999 class by description: {milCls}" : "No single D38999 class matches by description"));
         int shell = 9 + 2 * "ABCDEFGHJ".IndexOf(sl[0]);
         f.Add(new(sl, "Shell Size", $"Shell {shell} (D38999 shell letter {sl})"));
-        f.Add(new(ins, "Insert", $"Arrangement {shell}-{int.Parse(ins):00} (MIL-STD-1560 designation {sl}{int.Parse(ins)})"));
+        var insKey = $"{sl}{int.Parse(ins)}";
+        var hasIns = SpectrumInserts.TryGetValue(insKey, out var si);
+        f.Add(new(ins, "Insert", $"Arrangement {shell}-{int.Parse(ins):00} (MIL-STD-1560 designation {insKey})" + (hasIns ? $": {si.n} x size {si.size}" : ""),
+                  hasIns && SpectrumTerm.TryGetValue(si.size, out var tv) ? $"{tv}; PC tail length .150 ±.030" : null));
         f.Add(new(term, "Contacts / Termination", term switch
         {
             "PP" => "Pin, PCB tail", "PS" => "Pin, solder cup", "SP" => "Socket, PCB tail", _ => "Socket, solder cup"
         }));
         f.Add(new(key, "Polarization", key == "N" ? "Normal" : $"Alternate {key}"));
         f.Add(new(filt, "Filter Circuit", filt == "1" ? "Feedthrough capacitor (C)" : "Pi filter"));
-        double pf = int.Parse(cap[..2]) * Math.Pow(10, cap[2] - '0');
+        double eia = int.Parse(cap[..2]) * Math.Pow(10, cap[2] - '0');
+        var listed = SpectrumCaps.TryGetValue(cap, out var sc);
+        double pf = listed ? sc.pf : eia;
         string capTxt = pf >= 1e6 ? $"{pf / 1e6:0.###} µF" : pf >= 1000 ? $"{pf / 1000:0.###} nF" : $"{pf:0} pF";
-        f.Add(new(cap, "Capacitance (EIA code)", $"{pf:N0} pF ({capTxt})", "First two digits x 10^third digit, in pF"));
+        f.Add(new(cap, "Capacitance", $"{pf:N0} pF ({capTxt})" + (listed ? $" - Spectrum table, offered as {sc.circuits}" : " - not in Spectrum's table (custom value, read by the EIA rule)"),
+                  listed && Math.Abs(eia - pf) > 0.5 ? $"Spectrum's table prints {cap} = {sc.pf:N0} pF, but by the EIA rule its own configurator uses (1000 pF = 102), {cap} = {eia:N0} pF" : "EIA code: first two digits x 10^third digit, in pF"));
         if (sfx != "") f.Add(new(sfx, "Suffix", "Shown as \"- 0\" on the configurator but not defined there - ask Spectrum Control"));
 
         var warn = new List<string>();
+        if (!hasIns) warn.Add($"{insKey} is not one of the 18 arrangements on Spectrum's insert configuration page (custom insert?).");
+        if (listed && !sc.circuits.Contains(filt == "1" ? "C" : "Pi")) warn.Add($"Spectrum's capacitance table lists {cap} for {sc.circuits} only, not {(filt == "1" ? "feedthrough C (1)" : "pi (4)")}.");
+        if (cap is "120" or "122") warn.Add($"Capacitance code {cap}: Spectrum's table and the EIA rule disagree ({(cap == "120" ? "1000 pF vs 12 pF; the configurator itself writes 1000 pF as 102" : "1250 pF vs 1200 pF")}) - confirm with Spectrum.");
         var mateCt = term[0] == 'P' ? "S" : "P";
         string? mate = null;
         foreach (var cls in new[] { "W", "F", "Z", "T", "M", "J", "K" })
