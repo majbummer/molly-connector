@@ -87,6 +87,7 @@ public static class PartNumberDecoder
             _ when pn.StartsWith("MS90558") => DecodeMS22992(pn, "MS90558"),
             _ when pn.StartsWith("MS17344") => DecodeMS22992(pn, "MS17344"),
             _ when pn.StartsWith("AS95234/")=> DecodeAS95234(pn),
+            _ when DeutschFilterRx.IsMatch(pn.Replace(" ", "")) || DeutschEvoRx.IsMatch(pn.Replace(" ", "")) => DecodeDeutschFilter(pn.Replace(" ", "")),
             _ => null
         };
     }
@@ -968,6 +969,132 @@ public static class PartNumberDecoder
         string? warn = (sheet == "13") != (ct is "E" or "F" or "G" or "H") ? "Contact codes E-H are for the /13 thru-bulkhead receptacle only (and /13 uses only E-H)." : null;
         return new DecodeResult(pn, "AS95234", "SAE-AS95234 Reverse Bayonet", fields,
             warn ?? "Decoded from the Spacecraft catalog 802 ordering page; the SAE-AS95234 standard itself is not on file.");
+    }
+
+    // ── TE DEUTSCH filter connectors (H91 / HDJ / H92 / H93 / H94 / AS / RR / FDBA / 983 / 984, EvoMax) ─────────
+    // Source: TE "DEUTSCH Filter Connectors" catalog 1-1773870-7 (04/26): part number scheme p.80, EvoMax p.21-23,
+    // mating compatibility on each series page, MIL-STD-1560 arrangement pages 32-36.
+    // These are TE part numbers, not MIL part numbers: the filter values are set by the 4-digit mod number.
+    public static readonly System.Text.RegularExpressions.Regex DeutschFilterRx =
+        new(@"^(H9[1-4]|HDJ|AS|FDBA|RR|98[34])([0-49])([0-25-79])([FTWZKLJMYN])(\d{1,2})-(\d{1,3})(PS|SP|P|S)([NA-GWXYZ6-9])(\d{0,6})$");
+    public static readonly System.Text.RegularExpressions.Regex DeutschEvoRx =
+        new(@"^EVO(\d{1,2})-(\d{1,3})([PS])([NA-E])(\d{0,6})$");
+
+    private const string DeutschFilterSource = "TE DEUTSCH Filter Connectors catalog 1-1773870-7 (04/26)";
+
+    // Arrangement labels in the catalog's MIL-STD-1560 pages (pp.32-36) that disagree with MIL-STD-1560C
+    private static readonly Dictionary<string, string> DeutschFilterArrIssues = new()
+    {
+        ["13-23"] = "TE's arrangement page labels 13-23 as 22 contacts, size 22M, but its own drawing is numbered to 32 and MIL-STD-1560C gives 32 x size 23.",
+        ["19-35"] = "TE's arrangement page labels 19-35 as 11 x size 16 (the 19-11 label repeated); its drawing and MIL-STD-1560C give 66 x size 22D.",
+        ["23-53"] = "TE's arrangement page labels 23-53 as 55 x size 22M; MIL-STD-1560C gives 53 x size 20.",
+        ["25-35"] = "TE's arrangement page labels 25-35 as 4, 4, 49 x size 12, 16, 22D; its drawing and MIL-STD-1560C give 128 x size 22D.",
+    };
+
+    private static DecodeResult? DecodeDeutschFilter(string pn)
+    {
+        var f = new List<DecodedField>();
+        string series, shell, ins, ct, key, mod; string? style = null, pcb = null, fin = null;
+        var e = DeutschEvoRx.Match(pn);
+        var m = DeutschFilterRx.Match(pn);
+        if (e.Success) { series = "EVO"; shell = e.Groups[1].Value; ins = e.Groups[2].Value; ct = e.Groups[3].Value; key = e.Groups[4].Value; mod = e.Groups[5].Value; }
+        else if (m.Success)
+        {
+            series = m.Groups[1].Value; pcb = m.Groups[2].Value; style = m.Groups[3].Value; fin = m.Groups[4].Value;
+            shell = m.Groups[5].Value; ins = m.Groups[6].Value; ct = m.Groups[7].Value; key = m.Groups[8].Value; mod = m.Groups[9].Value;
+        }
+        else return null;
+
+        var (spec, mates) = series switch
+        {
+            "H91" => ("MIL-DTL-38999 Series I", "MIL-DTL-38999 Series I, DEUTSCH DJT, DEUTSCH 999-1 and HDJ"),
+            "HDJ" => ("MIL-DTL-38999 Series I.5 (JN1003)", "MIL-DTL-38999 Series 1.5, DEUTSCH HDJ and AS, JN1003"),
+            "H92" => ("MIL-DTL-38999 Series II", "MIL-DTL-38999 Series II"),
+            "H93" => ("MIL-DTL-38999 Series III", "MIL-DTL-38999 Series III, DEUTSCH DTS, DEUTSCH ACT composite"),
+            "EVO" => ("MIL-DTL-38999 Series III (EvoMax)", "MIL-DTL-38999 Series III"),
+            "H94" => ("MIL-DTL-38999 Series IV", "MIL-DTL-38999 Series IV, DEUTSCH DIV"),
+            "AS"  => ("MIL-DTL-38999 Series 1.5 derived (Autosport)", "MIL-DTL-38999 Series 1.5, DEUTSCH HDJ and AS, JN1003"),
+            "RR"  => ("MIL-DTL-26482 Series 2", "MIL-DTL-26482 Series 2, DEUTSCH RR/602"),
+            "FDBA"=> ("EN3646 / NAS1599", "DEUTSCH RR/602, ASNE"),
+            "983" => ("MIL-DTL-83723 Series III (ESC10 / ESC15)", "MIL-DTL-83723 Series III, ESC10 and ESC15"),
+            _     => ("MIL-DTL-83723 Series III (ESC11 / ESC16)", "MIL-DTL-83723 Series III, ESC11 and ESC16"),
+        };
+        f.Add(new(series, "Series", $"DEUTSCH {(series == "EVO" ? "EvoMax" : series)} filter connector — {spec}", $"Mates with: {mates}"));
+        if (pcb != null)
+            f.Add(new(pcb, "PCB Mounting Feature", pcb switch
+            {
+                "0" => "No rear flange (PCB tail)", "1" => "No rear flange (solder buckets)", "2" => "In-line adaptor (PCB mounting not applicable)",
+                "3" => "Additional rear flange with wash-out slots, M3 helicoils and PCB tails",
+                "4" => "Additional rear flange with wash-out slots, 4-40UNC helicoils and PCB tails", _ => "Special rear flange"
+            }));
+        if (style != null)
+            f.Add(new(style, "Connector Style", style switch
+            {
+                "0" => "Square flange receptacle with mounting slots", "1" => "Square flange receptacle with M3 clinch nuts",
+                "2" => "Square flange receptacle with 4-40UNC clinch nuts", "5" => "In-line adaptor", "6" => "Plug",
+                "7" => "Jam nut receptacle", _ => "Custom"
+            }));
+        if (fin != null)
+            f.Add(new(fin, "Material / Finish", fin switch
+            {
+                "F" => "Aluminum, electroless nickel", "T" => "Aluminum, nickel PTFE", "W" => "Aluminum, olive drab cadmium",
+                "Z" => "Aluminum, black zinc nickel", "K" => "Stainless steel, passivated", "L" => "Stainless steel, electrodeposited nickel",
+                "J" => "Composite, olive drab cadmium", "M" => "Composite, electroless nickel",
+                "Y" => "Hermetic stainless steel, passivated", _ => "Hermetic stainless steel, electrodeposited nickel"
+            }));
+        f.Add(new($"{shell}-{ins}", "Shell Size & Insert", $"Shell size {int.Parse(shell)}, arrangement {shell}-{ins}"));
+        f.Add(new(ct, "Contacts", ct switch
+        {
+            "P" => "Pin", "S" => "Socket",
+            "PS" => "Pins at receptacle end, sockets at plug end (adaptor only)", _ => "Sockets at receptacle end, pins at plug end (adaptor only)"
+        }));
+        f.Add(new(key, "Keying", key == "N" ? "Normal" : $"Alternate key {key}"));
+        f.Add(new(mod == "" ? "(none)" : mod, "Mod Number", "Assigned by TE: defines the filter values, transient protection and other specific requirements", "See the TE configuration sheet for the part"));
+
+        var warn = new List<string>();
+        // Keying letters allowed by the TE scheme for each family
+        bool keyOk = series switch
+        {
+            "RR" => key is "N" or "B" or "C" or "E" or "G",
+            "FDBA" => key is "N" or "W" or "X" or "Y" or "Z",
+            "983" or "984" => key is "N" or "6" or "7" or "8" or "9",
+            "EVO" => key is "N" or "A" or "B" or "C" or "D" or "E",
+            _ => key is "N" or "A" or "B" or "C" or "D" or "E",
+        };
+        if (!keyOk) warn.Add($"Key {key} is not listed for the {series} series in TE's part number scheme.");
+        if (key == "E" && series is "H91" or "H92" or "H93" or "H94" or "HDJ" or "AS")
+            warn.Add("TE's part number scheme (p.80) lists keys A-D for this family; MIL-DTL-38999 Series III and EvoMax also have key E - confirm with TE.");
+        if ((ct is "PS" or "SP") != (style == "5")) warn.Add("PS / SP contact codes are for in-line adaptors (style 5) only.");
+        int sh = int.Parse(shell);
+        bool s38999 = series is "H91" or "H92" or "H93" or "H94" or "EVO";
+        if (s38999 && sh % 2 == 0)
+            warn.Add($"Shell {sh} is even. TE's arrangement pages say H91, H92, H93, H94 and EvoMax use odd shell sizes (HDJ / AS use even). Note: TE's own example on p.80 (H9307W16-35PN) also uses shell 16.");
+        if (series == "H92" && sh % 2 == 1)
+            warn.Add("MIL-DTL-38999 Series II uses even shell sizes (8-24), but TE's arrangement page lists H92 with the odd (Series I / III) sizes - check the mating Series II connector.");
+        var arrKey = $"{sh}-{int.Parse(ins)}";
+        if (DeutschFilterArrIssues.TryGetValue($"{sh:00}-{int.Parse(ins):00}", out var issue)) warn.Add(issue);
+
+        // Suggest a MIL mating connector where the catalog says the series intermates with a MIL sheet
+        var mateCt = ct switch { "P" => "S", "S" => "P", _ => null };
+        if (mateCt != null && (series is "H93" or "EVO") && sh % 2 == 1 && sh is >= 9 and <= 25)
+        {
+            var letter = "ABCDEFGHJ"[(sh - 9) / 2];
+            bool isPlug = style == "6";
+            string? found = null;
+            foreach (var cls in new[] { fin ?? "W", "W", "F", "Z", "T" }.Distinct())
+                foreach (var sheet in isPlug ? new[] { "20", "24" } : new[] { "26" })
+                {
+                    var cand = $"D38999/{sheet}{cls}{letter}{int.Parse(ins):00}{mateCt}{key}";
+                    if (found == null && ConnectorLookup?.Invoke(cand) != null) found = cand;
+                }
+            if (found != null)
+                f.Add(new(found, "MIL Mating Connector", $"Example MIL-DTL-38999 Series III {(isPlug ? "receptacle" : "plug")} with the same arrangement and keying",
+                          "Any class / sheet with the same insert, opposite contacts and same key will mate"));
+            else warn.Add($"No MIL-DTL-38999 Series III connector with arrangement {letter}{int.Parse(ins):00} is in the database - this may be a TE-specific filter layout (e.g. size 24 contacts), not a MIL-STD-1560 arrangement.");
+        }
+        warn.Add("TE part number, not a MIL part number - the filter (capacitance / topology / TVS) is defined by the mod number on TE's configuration sheet.");
+        return new DecodeResult(pn, "DEUTSCH Filter", $"TE DEUTSCH filter connector — {spec} intermateable (commercial part)", f,
+                                string.Join(" ", warn) + $" Source: {DeutschFilterSource}.");
     }
 
     private static DecodeResult Unknown(string pn, string spec) =>
