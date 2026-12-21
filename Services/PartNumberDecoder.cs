@@ -36,6 +36,8 @@ public static class PartNumberDecoder
                    || CrossReference.MilnecEV.IsMatch(pn.Replace(" ", "")) || CrossReference.MilnecBM.IsMatch(pn.Replace(" ", "")) || CrossReference.MilnecRS.IsMatch(pn.Replace(" ", "")) => DecodeMilnec(pn.Replace(" ", "")),
             _ when CrossReference.IttKJB.IsMatch(pn.Replace(" ", "")) || CrossReference.IttKJL.IsMatch(pn.Replace(" ", ""))
                    || CrossReference.IttKJ.IsMatch(pn.Replace(" ", "")) => DecodeItt(pn.Replace(" ", "")),
+            _ when CrossReference.DeutschDTS.IsMatch(pn.Replace(" ", "")) || CrossReference.DeutschACT.IsMatch(pn.Replace(" ", ""))
+                   || CrossReference.DeutschDIV.IsMatch(pn.Replace(" ", "")) || CrossReference.DeutschDJT.IsMatch(pn.Replace(" ", "")) => DecodeDeutsch38999(pn.Replace(" ", "")),
             _ when ContactLookup?.Invoke(pn) is { } mc => DecodeMakerContact(pn, mc),
             _ when MolexRx.IsMatch(pn) => DecodeMolex(pn),
             _ when SamtecRx.IsMatch(pn) => DecodeSamtec(pn),
@@ -336,6 +338,34 @@ public static class PartNumberDecoder
                 warn = (warn == null ? "" : warn + " ") + $"{cf2}, although the Milnec RS chart offers it.";
         }
         return new DecodeResult(pn, "Milnec", $"Milnec {fam} - commercial part", f, warn);
+    }
+
+    private static DecodeResult DecodeDeutsch38999(string pn)
+    {
+        var f = new List<DecodedField>();
+        var tr = CrossReference.FromDeutsch(pn);
+        string fam = pn[..3] switch { "DTS" => "DTS - MIL-DTL-38999 Series III (aluminum / stainless)", "ACT" => "ACT - MIL-DTL-38999 Series III (composite)",
+                                      "DIV" => "DIV - MIL-DTL-38999 Series IV", _ => "DJT - MIL-DTL-38999 Series I" };
+        string src = pn[..3] switch { "DIV" => CrossReference.DeutschDivSource, "DJT" => CrossReference.DeutschDjtSource, _ => CrossReference.DeutschDtsSource };
+        f.Add(new(pn[..Math.Min(pn.Length, pn.StartsWith("DJT") ? 5 : 5)], "Series / Shell Style", fam));
+        string? warn;
+        if (tr.MilPn != null)
+        {
+            var mil = tr.MilPn;
+            var cn = ConnectorLookup?.Invoke(mil);
+            // inserts below 10 are stored both ways in older rows (A7 / A07)
+            if (cn == null && System.Text.RegularExpressions.Regex.Match(mil, @"^(D38999/\d\d[A-Z][A-Z])(\d)([A-Z]{2})$") is { Success: true } z)
+            { var alt = $"{z.Groups[1].Value}0{z.Groups[2].Value}{z.Groups[3].Value}"; var c2 = ConnectorLookup?.Invoke(alt); if (c2 != null) { mil = alt; cn = c2; } }
+            f.Add(new(mil, "MIL Equivalent", cn != null ? $"{cn.ShellStyle}, {cn.ContactCount} x size {cn.ContactSize}" : "Not in the database", src));
+            var notes = new List<string>();
+            if (cn == null) notes.Add($"{mil} is not in the database - check the arrangement (TE marks some inserts as not MIL spec) and class.");
+            if (pn.StartsWith("DIV") && System.Text.RegularExpressions.Regex.IsMatch(pn, @"-(6139|6149)$")) notes.Add("Mod 6139 / 6149 = supplied less contacts (MIL callout adds -L/C).");
+            if (pn.StartsWith("DIV") && pn[5] == 'E' && !System.Text.RegularExpressions.Regex.IsMatch(pn, @"-(023|6139)$")) notes.Add("DIV finish E is MIL class F; add mod 023 for class W (olive drab cadmium).");
+            if (pn.StartsWith("DJT")) notes.Add("DJT class E (olive drab cadmium) = MS finish B, F = finish F; MS class T assumed (E for box mount MS27496 / MS27505).");
+            warn = notes.Count > 0 ? string.Join(" ", notes) : null;
+        }
+        else warn = $"No MIL equivalent: {tr.WhyNot}.";
+        return new DecodeResult(pn, "TE DEUTSCH", $"TE DEUTSCH {fam} - commercial part", f, warn);
     }
 
     // Manufacturer contact part number (Amphenol / Glenair / ITT Cannon) -> AS39029

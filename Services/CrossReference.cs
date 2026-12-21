@@ -86,6 +86,8 @@ public static class CrossReference
             if (cls is "F" or "G" or "W" && ct is "P" or "S")
                 list.Add(($"KJB{sheet switch { "20" => "0", "24" => "7", _ => "6" }}T{int.Parse(shell)}{cls}{lay}{ct}{key}", "ITT Cannon", IttSource));
         }
+        var dt = DeutschFromMil(milPn);
+        if (dt != null) list.Add((dt, "TE DEUTSCH", dt.StartsWith("DIV") ? DeutschDivSource : dt.StartsWith("DJT") ? DeutschDjtSource : DeutschDtsSource));
         var mil = MilnecFromMil(milPn);
         if (mil != null) list.Add((mil, "Milnec", milPn.StartsWith("M83723") ? MilnecEvSource : milPn.StartsWith("AS95234") ? MilnecRsSource : MilnecSource));
         var s1 = MsSeriesI.Match(milPn);
@@ -328,6 +330,100 @@ public static class CrossReference
         return new(null, "not a Milnec TX / DL / DS / EV / BM / RS / RC part number");
     }
 
+    // ---------------- TE DEUTSCH 38999: DTS / ACT (Series III), DIV (Series IV), DJT (Series I) ----------------
+    // DTS / ACT: "DEUTSCH MIL-DTL-38999 Series III Connectors QRG" 1-1773860-8 (10/2015) p.3 (DTS26F15-35PN = ACT26MD35PN style = D38999/26FD35PN).
+    // DIV: "DEUTSCH MIL-DTL-38999 Series IV Connectors QRG" 1-1773870-9 (10/16) p.3 (DIV40E25-35PN-6139 = D38999/40WJ35PN-L/C).
+    // DJT: "MIL-DTL-38999 Circular Connectors - DEUTSCH DJT Series" 1-1773922-9 (02/18) p.21 (DJT10F25-35SD = MS27466T25F35SD).
+    public const string DeutschDtsSource = "TE DEUTSCH MIL-DTL-38999 Series III QRG 1-1773860-8 (10/2015), p.3";
+    public const string DeutschDivSource = "TE DEUTSCH MIL-DTL-38999 Series IV QRG 1-1773870-9 (10/16), p.3";
+    public const string DeutschDjtSource = "TE DEUTSCH DJT Series catalog 1-1773922-9 (02/18), p.21";
+    public static readonly Regex DeutschDTS = new(@"^DTS(2[01346])([FGTWZKSLYNH])(\d{1,2})-(\d{1,3})([PAHSBJCDXZ])([NA-E])(?:-?(\w+))?$");
+    public static readonly Regex DeutschACT = new(@"^ACT(2[046])([MJ])([A-HJ])(\d{1,3})([PAHSBJ])([NA-E])(?:-?(\w+))?$");
+    public static readonly Regex DeutschDIV = new(@"^DIV(4[0134678])([EFGHNY])(\d{1,2})-(\d{1,3})([PSHJABXZCD])([NA-DK])(?:-?(\w+))?$");
+    public static readonly Regex DeutschDJT = new(@"^DJT1([0-46-9])([EFGHZ])(\d{1,2})-(\d{1,3})([PSHJABXZCD])([NA-D])(?:-?(\w+))?$");
+    private static readonly Dictionary<string, string> DjtSheet = new() { ["0"] = "MS27466", ["6"] = "MS27467", ["4"] = "MS27468", ["3"] = "MS27496", ["2"] = "MS27505", ["9"] = "MS27656" };
+
+    public static Translation FromDeutsch(string pn)
+    {
+        var u = pn.Replace(" ", "").ToUpperInvariant();
+        var m = DeutschDTS.Match(u);
+        if (m.Success)
+        {
+            string st = m.Groups[1].Value, fin = m.Groups[2].Value;
+            bool herm = fin is "Y" or "N" or "H";
+            var sheet = herm ? st switch { "20" => "21", "24" => "23", "21" => "25", "23" => "27", _ => null }
+                             : st switch { "20" => "20", "24" => "24", "26" => "26", _ => null };
+            if (sheet == null) return new(null, $"DTS{st} with finish {fin} is not a style / finish pair in the QRG ({(herm ? "hermetic: 20, 24, 21, 23" : "20, 24, 26")})");
+            int idx = Array.IndexOf(Shells, int.Parse(m.Groups[3].Value));
+            if (idx < 0) return new(null, $"shell {m.Groups[3].Value} is not a Series III shell size");
+            return new($"D38999/{sheet}{fin}{Letters[idx]}{int.Parse(m.Groups[4].Value)}{m.Groups[5].Value}{m.Groups[6].Value}", null);
+        }
+        m = DeutschACT.Match(u);
+        if (m.Success)
+            return new($"D38999/{m.Groups[1].Value}{m.Groups[2].Value}{m.Groups[3].Value}{int.Parse(m.Groups[4].Value)}{m.Groups[5].Value}{m.Groups[6].Value}", null);
+        m = DeutschDIV.Match(u);
+        if (m.Success)
+        {
+            string st = m.Groups[1].Value, fin = m.Groups[2].Value, mod = m.Groups[7].Value;
+            bool herm = fin is "H" or "N" or "Y";
+            var sheet = herm ? st switch { "41" => "45", "44" => "43", _ => null }
+                             : st switch { "40" => "40", "43" => "42", "44" => "44", "46" => "46", "47" => "47", "48" => "49", _ => null };
+            if (sheet == null) return new(null, $"DIV{st} with finish {fin} is not a style / finish pair in the QRG");
+            if (fin == "F") return new(null, "finish F (electroless nickel, green anodized coupling ring) is commercial only - no MIL class");
+            var cls = fin == "E" ? (mod is "023" or "6139" ? "W" : "F") : fin;
+            int sh = int.Parse(m.Groups[3].Value);
+            int idx = Array.IndexOf(Shells, sh);
+            if (idx < 1) return new(null, $"shell {sh} is not a Series IV shell size (11-25)");
+            return new($"D38999/{sheet}{cls}{Letters[idx]}{int.Parse(m.Groups[4].Value)}{m.Groups[5].Value}{m.Groups[6].Value}", null);
+        }
+        m = DeutschDJT.Match(u);
+        if (m.Success)
+        {
+            string st = m.Groups[1].Value, cls = m.Groups[2].Value;
+            if (cls == "H") return new(null, "hermetic DJT (class H: MS27470 / MS27471) - the MS finish code is not set by the DJT number");
+            if (cls is "G" or "Z") return new(null, cls == "G" ? "space grade (G) is not translated - the MS class / finish pair is not given in the catalog" : "black zinc nickel (Z) has no MS27466-series finish code");
+            if (!DjtSheet.TryGetValue(st, out var ms)) return new(null, $"DJT1{st} has no MS sheet in the catalog");
+            int sh = int.Parse(m.Groups[3].Value);
+            if (sh % 2 == 0 || sh < 9 || sh > 25) return new(null, $"shell {sh} is not a Series I shell size");
+            var msCls = st is "3" or "2" ? "E" : "T";
+            var key = m.Groups[6].Value == "N" ? "" : m.Groups[6].Value;
+            return new($"{ms}{msCls}{sh}{(cls == "E" ? "B" : "F")}{int.Parse(m.Groups[4].Value)}{m.Groups[5].Value}{key}", null);
+        }
+        return new(null, "not a DEUTSCH DTS / ACT / DIV / DJT part number");
+    }
+
+    private static readonly Regex D38999IVRx = new(@"^D38999/(4[0234679])([FGHNWY])([B-HJ])(\d{1,3})([PSHJABXZCD])([NA-DK])$");
+    private static string? DeutschFromMil(string pn)
+    {
+        var m = Regex.Match(pn, @"^D38999/(2[0-7])([A-Z])([A-HJ])(\d{1,3})([PAHSBJCDXZ])([NA-E])$");
+        if (m.Success)
+        {
+            string sheet = m.Groups[1].Value, cls = m.Groups[2].Value, rest = $"{m.Groups[4].Value}{m.Groups[5].Value}{m.Groups[6].Value}";
+            if (cls is "M" or "J" && sheet is "20" or "24" or "26") return $"ACT{sheet}{cls}{m.Groups[3].Value}{rest}";
+            var st = cls is "Y" or "N" or "H"
+                ? sheet switch { "21" => "20", "23" => "24", "25" => "21", "27" => "23", _ => null }
+                : sheet switch { "20" => "20", "24" => "24", "26" => "26", _ => null };
+            if (st == null || !"FGTWZKSLYNH".Contains(cls)) return null;
+            return $"DTS{st}{cls}{Shells[Letters.IndexOf(m.Groups[3].Value[0])]}-{m.Groups[4].Value}{m.Groups[5].Value}{m.Groups[6].Value}";
+        }
+        m = D38999IVRx.Match(pn);
+        if (m.Success)
+        {
+            string sheet = m.Groups[1].Value, cls = m.Groups[2].Value;
+            var st = sheet switch { "40" => "40", "42" => "43", "44" => "44", "46" => "46", "47" => "47", "49" => "48", "45" => "41", "43" => "44", _ => null };
+            if (st == null) return null;
+            var fin = cls is "F" or "W" ? "E" : cls;
+            return $"DIV{st}{fin}{Shells[Letters.IndexOf(m.Groups[3].Value[0])]}-{m.Groups[4].Value}{m.Groups[5].Value}{m.Groups[6].Value}{(cls == "W" ? "-023" : "")}";
+        }
+        m = Regex.Match(pn, @"^(MS27466|MS27467|MS27468|MS27496|MS27505|MS27656)([TE])(\d{1,2})([BF])(\d{1,3})([PSHJAB])([A-D]?)$");
+        if (m.Success)
+        {
+            var st = DjtSheet.FirstOrDefault(kv => kv.Value == m.Groups[1].Value).Key;
+            return $"DJT1{st}{(m.Groups[4].Value == "B" ? "E" : "F")}{m.Groups[3].Value}-{m.Groups[5].Value}{m.Groups[6].Value}{(m.Groups[7].Value == "" ? "N" : m.Groups[7].Value)}";
+        }
+        return null;
+    }
+
     private static readonly Regex MsSeriesII = new(@"^(MS27472|MS27473|MS27474|MS27484|MS27497|MS27499|MS27508)([ET])(\d{1,2})([BF])(\d{1,3})([PS])([A-D]?)$");
     private static readonly Regex M83723Rx = new(@"^M83723/(\d\d)([RWAG])(\d{1,2})(\d{2})([N1-9Y])$");
 
@@ -389,6 +485,7 @@ public static class CrossReference
         var s = FromSouriau(u); if (s.MilPn != null) return (s.MilPn, "the Souriau 8D catalog");
         var a = FromAmphenol(u); if (a.MilPn != null) return (a.MilPn, "the Amphenol Aerospace 38999 catalog (finish matched by description)");
         var mn = FromMilnec(u); if (mn.MilPn != null) return (mn.MilPn, u.StartsWith("EV") ? "the Milnec EV catalog's Mil-Spec Conversion page" : u.StartsWith("RS") || u.StartsWith("RC") ? "the Milnec RS Series (AS95234) catalog" + (Regex.IsMatch(u, @"^R[SC]\d\dT") ? " (finish T matched to X by description)" : "") : u.StartsWith("BM") ? "the Milnec BM catalog (finish matched by description)" : "the Milnec catalog (finish matched by description" + (u.StartsWith("TX") ? ")" : "; MS class assumed)"));
+        var dx = FromDeutsch(u); if (dx.MilPn != null) return (dx.MilPn, u.StartsWith("DIV") ? "the TE DEUTSCH Series IV QRG" + (u.Contains("-6139") || u.Contains("-6149") ? " (less contacts)" : "") : u.StartsWith("DJT") ? "the TE DEUTSCH DJT catalog (finish B / F matched by description)" : "the TE DEUTSCH Series III QRG");
         var i = FromItt(u); if (i.MilPn != null) return (i.MilPn, "the ITT Cannon 38999-Style catalog" + (u.StartsWith("KJ") && Regex.IsMatch(u, @"^KJ[AB]\d+T\d+Z") ? " (finish Z matched by description)" : ""));
         return (null, "");
     }
