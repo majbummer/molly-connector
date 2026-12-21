@@ -36,6 +36,9 @@ public static class PartNumberDecoder
                    || CrossReference.MilnecEV.IsMatch(pn.Replace(" ", "")) || CrossReference.MilnecBM.IsMatch(pn.Replace(" ", "")) || CrossReference.MilnecRS.IsMatch(pn.Replace(" ", "")) => DecodeMilnec(pn.Replace(" ", "")),
             _ when CrossReference.IttKJB.IsMatch(pn.Replace(" ", "")) || CrossReference.IttKJL.IsMatch(pn.Replace(" ", ""))
                    || CrossReference.IttKJ.IsMatch(pn.Replace(" ", "")) => DecodeItt(pn.Replace(" ", "")),
+            _ when pn.StartsWith("MS2426") => DecodeMS26500(pn),
+            _ when CrossReference.AmphenolJT.IsMatch(pn.Replace(" ", "")) => DecodeAmphenolJt(pn.Replace(" ", "")),
+            _ when CrossReference.Ae26500.IsMatch(pn.Replace(" ", "")) => DecodeAe26500(pn.Replace(" ", "")),
             _ when CrossReference.IsConesys(pn.Replace(" ", "")) => DecodeConesys(pn.Replace(" ", "")),
             _ when CrossReference.DeutschDTS.IsMatch(pn.Replace(" ", "")) || CrossReference.DeutschACT.IsMatch(pn.Replace(" ", ""))
                    || CrossReference.DeutschDIV.IsMatch(pn.Replace(" ", "")) || CrossReference.DeutschDJT.IsMatch(pn.Replace(" ", "")) => DecodeDeutsch38999(pn.Replace(" ", "")),
@@ -640,6 +643,7 @@ public static class PartNumberDecoder
         ["MS27499"] = ("Series II", "Box mount receptacle, front panel mount"),
         ["MS27513"] = ("Series II", "Box mount receptacle with grommet"),
         ["MS27508"] = ("Series II", "Box mount receptacle, rear panel mount"),
+        ["MS27500"] = ("Series II", "Plug with 90 deg backshell (class E)"),
         ["MS27477"] = ("Series II", "Jam nut receptacle, hermetic"),
         ["MS27478"] = ("Series II", "Solder mount receptacle, hermetic"),
     };
@@ -1230,6 +1234,74 @@ public static class PartNumberDecoder
         warn.Add("Commercial part - PCB or solder cup terminated, so it is not a drop-in for a crimp D38999 receptacle. The configurator's insert and capacitance tables are separate documents.");
         return new DecodeResult(pn, "Spectrum Control", "Spectrum Control filtered circular (MIL-DTL-38999 Series III intermateable) - commercial part", f,
                                 string.Join(" ", warn) + $" Source: {SpectrumSource}.");
+    }
+
+    // ── MIL-DTL-26500 (MS24264 / MS24265 / MS24266) ─────────────────────────────────────────────────
+    // MIL-DTL-26500F 1.2 and 1.3 (PIN), MIL-STD-1554A w/Chg 2 (arrangements, polarization), Conesys AE101A (part number development).
+    private static DecodeResult DecodeMS26500(string pn)
+    {
+        var f = new List<DecodedField>();
+        var m = System.Text.RegularExpressions.Regex.Match(pn, @"^MS2426([456])([RHEFGK])(\d{1,2})([BT])(\d{1,2})([PSCE])([N1-9Y])$");
+        if (!m.Success)
+            return new DecodeResult(pn, "MIL-DTL-26500", "MIL-DTL-26500 Miniature Circular", f,
+                "Does not follow MS2426<sheet><class><shell><coupling><insert><contact><polarization>, e.g. MS24264R18B31P6 (MIL-DTL-26500F 1.3). N is written for normal.");
+        string sheet = m.Groups[1].Value, cls = m.Groups[2].Value, coup = m.Groups[4].Value, ct = m.Groups[6].Value, key = m.Groups[7].Value;
+        int shell = int.Parse(m.Groups[3].Value), ins = int.Parse(m.Groups[5].Value);
+        f.Add(new($"MS2426{sheet}", "MS Sheet", sheet switch { "4" => "Receptacle, flange mount", "5" => "Receptacle, single hole (jam nut) mount", _ => "Plug, straight" }));
+        f.Add(new(cls, "Class", cls switch
+        {
+            "R" => "Environment resisting (aluminum, anodic coating)", "H" => "Hermetic", "E" => "Stainless steel", "F" => "Fluid resisting",
+            "G" => "Grounding", _ => "Firewall"
+        }));
+        f.Add(new(shell.ToString(), "Shell Size", $"Shell size {shell}"));
+        f.Add(new(coup, "Coupling", coup == "B" ? "Bayonet" : "Threaded"));
+        f.Add(new(ins.ToString(), "Insert Arrangement", $"Arrangement {shell}-{ins}", "MIL-STD-1554"));
+        f.Add(new(ct, "Contacts", ct switch { "P" => "Pin", "S" => "Socket", "C" => "Pin, solder cup (hermetic)", _ => "Pin, solder eyelet (hermetic)" }));
+        f.Add(new(key, "Polarization", key == "N" ? "Normal (N is written)" : "123456789".Contains(key) && key[0] <= '5' ? $"Insert position {key} (rotated, inactive for new design)" : $"Alternate shell key position {key}"));
+        var warn = new List<string>();
+        if (ct is "C" or "E" && cls != "H") warn.Add("Contact styles C and E are for hermetic (class H) only (MIL-DTL-26500F 1.2f).");
+        if (shell % 2 == 1 || shell < 8 || shell > 24) warn.Add("MIL-DTL-26500 shell sizes are 8-24, even only.");
+        if (shell == 8 && key == "Y") warn.Add("Position Y is not available in shell size 8 (MIL-STD-1554A figure 1).");
+        if (shell == 8 && key is "1" or "2" or "3" or "4" or "5") warn.Add("Positions 1-5 are not available in shell size 8.");
+        if (shell == 8 && coup == "B") warn.Add("MIL-STD-1554A shows the shell size 8 polarization for MIL-DTL-26500 threaded coupling only (Conesys nevertheless shows MS24264R8B3SN).");
+        var cn = ConnectorLookup?.Invoke(pn);
+        if (cn != null) f.Add(new($"{cn.ContactCount}", "Contacts (count / size)", $"{cn.ContactCount} contacts, size {cn.ContactSize}"));
+        else warn.Add("Not in the database (only class R with the 21 MIL-STD-1554 arrangements Conesys lists is built).");
+        return new DecodeResult(pn, "MIL-DTL-26500", "MIL-DTL-26500 Miniature Circular (bayonet / threaded)", f, warn.Count > 0 ? string.Join(" ", warn) : null);
+    }
+
+    private static DecodeResult DecodeAmphenolJt(string pn)
+    {
+        var f = new List<DecodedField>();
+        var (mil, why, note) = CrossReference.FromAmphenolJt(pn);
+        bool s1 = pn.StartsWith("LJT");
+        f.Add(new(s1 ? "LJT" : "JT", "Series", s1 ? "Amphenol LJT - MIL-DTL-38999 Series I type" : "Amphenol JT - MIL-DTL-38999 Series II type"));
+        string? warn;
+        if (mil != null)
+        {
+            var cn = ConnectorLookup?.Invoke(mil);
+            f.Add(new(mil, "MIL Equivalent", cn != null ? $"{cn.ShellStyle}, {cn.ContactCount} x size {cn.ContactSize}" : "Not in the database", CrossReference.AmphenolJtSource));
+            warn = ((note ?? "") + (cn == null ? $"{mil} is not in the database - check the arrangement and class." : "")).Trim();
+            if (warn == "") warn = null;
+        }
+        else warn = $"No MIL equivalent: {why}.";
+        return new DecodeResult(pn, "Amphenol", $"Amphenol {(s1 ? "LJT" : "JT")} - commercial part", f, warn);
+    }
+
+    private static DecodeResult DecodeAe26500(string pn)
+    {
+        var f = new List<DecodedField>();
+        var (mil, why) = CrossReference.FromAe26500(pn);
+        f.Add(new(pn[..5], "Series / Shell Style", "Conesys Aero-Electric - MIL-DTL-26500"));
+        string? warn = null;
+        if (mil != null)
+        {
+            var cn = ConnectorLookup?.Invoke(mil);
+            f.Add(new(mil, "MIL Equivalent", cn != null ? $"{cn.ShellStyle}, {cn.ContactCount} x size {cn.ContactSize}" : "Not in the database", CrossReference.ConesysSource));
+            if (cn == null) warn = $"{mil} is not in the database.";
+        }
+        else warn = $"No MIL equivalent: {why}.";
+        return new DecodeResult(pn, "Conesys", "Conesys Aero-Electric MIL-DTL-26500 - commercial part", f, warn);
     }
 
     private static DecodeResult Unknown(string pn, string spec) =>

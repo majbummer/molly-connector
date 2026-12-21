@@ -307,10 +307,11 @@ const SPECS = {
           { code: '27499', desc: '27499 - Box mount receptacle, front panel mount' },
           { code: '27508', desc: '27508 - Box mount receptacle, back panel mount' },
           { code: '27513', desc: '27513 - Box mount receptacle with grommet' },
+          { code: '27500', desc: '27500 - Plug with 90° backshell (class E)' },
         ] },
       { id: 'cls', label: 'Class', color: '#4eb4f5',
         options: [
-          { code: 'T', desc: 'T - Environment resisting, with accessory thread', when: s => !['27499','27508','27513'].includes(s.ms_number) },
+          { code: 'T', desc: 'T - Environment resisting, with accessory thread', when: s => !['27499','27508','27513','27500'].includes(s.ms_number) },
           { code: 'E', desc: 'E - Box mount, no accessory thread (on wall / jam nut / plug sheets: inactive for new design)' },
           { code: 'P', desc: 'P - Potting (ring and potting boot) - MS27472 and MS27473 sheets', when: s => ['27472','27473'].includes(s.ms_number) },
         ] },
@@ -335,7 +336,7 @@ const SPECS = {
     notes: [
       'Series II: bayonet coupling, low profile, not scoop-proof.',
       'MIL-DTL-38999M also lists finish C (anodic, non-conductive) for Series I and II; it is not built here yet.',
-      'Not built here: MS27500 (90° plug), hermetic sheets, space grade (class G) and less-contact versions.',
+      'MS27500 (90° plug) is class E only (Amphenol JT08RE, Conesys AE200). Not built here: hermetic sheets, space grade (class G) and less-contact versions.',
     ]
   },
 

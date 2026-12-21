@@ -86,6 +86,10 @@ public static class CrossReference
             if (cls is "F" or "G" or "W" && ct is "P" or "S")
                 list.Add(($"KJB{sheet switch { "20" => "0", "24" => "7", _ => "6" }}T{int.Parse(shell)}{cls}{lay}{ct}{key}", "ITT Cannon", IttSource));
         }
+        var jt = AmphenolJtFromMil(milPn);
+        if (jt != null) list.Add((jt, "Amphenol Aerospace", AmphenolJtSource));
+        var k5 = Regex.Match(milPn, @"^MS2426([456])R(\d{1,2}[BT]\d{1,2}[PS][N6-9Y])$");
+        if (k5.Success) list.Add(($"AE66{k5.Groups[1].Value}R{k5.Groups[2].Value}", "Conesys / Aero-Electric", ConesysSource));
         var ae = ConesysFromMil(milPn);
         if (ae != null) list.Add((ae, "Conesys / Aero-Electric", ConesysSource));
         var dt = DeutschFromMil(milPn);
@@ -517,6 +521,56 @@ public static class CrossReference
         return null;
     }
 
+    // ---------------- Amphenol JT (38999 Series II) / LJT (Series I) ----------------
+    // Amphenol "JT/LJT Subminiature Cylindrical Connectors" catalog 12-090: How to Order p.49 and the MS number printed
+    // beside each crimp shell style (JT00RE = MS27472E, JT06RT = MS27473T, LJT00RT = MS27466T ...).
+    // Finish suffix: none = cadmium over nickel (MS finish A), (014) = olive drab cadmium (B), (023) = electroless nickel (F);
+    // (386) / (424) = B / F with strain relief.
+    public const string AmphenolJtSource = "Amphenol JT/LJT catalog 12-090: How to Order (p.49) and crimp shell style pages";
+    public static readonly Regex AmphenolJT = new(@"^(L?JT)(G|PQ|P)?(0[0-26-8])(R[EPT])-(\d{1,2})-(\d{1,3})([PS])([A-D]?)(?:\(?(\d{3})\)?)?(\(?SR\)?)?$");
+    private static readonly Dictionary<string, string> JtMs = new()
+    {
+        ["JT00"] = "MS27472", ["JTPQ00"] = "MS27497", ["JT02"] = "MS27499", ["JTP02"] = "MS27508", ["JT06"] = "MS27473", ["JTG06"] = "MS27484",
+        ["JT07"] = "MS27474", ["JT08"] = "MS27500",
+        ["LJT00"] = "MS27466", ["LJTPQ00"] = "MS27656", ["LJT02"] = "MS27496", ["LJTP02"] = "MS27505", ["LJT06"] = "MS27467", ["LJT07"] = "MS27468",
+    };
+    public static (string? MilPn, string? WhyNot, string? Note) FromAmphenolJt(string pn)
+    {
+        var m = AmphenolJT.Match(pn.Replace(" ", "").ToUpperInvariant());
+        if (!m.Success) return (null, "not an Amphenol JT / LJT crimp part number", null);
+        var key = m.Groups[1].Value + m.Groups[2].Value + m.Groups[3].Value;
+        if (!JtMs.TryGetValue(key, out var ms)) return (null, $"{key}R has no MS sheet in the catalog (line receptacles 01 are Amphenol only)", null);
+        var fin = m.Groups[9].Value switch { "" => "A", "014" or "386" => "B", "023" or "424" => "F", var x => x == "453" || x == "467" ? "space" : "?" };
+        if (fin == "space") return (null, "finish (453) / (467) is space-compatible electroless nickel - no MS finish code", null);
+        if (fin == "?") return (null, $"finish suffix ({m.Groups[9].Value}) is not in the catalog's finish table", null);
+        int sh = int.Parse(m.Groups[5].Value);
+        bool s1 = m.Groups[1].Value == "LJT";
+        if (s1 ? sh % 2 == 0 : sh % 2 == 1) return (null, $"shell {sh} is not a {(s1 ? "LJT (Series I, odd)" : "JT (Series II, even)")} shell size", null);
+        var cls = m.Groups[4].Value[1].ToString();
+        var note = (fin == "A" ? "No finish suffix = cadmium plate over nickel (MS finish A, inactive for new design). " : "")
+                 + (m.Groups[10].Value != "" || m.Groups[9].Value is "386" or "424" ? "SR = strain relief clamp (Amphenol option, not part of the MS number). " : "");
+        return ($"{ms}{cls}{sh}{fin}{int.Parse(m.Groups[6].Value)}{m.Groups[7].Value}{m.Groups[8].Value}", null, note);
+    }
+    private static string? AmphenolJtFromMil(string pn)
+    {
+        var m = Regex.Match(pn, @"^(MS27\d{3})([EPT])(\d{1,2})([ABF])(\d{1,3})([PS])([A-D]?)$");
+        if (!m.Success) return null;
+        var k = JtMs.FirstOrDefault(kv => kv.Value == m.Groups[1].Value).Key;
+        if (k == null) return null;
+        var sfx = m.Groups[4].Value switch { "B" => "(014)", "F" => "(023)", _ => "" };
+        return $"{k}R{m.Groups[2].Value}-{m.Groups[3].Value}-{m.Groups[5].Value}{m.Groups[6].Value}{m.Groups[7].Value}{sfx}";
+    }
+
+    // ---------------- Conesys AE664 / AE665 / AE666 = MIL-DTL-26500 MS24264 / MS24265 / MS24266 ----------------
+    public static readonly Regex Ae26500 = new(@"^AE66([456])([RE])(\d{1,2})([BT])(\d{1,2})([PS])([N1-9Y])(?:-(\d+))?$");
+    public static (string? MilPn, string? WhyNot) FromAe26500(string pn)
+    {
+        var m = Ae26500.Match(pn);
+        if (!m.Success) return (null, "not an AE66x part number");
+        if (m.Groups[2].Value == "E") return (null, "class E (stainless) is offered by Conesys on commercial callouts only");
+        return ($"MS2426{m.Groups[1].Value}R{int.Parse(m.Groups[3].Value)}{m.Groups[4].Value}{int.Parse(m.Groups[5].Value)}{m.Groups[6].Value}{m.Groups[7].Value}", null);
+    }
+
     private static readonly Regex MsSeriesII = new(@"^(MS27472|MS27473|MS27474|MS27484|MS27497|MS27499|MS27508)([ET])(\d{1,2})([BF])(\d{1,3})([PS])([A-D]?)$");
     private static readonly Regex M83723Rx = new(@"^M83723/(\d\d)([RWAG])(\d{1,2})(\d{2})([N1-9Y])$");
 
@@ -578,6 +632,8 @@ public static class CrossReference
         var s = FromSouriau(u); if (s.MilPn != null) return (s.MilPn, "the Souriau 8D catalog");
         var a = FromAmphenol(u); if (a.MilPn != null) return (a.MilPn, "the Amphenol Aerospace 38999 catalog (finish matched by description)");
         var mn = FromMilnec(u); if (mn.MilPn != null) return (mn.MilPn, u.StartsWith("EV") ? "the Milnec EV catalog's Mil-Spec Conversion page" : u.StartsWith("RS") || u.StartsWith("RC") ? "the Milnec RS Series (AS95234) catalog" + (Regex.IsMatch(u, @"^R[SC]\d\dT") ? " (finish T matched to X by description)" : "") : u.StartsWith("BM") ? "the Milnec BM catalog (finish matched by description)" : "the Milnec catalog (finish matched by description" + (u.StartsWith("TX") ? ")" : "; MS class assumed)"));
+        var aj = FromAmphenolJt(u); if (aj.MilPn != null) return (aj.MilPn, "the Amphenol JT/LJT catalog (finish from the suffix)");
+        var a6 = FromAe26500(u); if (a6.MilPn != null) return (a6.MilPn, "the Conesys Aero-Electric catalog (MIL-DTL-26500 page)");
         var cx = FromConesys(u); if (cx.MilPn != null) return (cx.MilPn, "the Conesys Aero-Electric catalog (part number development page)");
         var dx = FromDeutsch(u); if (dx.MilPn != null) return (dx.MilPn, u.StartsWith("DIV") ? "the TE DEUTSCH Series IV QRG" + (u.Contains("-6139") || u.Contains("-6149") ? " (less contacts)" : "") : u.StartsWith("DJT") ? "the TE DEUTSCH DJT catalog (finish B / F matched by description)" : "the TE DEUTSCH Series III QRG");
         var i = FromItt(u); if (i.MilPn != null) return (i.MilPn, "the ITT Cannon 38999-Style catalog" + (u.StartsWith("KJ") && Regex.IsMatch(u, @"^KJ[AB]\d+T\d+Z") ? " (finish Z matched by description)" : ""));
