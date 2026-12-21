@@ -1,13 +1,13 @@
 @page
 @model BuilderModel
-@{ ViewData["Title"] = "Part Number Builder";
-    ViewData["Description"] = "Build valid MIL-spec connector part numbers interactively. Select shell style, class, size, insert arrangement, contact type, and keying for D38999, MIL-DTL-5015, MIL-DTL-26482, and more."; ViewData["BodyClass"] = "page-scroll"; }
+@{ ViewData["Title"] = "MIL-Spec Connector Part Number Builder - D38999, 26482, 5015";
+    ViewData["Description"] = "Free MIL-spec connector part number builder: build valid D38999 (MIL-DTL-38999 Series I-IV), MIL-DTL-26482 and MIL-DTL-5015 part numbers field by field, see what every character means, and get the matching Amphenol, TE DEUTSCH, ITT Cannon, Souriau and Conesys part numbers. Plus a Molex Mini-Fit Jr. and MLX part picker."; ViewData["BodyClass"] = "page-scroll"; }
 
 <div class="builder-page">
 
   <div class="builder-hero">
-    <h1 class="builder-hero-title">Part Number Builder</h1>
-    <p class="builder-hero-sub">Select a connector family, then choose each field to build a valid part number and understand exactly what every character means.</p>
+    <h1 class="builder-hero-title">MIL-Spec Connector Part Number Builder</h1>
+    <p class="builder-hero-sub">Build a valid D38999, MS27466 / MS27472 (38999 Series I / II), MIL-DTL-26482 or MIL-DTL-5015 part number one field at a time. Each option follows the MIL spec and its insert arrangement standard, and the finished part number shows the matching Amphenol, TE DEUTSCH, ITT Cannon, Souriau, Conesys and Milnec part numbers. Molex Mini-Fit Jr. and MLX parts can be picked by circuit count.</p>
   </div>
 
   <!-- SPEC SELECTOR -->
@@ -17,6 +17,7 @@
     <button class="spec-btn" onclick="loadSpec('d38999_ii')">D38999 Series II (MS274xx)</button>
     <button class="spec-btn" onclick="loadSpec('ms26482')">MIL-DTL-26482</button>
     <button class="spec-btn" onclick="loadSpec('ms5015')">MIL-DTL-5015</button>
+    <button class="spec-btn" onclick="loadSpec('molex')">Molex Mini-Fit Jr. / MLX</button>
   </div>
 
   <!-- LIVE PART NUMBER DISPLAY -->
@@ -30,6 +31,8 @@
       <button class="pn-copy-btn" onclick="copyPN()">Copy PN</button>
     </div>
   </div>
+
+  <div class="suffix-notes" id="pnEquiv" style="display:none"></div>
 
   <!-- FIELD BUILDER PANELS -->
   <div class="builder-fields" id="builderFields"></div>
@@ -73,6 +76,79 @@ function seriesInserts(key) {   // key: 'SeriesI' or 'SeriesII'
 const STD_1669 = [{"a": "8-2", "c": "2 × #20", "t": 2, "i": true, "s1": false, "w": ["W", "X"]}, {"a": "8-3", "c": "3 × #20", "t": 3, "i": true, "s1": false, "w": ["W", "X"]}, {"a": "8-4", "c": "4 × #20", "t": 4, "i": true, "s1": false, "w": ["W"]}, {"a": "8-33", "c": "3 × #20", "t": 3, "i": false, "s1": false, "w": ["W"]}, {"a": "8-98", "c": "3 × #20", "t": 3, "i": false, "s1": false, "w": []}, {"a": "10-6", "c": "6 × #20", "t": 6, "i": false, "s1": false, "w": ["W"]}, {"a": "10-98", "c": "6 × #20", "t": 6, "i": false, "s1": false, "w": ["W", "X", "Y", "Z"]}, {"a": "12-3", "c": "3 × #16", "t": 3, "i": false, "s1": false, "w": ["Y"]}, {"a": "12-8", "c": "8 × #20", "t": 8, "i": false, "s1": false, "w": ["W", "X", "Y", "Z"]}, {"a": "12-10", "c": "10 × #20", "t": 10, "i": false, "s1": false, "w": ["W", "X", "Y", "Z"]}, {"a": "14-4", "c": "4 × #12", "t": 4, "i": false, "s1": false, "w": ["W"]}, {"a": "14-5", "c": "5 × #16", "t": 5, "i": false, "s1": false, "w": ["W", "X", "Y", "Z"]}, {"a": "14-9", "c": "5 × #20, 4 × #12", "t": 9, "i": false, "s1": false, "w": ["W", "X", "Y", "Z"]}, {"a": "14-12", "c": "4 × #16, 8 × #20", "t": 12, "i": false, "s1": false, "w": ["W", "X"]}, {"a": "14-15", "c": "1 × #16, 14 × #20", "t": 15, "i": false, "s1": false, "w": ["W", "X", "Y", "Z"]}, {"a": "14-18", "c": "18 × #20", "t": 18, "i": false, "s1": false, "w": ["W", "X", "Y", "Z"]}, {"a": "14-19", "c": "19 × #20", "t": 19, "i": false, "s1": false, "w": ["W", "X", "Y"]}, {"a": "14-22", "c": "4 × #12, 1 × #20", "t": 5, "i": false, "s1": false, "w": ["W"]}, {"a": "16-8", "c": "8 × #16", "t": 8, "i": false, "s1": false, "w": ["W", "X", "Y", "Z"]}, {"a": "16-14", "c": "8 × #20, 6 × #12", "t": 14, "i": false, "s1": false, "w": ["W", "X", "Y", "Z"]}, {"a": "16-23", "c": "1 × #16, 22 × #20", "t": 23, "i": false, "s1": false, "w": ["W", "X"]}, {"a": "16-26", "c": "26 × #20", "t": 26, "i": false, "s1": false, "w": ["W", "Y", "Z"]}, {"a": "16-95", "c": "6 × #20, 2 × #8 shielded", "t": 8, "i": false, "s1": true, "w": ["W", "X", "Y"]}, {"a": "16-99", "c": "2 × #16, 21 × #20", "t": 23, "i": false, "s1": false, "w": ["W", "X", "Y", "Z"]}, {"a": "18-8", "c": "8 × #12", "t": 8, "i": false, "s1": false, "w": ["W"]}, {"a": "18-11", "c": "11 × #16", "t": 11, "i": false, "s1": false, "w": ["W", "X", "Y", "Z"]}, {"a": "18-30", "c": "1 × #16, 29 × #20", "t": 30, "i": false, "s1": false, "w": ["W", "X", "Y", "Z"]}, {"a": "18-32", "c": "32 × #20", "t": 32, "i": false, "s1": false, "w": ["W", "X", "Y", "Z"]}, {"a": "18-85", "c": "5 × #20, 8 × #12", "t": 13, "i": false, "s1": false, "w": ["W", "X", "Y", "Z"]}, {"a": "18-88", "c": "4 × #20, 4 × #8 shielded", "t": 8, "i": false, "s1": true, "w": ["W", "X", "Y", "Z"]}, {"a": "20-16", "c": "16 × #16", "t": 16, "i": false, "s1": false, "w": ["W", "X", "Y", "Z"]}, {"a": "20-24", "c": "24 × #20", "t": 24, "i": false, "s1": false, "w": ["W", "X", "Y", "Z"]}, {"a": "20-27", "c": "27 × #20", "t": 27, "i": false, "s1": false, "w": ["W", "X", "Y", "Z"]}, {"a": "20-39", "c": "2 × #16, 37 × #20", "t": 39, "i": false, "s1": false, "w": ["W", "X", "Y", "Z"]}, {"a": "20-41", "c": "41 × #20", "t": 41, "i": false, "s1": false, "w": ["W", "X", "Y"]}, {"a": "20-90", "c": "3 × #20, 12 × #12", "t": 15, "i": false, "s1": false, "w": ["W", "X", "Y", "Z"]}, {"a": "22-12", "c": "12 × #12", "t": 12, "i": false, "s1": false, "w": []}, {"a": "22-19", "c": "19 × #12", "t": 19, "i": false, "s1": false, "w": ["W", "X", "Y", "Z"]}, {"a": "22-21", "c": "21 × #16", "t": 21, "i": false, "s1": false, "w": ["W", "X", "Y", "Z"]}, {"a": "22-32", "c": "32 × #20", "t": 32, "i": false, "s1": false, "w": ["W", "X", "Y", "Z"]}, {"a": "22-34", "c": "34 × #20", "t": 34, "i": false, "s1": false, "w": ["W", "X", "Y", "Z"]}, {"a": "22-41", "c": "14 × #16, 27 × #20", "t": 41, "i": false, "s1": false, "w": ["W", "X", "Y"]}, {"a": "22-55", "c": "55 × #20", "t": 55, "i": false, "s1": false, "w": ["W", "X", "Y", "Z"]}, {"a": "22-95", "c": "6 × #12, 26 × #20", "t": 32, "i": false, "s1": false, "w": ["W", "X", "Y"]}, {"a": "22-96", "c": "7 × #8 shielded", "t": 7, "i": false, "s1": true, "w": ["W", "X"]}, {"a": "24-19", "c": "19 × #12", "t": 19, "i": false, "s1": false, "w": ["W", "X", "Y"]}, {"a": "24-27", "c": "11 × #20, 16 × #12", "t": 27, "i": false, "s1": false, "w": ["W", "X", "Y", "Z"]}, {"a": "24-31", "c": "31 × #16", "t": 31, "i": false, "s1": false, "w": ["W", "X", "Y"]}, {"a": "24-61", "c": "61 × #20", "t": 61, "i": false, "s1": false, "w": ["W", "X", "Y", "Z"]}];
 const STD_1651 = [{"a": "8-1", "st": ""}, {"a": "8S-1", "st": ""}, {"a": "10-2", "st": ""}, {"a": "10SL-3", "st": "inactive for new design"}, {"a": "10SL-4", "st": ""}, {"a": "11-3", "st": "inactive for new design"}, {"a": "11-4", "st": ""}, {"a": "12-5", "st": ""}, {"a": "12S-3", "st": ""}, {"a": "12S-4", "st": ""}, {"a": "13-3", "st": ""}, {"a": "13-4", "st": ""}, {"a": "14-3", "st": ""}, {"a": "14S-1", "st": ""}, {"a": "14S-2", "st": ""}, {"a": "14S-4", "st": "inactive for new design"}, {"a": "14S-5", "st": ""}, {"a": "14S-6", "st": ""}, {"a": "14S-7", "st": ""}, {"a": "14S-9", "st": ""}, {"a": "15-1", "st": ""}, {"a": "15-2", "st": ""}, {"a": "15-4", "st": "inactive for new design"}, {"a": "15-5", "st": ""}, {"a": "15-6", "st": ""}, {"a": "15-7", "st": ""}, {"a": "15-9", "st": ""}, {"a": "16-2", "st": ""}, {"a": "16-7", "st": ""}, {"a": "16-9", "st": ""}, {"a": "16-10", "st": ""}, {"a": "16-11", "st": ""}, {"a": "16-12", "st": ""}, {"a": "16-13", "st": ""}, {"a": "16S-1", "st": ""}, {"a": "16S-3", "st": ""}, {"a": "16S-4", "st": ""}, {"a": "16S-5", "st": "inactive for new design"}, {"a": "16S-6", "st": "inactive for new design"}, {"a": "16S-8", "st": ""}, {"a": "17-1", "st": ""}, {"a": "17-3", "st": ""}, {"a": "17-4", "st": ""}, {"a": "17-5", "st": "inactive for new design"}, {"a": "17-6", "st": "inactive for new design"}, {"a": "17-8", "st": ""}, {"a": "18-1", "st": "inactive for new design"}, {"a": "18-3", "st": "inactive for new design"}, {"a": "18-4", "st": "inactive for new design"}, {"a": "18-5", "st": "inactive for new design"}, {"a": "18-6", "st": ""}, {"a": "18-7", "st": ""}, {"a": "18-8", "st": "inactive for new design"}, {"a": "18-9", "st": ""}, {"a": "18-10", "st": "inactive for new design"}, {"a": "18-11", "st": "inactive for new design"}, {"a": "18-12", "st": "inactive for new design"}, {"a": "18-13", "st": "inactive for new design"}, {"a": "18-14", "st": "inactive for new design"}, {"a": "18-15", "st": "inactive for new design"}, {"a": "18-16", "st": "inactive for new design"}, {"a": "18-20", "st": "inactive for new design"}, {"a": "18-22", "st": "inactive for new design"}, {"a": "18-29", "st": "inactive for new design"}, {"a": "20-2", "st": ""}, {"a": "20-3", "st": "inactive for new design"}, {"a": "20-4", "st": ""}, {"a": "20-5", "st": "inactive for new design"}, {"a": "20-6", "st": "inactive for new design"}, {"a": "20-7", "st": ""}, {"a": "20-8", "st": ""}, {"a": "20-9", "st": ""}, {"a": "20-11", "st": "inactive for new design"}, {"a": "20-12", "st": "inactive for new design"}, {"a": "20-14", "st": ""}, {"a": "20-15", "st": ""}, {"a": "20-16", "st": ""}, {"a": "20-17", "st": ""}, {"a": "20-18", "st": ""}, {"a": "20-19", "st": "inactive for new design"}, {"a": "20-20", "st": "inactive for new design"}, {"a": "20-21", "st": ""}, {"a": "20-22", "st": ""}, {"a": "20-23", "st": "inactive for new design"}, {"a": "20-24", "st": "inactive for new design"}, {"a": "20-27", "st": ""}, {"a": "20-29", "st": ""}, {"a": "20-31", "st": ""}, {"a": "20-33", "st": ""}, {"a": "22-1", "st": "inactive for new design"}, {"a": "22-2", "st": ""}, {"a": "22-3", "st": "inactive for new design"}, {"a": "22-4", "st": "inactive for new design"}, {"a": "22-5", "st": ""}, {"a": "22-6", "st": "inactive for new design"}, {"a": "22-7", "st": ""}, {"a": "22-8", "st": "inactive for new design"}, {"a": "22-9", "st": ""}, {"a": "22-10", "st": ""}, {"a": "22-11", "st": ""}, {"a": "22-12", "st": ""}, {"a": "22-13", "st": "inactive for new design"}, {"a": "22-14", "st": ""}, {"a": "22-15", "st": ""}, {"a": "22-16", "st": "inactive for new design"}, {"a": "22-17", "st": ""}, {"a": "22-18", "st": ""}, {"a": "22-19", "st": ""}, {"a": "22-20", "st": "inactive for new design"}, {"a": "22-21", "st": ""}, {"a": "22-22", "st": ""}, {"a": "22-23", "st": ""}, {"a": "22-24", "st": "inactive for new design"}, {"a": "22-25", "st": "inactive for new design"}, {"a": "22-27", "st": ""}, {"a": "22-28", "st": "inactive for new design"}, {"a": "22-29", "st": "inactive for new design"}, {"a": "22-33", "st": "inactive for new design"}, {"a": "22-34", "st": "inactive for new design"}, {"a": "22-36", "st": ""}, {"a": "22-63", "st": ""}, {"a": "24-1", "st": "inactive for new design"}, {"a": "24-2", "st": ""}, {"a": "24-3", "st": "inactive for new design"}, {"a": "24-4", "st": ""}, {"a": "24-5", "st": ""}, {"a": "24-6", "st": ""}, {"a": "24-7", "st": ""}, {"a": "24-9", "st": "inactive for new design"}, {"a": "24-10", "st": ""}, {"a": "24-11", "st": ""}, {"a": "24-12", "st": ""}, {"a": "24-14", "st": "inactive for new design"}, {"a": "24-16", "st": ""}, {"a": "24-17", "st": "inactive for new design"}, {"a": "24-20", "st": ""}, {"a": "24-21", "st": ""}, {"a": "24-22", "st": ""}, {"a": "24-23", "st": "inactive for new design"}, {"a": "24-27", "st": ""}, {"a": "24-28", "st": ""}, {"a": "24-80", "st": "inactive for new design"}, {"a": "28-1", "st": ""}, {"a": "28-2", "st": ""}, {"a": "28-3", "st": ""}, {"a": "28-4", "st": ""}, {"a": "28-5", "st": ""}, {"a": "28-6", "st": "inactive for new design"}, {"a": "28-8", "st": ""}, {"a": "28-9", "st": ""}, {"a": "28-10", "st": ""}, {"a": "28-11", "st": ""}, {"a": "28-12", "st": ""}, {"a": "28-14", "st": "inactive for new design"}, {"a": "28-15", "st": "inactive for new design"}, {"a": "28-16", "st": "inactive for new design"}, {"a": "28-17", "st": ""}, {"a": "28-18", "st": ""}, {"a": "28-19", "st": ""}, {"a": "28-20", "st": ""}, {"a": "28-21", "st": ""}, {"a": "28-22", "st": ""}, {"a": "32-1", "st": ""}, {"a": "32-2", "st": ""}, {"a": "32-3", "st": ""}, {"a": "32-4", "st": "inactive for new design"}, {"a": "32-5", "st": "inactive for new design"}, {"a": "32-6", "st": ""}, {"a": "32-7", "st": ""}, {"a": "32-8", "st": "inactive for new design"}, {"a": "32-9", "st": ""}, {"a": "32-10", "st": "inactive for new design"}, {"a": "32-12", "st": "inactive for new design"}, {"a": "32-13", "st": ""}, {"a": "32-14", "st": "inactive for new design"}, {"a": "32-15", "st": ""}, {"a": "32-17", "st": ""}, {"a": "32-22", "st": ""}, {"a": "32-63", "st": ""}, {"a": "32-73", "st": ""}, {"a": "36-1", "st": "inactive for new design"}, {"a": "36-3", "st": ""}, {"a": "36-4", "st": "inactive for new design"}, {"a": "36-5", "st": ""}, {"a": "36-6", "st": ""}, {"a": "36-7", "st": ""}, {"a": "36-8", "st": ""}, {"a": "36-9", "st": ""}, {"a": "36-10", "st": ""}, {"a": "36-13", "st": "inactive for new design"}, {"a": "36-14", "st": "inactive for new design"}, {"a": "36-15", "st": ""}, {"a": "36-19", "st": "inactive for new design"}, {"a": "36-52", "st": ""}, {"a": "36-66", "st": ""}, {"a": "40-1", "st": ""}, {"a": "40-2", "st": ""}, {"a": "40-3", "st": ""}, {"a": "40-4", "st": ""}, {"a": "40-5", "st": ""}, {"a": "40-6", "st": ""}, {"a": "40-7", "st": ""}, {"a": "40-9", "st": ""}, {"a": "40-10", "st": ""}, {"a": "40-11", "st": ""}, {"a": "40-56", "st": ""}, {"a": "40-62", "st": ""}, {"a": "44-1", "st": ""}, {"a": "44-52", "st": ""}, {"a": "48-62", "st": ""}, {"a": "10-5", "st": "removed — Not to be used"}, {"a": "10-6", "st": "removed — Cancelled after 17 December 1958"}, {"a": "10S-5", "st": "removed — Not to be used"}, {"a": "10S-6", "st": "removed — Cancelled after 17 December 1958"}, {"a": "12S-1", "st": "removed — Cancelled after 6 November 2015"}, {"a": "12S-2", "st": "removed — Cancelled after 6 November 2015"}, {"a": "12S-6", "st": "removed — Cancelled after 8 March 1945"}, {"a": "13-1", "st": "removed — Cancelled after 6 November 2015"}, {"a": "13-2", "st": "removed — Cancelled after 6 November 2015"}, {"a": "13-6", "st": "removed — Cancelled after 8 March 1945"}, {"a": "14S-8", "st": "removed — Not to be used"}, {"a": "14S-10", "st": "removed — Cancelled after 6 November 2015"}, {"a": "14S-11", "st": "removed — Cancelled after 6 November 2015"}, {"a": "14S-12", "st": "removed — Cancelled after 6 November 2015"}, {"a": "14S-13", "st": "removed — Cancelled after 6 November 2015"}, {"a": "15-8", "st": "removed — Not to be used"}, {"a": "15-10", "st": "removed — Cancelled after 6 November 2015"}, {"a": "15-11", "st": "removed — Cancelled after 6 November 2015"}, {"a": "15-12", "st": "removed — Cancelled after 6 November 2015"}, {"a": "15-13", "st": "removed — Cancelled after 6 November 2015"}, {"a": "16S-14", "st": "removed — Cancelled after 6 November 2015"}, {"a": "16S-15", "st": "removed — Cancelled after 6 November 2015"}, {"a": "16S-16", "st": "removed — Cancelled after 6 November 2015"}, {"a": "16S-17", "st": "removed — Cancelled after 6 November 2015"}, {"a": "17-14", "st": "removed — Cancelled after 6 November 2015"}, {"a": "17-15", "st": "removed — Cancelled after 6 November 2015"}, {"a": "17-16", "st": "removed — Cancelled after 6 November 2015"}, {"a": "17-17", "st": "removed — Cancelled after 6 November 2015"}, {"a": "18-2", "st": "removed — Cancelled after 19 May 1945"}, {"a": "18-17", "st": "removed — Cancelled after 6 November 2015"}, {"a": "18-18", "st": "removed — Cancelled after 6 November 2015"}, {"a": "18-19", "st": "removed — Cancelled after 6 November 2015"}, {"a": "18-21", "st": "removed — Cancelled after 25 November 1949"}, {"a": "18-23", "st": "removed — Cancelled after 6 November 2015"}, {"a": "18-24", "st": "removed — Cancelled after 6 November 2015"}, {"a": "18-25", "st": "removed — Cancelled after 6 November 2015"}, {"a": "18-26", "st": "removed — Cancelled after 6 November 2015"}, {"a": "18-27", "st": "removed — Cancelled after 6 November 2015"}, {"a": "18-28", "st": "removed — Cancelled after 6 November 2015"}, {"a": "18-30", "st": "removed — Cancelled after 6 November 2015"}, {"a": "18-31", "st": "removed — Cancelled after 6 November 2015"}, {"a": "20-1", "st": "removed — Cancelled after 1 June 1945"}, {"a": "20-10", "st": "removed — Cancelled after 6 November 2015"}, {"a": "20-13", "st": "removed — Cancelled after 6 November 2015"}, {"a": "20-25", "st": "removed — Cancelled after 6 November 2015"}, {"a": "20-26", "st": "removed — Cancelled after 6 November 2015"}, {"a": "20-28", "st": "removed — Cancelled after 1 June 1945"}, {"a": "20-30", "st": "removed — Cancelled after 6 November 2015"}, {"a": "20-32", "st": "removed — Cancelled after 6 November 2015"}, {"a": "22-26", "st": "removed — Not to be used"}, {"a": "22-30", "st": "removed — Cancelled after 6 November 2015"}, {"a": "22-31", "st": "removed — Not to be used"}, {"a": "22-32", "st": "removed — Cancelled after 6 November 2015"}, {"a": "22-35", "st": "removed — Cancelled after 6 November 2015"}, {"a": "22-37", "st": "removed — Cancelled after 26 June 1945"}, {"a": "24-8", "st": "removed — Cancelled after 26 June 1945"}, {"a": "24-13", "st": "removed — Cancelled after 26 June 1945"}, {"a": "24-15", "st": "removed — Cancelled after 6 November 2015"}, {"a": "24-18", "st": "removed — Cancelled after 6 November 2015"}, {"a": "24-19", "st": "removed — Cancelled after 26 June 1945"}, {"a": "24-24", "st": "removed — Cancelled after 6 November 2015"}, {"a": "24-25", "st": "removed — Cancelled after 6 November 2015"}, {"a": "24-26", "st": "removed — Cancelled after 6 November 2015"}, {"a": "28-7", "st": "removed — Cancelled after 6 November 2015"}, {"a": "28-13", "st": "removed — Cancelled after 6 November 2015"}, {"a": "28-23", "st": "removed — Cancelled after 6 November 2015"}, {"a": "28-24", "st": "removed — Cancelled after 6 November 2015"}, {"a": "32-11", "st": "removed — Cancelled after 26 June 1945"}, {"a": "32-16", "st": "removed — Cancelled after 6 November 2015"}, {"a": "32-18", "st": "removed — Cancelled after 6 November 2015"}, {"a": "32-19", "st": "removed — Cancelled after 6 November 2015"}, {"a": "32-20", "st": "removed — Cancelled after 6 November 2015"}, {"a": "32-101", "st": "removed — Cancelled after 6 November 2015"}, {"a": "32-102", "st": "removed — Cancelled after 6 November 2015"}, {"a": "36-2", "st": "removed — Cancelled after 6 November 2015"}, {"a": "36-11", "st": "removed — Cancelled after 6 November 2015"}, {"a": "36-12", "st": "removed — Cancelled after 6 November 2015"}, {"a": "36-16", "st": "removed — Cancelled after 6 November 2015"}, {"a": "36-17", "st": "removed — Cancelled after 6 November 2015"}, {"a": "36-18", "st": "removed — Cancelled after 6 November 2015"}, {"a": "36-20", "st": "removed — Cancelled after 6 November 2015"}, {"a": "36-21", "st": "removed — Cancelled after 6 November 2015"}, {"a": "40-8", "st": "removed — Not to be used"}, {"a": "40-12", "st": "removed — Cancelled after 6 November 2015"}, {"a": "40-13", "st": "removed — Cancelled after 6 November 2015"}, {"a": "40-14", "st": "removed — Cancelled after 6 November 2015"}, {"a": "40-15", "st": "removed — Cancelled after 6 November 2015"}, {"a": "44-2", "st": "removed — Cancelled after 6 November 2015"}, {"a": "44-3", "st": "removed — Cancelled after 6 November 2015"}, {"a": "44-4", "st": "removed — Cancelled after 6 November 2015"}, {"a": "44-5", "st": "removed — Cancelled after 6 November 2015"}, {"a": "44-6", "st": "removed — Cancelled after 6 November 2015"}, {"a": "48-1", "st": "removed — Cancelled after 6 November 2015"}, {"a": "48-2", "st": "removed — Cancelled after 6 November 2015"}, {"a": "48-3", "st": "removed — Cancelled after 6 November 2015"}, {"a": "48-4", "st": "removed — Cancelled after 6 November 2015"}, {"a": "48-5", "st": "removed — Cancelled after 6 November 2015"}];
 const SHELLS_1651 = ["8", "8S", "10", "10S", "10SL", "12", "12S", "14", "14S", "16", "16S", "18", "20", "22", "24", "28", "32", "36", "40", "44", "48"];
+// ── Same part from other makers (Amphenol, ITT, Souriau, TE DEUTSCH, Conesys, Milnec), via /api/equivalents ──
+function msInserts(key, allowed) {
+  return allowed.map(a => {
+    const [sh, ins] = a.split('-');
+    const i = D38999_INSERTS.find(x => x[key] && x[key].split('-').map(Number).join('-') === a);
+    return { code: ins, desc: `${a}${i ? ` - ${i.Total} contacts (${insertSizes(i)})${inactiveTag(i)}` : ''}`,
+             when: s => !s.shell_number || s.shell_number === sh };
+  });
+}
+const esc = t => String(t ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+let equivSeq = 0;
+async function showEquivalents(pn) {
+  const el = document.getElementById('pnEquiv');
+  const seq = ++equivSeq;
+  if (!pn) { el.style.display = 'none'; return; }
+  let r = null;
+  try { const x = await fetch('/api/equivalents/' + encodeURIComponent(pn)); r = x.ok ? await x.json() : null; } catch { }
+  if (seq !== equivSeq) return;
+  if (!r) { el.style.display = 'none'; return; }
+  const status = r.inDatabase
+    ? `<div class="eq-status ok">✓ <a href="/connector/${esc(pn)}">${esc(pn)}</a> is in the database: ${esc(r.summary)}</div>`
+    : `<div class="eq-status">${esc(pn)} is not in the database. It may still be valid - check the slash sheet or QPL.</div>`;
+  const list = r.equivalents.length
+    ? r.equivalents.map(e => `<div class="eq-row"><span class="eq-maker">${esc(e.maker)}</span><a class="eq-pn" href="/decode?pn=${encodeURIComponent(e.pn)}">${esc(e.pn)}</a><span class="eq-src">${esc(e.source)}</span></div>`).join('')
+    : '<div class="eq-row eq-none">No manufacturer equivalents on file for this part number.</div>';
+  el.innerHTML = `<div class="suffix-notes-title">Same Part From Other Makers</div>${status}${list}`;
+  el.style.display = 'block';
+}
+
+// ── Molex lookup builder (Molex numbers carry no field codes, so this picks from the listed parts) ──
+const MOLEX_ROWS = @Html.Raw(System.Text.Json.JsonSerializer.Serialize(Model.MolexRows));
+const MOLEX_OPTS = { '': 'Natural, UL 94V-2', '210': 'Natural, UL 94V-0', 'BL': 'Black, UL 94V-2', '400': 'Black, UL 94V-0', 'RE': 'Red, UL 94V-2', 'BU': 'Blue, UL 94V-2' };
+let molexSel = {};
+function molexOpt(eng) { const p = (eng || '').split('-'); return p.length > 2 ? p.slice(2).join('-') : ''; }
+function renderMolex() {
+  const fam = molexSel.fam, ser = molexSel.ser, n = molexSel.n;
+  const rows = MOLEX_ROWS;
+  const fams = [...new Set(rows.map(r => r.spec))];
+  const sers = fam ? [...new Set(rows.filter(r => r.spec === fam).map(r => r.series))] : [];
+  const cks = ser ? [...new Set(rows.filter(r => r.spec === fam && r.series === ser).map(r => r.ckts))].sort((a, b) => a - b) : [];
+  const vars = n ? rows.filter(r => r.spec === fam && r.series === ser && r.ckts === n) : [];
+  const chip = (grp, val, label, on) => `<div class="field-option ${on ? 'selected' : ''}" style="${on ? 'border-color:#4eb4f5;background:#4eb4f518' : ''}"
+       onclick='molexPick(${JSON.stringify(grp)}, ${JSON.stringify(val)})'><span class="opt-code">${label}</span></div>`;
+  const block = (label, inner) => `<div class="builder-field"><div class="field-header"><span class="field-label">${label}</span></div><div class="field-options">${inner}</div></div>`;
+  let h = block('Family', fams.map(f => chip('fam', f, f, f === fam)).join(''));
+  if (fam) h += block('Housing', sers.map(s => chip('ser', s, s, s === ser)).join(''));
+  if (ser) h += block('Circuits', cks.map(c => chip('n', c, String(c), c === n)).join(''));
+  const pickPn = molexSel.v && vars.some(r => r.pn === molexSel.v) ? molexSel.v : (vars.length === 1 ? vars[0].pn : null);
+  if (vars.length) h += block('Part (color / UL rating)', vars.map(r => `<div class="field-option ${r.pn === pickPn ? 'selected' : ''}" style="${r.pn === pickPn ? 'border-color:#4eb4f5;background:#4eb4f518' : ''}"
+       onclick='molexPick("v", ${JSON.stringify(r.pn)})'><span class="opt-code">${r.pn}</span>
+       <span class="opt-desc">${r.prefix ? 'Molex eng. no. ' + r.prefix + ' · ' : ''}${MOLEX_OPTS[molexOpt(r.prefix)] ?? ''}${r.mates ? '<br>Mates: ' + r.mates : ''}</span></div>`).join(''));
+  document.getElementById('builderFields').innerHTML = h.replace(/<div class="builder-field"><div class="field-header"><span class="field-label">Part/, '<div class="builder-field molex-wide"><div class="field-header"><span class="field-label">Part');
+  const disp = document.getElementById('pnDisplay'), act = document.getElementById('pnActions');
+  if (pickPn) { disp.innerHTML = `<span class="pn-seg" style="color:#4eb4f5;border-color:#4eb4f555">${pickPn}</span>`; disp.dataset.pn = pickPn;
+    act.style.display = 'flex'; document.getElementById('pnSearchLink').href = `/connector/${pickPn}`; document.getElementById('pnDecodeLink').href = `/decode?pn=${pickPn}`; }
+  else { disp.innerHTML = `<span class="pn-seg-placeholder">${vars.length ? 'Pick a part below (same housing, different color / UL rating)' : 'Pick a family, housing and circuit count'}</span>`; act.style.display = 'none'; }
+  document.getElementById('suffixNotes').style.display = 'none';
+  document.getElementById('specNotes').style.display = 'block';
+  document.getElementById('specNotesContent').innerHTML = [
+    'Molex part numbers carry no field codes, so this picks from the Molex parts listed on this site (Mini-Fit Jr. from Molex drawings, MLX from the Waytek catalog).',
+    'Mini-Fit Jr.: receptacle housings take female terminals 39-00-0039, plug housings take male terminals 39-00-0041 (24-18 AWG); crimp tool 63819-0900, extraction tool 11-03-0044.',
+    'MLX: plug takes socket terminals 02-08-1002, cap takes pin terminals 02-08-2004 (20-14 AWG); crimp tool 64016-0204, extraction tool 11-01-0168.',
+  ].map((t, i) => `<div class="spec-note-row"><span class="spec-note-num">${i + 1}.</span>${t}</div>`).join('');
+  showEquivalents(null);
+}
+function molexPick(grp, val) {
+  molexSel[grp] = val;
+  if (grp === 'fam') { delete molexSel.ser; delete molexSel.n; }
+  if (grp === 'ser') delete molexSel.n;
+  if (grp !== 'v') delete molexSel.v;
+  renderMolex();
+}
+
 const visibleOptions = (field) => field.options.filter(o => !o.when || o.when(selections));
 
 // ── Spec definitions ──────────────────────────────────────────────────────────
@@ -168,168 +244,98 @@ const SPECS = {
     ]
   },
 
+  // Series I / II rebuilt to match the database rules (scripts/gen_38999_s1.py, gen_38999_s2.py):
+  // MIL-DTL-38999M PIN, MS27472J / MS27473M sheets, Amphenol / Socapex / ITT / Conesys / TE series I & II catalogs,
+  // MIL-STD-1560C arrangements. MS numbers have no leading zero on the shell or insert and omit N for normal.
   d38999_i: {
-    name: 'MIL-DTL-38999 Series I (MS27466, MS27467 family)',
+    name: 'MIL-DTL-38999 Series I (MS27466 family)',
     fields: [
-      { id: 'series', label: 'Series', fixed: true,
-        options: [{ code: 'MS', desc: 'MIL-Spec Series Prefix' }], color: '#888' },
-      {
-        id: 'ms_number', label: 'MS Number (Shell Style)',
+      { id: 'series', label: 'Prefix', fixed: true, options: [{ code: 'MS', desc: 'Military Standard sheet' }], color: '#888' },
+      { id: 'ms_number', label: 'MS Sheet (Shell Style)', color: '#f5a623',
         options: [
-          { code: '27466', desc: '27466 — Front-mounted wall-type flange receptacle (T-type)' },
-          { code: '27467', desc: '27467 — Straight plug (T-type)' },
-          { code: '27468', desc: '27468 — Jam nut receptacle (T-type)' },
-          { code: '27656', desc: '27656 — Rear-mounted wall-type flange receptacle (T-type)' },
-          { code: '27496', desc: '27496 — Front-mounted box-type flange receptacle (E-type)' },
-          { code: '27505', desc: '27505 — Rear-mounted box-type flange receptacle (E-type)' },
-          { code: '27901', desc: '27901 — Circular adapter receptacle (T-type)' },
-        ],
-        color: '#f5a623'
-      },
-      {
-        id: 'shell_type', label: 'Shell Type',
+          { code: '27466', desc: '27466 - Wall mount receptacle, front panel mount' },
+          { code: '27656', desc: '27656 - Wall mount receptacle, rear panel mount' },
+          { code: '27468', desc: '27468 - Jam nut receptacle' },
+          { code: '27467', desc: '27467 - Straight plug with EMI grounding fingers' },
+          { code: '27496', desc: '27496 - Box mount receptacle, front panel mount' },
+          { code: '27505', desc: '27505 - Box mount receptacle, rear panel mount' },
+        ] },
+      { id: 'cls', label: 'Class', color: '#4eb4f5',
         options: [
-          { code: 'T', desc: 'T — Threaded rear for accessory / backshell mounting' },
-          { code: 'E', desc: 'E — Non-threaded rear, no accessory mounting' },
-        ],
-        color: '#4eb4f5'
-      },
-      {
-        id: 'shell_number', label: 'Shell Number',
+          { code: 'T', desc: 'T - Environment resisting, with accessory thread', when: s => !['27496','27505'].includes(s.ms_number) },
+          { code: 'E', desc: 'E - Box mount, no accessory thread (on the other sheets: same as T, inactive for new design)' },
+        ] },
+      { id: 'shell_number', label: 'Shell Size', color: '#2dd67a', note: 'Series I uses odd shell sizes, written without a leading zero (9, not 09).',
+        options: ['9','11','13','15','17','19','21','23','25'].map(code => ({ code, desc: `Shell ${code}` })) },
+      { id: 'finish', label: 'Finish', color: '#b87af5',
         options: [
-          { code: '09', desc: '09 — Smallest shell (limited keying: N, A, D only)' },
-          { code: '11', desc: '11' }, { code: '13', desc: '13' },
-          { code: '15', desc: '15' }, { code: '17', desc: '17' },
-          { code: '19', desc: '19' }, { code: '21', desc: '21' },
-          { code: '23', desc: '23' }, { code: '25', desc: '25 — Largest shell' },
-        ],
-        color: '#2dd67a'
-      },
-      {
-        id: 'finish', label: 'Shell Plating / Finish',
+          { code: 'B', desc: 'B - Olive drab cadmium, 175 °C' },
+          { code: 'F', desc: 'F - Electroless nickel, 200 °C' },
+          { code: 'A', desc: 'A - Bright cadmium over nickel (inactive for new design)' },
+        ] },
+      { id: 'insert', label: 'Insert Arrangement', color: '#f55f5f', note: 'Pick a shell size first. The insert number is not the contact count.',
+        options: msInserts('SeriesI', ["9-35","9-98","11-2","11-4","11-5","11-35","11-98","11-99","13-4","13-8","13-35","13-98","15-5","15-15","15-18","15-19","15-35","15-97","17-6","17-8","17-26","17-35","17-99","19-11","19-28","19-30","19-32","19-35","21-11","21-16","21-35","21-39","21-41","21-75","23-2","23-21","23-32","23-35","23-53","23-55","25-4","25-19","25-24","25-29","25-35","25-43","25-46","25-61"]) },
+      { id: 'contact_type', label: 'Contacts', color: '#f5883a',
         options: [
-          { code: 'B', desc: 'B — Olive drab cadmium plated, nickel base, 175°C max' },
-          { code: 'C', desc: 'C — Anodized (Alumilite), 200°C max' },
-          { code: 'F', desc: 'F — Electroless nickel, 200°C max' },
-          { code: 'E', desc: 'E — Passivated stainless steel, 200°C max' },
-        ],
-        color: '#b87af5'
-      },
-      {
-        id: 'insert', label: 'Insert Arrangement',
-        options: seriesInserts('SeriesI'),
-        note: 'Pick a shell size first to see only the arrangements it offers. The insert number is not the contact count.',
-        color: '#f55f5f'
-      },
-      {
-        id: 'contact_type', label: 'Contact Style',
-        options: [
-          { code: 'P', desc: 'P — Pin' }, { code: 'S', desc: 'S — Socket' },
-          { code: 'Y', desc: 'Y — Hermetic pin with eyelet' }, { code: 'Z', desc: 'Z — Hermetic socket with eyelet' },
-        ],
-        color: '#f5883a'
-      },
-      {
-        id: 'keying', label: 'Keyway',
-        options: [
-          { code: 'N', desc: 'N — Normal keyway' },
-          { code: 'A', desc: 'A — Variant keyway A' },
-          { code: 'B', desc: 'B — Variant keyway B' },
-          { code: 'C', desc: 'C — Variant keyway C' },
-          { code: 'D', desc: 'D — Variant keyway D' },
-        ],
-        note: 'When crimp contacts are used, the N designation may be omitted. For other contact types it is mandatory. Shell 09 only accommodates N, A, and D.',
-        color: '#56d6c8'
-      },
+          { code: 'P', desc: 'P - Pin (500 cycles)' }, { code: 'S', desc: 'S - Socket (500 cycles)' },
+          { code: 'H', desc: 'H - Pin (1500 cycles)' }, { code: 'J', desc: 'J - Socket (1500 cycles)' },
+        ] },
+      { id: 'keying', label: 'Polarization', color: '#56d6c8', emit: v => v === 'N' ? '' : v,
+        note: 'N (normal) is not written in the MS number. Keys B and C are not available in shell 9.',
+        options: [{ code: 'N', desc: 'N - Normal (omitted)' }].concat(['A','B','C','D'].map(code => ({ code, desc: `${code} - Alternate`,
+          when: s => !(s.shell_number === '9' && 'BC'.includes(code)) }))) },
     ],
-    suffixes: [
-      { code: 'C1', desc: 'Fluorosilicone rubber sealing — high oil resistance' },
-      { code: 'C2', desc: 'Conductive square gasket' },
-      { code: 'C5', desc: 'Conductive O-ring' },
-    ],
+    suffixes: [],
     notes: [
-      'T-type (threaded rear) supports backshell and accessory mounting. E-type does not — choose carefully based on strain relief and EMI requirements.',
-      'Series I uses odd shell numbers: 09, 11, 13, 15, 17, 19, 21, 23, 25.',
+      'Series I: bayonet coupling, scoop-proof. Plug MS27467 mates any Series I receptacle with the same shell, insert and key and the opposite contacts.',
+      'Not built here: hermetic sheets (MS27470 / MS27471), space grade (class G) and less-contact (A / B) versions.',
+      'Sources: MIL-DTL-38999M part numbering, MIL-STD-1560C arrangements, Conesys / TE DEUTSCH / Amphenol Series I catalogs.',
     ]
   },
 
   d38999_ii: {
-    name: 'MIL-DTL-38999 Series II (MS27472, MS27473 family)',
+    name: 'MIL-DTL-38999 Series II (MS27472 family)',
     fields: [
-      { id: 'series', label: 'Series', fixed: true,
-        options: [{ code: 'MS', desc: 'MIL-Spec Series Prefix' }], color: '#888' },
-      {
-        id: 'ms_number', label: 'MS Number (Shell Style)',
+      { id: 'series', label: 'Prefix', fixed: true, options: [{ code: 'MS', desc: 'Military Standard sheet' }], color: '#888' },
+      { id: 'ms_number', label: 'MS Sheet (Shell Style)', color: '#f5a623',
         options: [
-          { code: '27472', desc: '27472 — Crimp Wall Mounting Flange Receptacle (T-type)' },
-          { code: '27473', desc: '27473 — Crimp Straight Plug (T-type)' },
-          { code: '27474', desc: '27474 — Crimp Jam Nut Receptacle (T-type)' },
-          { code: '27484', desc: '27484 — Crimp Straight Plug with Grounding Fingers (T-type)' },
-          { code: '27497', desc: '27497 — Crimp Wall Mounting Flange Receptacle, Rear mount (T-type)' },
-          { code: '27508', desc: '27508 — Crimp Box Mounting Flange Receptacle, Rear mount (E-type)' },
-          { code: '27513', desc: '27513 — Crimp Box Mounting Flange Receptacle with grommet (E-type)' },
-        ],
-        color: '#f5a623'
-      },
-      {
-        id: 'shell_type', label: 'Service Class',
+          { code: '27472', desc: '27472 - Wall mount receptacle, front panel mount' },
+          { code: '27497', desc: '27497 - Wall mount receptacle, back panel mount' },
+          { code: '27474', desc: '27474 - Jam nut receptacle' },
+          { code: '27473', desc: '27473 - Straight plug (inactive for new design per MS27473M)' },
+          { code: '27484', desc: '27484 - Straight plug with EMI grounding fingers' },
+          { code: '27499', desc: '27499 - Box mount receptacle, front panel mount' },
+          { code: '27508', desc: '27508 - Box mount receptacle, back panel mount' },
+          { code: '27513', desc: '27513 - Box mount receptacle with grommet' },
+        ] },
+      { id: 'cls', label: 'Class', color: '#4eb4f5',
         options: [
-          { code: 'T', desc: 'T — Threaded rear for accessory mounting' },
-          { code: 'E', desc: 'E — Non-threaded rear, no accessory mounting' },
-        ],
-        color: '#4eb4f5'
-      },
-      {
-        id: 'shell_number', label: 'Shell Size',
+          { code: 'T', desc: 'T - Environment resisting, with accessory thread', when: s => !['27499','27508','27513'].includes(s.ms_number) },
+          { code: 'E', desc: 'E - Box mount, no accessory thread (on wall / jam nut / plug sheets: inactive for new design)' },
+          { code: 'P', desc: 'P - Potting (ring and potting boot) - MS27472 and MS27473 sheets', when: s => ['27472','27473'].includes(s.ms_number) },
+        ] },
+      { id: 'shell_number', label: 'Shell Size', color: '#2dd67a', note: 'Series II uses even shell sizes, written without a leading zero (8, not 08).',
+        options: ['8','10','12','14','16','18','20','22','24'].map(code => ({ code, desc: `Shell ${code}` })) },
+      { id: 'finish', label: 'Finish', color: '#b87af5',
         options: [
-          { code: '08', desc: '08' },{ code: '10', desc: '10' },{ code: '12', desc: '12' },
-          { code: '14', desc: '14' },{ code: '16', desc: '16' },{ code: '18', desc: '18' },
-          { code: '20', desc: '20' },{ code: '22', desc: '22' },{ code: '24', desc: '24' },
-        ],
-        note: 'Series II uses even shell numbers: 08, 10, 12, 14, 16, 18, 20, 22, 24.',
-        color: '#2dd67a'
-      },
-      {
-        id: 'finish', label: 'Finish',
-        options: [
-          { code: 'B', desc: 'B — Olive drab cadmium plate nickel base, 175°C' },
-          { code: 'C', desc: 'C — Anodic coating (Alumilite), 200°C' },
-          { code: 'F', desc: 'F — Electroless nickel, 200°C' },
-          { code: 'E', desc: 'E — Passivated steel, 200°C' },
-        ],
-        color: '#b87af5'
-      },
-      {
-        id: 'insert', label: 'Insert Arrangement',
-        options: seriesInserts('SeriesII'),
-        color: '#f55f5f'
-      },
-      {
-        id: 'contact_type', label: 'Contact Style',
-        options: [
-          { code: 'P', desc: 'P — Pin' }, { code: 'S', desc: 'S — Socket' },
-          { code: 'Y', desc: 'Y — Hermetic pin with eyelet' }, { code: 'Z', desc: 'Z — Hermetic socket with eyelet' },
-        ],
-        color: '#f5883a'
-      },
-      {
-        id: 'keying', label: 'Alternate Keying Position',
-        options: [
-          { code: 'N', desc: 'N — Normal keyway' },
-          { code: 'A', desc: 'A — Variant A' },{ code: 'B', desc: 'B — Variant B' },
-          { code: 'C', desc: 'C — Variant C' },{ code: 'D', desc: 'D — Variant D' },
-        ],
-        color: '#56d6c8'
-      },
+          { code: 'B', desc: 'B - Olive drab cadmium, 175 °C' },
+          { code: 'F', desc: 'F - Electroless nickel, 200 °C' },
+          { code: 'A', desc: 'A - Bright cadmium over nickel (inactive for new design)' },
+        ] },
+      { id: 'insert', label: 'Insert Arrangement', color: '#f55f5f', note: 'Pick a shell size first. The insert number is not the contact count.',
+        options: msInserts('SeriesII', ["8-6","8-35","8-98","10-5","10-13","10-35","10-98","10-99","12-3","12-4","12-8","12-22","12-35","12-98","14-5","14-15","14-18","14-35","14-37","14-97","16-6","16-8","16-26","16-35","16-55","16-99","18-11","18-28","18-30","18-32","18-35","18-53","18-66","18-96","20-1","20-2","20-16","20-35","20-39","20-41","22-1","22-2","22-21","22-32","22-35","22-53","22-55","24-1","24-2","24-4","24-19","24-24","24-29","24-35","24-61"]) },
+      { id: 'contact_type', label: 'Contacts', color: '#f5883a',
+        options: [{ code: 'P', desc: 'P - Pin' }, { code: 'S', desc: 'S - Socket' }] },
+      { id: 'keying', label: 'Polarization', color: '#56d6c8', emit: v => v === 'N' ? '' : v,
+        note: 'N (normal) is not written in the MS number. Shell 8 has keys A and D only.',
+        options: [{ code: 'N', desc: 'N - Normal (omitted)' }].concat(['A','B','C','D'].map(code => ({ code, desc: `${code} - Alternate`,
+          when: s => !(s.shell_number === '8' && 'BC'.includes(code)) }))) },
     ],
-    suffixes: [
-      { code: 'C1', desc: 'Fluorosilicone rubber sealing' },
-      { code: 'C2', desc: 'Conductive square gasket' },
-      { code: 'C5', desc: 'Conductive O-ring' },
-    ],
+    suffixes: [],
     notes: [
-      'Series II uses even shell numbers (08–24). Series I uses odd shell numbers (09–25).',
-      'Series II was designed for higher reliability and tighter tolerances than Series I.',
+      'Series II: bayonet coupling, low profile, not scoop-proof.',
+      'MIL-DTL-38999M also lists finish C (anodic, non-conductive) for Series I and II; it is not built here yet.',
+      'Not built here: MS27500 (90° plug), hermetic sheets, space grade (class G) and less-contact versions.',
     ]
   },
 
@@ -476,6 +482,7 @@ const SPECS = {
       {
         id: 'keying', label: 'Alternate Position',
         options: [['W','Alternate W'],['X','Alternate X'],['Y','Alternate Y'],['Z','Alternate Z']].map(([code, desc]) => ({ code, desc })),
+        optional: true,
         note: 'Leave blank for the normal position.',
         color: '#56d6c8'
       },
@@ -606,8 +613,9 @@ function buildPNSegments() {
   const spec = SPECS[currentSpec];
   const segments = [];
   for (const field of spec.fields) {
-    const val = field.fixed ? field.options[0].code : (selections[field.id] || null);
-    segments.push({ val, color: field.color, label: field.label, fixed: field.fixed });
+    const raw = field.fixed ? field.options[0].code : (selections[field.id] || null);
+    const val = raw != null && field.emit ? field.emit(raw) : raw;
+    segments.push({ val, raw, color: field.color, label: field.label, fixed: field.fixed, optional: field.optional });
   }
   return segments;
 }
@@ -634,6 +642,8 @@ function updatePNDisplay() {
         continue;
       }
       pnHtml += `<span class="pn-seg" style="color:${s.color};border-color:${s.color}55" title="${s.label}">${val}</span>`;
+    } else if (s.raw) {
+      continue;   // chosen but written as nothing (e.g. N for normal in MS numbers)
     } else if (!s.fixed) {
       pnHtml += `<span class="pn-seg pn-seg-empty" title="${s.label}">___</span>`;
     }
@@ -648,6 +658,8 @@ function updatePNDisplay() {
     actions.style.display = 'flex';
     const searchLink = document.getElementById('pnSearchLink');
     const decodeLink = document.getElementById('pnDecodeLink');
+    const complete = segments.every(x => x.fixed || x.raw || x.optional);
+    showEquivalents(complete ? fullPN : null);
     if (fullPN && !fullPN.includes('_')) {
       searchLink.href = `/?pn=${encodeURIComponent(fullPN)}`;
       decodeLink.href = `/decode?pn=${encodeURIComponent(fullPN)}`;
@@ -655,6 +667,7 @@ function updatePNDisplay() {
   } else {
     display.innerHTML = `<span class="pn-seg-placeholder">Select fields below to build a part number</span>`;
     actions.style.display = 'none';
+    showEquivalents(null);
   }
 }
 
@@ -678,8 +691,9 @@ function loadSpec(specId) {
   selections = {};
   document.querySelectorAll('.spec-btn').forEach(b => b.classList.remove('active'));
   document.querySelectorAll('.spec-btn').forEach(b => {
-    if (b.getAttribute('onclick')?.includes(specId)) b.classList.add('active');
+    if (b.getAttribute('onclick') === `loadSpec('${specId}')`) b.classList.add('active');
   });
+  if (specId === 'molex') { molexSel = {}; renderMolex(); return; }
   renderBuilder();
 }
 </script>

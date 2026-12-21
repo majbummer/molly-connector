@@ -47,6 +47,13 @@ app.UseRouting();
 app.MapRazorPages();
 
 // ── Minimal API endpoints (called by JS fetch) ───────────────────────────────
+app.MapGet("/api/equivalents/{**pn}", (string pn, ConnectorService svc) =>
+{
+    pn = Uri.UnescapeDataString(pn ?? "").Trim().ToUpperInvariant();
+    var c = svc.GetConnectorBasic(pn);
+    var eq = CrossReference.Equivalents(pn).Select(e => new { pn = e.Pn, maker = e.Maker, source = e.Source });
+    return Results.Ok(new { partNumber = pn, inDatabase = c != null, summary = c == null ? null : $"{c.ShellStyle}, {c.ContactCount} x size {c.ContactSize}", equivalents = eq });
+});
 app.MapGet("/api/summary", (ConnectorService svc) => svc.GetSummary());
 
 app.MapGet("/api/specs", (ConnectorService svc) => svc.GetSpecs());

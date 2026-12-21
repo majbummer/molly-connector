@@ -1,4 +1,4 @@
-﻿using System.Text.RegularExpressions;
+using System.Text.RegularExpressions;
 
 namespace ConnectorDB.Services;
 
@@ -406,7 +406,7 @@ public static class CrossReference
                 ? sheet switch { "21" => "20", "23" => "24", "25" => "21", "27" => "23", _ => null }
                 : sheet switch { "20" => "20", "24" => "24", "26" => "26", _ => null };
             if (st == null || !"FGTWZKSLYNH".Contains(cls)) return null;
-            return $"DTS{st}{cls}{Shells[Letters.IndexOf(m.Groups[3].Value[0])]}-{m.Groups[4].Value}{m.Groups[5].Value}{m.Groups[6].Value}";
+            return $"DTS{st}{cls}{Shells[Letters.IndexOf(m.Groups[3].Value[0])]:00}-{int.Parse(m.Groups[4].Value):00}{m.Groups[5].Value}{m.Groups[6].Value}";
         }
         m = D38999IVRx.Match(pn);
         if (m.Success)
@@ -415,13 +415,13 @@ public static class CrossReference
             var st = sheet switch { "40" => "40", "42" => "43", "44" => "44", "46" => "46", "47" => "47", "49" => "48", "45" => "41", "43" => "44", _ => null };
             if (st == null) return null;
             var fin = cls is "F" or "W" ? "E" : cls;
-            return $"DIV{st}{fin}{Shells[Letters.IndexOf(m.Groups[3].Value[0])]}-{m.Groups[4].Value}{m.Groups[5].Value}{m.Groups[6].Value}{(cls == "W" ? "-023" : "")}";
+            return $"DIV{st}{fin}{Shells[Letters.IndexOf(m.Groups[3].Value[0])]:00}-{int.Parse(m.Groups[4].Value):00}{m.Groups[5].Value}{m.Groups[6].Value}{(cls == "W" ? "-023" : "")}";
         }
         m = Regex.Match(pn, @"^(MS27466|MS27467|MS27468|MS27496|MS27505|MS27656)([TE])(\d{1,2})([BF])(\d{1,3})([PSHJAB])([A-D]?)$");
         if (m.Success)
         {
             var st = DjtSheet.FirstOrDefault(kv => kv.Value == m.Groups[1].Value).Key;
-            return $"DJT1{st}{(m.Groups[4].Value == "B" ? "E" : "F")}{m.Groups[3].Value}-{m.Groups[5].Value}{m.Groups[6].Value}{(m.Groups[7].Value == "" ? "N" : m.Groups[7].Value)}";
+            return $"DJT1{st}{(m.Groups[4].Value == "B" ? "E" : "F")}{int.Parse(m.Groups[3].Value):00}-{int.Parse(m.Groups[5].Value):00}{m.Groups[6].Value}{(m.Groups[7].Value == "" ? "N" : m.Groups[7].Value)}";
         }
         return null;
     }

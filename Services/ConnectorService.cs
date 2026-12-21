@@ -211,6 +211,14 @@ public class ConnectorService
     }
 
     // All rows of one spec (small commercial families) for guide pages
+    public record MolexRow(string pn, string spec, string series, string? prefix, long ckts, string? mates);
+    public List<MolexRow> GetMolexRows()
+    {
+        using var db = Open();
+        return db.Query<MolexRow>(@"SELECT part_number AS pn, spec, series, prefix, contact_count AS ckts, mating_connectors AS mates
+                                    FROM connectors WHERE spec IN ('Molex Mini-Fit Jr.', 'Molex MLX') ORDER BY spec, series, contact_count, part_number").ToList();
+    }
+
     public List<dynamic> GetSpecRows(string spec)
     {
         using var db = Open();
