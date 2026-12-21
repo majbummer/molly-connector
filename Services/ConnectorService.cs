@@ -358,6 +358,18 @@ public class ConnectorService
             "SELECT COUNT(*) FROM connectors WHERE spec NOT LIKE '%Cross Reference%'");
     }
 
+    public IEnumerable<string> GetContactPartNumbers()
+    {
+        using var db = Open();
+        return db.Query<string>("SELECT part_number FROM contacts ORDER BY part_number").ToList();
+    }
+
+    public int CountConnectorsForContact(string size, string type)
+    {
+        using var db = Open();
+        return db.ExecuteScalar<int>("SELECT COUNT(*) FROM connectors WHERE contact_size = @size AND contact_type = @type", new { size, type });
+    }
+
     public IEnumerable<string> GetPartNumbersForSitemap(int offset, int limit)
     {
         using var db = Open();

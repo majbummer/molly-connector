@@ -388,7 +388,7 @@ const CONTACT_PN_RX = /(M39029\/\d+-\d+|CC79[LR]-\d{4}-01-[FL]|T1M74-[LR]-0[12]-
 function contactLinks(text) {
   if (text === null || text === undefined || text === '') return text;
   return String(text).replace(CONTACT_PN_RX,
-    pn => `<a class="contact-link" href="/contacts?pn=${encodeURIComponent(pn)}" title="Open ${pn} on the Contacts page">${pn}</a>`);
+    pn => `<a class="contact-link" href="/contact/${encodeURIComponent(pn).replace(/%2F/g, '/')}" title="Open ${pn} on the Contacts page">${pn}</a>`);
 }
 
 async function fetchJson(url) {

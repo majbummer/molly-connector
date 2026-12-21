@@ -1,0 +1,144 @@
+@page "/contact/{*partNumber}"
+@model ContactPageModel
+@{
+    var c = Model.Contact;
+    string pn = c != null ? (string)c.part_number : "Not Found";
+    string In(object? v) => v == null ? "—" : $"{v}\"";
+    string Dash(object? v) => v == null || (v is string s && s == "") ? "—" : v.ToString()!;
+    string gender = c?.gender ?? "";
+    string strip = c?.default_strip_length != null
+        ? $"strip length {c.default_strip_length} in" + (c.strip_length_min != null ? $" ({c.strip_length_min}–{c.strip_length_max} in)" : "")
+        : "strip length not verified";
+    ViewData["Title"] = c != null ? $"{pn} Size {c.contact_size} {gender} Contact — Strip Length & Crimp Tool" : "Contact Not Found";
+    ViewData["Description"] = c != null
+        ? $"{pn}: size {c.contact_size} crimp {gender.ToLowerInvariant()} contact for AWG {Dash(c.wire_gauge_range)}. {char.ToUpper(strip[0]) + strip[1..]}; crimp tool {Dash(c.crimper_tool)} with positioner {Dash(c.positioner)}; insertion {Dash(c.inserter_tool)}."
+        : "Contact not found in the Molly Connector database.";
+    ViewData["BodyClass"] = "page-scroll";
+    if (c != null) ViewData["Canonical"] = ContactPageModel.Url(pn);
+    else ViewData["Robots"] = "noindex, follow";
+    string ConnUrl(string p) => "/connector/" + Uri.EscapeDataString(p).Replace("%2F", "/");
+    var dmc = Model.ToolingRefs.Where(r => ((string)r.source).StartsWith("DMC")).ToList();
+    var te  = Model.ToolingRefs.Where(r => ((string)r.source).StartsWith("TE")).ToList();
+}
+
+<div class="contacts-page">
+<nav class="crumbs" style="margin:8px 0 12px;font-size:12px"><a href="/contacts">Contacts</a> › @pn</nav>
+
+@if (c == null)
+{
+    <div class="connector-not-found">
+        <h1>Contact Not Found</h1>
+        <p>Part number <strong>@Model.RequestedPN</strong> is not in the contact database.</p>
+        <a href="/contacts" class="back-btn">All contacts</a>
+    </div>
+}
+else
+{
+    <div class="contact-detail-card">
+      <div class="contact-detail-header">
+        <div>
+          <h1 class="contact-detail-pn">@pn</h1>
+          <div class="contact-detail-sub">@(c.slash_sheet != null ? $"{c.slash_sheet} · " : "")Size @c.contact_size · @gender</div>
+        </div>
+        <div class="contact-detail-tags">
+          <span class="ctag ctag-size">Size @c.contact_size</span>
+          <span class="ctag ctag-gender">@(gender == "Pin" ? "⊕ Pin (Male)" : "⊖ Socket (Female)")</span>
+          <span class="ctag ctag-term">@c.termination</span>
+        </div>
+      </div>
+
+      @if (Model.FromMaker != null)
+      {
+        <div class="cd-notes" style="margin:12px 0">You looked up <b>@Model.FromPN</b> (@Model.FromMaker). Per the @Model.FromSource, it is <b>@pn</b>.</div>
+      }
+
+      @if (Model.Equivalents.Count > 0)
+      {
+        <div class="cd-section" style="margin:12px 0">
+          <h2 class="cd-section-title">Manufacturer Part Numbers</h2>
+          @foreach (var e in Model.Equivalents)
+          { <div class="cd-row"><span class="cd-label">@e.Maker</span><span class="cd-value highlight">@e.PartNumber</span></div> }
+          <div class="cd-row"><span class="cd-label" style="font-size:11px">Printed beside the AS39029 number in: @string.Join("; ", Model.Equivalents.Select(e => (string)e.Source).Distinct())</span></div>
+        </div>
+      }
+
+      <div class="contact-detail-grid">
+        <div class="cd-section">
+          <h2 class="cd-section-title">Wire &amp; Strip</h2>
+          <div class="cd-row"><span class="cd-label">Wire Gauge Range</span><span class="cd-value highlight">AWG @Dash(c.wire_gauge_range)</span></div>
+          <div class="cd-row"><span class="cd-label">Strip Length Min</span><span class="cd-value">@In(c.strip_length_min)</span></div>
+          <div class="cd-row"><span class="cd-label">Strip Length Max</span><span class="cd-value">@In(c.strip_length_max)</span></div>
+          <div class="cd-row"><span class="cd-label">Default Strip</span><span class="cd-value highlight">@(c.default_strip_length != null ? In(c.default_strip_length) : "— not verified")</span></div>
+        </div>
+        <div class="cd-section">
+          <h2 class="cd-section-title">Material</h2>
+          <div class="cd-row"><span class="cd-label">Contact Material</span><span class="cd-value">@Dash(c.contact_material)</span></div>
+          <div class="cd-row"><span class="cd-label">Plating</span><span class="cd-value">@Dash(c.plating)</span></div>
+          <div class="cd-row"><span class="cd-label">Termination</span><span class="cd-value">@Dash(c.termination)</span></div>
+        </div>
+        <div class="cd-section">
+          <h2 class="cd-section-title">Crimping Tooling</h2>
+          <div class="cd-row"><span class="cd-label">Crimper</span><span class="cd-value highlight">@Dash(c.crimper_tool)</span></div>
+          <div class="cd-row"><span class="cd-label">Positioner</span><span class="cd-value highlight">@Dash(c.positioner)</span></div>
+          <div class="cd-row"><span class="cd-label">Locator / Die</span><span class="cd-value">@Dash(c.locator)</span></div>
+          <div class="cd-row"><span class="cd-label">Tool Family</span><span class="cd-value">@Dash(c.tool_family)</span></div>
+        </div>
+        <div class="cd-section">
+          <h2 class="cd-section-title">Insertion &amp; Extraction</h2>
+          <div class="cd-row"><span class="cd-label">Inserter</span><span class="cd-value">@Dash(c.inserter_tool)</span></div>
+          <div class="cd-row"><span class="cd-label">Extractor</span><span class="cd-value">@Dash(c.extractor_tool)</span></div>
+          <div class="cd-row"><span class="cd-label">Compatible Specs</span><span class="cd-value">@Dash(c.compatible_specs)</span></div>
+        </div>
+      </div>
+
+      @if (dmc.Count > 0 || te.Count > 0)
+      {
+        <div class="cd-section" style="margin:12px 0">
+          <h2 class="cd-section-title">Tooling by Connector Family</h2>
+          @if (dmc.Count > 0)
+          {
+            <div class="g38-scroll"><table class="ref-table tref"><thead><tr><th>Connector family</th><th>Superseded</th><th>Mating / Barrel</th><th>Wire</th>
+              <th>AF8</th><th>AFM8</th><th>MH860</th><th>Other</th><th>Insertion</th><th>Removal</th></tr></thead><tbody>
+            @foreach (var r in dmc)
+            {
+              var other = new[] { r.p1716 != null ? $"1716P-1: {r.p1716}" : null, r.p39000 != null ? $"39-000: {r.p39000}" : null,
+                                  r.wa23_locator != null ? $"WA23: {r.wa23_locator}" + (r.wa23_die != null ? $" / die {r.wa23_die}" : "") : null }.Where(x => x != null);
+              <tr><td>@r.connector</td><td>@r.superseded</td><td>@r.mating_end / @r.wire_barrel</td><td>@r.wire_range</td>
+                  <td>@r.af8</td><td>@r.afm8</td><td>@r.mh860</td><td>@Html.Raw(string.Join("<br>", other.Select(x => System.Net.WebUtility.HtmlEncode(x))))</td>
+                  <td>@r.insertion</td><td>@r.removal</td></tr>
+            }
+            </tbody></table></div>
+            <div class="cd-row"><span class="cd-label" style="font-size:11px">Columns AF8 / AFM8 / MH860 are the Daniels positioner for that crimp tool (AF8 = M22520/1-01, AFM8 = M22520/2-01, MH860 = M22520/7-01). Source: @dmc[0].source.</span></div>
+          }
+          @foreach (var r in te)
+          {
+            <div class="cd-row"><span class="cd-label">TE DEUTSCH @r.maker_pn</span><span class="cd-value">Crimp @(r.m22520_crimp ?? "-") / positioner @(r.m22520_positioner ?? "-"); insertion @(r.m81969_insertion ?? "-"), withdraw @(r.m81969_withdraw ?? "-")</span></div>
+          }
+          @if (te.Count > 0) { <div class="cd-row"><span class="cd-label" style="font-size:11px">Source: @te[0].source</span></div> }
+        </div>
+      }
+
+      @if (!string.IsNullOrEmpty((string?)c.notes))
+      { <div class="cd-notes">ℹ @c.notes</div> }
+
+      <div class="cd-compat">
+        <h2 class="cd-compat-title">Compatible Connectors
+          <span class="cd-compat-count">@Model.ConnectorTotal.ToString("N0") total</span>
+          @if (Model.ConnectorTotal > Model.Connectors.Count) { <span class="cd-compat-limit">(first @Model.Connectors.Count shown)</span> }
+        </h2>
+        @foreach (var g in Model.Connectors.GroupBy(x => (string)x.Spec))
+        {
+          <div class="compat-spec-row">
+            <div class="compat-spec-name">@g.Key</div>
+            <div class="compat-spec-count">@g.Count() shown</div>
+            <div class="compat-spec-sample">
+              @foreach (var cn in g.Take(6)) { <a href="@ConnUrl((string)cn.PartNumber)" class="compat-pn-link">@cn.PartNumber</a> }
+              @if (g.Count() > 6) { <span class="compat-more">+@(g.Count() - 6) more</span> }
+            </div>
+          </div>
+        }
+        @if (Model.Connectors.Count == 0) { <div style="padding:12px;color:var(--text-faint);font-size:12px">No connectors found for this contact.</div> }
+      </div>
+    </div>
+}
+</div>

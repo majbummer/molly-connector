@@ -24,7 +24,7 @@
       {
         string pn = c.part_number; string gender = c.gender ?? "";
         var color = ContactsModel.SizeColors.TryGetValue((string)c.contact_size, out var col) ? col : "#f5a623";
-        <a class="contact-card" href="/contacts?pn=@Uri.EscapeDataString(pn)" data-pn="@pn" onclick="loadContact(this.dataset.pn); return false;">
+        <a class="contact-card" href="@ContactPageModel.Url(pn)">
           <div class="contact-card-pn" style="color:@color">@pn</div>
           <div class="contact-card-type">@(gender == "Pin" ? "⊕" : "⊖") @gender · Size @c.contact_size</div>
           <div class="contact-card-wire">AWG @(c.wire_gauge_range ?? "—")</div>

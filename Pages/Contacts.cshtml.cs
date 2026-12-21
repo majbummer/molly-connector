@@ -12,7 +12,14 @@ public class ContactsModel : PageModel
     private static List<dynamic>? _cache;
     public List<dynamic> Contacts { get; private set; } = new();
 
-    public void OnGet() => Contacts = _cache ??= _svc.GetAllContacts().ToList();
+    public Microsoft.AspNetCore.Mvc.IActionResult OnGet()
+    {
+        // Old links (/contacts?pn=...) go to the contact's own page
+        var pn = Request.Query["pn"].ToString();
+        if (pn != "") return RedirectPermanent(ContactPageModel.Url(pn));
+        Contacts = _cache ??= _svc.GetAllContacts().ToList();
+        return Page();
+    }
 
     public static readonly Dictionary<string, string> SizeColors = new()
     {
