@@ -1,9 +1,9 @@
 @page
 @model ContactsModel
-@{ ViewData["Title"] = "Contacts"; ViewData["BodyClass"] = "page-scroll"; }
+@{ ViewData["Title"] = "Contacts"; ViewData["BodyClass"] = "page-scroll";
+   ViewData["Description"] = $"M39029 crimp contact reference: {Model.Contacts.Count} contacts with wire gauge ranges, strip lengths, crimp tools, positioners, insertion and extraction tools, manufacturer equivalents and compatible connectors."; }
 
 <div class="contacts-page">
-<h1 class="sr-only">M39029 Contact Reference</h1>
 
   <div class="contacts-hero">
     <h1 class="contacts-hero-title">Contact Reference</h1>
@@ -13,8 +13,31 @@
     </p>
   </div>
 
-  <div id="contactsList" class="contacts-grid">
-    <div class="loading"><div class="spinner"></div>Loading contacts…</div>
+  @* Rendered on the server so search engines (and no-JS visitors) see every contact; the script only adds the detail view. *@
+  <div id="contactsList" class="contacts-grid" data-server="1">
+  @foreach (var g in Model.Contacts.GroupBy(c => (string)c.contact_size))
+  {
+    <div class="contact-group">
+      <h2 class="contact-group-title">Size @g.Key</h2>
+      <div class="contact-cards">
+      @foreach (var c in g)
+      {
+        string pn = c.part_number; string gender = c.gender ?? "";
+        var color = ContactsModel.SizeColors.TryGetValue((string)c.contact_size, out var col) ? col : "#f5a623";
+        <a class="contact-card" href="/contacts?pn=@Uri.EscapeDataString(pn)" data-pn="@pn" onclick="loadContact(this.dataset.pn); return false;">
+          <div class="contact-card-pn" style="color:@color">@pn</div>
+          <div class="contact-card-type">@(gender == "Pin" ? "⊕" : "⊖") @gender · Size @c.contact_size</div>
+          <div class="contact-card-wire">AWG @(c.wire_gauge_range ?? "—")</div>
+          <div class="contact-card-stats">
+            <span>Strip: @(c.default_strip_length != null ? $"{c.default_strip_length}\"" : "—")</span>
+            <span>@(((long)(c.connector_count ?? 0L)).ToString("N0")) connectors</span>
+          </div>
+          <div class="contact-card-crimper">@(c.crimper_tool ?? "—")</div>
+        </a>
+      }
+      </div>
+    </div>
+  }
   </div>
 
   <div id="contactDetail" class="contact-detail-wrap" style="display:none"></div>
@@ -28,6 +51,11 @@ async function fetchJson(url) {
 }
 
 async function loadContacts() {
+  if (document.getElementById('contactsList').dataset.server) {
+    const pre = new URLSearchParams(window.location.search).get('pn');
+    if (pre) loadContact(pre);
+    return;
+  }
   const contacts = await fetchJson('/api/contacts');
   if (!contacts) return;
 
