@@ -21,7 +21,6 @@
 }
 
 <div class="connector-page">
-<h1 class="sr-only">@(c != null ? $"{pn} — {c.spec} Connector" : "Connector Not Found") | Molly Connector</h1>
 
 @if (c == null)
 {
@@ -34,7 +33,7 @@
 else
 {
     <div class="connector-detail-header">
-        <div class="connector-detail-pn">@pn</div>
+        <h1 class="connector-detail-pn">@pn</h1>
         <div class="connector-detail-spec">@c.spec — @c.series</div>
         <div class="connector-detail-tags">
             <span class="ctag">@c.connectorType</span>

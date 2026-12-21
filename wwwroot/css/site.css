@@ -673,3 +673,6 @@ select option{background:var(--surface2)}
 /* contact cards are links now (server-rendered for search engines) */
 a.contact-card { display: block; color: inherit; text-decoration: none; }
 
+
+/* part numbers are the page h1 on connector / contact pages */
+h1.connector-detail-pn,h1.contact-detail-pn{margin:0}
