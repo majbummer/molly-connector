@@ -90,6 +90,7 @@ public static class PartNumberDecoder
             _ when pn.StartsWith("MS90558") => DecodeMS22992(pn, "MS90558"),
             _ when pn.StartsWith("MS17344") => DecodeMS22992(pn, "MS17344"),
             _ when pn.StartsWith("AS95234/")=> DecodeAS95234(pn),
+            _ when SpectrumFcRx.IsMatch(pn.Replace(" ", "")) => DecodeSpectrumFc(pn.Replace(" ", "")),
             _ when DeutschFilterRx.IsMatch(pn.Replace(" ", "")) || DeutschEvoRx.IsMatch(pn.Replace(" ", "")) => DecodeDeutschFilter(pn.Replace(" ", "")),
             _ => null
         };
@@ -1145,6 +1146,62 @@ public static class PartNumberDecoder
         warn.Add("TE part number, not a MIL part number - the filter (capacitance / topology / TVS) is defined by the mod number on TE's configuration sheet.");
         return new DecodeResult(pn, "DEUTSCH Filter", $"TE DEUTSCH filter connector — {spec} intermateable (commercial part)", f,
                                 string.Join(" ", warn) + $" Source: {DeutschFilterSource}.");
+    }
+
+    // ── Spectrum Control filtered circular connectors (FC) ──────────────────────────────────────────────
+    // Source: Spectrum Control "Filtered Circular Connector Part Configurator" (1 page): FC-0AA35PPN1102.
+    // The configurator refers to an Insert Configuration Table and a Capacitance Table that are not in it.
+    public static readonly System.Text.RegularExpressions.Regex SpectrumFcRx =
+        new(@"^FC-?([01])([A-HJ])([A-HJ])(\d{1,3})(PP|PS|SP|SS)([NA-E])([14])(\d{3})(?:-(\w+))?$");
+    private const string SpectrumSource = "Spectrum Control Filtered Circular Connector Part Configurator";
+
+    private static DecodeResult DecodeSpectrumFc(string pn)
+    {
+        var m = SpectrumFcRx.Match(pn);
+        var f = new List<DecodedField>();
+        string style = m.Groups[1].Value, mat = m.Groups[2].Value, sl = m.Groups[3].Value, ins = m.Groups[4].Value,
+               term = m.Groups[5].Value, key = m.Groups[6].Value, filt = m.Groups[7].Value, cap = m.Groups[8].Value, sfx = m.Groups[9].Value;
+        f.Add(new("FC", "Series", "Spectrum Control filtered circular connector - intermateable with MIL-DTL-38999 Series III"));
+        f.Add(new(style, "Shell Style", style == "0" ? "Wall mount receptacle" : "Jam nut mount receptacle"));
+        var (matDesc, milCls) = mat switch
+        {
+            "A" => ("Aluminum, electroless nickel", "F"), "B" => ("Aluminum, olive drab cadmium", "W"),
+            "C" => ("Stainless steel, electroless nickel", (string?)null), "D" => ("Stainless steel, electrodeposited nickel", null),
+            "E" => ("Stainless steel, passivated", "K"), "F" => ("Composite, electroless nickel", "M"),
+            "G" => ("Composite, olive drab cadmium", "J"), "H" => ("Aluminum, electroless nickel-PTFE", "T"), _ => ("Aluminum, black zinc-nickel", "Z"),
+        };
+        f.Add(new(mat, "Material / Finish", matDesc, milCls != null ? $"Closest D38999 class by description: {milCls}" : "No single D38999 class matches by description"));
+        int shell = 9 + 2 * "ABCDEFGHJ".IndexOf(sl[0]);
+        f.Add(new(sl, "Shell Size", $"Shell {shell} (D38999 shell letter {sl})"));
+        f.Add(new(ins, "Insert", $"Arrangement {shell}-{int.Parse(ins):00} (MIL-STD-1560 designation {sl}{int.Parse(ins)})"));
+        f.Add(new(term, "Contacts / Termination", term switch
+        {
+            "PP" => "Pin, PCB tail", "PS" => "Pin, solder cup", "SP" => "Socket, PCB tail", _ => "Socket, solder cup"
+        }));
+        f.Add(new(key, "Polarization", key == "N" ? "Normal" : $"Alternate {key}"));
+        f.Add(new(filt, "Filter Circuit", filt == "1" ? "Feedthrough capacitor (C)" : "Pi filter"));
+        double pf = int.Parse(cap[..2]) * Math.Pow(10, cap[2] - '0');
+        string capTxt = pf >= 1e6 ? $"{pf / 1e6:0.###} µF" : pf >= 1000 ? $"{pf / 1000:0.###} nF" : $"{pf:0} pF";
+        f.Add(new(cap, "Capacitance (EIA code)", $"{pf:N0} pF ({capTxt})", "First two digits x 10^third digit, in pF"));
+        if (sfx != "") f.Add(new(sfx, "Suffix", "Shown as \"- 0\" on the configurator but not defined there - ask Spectrum Control"));
+
+        var warn = new List<string>();
+        var mateCt = term[0] == 'P' ? "S" : "P";
+        string? mate = null;
+        foreach (var cls in new[] { "W", "F", "Z", "T", "M", "J", "K" })
+        {
+            var cand = $"D38999/26{cls}{sl}{int.Parse(ins)}{mateCt}{key}";
+            if (ConnectorLookup?.Invoke(cand) != null) { mate = cand; break; }
+            cand = $"D38999/26{cls}{sl}{int.Parse(ins):00}{mateCt}{key}";
+            if (ConnectorLookup?.Invoke(cand) != null) { mate = cand; break; }
+        }
+        if (mate != null)
+            f.Add(new(mate, "MIL Mating Plug", "Example D38999/26 plug with the same arrangement and key and the opposite contacts", "Any class of D38999/26 with that insert, key and contact gender mates"));
+        else warn.Add($"No D38999 Series III plug with arrangement {sl}{int.Parse(ins)} is in the database - check the arrangement against Spectrum's insert configuration table.");
+        warn.Add("Spectrum's finish letters are their own: A = aluminum electroless nickel (D38999 class F), F = composite electroless nickel (D38999 class M). Do not read them as D38999 class letters.");
+        warn.Add("Commercial part - PCB or solder cup terminated, so it is not a drop-in for a crimp D38999 receptacle. The configurator's insert and capacitance tables are separate documents.");
+        return new DecodeResult(pn, "Spectrum Control", "Spectrum Control filtered circular (MIL-DTL-38999 Series III intermateable) - commercial part", f,
+                                string.Join(" ", warn) + $" Source: {SpectrumSource}.");
     }
 
     private static DecodeResult Unknown(string pn, string spec) =>
