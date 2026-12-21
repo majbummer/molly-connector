@@ -36,6 +36,7 @@ public static class PartNumberDecoder
                    || CrossReference.MilnecEV.IsMatch(pn.Replace(" ", "")) || CrossReference.MilnecBM.IsMatch(pn.Replace(" ", "")) || CrossReference.MilnecRS.IsMatch(pn.Replace(" ", "")) => DecodeMilnec(pn.Replace(" ", "")),
             _ when CrossReference.IttKJB.IsMatch(pn.Replace(" ", "")) || CrossReference.IttKJL.IsMatch(pn.Replace(" ", ""))
                    || CrossReference.IttKJ.IsMatch(pn.Replace(" ", "")) => DecodeItt(pn.Replace(" ", "")),
+            _ when CrossReference.IsConesys(pn.Replace(" ", "")) => DecodeConesys(pn.Replace(" ", "")),
             _ when CrossReference.DeutschDTS.IsMatch(pn.Replace(" ", "")) || CrossReference.DeutschACT.IsMatch(pn.Replace(" ", ""))
                    || CrossReference.DeutschDIV.IsMatch(pn.Replace(" ", "")) || CrossReference.DeutschDJT.IsMatch(pn.Replace(" ", "")) => DecodeDeutsch38999(pn.Replace(" ", "")),
             _ when ContactLookup?.Invoke(pn) is { } mc => DecodeMakerContact(pn, mc),
@@ -338,6 +339,25 @@ public static class PartNumberDecoder
                 warn = (warn == null ? "" : warn + " ") + $"{cf2}, although the Milnec RS chart offers it.";
         }
         return new DecodeResult(pn, "Milnec", $"Milnec {fam} - commercial part", f, warn);
+    }
+
+    private static DecodeResult DecodeConesys(string pn)
+    {
+        var f = new List<DecodedField>();
+        var (milPn, why, note) = CrossReference.FromConesys(pn);
+        string fam = pn[2] switch { '1' => "MIL-DTL-38999 Series I", '2' => "MIL-DTL-38999 Series II", '3' => "MIL-DTL-38999 Series III",
+                                    '5' => "MIL-DTL-5015 rear release", '7' => "MIL-DTL-26482 Series 2", _ => "MIL-DTL-83723 Series III" };
+        f.Add(new(pn[..(pn.StartsWith("AE833") ? 7 : 5)], "Series / Shell Style", $"Conesys Aero-Electric - {fam}"));
+        string? warn;
+        if (milPn != null)
+        {
+            var cn = ConnectorLookup?.Invoke(milPn);
+            f.Add(new(milPn, "MIL Equivalent", cn != null ? $"{cn.ShellStyle}, {cn.ContactCount} x size {cn.ContactSize}" : "Not in the database", CrossReference.ConesysSource));
+            warn = ((note ?? "") + (cn == null ? $"{milPn} is not in the database - check the arrangement and class." : "")).Trim();
+            if (warn == "") warn = null;
+        }
+        else warn = $"No MIL equivalent: {why}.";
+        return new DecodeResult(pn, "Conesys", $"Conesys Aero-Electric {fam} - commercial part", f, warn);
     }
 
     private static DecodeResult DecodeDeutsch38999(string pn)

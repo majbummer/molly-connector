@@ -1,4 +1,4 @@
-using System.Text.RegularExpressions;
+﻿using System.Text.RegularExpressions;
 
 namespace ConnectorDB.Services;
 
@@ -86,6 +86,8 @@ public static class CrossReference
             if (cls is "F" or "G" or "W" && ct is "P" or "S")
                 list.Add(($"KJB{sheet switch { "20" => "0", "24" => "7", _ => "6" }}T{int.Parse(shell)}{cls}{lay}{ct}{key}", "ITT Cannon", IttSource));
         }
+        var ae = ConesysFromMil(milPn);
+        if (ae != null) list.Add((ae, "Conesys / Aero-Electric", ConesysSource));
         var dt = DeutschFromMil(milPn);
         if (dt != null) list.Add((dt, "TE DEUTSCH", dt.StartsWith("DIV") ? DeutschDivSource : dt.StartsWith("DJT") ? DeutschDjtSource : DeutschDtsSource));
         var mil = MilnecFromMil(milPn);
@@ -424,6 +426,97 @@ public static class CrossReference
         return null;
     }
 
+    // ---------------- Conesys / Aero-Electric (AE) ----------------
+    // "Aero-Electric Connector Circular Connectors" catalog AE101A (07/2017): each family's "Military and Aero-Electric
+    // Part Number Development" page prints the MIL and AE numbers field for field (only the prefix changes).
+    public const string ConesysSource = "Conesys Aero-Electric catalog AE101A (07/2017), Military and Aero-Electric Part Number Development pages";
+    private static readonly Dictionary<string, string> AeMs = new()
+    {
+        ["166"] = "MS27466", ["167"] = "MS27467", ["168"] = "MS27468", ["196"] = "MS27496", ["105"] = "MS27505", ["156"] = "MS27656",
+        ["272"] = "MS27472", ["273"] = "MS27473", ["274"] = "MS27474", ["284"] = "MS27484", ["297"] = "MS27497", ["299"] = "MS27499",
+        ["200"] = "MS27500", ["208"] = "MS27508", ["213"] = "MS27513",
+    };
+    public static readonly Regex AeSeries12 = new(@"^AE(1(?:66|67|68|96|05|56)|2(?:72|73|74|84|97|99|00|08|13))([TEP])(\d{1,2})(BN|[ABCEFSZ])(\d{1,3})([PSAB])([A-D]?)(?:-(\d+))?$");
+    public static readonly Regex AeSeries3 = new(@"^AE3(20|24|26)(BN|BZ|ZC|[FWTZKSL])([A-HJ])(\d{1,3})([PSAB])([NA-E])(?:-(\d+))?$");
+    public static readonly Regex Ae5015 = new(@"^AE5(50|51|52|54|56|59)(KS|KT|LS|[ALWZ])(\d{1,2}(?:SL|S)?)-(\d{1,3})([PSAB])([WXYZ]?)(?:-(\d+))?$");
+    public static readonly Regex Ae26482 = new(@"^AE7(70|71|72|74|75|76)(BN|[ALWSZ])(\d{1,2})-(\d{1,3})([PSAB])([WXYZ]?)(?:-(\d+))?$");
+    public static readonly Regex Ae83723 = new(@"^AE833(6[89]|7\d|8[2-7]|9[1-25-8])([AGKRWSN])(\d{1,2})(\d{2})([N1-9Y])(?:-(\d+))?$");
+    public static bool IsConesys(string u) => AeSeries12.IsMatch(u) || AeSeries3.IsMatch(u) || Ae5015.IsMatch(u) || Ae26482.IsMatch(u) || Ae83723.IsMatch(u);
+
+    /// <summary>AE number -> MIL number. Note carries the modification / Aero-only remarks.</summary>
+    public static (string? MilPn, string? WhyNot, string? Note) FromConesys(string pn)
+    {
+        var u = pn.Replace(" ", "").ToUpperInvariant();
+        string ModNote(string mod) => mod switch
+        {
+            "" => "", "01" => "Mod -01: supplied less contacts. ",
+            "340" => "Mod -340: kitted with an E-nut (M85049). ", "341" => "Mod -341: kitted with a straight clamp (M85049). ",
+            "342" => "Mod -342: kitted with a right angle clamp (M85049). ", _ => $"Mod -{mod}: Aero-Electric modification (consult Conesys). "
+        };
+        var m = AeSeries12.Match(u);
+        if (m.Success)
+        {
+            string ms = AeMs[m.Groups[1].Value], cls = m.Groups[2].Value, fin = m.Groups[4].Value;
+            bool s1 = m.Groups[1].Value[0] == '1';
+            int sh = int.Parse(m.Groups[3].Value);
+            if (s1 ? sh % 2 == 0 : sh % 2 == 1) return (null, $"shell {sh} is not a Series {(s1 ? "I" : "II")} shell size", null);
+            if (fin is "S" or "BN" or "Z" || (s1 && fin is "C" or "E")) return (null, $"finish {fin} is an Aero-Electric part number only (not QPL)", null);
+            if (s1 && cls == "P") return (null, "class P is listed for Series II only", null);
+            var note = ModNote(m.Groups[8].Value) + (fin == "E" ? "Finish E (passivated stainless) is a MIL-DTL-38999 finish, but Conesys lists it as Aero part number only. " : "");
+            return ($"{ms}{cls}{sh}{fin}{int.Parse(m.Groups[5].Value)}{m.Groups[6].Value}{m.Groups[7].Value}", null, note);
+        }
+        m = AeSeries3.Match(u);
+        if (m.Success)
+        {
+            var cls = m.Groups[2].Value;
+            if (cls is "BN" or "BZ" or "ZC") return (null, $"class {cls} is an Aero-Electric part number only (not QPL)", null);
+            var note = ModNote(m.Groups[7].Value) + (cls == "L" ? "Class L is a MIL-DTL-38999 class, but Conesys lists it as Aero part number only (non-firewall insert). " : "");
+            return ($"D38999/{m.Groups[1].Value}{cls}{m.Groups[3].Value}{int.Parse(m.Groups[4].Value)}{m.Groups[5].Value}{m.Groups[6].Value}", null, note);
+        }
+        m = Ae5015.Match(u);
+        if (m.Success)
+        {
+            var cls = m.Groups[2].Value;
+            if (cls is "A" or "Z") return (null, $"class {cls} is an Aero-Electric part number only", null);
+            var shell = m.Groups[3].Value.TrimStart('0');
+            return ($"MS34{m.Groups[1].Value}{cls}{shell}-{int.Parse(m.Groups[4].Value)}{m.Groups[5].Value}{m.Groups[6].Value}", null, ModNote(m.Groups[7].Value));
+        }
+        m = Ae26482.Match(u);
+        if (m.Success)
+        {
+            var cls = m.Groups[2].Value;
+            if (cls is "S" or "BN" or "Z") return (null, $"class {cls} is an Aero-Electric part number only", null);
+            var note = ModNote(m.Groups[7].Value) + (m.Groups[3].Value == "08" ? "Conesys says size 8 must be marked \"08\"; MIL-DTL-26482H 3.7.1 says single digits are marked \"8\", with \"08\" allowed only for one year to use up stock. " : "");
+            return ($"MS34{m.Groups[1].Value}{cls}{int.Parse(m.Groups[3].Value)}-{int.Parse(m.Groups[4].Value)}{m.Groups[5].Value}{m.Groups[6].Value}", null, note);
+        }
+        m = Ae83723.Match(u);
+        if (m.Success)
+        {
+            if (m.Groups[3].Value == "28") return (null, "shell size 28 is an Aero-Electric part number only", null);
+            return ($"M83723/{m.Groups[1].Value}{m.Groups[2].Value}{m.Groups[3].Value}{m.Groups[4].Value}{m.Groups[5].Value}", null, ModNote(m.Groups[6].Value));
+        }
+        return (null, "not an Aero-Electric (AE) part number", null);
+    }
+
+    private static string? ConesysFromMil(string pn)
+    {
+        var m = Regex.Match(pn, @"^(MS27\d{3})([TEP])(\d{1,2})([ABCEF])(\d{1,3})([PSAB])([A-D]?)$");
+        if (m.Success)
+        {
+            var ae = AeMs.FirstOrDefault(kv => kv.Value == m.Groups[1].Value).Key;
+            return ae == null ? null : $"AE{ae}{pn[m.Groups[1].Length..]}";
+        }
+        m = Regex.Match(pn, @"^D38999/(20|24|26)([FWTZKSL])([A-HJ]\d{1,3}[PSAB][NA-E])$");
+        if (m.Success) return $"AE3{m.Groups[1].Value}{m.Groups[2].Value}{m.Groups[3].Value}";
+        m = Regex.Match(pn, @"^MS34(50|51|52|54|56|59)(KS|KT|LS|L|W)(\d.*)$");
+        if (m.Success) return $"AE5{m.Groups[1].Value}{m.Groups[2].Value}{m.Groups[3].Value}";
+        m = Regex.Match(pn, @"^MS34(7[012456])([LW])(\d.*)$");
+        if (m.Success) return $"AE7{m.Groups[1].Value}{m.Groups[2].Value}{m.Groups[3].Value}";
+        m = Regex.Match(pn, @"^M83723/(6[89]|7\d|8[2-7]|9[1-25-8])([AGKRWSN].*)$");
+        if (m.Success) return $"AE833{m.Groups[1].Value}{m.Groups[2].Value}";
+        return null;
+    }
+
     private static readonly Regex MsSeriesII = new(@"^(MS27472|MS27473|MS27474|MS27484|MS27497|MS27499|MS27508)([ET])(\d{1,2})([BF])(\d{1,3})([PS])([A-D]?)$");
     private static readonly Regex M83723Rx = new(@"^M83723/(\d\d)([RWAG])(\d{1,2})(\d{2})([N1-9Y])$");
 
@@ -485,6 +578,7 @@ public static class CrossReference
         var s = FromSouriau(u); if (s.MilPn != null) return (s.MilPn, "the Souriau 8D catalog");
         var a = FromAmphenol(u); if (a.MilPn != null) return (a.MilPn, "the Amphenol Aerospace 38999 catalog (finish matched by description)");
         var mn = FromMilnec(u); if (mn.MilPn != null) return (mn.MilPn, u.StartsWith("EV") ? "the Milnec EV catalog's Mil-Spec Conversion page" : u.StartsWith("RS") || u.StartsWith("RC") ? "the Milnec RS Series (AS95234) catalog" + (Regex.IsMatch(u, @"^R[SC]\d\dT") ? " (finish T matched to X by description)" : "") : u.StartsWith("BM") ? "the Milnec BM catalog (finish matched by description)" : "the Milnec catalog (finish matched by description" + (u.StartsWith("TX") ? ")" : "; MS class assumed)"));
+        var cx = FromConesys(u); if (cx.MilPn != null) return (cx.MilPn, "the Conesys Aero-Electric catalog (part number development page)");
         var dx = FromDeutsch(u); if (dx.MilPn != null) return (dx.MilPn, u.StartsWith("DIV") ? "the TE DEUTSCH Series IV QRG" + (u.Contains("-6139") || u.Contains("-6149") ? " (less contacts)" : "") : u.StartsWith("DJT") ? "the TE DEUTSCH DJT catalog (finish B / F matched by description)" : "the TE DEUTSCH Series III QRG");
         var i = FromItt(u); if (i.MilPn != null) return (i.MilPn, "the ITT Cannon 38999-Style catalog" + (u.StartsWith("KJ") && Regex.IsMatch(u, @"^KJ[AB]\d+T\d+Z") ? " (finish Z matched by description)" : ""));
         return (null, "");
