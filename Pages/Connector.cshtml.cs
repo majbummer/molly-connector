@@ -30,6 +30,10 @@ public class ConnectorPageModel : PageModel
         var result = _svc.GetConnectorDetail(RequestedPN);
         if (result is null)
         {
+            // Old one-digit shell 8 spelling of M83723 Series III (M83723/71A8026) -> two-digit form (M83723/71A0802N per QPL-83723)
+            var m83 = System.Text.RegularExpressions.Regex.Match(RequestedPN, @"^(M83723/\d\d[A-Z])8(\d\d[A-Z0-9])$");
+            if (m83.Success && _svc.GetConnectorBasic(m83.Groups[1].Value + "08" + m83.Groups[2].Value) != null)
+                return RedirectPermanent("/connector/" + (m83.Groups[1].Value + "08" + m83.Groups[2].Value));
             // A Souriau 8D number goes to its MIL-DTL-38999 equivalent (per the 8D catalog)
             var (mil, _) = CrossReference.ToMil(RequestedPN);
             if (mil != null && _svc.GetConnectorBasic(mil) != null)
