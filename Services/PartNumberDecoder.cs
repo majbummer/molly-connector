@@ -36,6 +36,7 @@ public static class PartNumberDecoder
                    || CrossReference.MilnecEV.IsMatch(pn.Replace(" ", "")) || CrossReference.MilnecBM.IsMatch(pn.Replace(" ", "")) || CrossReference.MilnecRS.IsMatch(pn.Replace(" ", "")) => DecodeMilnec(pn.Replace(" ", "")),
             _ when CrossReference.IttKJB.IsMatch(pn.Replace(" ", "")) || CrossReference.IttKJL.IsMatch(pn.Replace(" ", ""))
                    || CrossReference.IttKJ.IsMatch(pn.Replace(" ", "")) => DecodeItt(pn.Replace(" ", "")),
+            _ when System.Text.RegularExpressions.Regex.IsMatch(pn, @"^(AS|M)85049/\d") => DecodeM85049(pn),
             _ when pn.StartsWith("MS2426") => DecodeMS26500(pn),
             _ when CrossReference.AmphenolJT.IsMatch(pn.Replace(" ", "")) => DecodeAmphenolJt(pn.Replace(" ", "")),
             _ when CrossReference.Ae26500.IsMatch(pn.Replace(" ", "")) => DecodeAe26500(pn.Replace(" ", "")),
@@ -1302,6 +1303,22 @@ public static class PartNumberDecoder
         }
         else warn = $"No MIL equivalent: {why}.";
         return new DecodeResult(pn, "Conesys", "Conesys Aero-Electric MIL-DTL-26500 - commercial part", f, warn);
+    }
+
+    public static Func<int, dynamic?>? BackshellLookup { get; set; }
+    private static DecodeResult DecodeM85049(string pn)
+    {
+        var f = new List<DecodedField>();
+        var m = System.Text.RegularExpressions.Regex.Match(pn, @"^(?:AS|M)85049/(\d{1,3})(.*)$");
+        int n = int.Parse(m.Groups[1].Value);
+        var s = BackshellLookup?.Invoke(n);
+        if (s == null)
+            return new DecodeResult(pn, "AS85049", "AS85049 (M85049) Backshell / Accessory", f, $"Slash sheet /{n} is not in the AS85049 index on file.");
+        f.Add(new($"M85049/{n}", "Slash Sheet", (string)s.description, $"{s.as_number}" + (string.IsNullOrEmpty((string?)s.superseded) ? "" : $"; replaces {s.superseded}")));
+        f.Add(new((string)s.interface_code is { Length: > 0 } c ? c : "-", "Fits", (string)s.fits));
+        if (!string.IsNullOrEmpty((string?)s.glenair)) f.Add(new((string)s.glenair, "Glenair Equivalent", "Glenair commercial part number for this sheet", $"catalog p. {s.glenair_page}"));
+        if (m.Groups[2].Value != "") f.Add(new(m.Groups[2].Value.TrimStart('-'), "Size / Finish / Options", "Coded per the slash sheet (shell size, finish, cable range, self-locking) - not decoded yet"));
+        return new DecodeResult(pn, "AS85049", "AS85049 (M85049) Backshell / Accessory", f, "Sheet-level decode from the Glenair AS85049 index; confirm dash numbers on the slash sheet.");
     }
 
     private static DecodeResult Unknown(string pn, string spec) =>

@@ -125,6 +125,22 @@ else
         </div>
     }
 
+    @if (Model.Backshells.Any())
+    {
+        <div class="cd-compat">
+            <div class="cd-compat-title">Backshells That Fit (AS85049 / M85049)
+                <span class="cd-compat-count">@Model.Backshells.Count</span></div>
+            @foreach (var b in Model.Backshells)
+            {
+                <div class="compat-spec-row">
+                    <a class="compat-pn-link" href="/backshells#m85049-@b.slash">@b.sheet</a>
+                    <span class="compat-spec-name">@b.description@(string.IsNullOrEmpty((string?)b.superseded) ? "" : $" · replaces {b.superseded}")</span>
+                </div>
+            }
+            <div class="compat-spec-row"><span class="compat-spec-name" style="font-size:11px">Slash sheets for this connector series (Glenair connector designator). Pick the shell size and finish on the slash sheet. <a href="/backshells">All backshells</a></span></div>
+        </div>
+    }
+
     @if (Model.SeriesEquivalents.Any())
     {
         <div class="cd-compat">

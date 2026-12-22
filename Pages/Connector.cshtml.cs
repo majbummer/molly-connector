@@ -19,6 +19,7 @@ public class ConnectorPageModel : PageModel
     public string FromPN { get; private set; } = "";
     public List<ConnectorService.QualifiedSource> QualifiedSources { get; private set; } = new();
     public bool QplCovered { get; private set; }
+    public List<dynamic> Backshells { get; private set; } = new();
 
     public IActionResult OnGet(string partNumber)
     {
@@ -43,6 +44,7 @@ public class ConnectorPageModel : PageModel
         SeriesEquivalents = result.seriesEquivalents;
         FromPN      = Request.Query["from"].ToString();
         QplCovered  = System.Text.RegularExpressions.Regex.IsMatch(RequestedPN, @"^(MS27\d{3}|D38999/)");
+        Backshells = _svc.GetBackshellsFor((string)Connector!.partNumber, (string?)Connector.spec, (string?)Connector.series);
         if (QplCovered) QualifiedSources = _svc.GetQualifiedSources((string)Connector!.partNumber);
         return Page();
     }

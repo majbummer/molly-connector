@@ -1,0 +1,49 @@
+@page "/backshells"
+@model BackshellsModel
+@{
+    ViewData["Title"] = "M85049 / AS85049 Backshell Cross Reference - Strain Reliefs, EMI Backshells, E Nuts";
+    ViewData["Description"] = $"All {Model.Sheets.Count} AS85049 (M85049) backshell and accessory slash sheets: what each one is, which MIL-spec connector series it fits (38999, 26482, 5015, 83723, 22992, 24308), the old MS / MIL-C number it superseded, and the Glenair equivalent.";
+    ViewData["BodyClass"] = "page-scroll";
+    string Anchor(int n) => $"m85049-{n}";
+}
+<div class="g38">
+  <div class="g38-hero">
+    <h1>M85049 / AS85049 Backshells</h1>
+    <p>Every AS85049 qualified backshell and accessory slash sheet, grouped by the connector series it fits. M85049 is the old
+       military designation; the sheets are now SAE AS85049. Each entry shows the document it replaced (for example MS3057, MS27507,
+       MIL-C-38999/5) and the Glenair part number for the same item. This is a sheet-level guide: the full part number adds the
+       shell size, finish and other codes set by each slash sheet.</p>
+    <input id="bsFilter" class="bs-filter" placeholder="Filter: e.g. 38, 90°, MS27507, E nut, 38999 Series III" oninput="bsFilt(this.value)" />
+  </div>
+  @foreach (var g in Model.Sheets.GroupBy(s => (string)s.fits).OrderBy(g => Model.Order(g.Key)))
+  {
+    <section class="g38-sec bs-group">
+      <h2>@g.Key</h2>
+      <div class="g38-scroll"><table class="ref-table bs-table">
+        <thead><tr><th>Slash sheet</th><th>Item</th><th>Angle</th><th>Superseded</th><th>Glenair</th></tr></thead>
+        <tbody>
+        @foreach (var s in g)
+        {
+          <tr id="@Anchor((int)(long)s.slash)"><td class="amber"><b>@s.sheet</b><br><small>@s.as_number</small></td><td>@s.description</td><td>@s.angle</td>
+              <td>@s.superseded</td><td>@s.glenair<br><small>@(string.IsNullOrEmpty((string?)s.glenair_page) ? "" : "catalog p. " + s.glenair_page)</small></td></tr>
+        }
+        </tbody>
+      </table></div>
+    </section>
+  }
+  <p class="g38-note">Source: Glenair "Mil-Spec Backshells and Connector Accessories" catalog, Section B AS85049 index. The "fits" grouping
+     follows Glenair's connector designator (A, C, D, F, H). Confirm dimensions, finish and dash numbers on the AS85049 slash sheet.</p>
+</div>
+@section Scripts {
+<script>
+function bsFilt(q) {
+  q = q.trim().toLowerCase();
+  document.querySelectorAll('.bs-group').forEach(sec => {
+    let any = false;
+    sec.querySelectorAll('tbody tr').forEach(tr => { const hit = !q || tr.textContent.toLowerCase().includes(q) || sec.querySelector('h2').textContent.toLowerCase().includes(q); tr.style.display = hit ? '' : 'none'; any ||= hit; });
+    sec.style.display = any ? '' : 'none';
+  });
+}
+if (location.hash) { const el = document.querySelector(location.hash); if (el) el.style.background = 'rgba(245,166,35,.12)'; }
+</script>
+}

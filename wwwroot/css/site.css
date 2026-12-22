@@ -689,3 +689,6 @@ h1.connector-detail-pn,h1.contact-detail-pn{margin:0}
 #pnEquiv .eq-status,#pnEquiv .eq-row{padding-left:14px;padding-right:14px}
 #pnEquiv .eq-status a{color:var(--green)}
 .builder-field.molex-wide{grid-column:1/-1}
+
+.bs-filter{width:100%;max-width:520px;margin-top:12px;padding:8px 10px;background:var(--bg2,#11151b);border:1px solid var(--border,#2a2f37);color:inherit;border-radius:4px;font-family:var(--mono)}
+.bs-table td{vertical-align:top}

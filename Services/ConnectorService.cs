@@ -414,6 +414,37 @@ public class ConnectorService
         return res;
     }
 
+    public List<dynamic> GetM85049Sheets()
+    {
+        try { using var db = Open(); return db.Query("SELECT * FROM m85049_sheets ORDER BY slash").ToList(); } catch { return new(); }
+    }
+
+    /// <summary>Backshell slash sheets that fit a connector, by Glenair's connector designator (A, C, D, F, H) or a fixed list.</summary>
+    public List<dynamic> GetBackshellsFor(string pn, string? spec, string? series)
+    {
+        string? code = null; int[]? list = null;
+        if (System.Text.RegularExpressions.Regex.IsMatch(pn, @"^D38999/[24]\d")) code = "H";
+        else if (System.Text.RegularExpressions.Regex.IsMatch(pn, @"^MS27(46[6-8]|47[2-4]|484|49[6-9]|50[058]|513|656)")) code = "F";
+        else if (System.Text.RegularExpressions.Regex.IsMatch(pn, @"^(MS34[5-7]\d|M83723/)")) code = "A";
+        else if (System.Text.RegularExpressions.Regex.IsMatch(pn, @"^MS31[12]\d")) code = "D";
+        else if (System.Text.RegularExpressions.Regex.IsMatch(pn, @"^(MS9055[5-8]|MS1734)")) code = "C";
+        else if (System.Text.RegularExpressions.Regex.IsMatch(pn, @"^MS310[0-8]")) list = new[] { 1, 2, 41, 42 };
+        else if (pn.StartsWith("M24308/")) list = new[] { 48, 50 };
+        if (code == null && list == null) return new();
+        try
+        {
+            using var db = Open();
+            return code != null ? db.Query("SELECT * FROM m85049_sheets WHERE interface_code = @code ORDER BY slash", new { code }).ToList()
+                                : db.Query("SELECT * FROM m85049_sheets WHERE slash IN @list ORDER BY slash", new { list }).ToList();
+        }
+        catch { return new(); }
+    }
+
+    public dynamic? GetM85049Sheet(int slash)
+    {
+        try { using var db = Open(); return db.QueryFirstOrDefault("SELECT * FROM m85049_sheets WHERE slash = @slash", new { slash }); } catch { return null; }
+    }
+
     public IEnumerable<string> GetContactPartNumbers()
     {
         using var db = Open();
