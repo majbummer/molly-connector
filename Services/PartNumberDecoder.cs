@@ -39,6 +39,7 @@ public static class PartNumberDecoder
             _ when System.Text.RegularExpressions.Regex.IsMatch(pn, @"^(AS|M)85049/\d") => DecodeM85049(pn),
             _ when pn.StartsWith("MS3057-") => DecodeMS3057(pn),
             _ when System.Text.RegularExpressions.Regex.IsMatch(pn, @"^(M|AS)22520/\d") => DecodeM22520(pn),
+            _ when System.Text.RegularExpressions.Regex.IsMatch(pn, @"^(M|AS)81969/\d") => DecodeM81969(pn),
             _ when System.Text.RegularExpressions.Regex.IsMatch(pn, @"^MS(3188|3189|3437)[ABC]") => DecodeMS318x(pn),
             _ when pn.StartsWith("MS2426") => DecodeMS26500(pn),
             _ when CrossReference.AmphenolJT.IsMatch(pn.Replace(" ", "")) => DecodeAmphenolJt(pn.Replace(" ", "")),
@@ -1418,6 +1419,21 @@ public static class PartNumberDecoder
     }
 
     public static Func<string, dynamic?>? ToolLookup { get; set; }
+    public static Func<string, List<dynamic>>? InsertionToolLookup { get; set; }
+    private static DecodeResult DecodeM81969(string pn)
+    {
+        var norm = System.Text.RegularExpressions.Regex.Replace(pn, @"^AS81969/", "M81969/");
+        var f = new List<DecodedField>();
+        var m = System.Text.RegularExpressions.Regex.Match(norm, @"^M81969/(\d+)-(\d+M?)$");
+        if (!m.Success) return Unknown(pn, "M81969");
+        string mil = $"M81969/{m.Groups[1].Value}-{m.Groups[2].Value}";
+        var t = InsertionToolLookup?.Invoke(mil) ?? new();
+        f.Add(new($"M81969/{m.Groups[1].Value}", "Specification Sheet", t.Count > 0 ? (string)t[0].sheet_title : "AS81969 contact installing / removal tool sheet"));
+        if (t.Count == 0) return new DecodeResult(pn, "M81969", "M81969 Insertion / Removal Tool", f, $"{mil} is not on QPL-81969-16.");
+        f.Add(new(mil, "Tool Type", (string)t[0].tool_type));
+        foreach (var x in t) f.Add(new((string)x.maker_pn, "Qualified Source", (string)x.supplier, $"Test reference {x.test_ref}"));
+        return new DecodeResult(pn, "M81969", "M81969 Insertion / Removal Tool", f, "From QPL-81969-16 (2 June 2026).");
+    }
     private static DecodeResult DecodeM22520(string pn)
     {
         var norm = System.Text.RegularExpressions.Regex.Replace(pn, @"^AS22520/", "M22520/");

@@ -521,6 +521,16 @@ public class ConnectorService
     {
         try { using var db = Open(); return db.Query("SELECT * FROM m22520_tools").ToList(); } catch { return new(); }
     }
+    public List<dynamic> GetM81969Tools(string? milPn = null)
+    {
+        try
+        {
+            using var db = Open();
+            return milPn == null ? db.Query("SELECT * FROM m81969_tools ORDER BY id").ToList()
+                                 : db.Query("SELECT * FROM m81969_tools WHERE mil_pn = @milPn ORDER BY id", new { milPn }).ToList();
+        }
+        catch { return new(); }
+    }
     public dynamic? GetM22520Tool(string milPn)
     {
         try { using var db = Open(); return db.QueryFirstOrDefault("SELECT * FROM m22520_tools WHERE mil_pn = @milPn", new { milPn }); } catch { return null; }

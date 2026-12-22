@@ -45,6 +45,7 @@ PartNumberDecoder.BackshellFormatLookup = n => lookupSvc.GetM85049Format(n);
 PartNumberDecoder.BackshellMakerLookup = n => lookupSvc.GetM85049Makers(n);
 PartNumberDecoder.BackshellQplLookup = n => lookupSvc.GetQpl85049(n);
 PartNumberDecoder.ToolLookup = pn => lookupSvc.GetM22520Tool(pn);
+PartNumberDecoder.InsertionToolLookup = pn => lookupSvc.GetM81969Tools(pn);
 
 app.UseResponseCompression();
 app.UseStaticFiles();

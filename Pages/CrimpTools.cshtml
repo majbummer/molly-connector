@@ -1,13 +1,13 @@
 @page "/crimp-tools"
 @model CrimpToolsModel
 @{
-    ViewData["Title"] = "M22520 Crimp Tool Cross Reference - Daniels DMC AF8, AFM8, Turrets, Positioners, Gages";
+    ViewData["Title"] = "M22520 Crimp Tool and M81969 Insertion Tool Cross Reference - Daniels DMC";
     ViewData["Description"] = $"All {Model.Tools.Count} M22520 (AS22520) crimp tools, turret heads, positioners, die sets and GO/NO-GO gages with the Daniels (DMC) part number and NSN.";
     ViewData["BodyClass"] = "page-scroll";
 }
 <div class="g38">
   <div class="g38-hero">
-    <h1>M22520 Crimp Tool Cross Reference</h1>
+    <h1>M22520 Crimp Tools and M81969 Insertion / Removal Tools</h1>
     <p>Military M22520 (now AS22520) tooling numbers and the Daniels Manufacturing (DMC) part number for each: crimp tool frames, turret heads,
        positioners, die sets, locators and the GO/NO-GO gages used to check tool calibration. Contact pages show these tools next to each M39029 contact.</p>
     <input id="tFilter" class="bs-filter" placeholder="Filter: e.g. TH1A, M22520/2-, K13, gage, 5120-01" oninput="tFilt(this.value)" />
@@ -29,7 +29,19 @@
       </table></div>
     </section>
   }
-  <p class="g38-note">Source: Daniels Manufacturing "AS22520 to DMC Cross Reference". Gage sizes are inches. Conflicting NSNs between DMC documents are noted on the row.</p>
+  <section class="g38-sec bs-group">
+    <h2>M81969 Contact Insertion and Removal Tools <small style="font-weight:normal;opacity:.7">qualified sources</small></h2>
+    <div class="g38-scroll"><table class="ref-table bs-table">
+      <thead><tr><th>Military P/N</th><th>Maker P/N</th><th>Maker</th><th>Type</th></tr></thead>
+      <tbody>
+      @foreach (var t in Model.Insertion)
+      {
+        <tr id="@(((string)t.mil_pn).Replace("/", "-"))"><td class="amber"><b>@t.mil_pn</b></td><td><b>@t.maker_pn</b></td><td>@t.supplier</td><td>@t.tool_type</td></tr>
+      }
+      </tbody>
+    </table></div>
+  </section>
+  <p class="g38-note">M81969 tools: QPL-81969-16 Supplemental Information Sheet (2 June 2026). M22520 tools: Daniels Manufacturing "AS22520 to DMC Cross Reference". Gage sizes are inches. Conflicting NSNs between DMC documents are noted on the row.</p>
 </div>
 @section Scripts {
 <script>

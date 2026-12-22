@@ -78,15 +78,15 @@ else
         </div>
         <div class="cd-section">
           <h2 class="cd-section-title">Crimping Tooling</h2>
-          <div class="cd-row"><span class="cd-label">Crimper</span><span class="cd-value highlight">@Dash(c.crimper_tool)</span></div>
-          <div class="cd-row"><span class="cd-label">Positioner</span><span class="cd-value highlight">@Dash(c.positioner)</span></div>
+          <div class="cd-row"><span class="cd-label">Crimper</span><span class="cd-value highlight">@Html.Raw(Model.MilToolCell((string?)c.crimper_tool))</span></div>
+          <div class="cd-row"><span class="cd-label">Positioner</span><span class="cd-value highlight">@Html.Raw(Model.MilToolCell((string?)c.positioner))</span></div>
           <div class="cd-row"><span class="cd-label">Locator / Die</span><span class="cd-value">@Dash(c.locator)</span></div>
           <div class="cd-row"><span class="cd-label">Tool Family</span><span class="cd-value">@Dash(c.tool_family)</span></div>
         </div>
         <div class="cd-section">
           <h2 class="cd-section-title">Insertion &amp; Extraction</h2>
-          <div class="cd-row"><span class="cd-label">Inserter</span><span class="cd-value">@Dash(c.inserter_tool)</span></div>
-          <div class="cd-row"><span class="cd-label">Extractor</span><span class="cd-value">@Dash(c.extractor_tool)</span></div>
+          <div class="cd-row"><span class="cd-label">Inserter</span><span class="cd-value">@Html.Raw(Model.MilToolCell((string?)c.inserter_tool))</span></div>
+          <div class="cd-row"><span class="cd-label">Extractor</span><span class="cd-value">@Html.Raw(Model.MilToolCell((string?)c.extractor_tool))</span></div>
           <div class="cd-row"><span class="cd-label">Compatible Specs</span><span class="cd-value">@Dash(c.compatible_specs)</span></div>
         </div>
       </div>

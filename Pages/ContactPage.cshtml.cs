@@ -69,10 +69,15 @@ public class ContactPageModel : PageModel
     public string MilToolCell(string? v)
     {
         if (string.IsNullOrWhiteSpace(v)) return "-";
-        return System.Text.RegularExpressions.Regex.Replace(Enc(v), @"M22520/\d+-\d+", m =>
+        var s = System.Text.RegularExpressions.Regex.Replace(Enc(v), @"M22520/\d+-\d+", m =>
         {
             var t = _svc.GetM22520Tool(m.Value);
             return t == null ? m.Value : $"<a href=\"{ToolUrl(m.Value)}\">{m.Value}</a> (DMC {Enc((string)t.dmc_pn)})";
+        });
+        return System.Text.RegularExpressions.Regex.Replace(s, @"M81969/\d+-\d+M?", m =>
+        {
+            var t = _svc.GetM81969Tools(m.Value);
+            return t.Count == 0 ? m.Value : $"<a href=\"/crimp-tools#{m.Value.Replace("/", "-")}\">{m.Value}</a> ({string.Join(", ", t.Select(x => Enc((string)x.maker_pn)))})";
         });
     }
 }

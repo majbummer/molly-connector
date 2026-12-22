@@ -1,0 +1,914 @@
+{
+"rows": [
+{
+"mil": "M81969/1-01",
+"mfr": "STC0101",
+"supplier": "Step\u2019n Components",
+"test_ref": "04344113.AC/04-09-2025"
+},
+{
+"mil": "M81969/1-02",
+"mfr": "STC0102",
+"supplier": "Step\u2019n Components",
+"test_ref": "04344113.AC/04-09-2025"
+},
+{
+"mil": "M81969/1-03",
+"mfr": "STC0103",
+"supplier": "Step\u2019n Components",
+"test_ref": "04344113.AC/04-09-2025"
+},
+{
+"mil": "M81969/1-04",
+"mfr": "STC0104",
+"supplier": "Step\u2019n Components",
+"test_ref": "04344113.AC/04-09-2025"
+},
+{
+"mil": "M81969/1-01",
+"mfr": "91066-1",
+"supplier": "TE Connectivity",
+"test_ref": "04301313.AF/04-09-2025"
+},
+{
+"mil": "M81969/1-02",
+"mfr": "91067-2",
+"supplier": "TE Connectivity",
+"test_ref": "04301313.AF/04-09-2025"
+},
+{
+"mil": "M81969/1-03",
+"mfr": "91066-3",
+"supplier": "TE Connectivity",
+"test_ref": "04301313.AF/04-09-2025"
+},
+{
+"mil": "M81969/1-04",
+"mfr": "91067-1",
+"supplier": "TE Connectivity",
+"test_ref": "04301313.AF/04-09-2025"
+},
+{
+"mil": "M81969/2-01",
+"mfr": "DAK126-23A",
+"supplier": "Daniels Manufacturing",
+"test_ref": "04302013.AD/04-09-2025"
+},
+{
+"mil": "M81969/2-02",
+"mfr": "DAK126-20A",
+"supplier": "Daniels Manufacturing",
+"test_ref": "04302013.AD/04-09-2025"
+},
+{
+"mil": "M81969/2-03",
+"mfr": "DAK126-16A",
+"supplier": "Daniels Manufacturing",
+"test_ref": "04302013.AD/04-09-2025"
+},
+{
+"mil": "M81969/2-04",
+"mfr": "DAK126-12A",
+"supplier": "Daniels Manufacturing",
+"test_ref": "04302013.AD/04-09-2025"
+},
+{
+"mil": "M81969/3-01",
+"mfr": "DRK129-23A",
+"supplier": "Daniels Manufacturing",
+"test_ref": "04302013.AD/04-09-2025"
+},
+{
+"mil": "M81969/3-02",
+"mfr": "DRK129-20A",
+"supplier": "Daniels Manufacturing",
+"test_ref": "04302013.AD/04-09-2025"
+},
+{
+"mil": "M81969/3-03",
+"mfr": "DRK129-16A",
+"supplier": "Daniels Manufacturing",
+"test_ref": "04302013.AD/04-09-2025"
+},
+{
+"mil": "M81969/3-04",
+"mfr": "DRK129-12A",
+"supplier": "Daniels Manufacturing",
+"test_ref": "04302013.AD/04-09-2025"
+},
+{
+"mil": "M81969/3-05",
+"mfr": "DRK125-23A",
+"supplier": "Daniels Manufacturing",
+"test_ref": "04302013.AD/04-09-2025"
+},
+{
+"mil": "M81969/3-06",
+"mfr": "DRK125-20A",
+"supplier": "Daniels Manufacturing",
+"test_ref": "04302013.AD/04-09-2025"
+},
+{
+"mil": "M81969/3-07",
+"mfr": "DRK125-16A",
+"supplier": "Daniels Manufacturing",
+"test_ref": "04302013.AD/04-09-2025"
+},
+{
+"mil": "M81969/3-08",
+"mfr": "DRK125-12A",
+"supplier": "Daniels Manufacturing",
+"test_ref": "04302013.AD/04-09-2025"
+},
+{
+"mil": "M81969/8-01",
+"mfr": "DAK95-22MB",
+"supplier": "Daniels Manufacturing",
+"test_ref": "04302013.AD/04-09-2025"
+},
+{
+"mil": "M81969/8-02",
+"mfr": "DRK95-22MB",
+"supplier": "Daniels Manufacturing",
+"test_ref": "04302013.AD/04-09-2025"
+},
+{
+"mil": "M81969/8-03",
+"mfr": "DAK95-22B",
+"supplier": "Daniels Manufacturing",
+"test_ref": "04302013.AD/04-09-2025"
+},
+{
+"mil": "M81969/8-04",
+"mfr": "DRK95-22B",
+"supplier": "Daniels Manufacturing",
+"test_ref": "04302013.AD/04-09-2025"
+},
+{
+"mil": "M81969/8-05",
+"mfr": "DAK95-20B",
+"supplier": "Daniels Manufacturing",
+"test_ref": "04302013.AD/04-09-2025"
+},
+{
+"mil": "M81969/8-06",
+"mfr": "DRK95-20B",
+"supplier": "Daniels Manufacturing",
+"test_ref": "04302013.AD/04-09-2025"
+},
+{
+"mil": "M81969/8-07",
+"mfr": "DAK95-16B",
+"supplier": "Daniels Manufacturing",
+"test_ref": "04302013.AD/04-09-2025"
+},
+{
+"mil": "M81969/8-08",
+"mfr": "DRK95-16B",
+"supplier": "Daniels Manufacturing",
+"test_ref": "04302013.AD/04-09-2025"
+},
+{
+"mil": "M81969/8-09",
+"mfr": "DAK95-12B",
+"supplier": "Daniels Manufacturing",
+"test_ref": "04302013.AD/04-09-2025"
+},
+{
+"mil": "M81969/8-10",
+"mfr": "DRK95-12B",
+"supplier": "Daniels Manufacturing",
+"test_ref": "04302013.AD/04-09-2025"
+},
+{
+"mil": "M81969/8-11",
+"mfr": "DAK95-10B",
+"supplier": "Daniels Manufacturing",
+"test_ref": "04302013.AD/04-09-2025"
+},
+{
+"mil": "M81969/8-12",
+"mfr": "DRK95-10B",
+"supplier": "Daniels Manufacturing",
+"test_ref": "04302013.AD/04-09-2025"
+},
+{
+"mil": "M81969/8-13",
+"mfr": "DAK95-8B",
+"supplier": "Daniels Manufacturing",
+"test_ref": "04302013.AD/04-09-2025"
+},
+{
+"mil": "M81969/8-14",
+"mfr": "DRK95-8B",
+"supplier": "Daniels Manufacturing",
+"test_ref": "04302013.AD/04-09-2025"
+},
+{
+"mil": "M81969/8-205",
+"mfr": "DAK83-20B",
+"supplier": "Daniels Manufacturing",
+"test_ref": "04302013.AD/04-09-2025"
+},
+{
+"mil": "M81969/8-206",
+"mfr": "DRK83-20B",
+"supplier": "Daniels Manufacturing",
+"test_ref": "04302013.AD/04-09-2025"
+},
+{
+"mil": "M81969/8-207",
+"mfr": "DAK83-16B",
+"supplier": "Daniels Manufacturing",
+"test_ref": "04302013.AD/04-09-2025"
+},
+{
+"mil": "M81969/8-208",
+"mfr": "DRK83-16B",
+"supplier": "Daniels Manufacturing",
+"test_ref": "04302013.AD/04-09-2025"
+},
+{
+"mil": "M81969/8-209",
+"mfr": "DAK83-12B",
+"supplier": "Daniels Manufacturing",
+"test_ref": "04302013.AD/04-09-2025"
+},
+{
+"mil": "M81969/8-210",
+"mfr": "DRK83-12B",
+"supplier": "Daniels Manufacturing",
+"test_ref": "04302013.AD/04-09-2025"
+},
+{
+"mil": "M81969/8-301",
+"mfr": "DAK722-22D",
+"supplier": "Daniels Manufacturing",
+"test_ref": "04302013.AD/04-09-2025"
+},
+{
+"mil": "M81969/8-302",
+"mfr": "DRK722-22D",
+"supplier": "Daniels Manufacturing",
+"test_ref": "04302013.AD/04-09-2025"
+},
+{
+"mil": "M81969/8-303",
+"mfr": "DAK722-22",
+"supplier": "Daniels Manufacturing",
+"test_ref": "04302013.AD/04-09-2025"
+},
+{
+"mil": "M81969/8-304",
+"mfr": "DRK722-22",
+"supplier": "Daniels Manufacturing",
+"test_ref": "04302013.AD/04-09-2025"
+},
+{
+"mil": "M81969/8-305",
+"mfr": "DAK722-20",
+"supplier": "Daniels Manufacturing",
+"test_ref": "04302013.AD/04-09-2025"
+},
+{
+"mil": "M81969/8-306",
+"mfr": "DRK722-20",
+"supplier": "Daniels Manufacturing",
+"test_ref": "04302013.AD/04-09-2025"
+},
+{
+"mil": "M81969/8-307",
+"mfr": "DAK722-16",
+"supplier": "Daniels Manufacturing",
+"test_ref": "04302013.AD/04-09-2025"
+},
+{
+"mil": "M81969/8-308",
+"mfr": "DRK722-16",
+"supplier": "Daniels Manufacturing",
+"test_ref": "04302013.AD/04-09-2025"
+},
+{
+"mil": "M81969/8-309",
+"mfr": "DAK722-12",
+"supplier": "Daniels Manufacturing",
+"test_ref": "04302013.AD/04-09-2025"
+},
+{
+"mil": "M81969/8-310",
+"mfr": "DRK722-12",
+"supplier": "Daniels Manufacturing",
+"test_ref": "04302013.AD/04-09-2025"
+},
+{
+"mil": "M81969/8-311",
+"mfr": "DAK722-10",
+"supplier": "Daniels Manufacturing",
+"test_ref": "04302013.AD/04-09-2025"
+},
+{
+"mil": "M81969/8-312",
+"mfr": "DRK722-10",
+"supplier": "Daniels Manufacturing",
+"test_ref": "04302013.AD/04-09-2025"
+},
+{
+"mil": "M81969/8-313",
+"mfr": "DAK722-8",
+"supplier": "Daniels Manufacturing",
+"test_ref": "04302013.AD/04-09-2025"
+},
+{
+"mil": "M81969/8-314",
+"mfr": "DRK722-8",
+"supplier": "Daniels Manufacturing",
+"test_ref": "04302013.AD/04-09-2025"
+},
+{
+"mil": "M81969/12-01",
+"mfr": "DRK248A",
+"supplier": "Daniels Manufacturing",
+"test_ref": "04302013.AD/04-09-2025"
+},
+{
+"mil": "M81969/12-02",
+"mfr": "DRK246A",
+"supplier": "Daniels Manufacturing",
+"test_ref": "04302013.AD/04-09-2025"
+},
+{
+"mil": "M81969/14-01",
+"mfr": "IRT-22D-GW",
+"supplier": "Amphenol Interconnect India",
+"test_ref": "04340905.AE/04-09-2025"
+},
+{
+"mil": "M81969/14-03",
+"mfr": "IRT-16-BW",
+"supplier": "Amphenol Interconnect India",
+"test_ref": "04340905.AE/04-09-2025"
+},
+{
+"mil": "M81969/14-04",
+"mfr": "IRT-12-YW",
+"supplier": "Amphenol Interconnect India",
+"test_ref": "04340905.AE/04-09-2025"
+},
+{
+"mil": "M81969/14-10",
+"mfr": "IRT-20-RO",
+"supplier": "Amphenol Interconnect India",
+"test_ref": "04340905.AE/04-09-2025"
+},
+{
+"mil": "M81969/14-11",
+"mfr": "IRT-20-RW",
+"supplier": "Amphenol Interconnect India",
+"test_ref": "04340905.AE/04-09-2025"
+},
+{
+"mil": "M81969/14-01",
+"mfr": "STC 1401",
+"supplier": "Step\u2019n Components",
+"test_ref": "04344113.AC/04-09-2025"
+},
+{
+"mil": "M81969/14-03",
+"mfr": "STC 1403",
+"supplier": "Step\u2019n Components",
+"test_ref": "04344113.AC/04-09-2025"
+},
+{
+"mil": "M81969/14-04",
+"mfr": "STC 1404",
+"supplier": "Step\u2019n Components",
+"test_ref": "04344113.AC/04-09-2025"
+},
+{
+"mil": "M81969/14-05",
+"mfr": "STC 1405",
+"supplier": "Step\u2019n Components",
+"test_ref": "04344113.AC/04-09-2025"
+},
+{
+"mil": "M81969/14-06",
+"mfr": "STC 1406",
+"supplier": "Step\u2019n Components",
+"test_ref": "04344113.AC/04-09-2025"
+},
+{
+"mil": "M81969/14-07",
+"mfr": "STC 1407",
+"supplier": "Step\u2019n Components",
+"test_ref": "04344113.AC/04-09-2025"
+},
+{
+"mil": "M81969/14-08",
+"mfr": "STC 1408",
+"supplier": "Step\u2019n Components",
+"test_ref": "04344113.AC/04-09-2025"
+},
+{
+"mil": "M81969/14-09",
+"mfr": "STC 1409",
+"supplier": "Step\u2019n Components",
+"test_ref": "04344113.AC/04-09-2025"
+},
+{
+"mil": "M81969/14-10",
+"mfr": "STC 1410",
+"supplier": "Step\u2019n Components",
+"test_ref": "04344113.AC/04-09-2025"
+},
+{
+"mil": "M81969/14-11",
+"mfr": "STC 1411",
+"supplier": "Step\u2019n Components",
+"test_ref": "04344113.AC/04-09-2025"
+},
+{
+"mil": "M81969/14-12",
+"mfr": "STC 1412",
+"supplier": "Step\u2019n Components",
+"test_ref": "04344113.AC/04-09-2025"
+},
+{
+"mil": "M81969/16-01",
+"mfr": "81515-20",
+"supplier": "TE Connectivity",
+"test_ref": "04301313.AH/03-11-2025"
+},
+{
+"mil": "M81969/16-02",
+"mfr": "81515-16",
+"supplier": "TE Connectivity",
+"test_ref": "04301313.AH/03-11-2025"
+},
+{
+"mil": "M81969/16-03",
+"mfr": "81515-12",
+"supplier": "TE Connectivity",
+"test_ref": "04301313.AH/03-11-2025"
+},
+{
+"mil": "M81969/16-04",
+"mfr": "81515-23",
+"supplier": "TE Connectivity",
+"test_ref": "04301313.AH/03-11-2025"
+},
+{
+"mil": "M81969/17-03",
+"mfr": "DAK20B",
+"supplier": "Daniels Manufacturing",
+"test_ref": "04302013.AD/04-09-2025"
+},
+{
+"mil": "M81969/17-04",
+"mfr": "DAK16B",
+"supplier": "Daniels Manufacturing",
+"test_ref": "04302013.AD/04-09-2025"
+},
+{
+"mil": "M81969/17-05",
+"mfr": "DAK12B",
+"supplier": "Daniels Manufacturing",
+"test_ref": "04302013.AD/04-09-2025"
+},
+{
+"mil": "M81969/17-06",
+"mfr": "DAK55-8B",
+"supplier": "Daniels Manufacturing",
+"test_ref": "04302013.AD/04-09-2025"
+},
+{
+"mil": "M81969/17-07",
+"mfr": "DAK55-4B",
+"supplier": "Daniels Manufacturing",
+"test_ref": "04302013.AD/04-09-2025"
+},
+{
+"mil": "M81969/17-08",
+"mfr": "DAK55-0B",
+"supplier": "Daniels Manufacturing",
+"test_ref": "04302013.AD/04-09-2025"
+},
+{
+"mil": "M81969/17-09",
+"mfr": "DAK83S-20",
+"supplier": "Daniels Manufacturing",
+"test_ref": "04302013.AD/04-09-2025"
+},
+{
+"mil": "M81969/18-01",
+"mfr": "DAK123A",
+"supplier": "Daniels Manufacturing",
+"test_ref": "04302013.AD/04-09-2025"
+},
+{
+"mil": "M81969/18-02",
+"mfr": "DAK123-22A",
+"supplier": "Daniels Manufacturing",
+"test_ref": "04302013.AD/04-09-2025"
+},
+{
+"mil": "M81969/19-01",
+"mfr": "DRK16B",
+"supplier": "Daniels Manufacturing",
+"test_ref": "04302013.AD/04-09-2025"
+},
+{
+"mil": "M81969/19-02",
+"mfr": "DRK12B",
+"supplier": "Daniels Manufacturing",
+"test_ref": "04302013.AD/04-09-2025"
+},
+{
+"mil": "M81969/19-03",
+"mfr": "DRK56-8B",
+"supplier": "Daniels Manufacturing",
+"test_ref": "04302013.AD/04-09-2025"
+},
+{
+"mil": "M81969/19-04",
+"mfr": "DRK56-4B",
+"supplier": "Daniels Manufacturing",
+"test_ref": "04302013.AD/04-09-2025"
+},
+{
+"mil": "M81969/19-05",
+"mfr": "DRK56-0B",
+"supplier": "Daniels Manufacturing",
+"test_ref": "04302013.AD/04-09-2025"
+},
+{
+"mil": "M81969/19-06",
+"mfr": "DRK20B",
+"supplier": "Daniels Manufacturing",
+"test_ref": "04302013.AD/04-09-2025"
+},
+{
+"mil": "M81969/19-10",
+"mfr": "DHK20B",
+"supplier": "Daniels Manufacturing",
+"test_ref": "04302013.AD/04-09-2025"
+},
+{
+"mil": "M81969/19-11",
+"mfr": "DHK16B",
+"supplier": "Daniels Manufacturing",
+"test_ref": "04302013.AD/04-09-2025"
+},
+{
+"mil": "M81969/20-01",
+"mfr": "DAK124A",
+"supplier": "Daniels Manufacturing",
+"test_ref": "04302013.AD/04-09-2025"
+},
+{
+"mil": "M81969/20-02",
+"mfr": "DAK124-22A",
+"supplier": "Daniels Manufacturing",
+"test_ref": "04302013.AD/04-09-2025"
+},
+{
+"mil": "M81969/30-01",
+"mfr": "DRK501B",
+"supplier": "Daniels Manufacturing",
+"test_ref": "04302013.AD/04-09-2025, 04302013.AD/04-09-2025"
+},
+{
+"mil": "M81969/30-02",
+"mfr": "DRK502B",
+"supplier": "Daniels Manufacturing",
+"test_ref": "04302013.AD/04-09-2025, 04302013.AD/04-09-2025"
+},
+{
+"mil": "M81969/30-03",
+"mfr": "DRK503B",
+"supplier": "Daniels Manufacturing",
+"test_ref": "04302013.AD/04-09-2025, 04302013.AD/04-09-2025"
+},
+{
+"mil": "M81969/30-04",
+"mfr": "DRK504B",
+"supplier": "Daniels Manufacturing",
+"test_ref": "04302013.AD/04-09-2025, 04302013.AD/04-09-2025"
+},
+{
+"mil": "M81969/30-05",
+"mfr": "DRK505B",
+"supplier": "Daniels Manufacturing",
+"test_ref": "04302013.AD/04-09-2025, 04302013.AD/04-09-2025"
+},
+{
+"mil": "M81969/30-06",
+"mfr": "DRK506B",
+"supplier": "Daniels Manufacturing",
+"test_ref": "04302013.AD/04-09-2025, 04302013.AD/04-09-2025"
+},
+{
+"mil": "M81969/30-07",
+"mfr": "DRK507B",
+"supplier": "Daniels Manufacturing",
+"test_ref": "04302013.AD/04-09-2025, 04302013.AD/04-09-2025"
+},
+{
+"mil": "M81969/30-08",
+"mfr": "DRK508B",
+"supplier": "Daniels Manufacturing",
+"test_ref": "04302013.AD/04-09-2025, 04302013.AD/04-09-2025"
+},
+{
+"mil": "M81969/30-09",
+"mfr": "DRK509B",
+"supplier": "Daniels Manufacturing",
+"test_ref": "04302013.AD/04-09-2025, 04302013.AD/04-09-2025"
+},
+{
+"mil": "M81969/30-10",
+"mfr": "DRK510B",
+"supplier": "Daniels Manufacturing",
+"test_ref": "04302013.AD/04-09-2025, 04302013.AD/04-09-2025"
+},
+{
+"mil": "M81969/30-11",
+"mfr": "DRK511B",
+"supplier": "Daniels Manufacturing",
+"test_ref": "04302013.AD/04-09-2025, 04302013.AD/04-09-2025"
+},
+{
+"mil": "M81969/30-12",
+"mfr": "DRK512B",
+"supplier": "Daniels Manufacturing",
+"test_ref": "04302013.AD/04-09-2025, 04302013.AD/04-09-2025"
+},
+{
+"mil": "M81969/30-13",
+"mfr": "DRK513B",
+"supplier": "Daniels Manufacturing",
+"test_ref": "04302013.AD/04-09-2025, 04302013.AD/04-09-2025"
+},
+{
+"mil": "M81969/30-14",
+"mfr": "DRK514B",
+"supplier": "Daniels Manufacturing",
+"test_ref": "04302013.AD/04-09-2025, 04302013.AD/04-09-2025"
+},
+{
+"mil": "M81969/30-19",
+"mfr": "DRK519B",
+"supplier": "Daniels Manufacturing",
+"test_ref": "04302013.AD/04-09-2025, 04302013.AD/04-09-2025"
+},
+{
+"mil": "M81969/30-20",
+"mfr": "DRK520B",
+"supplier": "Daniels Manufacturing",
+"test_ref": "04302013.AD/04-09-2025, 04302013.AD/04-09-2025"
+},
+{
+"mil": "M81969/30-20M",
+"mfr": "DRK520MB",
+"supplier": "Daniels Manufacturing",
+"test_ref": "04302013.AD/04-09-2025, 04302013.AD/04-09-2025"
+},
+{
+"mil": "M81969/30-21",
+"mfr": "DRK521B",
+"supplier": "Daniels Manufacturing",
+"test_ref": "04302013.AD/04-09-2025, 04302013.AD/04-09-2025"
+},
+{
+"mil": "M81969/30-22",
+"mfr": "DRK522B",
+"supplier": "Daniels Manufacturing",
+"test_ref": "04302013.AD/04-09-2025, 04302013.AD/04-09-2025"
+},
+{
+"mil": "M81969/30-23",
+"mfr": "DRK523B",
+"supplier": "Daniels Manufacturing",
+"test_ref": "04302013.AD/04-09-2025, 04302013.AD/04-09-2025"
+},
+{
+"mil": "M81969/30-24",
+"mfr": "DRK524B",
+"supplier": "Daniels Manufacturing",
+"test_ref": "04302013.AD/04-09-2025, 04302013.AD/04-09-2025"
+},
+{
+"mil": "M81969/30-25",
+"mfr": "DRK525B",
+"supplier": "Daniels Manufacturing",
+"test_ref": "04302013.AD/04-09-2025, 04302013.AD/04-09-2025"
+},
+{
+"mil": "M81969/30-26",
+"mfr": "DRK526B",
+"supplier": "Daniels Manufacturing",
+"test_ref": "04302013.AD/04-09-2025, 04302013.AD/04-09-2025"
+},
+{
+"mil": "M81969/30-27",
+"mfr": "DRK527B",
+"supplier": "Daniels Manufacturing",
+"test_ref": "04302013.AD/04-09-2025, 04302013.AD/04-09-2025"
+},
+{
+"mil": "M81969/30-28",
+"mfr": "DRK528B",
+"supplier": "Daniels Manufacturing",
+"test_ref": "04302013.AD/04-09-2025, 04302013.AD/04-09-2025"
+},
+{
+"mil": "M81969/30-28M",
+"mfr": "DRK725",
+"supplier": "Daniels Manufacturing",
+"test_ref": "04302013.AD/04-09-2025, 04302013.AD/04-09-2025"
+},
+{
+"mil": "M81969/30-29",
+"mfr": "DRK529B",
+"supplier": "Daniels Manufacturing",
+"test_ref": "04302013.AD/04-09-2025, 04302013.AD/04-09-2025"
+},
+{
+"mil": "M81969/30-29M",
+"mfr": "DRK726",
+"supplier": "Daniels Manufacturing",
+"test_ref": "04302013.AD/04-09-2025, 04302013.AD/04-09-2025"
+},
+{
+"mil": "M81969/30-30",
+"mfr": "DRK530B",
+"supplier": "Daniels Manufacturing",
+"test_ref": "04302013.AD/04-09-2025, 04302013.AD/04-09-2025"
+},
+{
+"mil": "M81969/30-30M",
+"mfr": "DRK727",
+"supplier": "Daniels Manufacturing",
+"test_ref": "04302013.AD/04-09-2025, 04302013.AD/04-09-2025"
+},
+{
+"mil": "M81969/30-31",
+"mfr": "DRK531B",
+"supplier": "Daniels Manufacturing",
+"test_ref": "04302013.AD/04-09-2025, 04302013.AD/04-09-2025"
+},
+{
+"mil": "M81969/30-31M",
+"mfr": "DRK728",
+"supplier": "Daniels Manufacturing",
+"test_ref": "04302013.AD/04-09-2025, 04302013.AD/04-09-2025"
+},
+{
+"mil": "M81969/30-32",
+"mfr": "DRK532B",
+"supplier": "Daniels Manufacturing",
+"test_ref": "04302013.AD/04-09-2025, 04302013.AD/04-09-2025"
+},
+{
+"mil": "M81969/30-32M",
+"mfr": "DRK729",
+"supplier": "Daniels Manufacturing",
+"test_ref": "04302013.AD/04-09-2025, 04302013.AD/04-09-2025"
+},
+{
+"mil": "M81969/30-33",
+"mfr": "DRK533B",
+"supplier": "Daniels Manufacturing",
+"test_ref": "04302013.AD/04-09-2025, 04302013.AD/04-09-2025"
+},
+{
+"mil": "M81969/30-33M",
+"mfr": "DRK730",
+"supplier": "Daniels Manufacturing",
+"test_ref": "04302013.AD/04-09-2025, 04302013.AD/04-09-2025"
+},
+{
+"mil": "M81969/30-34",
+"mfr": "DRK534B",
+"supplier": "Daniels Manufacturing",
+"test_ref": "04302013.AD/04-09-2025, 04302013.AD/04-09-2025"
+},
+{
+"mil": "M81969/30-35",
+"mfr": "DRK535B",
+"supplier": "Daniels Manufacturing",
+"test_ref": "04302013.AD/04-09-2025, 04302013.AD/04-09-2025"
+},
+{
+"mil": "M81969/30-36",
+"mfr": "DRK536B",
+"supplier": "Daniels Manufacturing",
+"test_ref": "04302013.AD/04-09-2025, 04302013.AD/04-09-2025"
+},
+{
+"mil": "M81969/30-37",
+"mfr": "DRK537B",
+"supplier": "Daniels Manufacturing",
+"test_ref": "04302013.AD/04-09-2025, 04302013.AD/04-09-2025"
+},
+{
+"mil": "M81969/30-37M",
+"mfr": "DRK731",
+"supplier": "Daniels Manufacturing",
+"test_ref": "04302013.AD/04-09-2025, 04302013.AD/04-09-2025"
+},
+{
+"mil": "M81969/30-40M",
+"mfr": "DRK540B",
+"supplier": "Daniels Manufacturing",
+"test_ref": "04302013.AD/04-09-2025, 04302013.AD/04-09-2025"
+},
+{
+"mil": "M81969/30-08M",
+"mfr": "DRK276-22D",
+"supplier": "Daniels Manufacturing",
+"test_ref": "04302013.AD/04-09-2025, 04302013.AD/04-09-2025"
+},
+{
+"mil": "M81969/30-09M",
+"mfr": "DRK276-22M",
+"supplier": "Daniels Manufacturing",
+"test_ref": "04302013.AD/04-09-2025, 04302013.AD/04-09-2025"
+},
+{
+"mil": "M81969/30-10M",
+"mfr": "DRK276-22",
+"supplier": "Daniels Manufacturing",
+"test_ref": "04302013.AD/04-09-2025, 04302013.AD/04-09-2025"
+},
+{
+"mil": "M81969/30-11M",
+"mfr": "DRK276-20",
+"supplier": "Daniels Manufacturing",
+"test_ref": "04302013.AD/04-09-2025, 04302013.AD/04-09-2025"
+},
+{
+"mil": "M81969/30-12M",
+"mfr": "DRK276-16",
+"supplier": "Daniels Manufacturing",
+"test_ref": "04302013.AD/04-09-2025, 04302013.AD/04-09-2025"
+},
+{
+"mil": "M81969/30-13M",
+"mfr": "DRK276-12",
+"supplier": "Daniels Manufacturing",
+"test_ref": "04302013.AD/04-09-2025, 04302013.AD/04-09-2025"
+},
+{
+"mil": "M81969/30-14M",
+"mfr": "DRK276-10",
+"supplier": "Daniels Manufacturing",
+"test_ref": "04302013.AD/04-09-2025, 04302013.AD/04-09-2025"
+},
+{
+"mil": "M81969/33-01",
+"mfr": "DAK55-22SA",
+"supplier": "Daniels Manufacturing",
+"test_ref": "04302013.AD/04-09-2025"
+},
+{
+"mil": "M81969/33-02",
+"mfr": "DAK55-22JA",
+"supplier": "Daniels Manufacturing",
+"test_ref": "04302013.AD/04-09-2025"
+},
+{
+"mil": "M81969/34-01",
+"mfr": "DRK56-22A",
+"supplier": "Daniels Manufacturing",
+"test_ref": "04302013.AD/04-09-2025"
+},
+{
+"mil": "M81969/39-01",
+"mfr": "IRT-20-GW",
+"supplier": "Amphenol Interconnect India",
+"test_ref": "04340905.AE/04-09-2025"
+},
+{
+"mil": "M81969/39-01",
+"mfr": "STC 3901",
+"supplier": "Step\u2019n Components",
+"test_ref": "04344113.AC/04-09-2025"
+}
+],
+"titles": {
+"1": "INSTALLING AND REMOVAL TOOLS, CONNECTOR ELECTRICAL CONTACT, TYPE III, CLASS 2, COMPOSITION C",
+"2": "INSTALLING AND REMOVAL TOOLS, CONNECTOR ELECTRICAL CONTACT, TYPE I, CLASS 1, COMPOSITION C",
+"3": "INSTALLING AND REMOVAL TOOLS, CONNECTOR ELECTRICAL CONTACT, TYPE II, CLASS 1, COMPOSITION C",
+"8": "INSTALLING AND REMOVAL TOOLS, CONNECTOR ELECTRICAL CONTACT, TYPES I AND II, CLASS 2, COMPOSITION A",
+"14": "INSTALLING AND REMOVAL TOOLS, CONNECTOR ELECTRICAL CONTACT, TYPE III, CLASS 2, COMPOSITION B",
+"16": "INSTALLING AND REMOVAL TOOLS, CONNECTOR, ELECTRICAL CONTACT, TYPE III, CLASS 1, COMPOSITION B",
+"17": "INSTALLING AND REMOVAL TOOLS, CONNECTOR ELECTRICAL CONTACT, TYPE I, CLASS 1, COMPOSITION C",
+"18": "INSTALLING AND REMOVAL TOOLS, CONNECTOR ELECTRICAL CONTACT, TYPE I, CLASS 1, COMPOSITION C",
+"19": "INSTALLING AND REMOVAL TOOLS, CONNECTOR ELECTRICAL CONTACT, TYPE II, CLASS 1, COMPOSITION C",
+"20": "INSTALLING AND REMOVAL TOOLS, CONNECTOR ELECTRICAL CONTACT, TYPE II, CLASS 1, COMPOSITION A",
+"30": "INSTALLING AND REMOVAL TOOLS, CONNECTOR ELECTRICAL CONTACT, TYPE II, CLASS 2, COMPOSITION C",
+"33": "INSTALLING AND REMOVAL TOOLS, CONNECTOR ELECTRICAL CONTACT, TYPE I, CLASS 1, COMPOSITION A (FOR USE WITH MIL-C- 28840(EC) CONNECTORS)",
+"34": "INSTALLING AND REMOVAL TOOLS, CONNECTOR ELECTRICAL CONTACT, TYPE II, CLASS 1, COMPOSITION A (FOR USE WITH MIL-C- 28840(EC) CONNECTORS)",
+"39": "INSTALLING AND REMOVAL TOOL, CONNECTOR ELECTRICAL CONTACT, TYPE III, CLASS 2, COMPOSITION B"
+}
+}
