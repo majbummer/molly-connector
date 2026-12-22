@@ -1,0 +1,952 @@
+[
+{
+"slash": 6,
+"dash": "",
+"series": "BV1BRJ",
+"family": "Environmental EMI/RFI",
+"material": "Aluminum alloy",
+"angle": "45°",
+"finishes": "N,W,Z",
+"page": "33"
+},
+{
+"slash": 7,
+"dash": "",
+"series": "BE1BRJ",
+"family": "Environmental",
+"material": "Aluminum alloy",
+"angle": "45°",
+"finishes": "N,W,Z",
+"page": "28"
+},
+{
+"slash": 8,
+"dash": "",
+"series": "BV1ARJ",
+"family": "Environmental EMI/RFI",
+"material": "Aluminum alloy",
+"angle": "90°",
+"finishes": "N,W,Z",
+"page": "33"
+},
+{
+"slash": 9,
+"dash": "",
+"series": "BE1ARJ",
+"family": "Environmental",
+"material": "Aluminum alloy",
+"angle": "90°",
+"finishes": "N,W,Z",
+"page": "28"
+},
+{
+"slash": 10,
+"dash": "",
+"series": "BV1SRJ",
+"family": "Environmental EMI/RFI",
+"material": "Aluminum alloy",
+"angle": "Straight",
+"finishes": "N,W,Z",
+"page": "35"
+},
+{
+"slash": 11,
+"dash": "",
+"series": "BE1SRJ",
+"family": "Environmental",
+"material": "Aluminum alloy",
+"angle": "Straight",
+"finishes": "N,W,Z",
+"page": "30"
+},
+{
+"slash": 14,
+"dash": "",
+"series": "BG1SRL",
+"family": "Grommet Nut",
+"material": "Aluminum alloy",
+"angle": "Straight",
+"finishes": "N,W,Z",
+"page": "56"
+},
+{
+"slash": 15,
+"dash": "",
+"series": "BQIBRL",
+"family": "Tie Wrap",
+"material": "Aluminum alloy",
+"angle": "45°",
+"finishes": "A,N,W,Z",
+"page": "117"
+},
+{
+"slash": 16,
+"dash": "",
+"series": "BQ1ARL",
+"family": "Tie Wrap",
+"material": "Aluminum alloy",
+"angle": "90°",
+"finishes": "A,N,W,Z",
+"page": "117"
+},
+{
+"slash": 17,
+"dash": "",
+"series": "BV1SDK",
+"family": "Environmental EMI/RFI",
+"material": "Aluminum alloy",
+"angle": "Straight",
+"finishes": "N,W,Z",
+"page": "38"
+},
+{
+"slash": 18,
+"dash": "",
+"series": "BV1SRL",
+"family": "Environmental EMI/RFI",
+"material": "Aluminum alloy",
+"angle": "Straight",
+"finishes": "N,W,Z",
+"page": "41"
+},
+{
+"slash": 19,
+"dash": "",
+"series": "BM1SRL",
+"family": "Non-Environmental EMI/RFI",
+"material": "Aluminum alloy",
+"angle": "Straight",
+"finishes": "N,W,Z",
+"page": "74"
+},
+{
+"slash": 20,
+"dash": "",
+"series": "BC2SRL",
+"family": "Crimp Ring Adapter",
+"material": "Aluminum alloy",
+"angle": "Straight",
+"finishes": "N,W,Z",
+"page": "22"
+},
+{
+"slash": 21,
+"dash": "",
+"series": "BN1SRL",
+"family": "Non-Environmental",
+"material": "Aluminum alloy",
+"angle": "Straight",
+"finishes": "A,N,W,Z",
+"page": "68"
+},
+{
+"slash": 23,
+"dash": "",
+"series": "BM1BRJ",
+"family": "Non-Environmental EMI/RFI",
+"material": "Aluminum alloy",
+"angle": "45°",
+"finishes": "N,W,Z",
+"page": "77"
+},
+{
+"slash": 24,
+"dash": "",
+"series": "BM1ARJ",
+"family": "Non-Environmental EMI/RFI",
+"material": "Aluminum alloy",
+"angle": "90°",
+"finishes": "N,W,Z",
+"page": "77"
+},
+{
+"slash": 25,
+"dash": "",
+"series": "BM1SRJ",
+"family": "Non-Environmental EMI/RFI",
+"material": "Aluminum alloy",
+"angle": "Straight",
+"finishes": "N,W,Z",
+"page": "79"
+},
+{
+"slash": 26,
+"dash": "-1",
+"series": "BC2SRJ",
+"family": "Crimp Ring Adapter",
+"material": "Aluminum alloy",
+"angle": "Straight",
+"finishes": "N,W,Z",
+"page": "23"
+},
+{
+"slash": 26,
+"dash": "-2",
+"series": "BC3SRJ",
+"family": "Crimp Ring Adapter",
+"material": "Aluminum alloy",
+"angle": "Straight",
+"finishes": "N,W,Z",
+"page": "23"
+},
+{
+"slash": 26,
+"dash": "-3",
+"series": "BC1SRJ",
+"family": "Crimp Ring Adapter",
+"material": "Aluminum alloy",
+"angle": "Straight",
+"finishes": "N,W,Z",
+"page": "23"
+},
+{
+"slash": 27,
+"dash": "",
+"series": "BG1SRK",
+"family": "Grommet Nut",
+"material": "Aluminum alloy",
+"angle": "Straight",
+"finishes": "N,W,Z",
+"page": "57"
+},
+{
+"slash": 29,
+"dash": "",
+"series": "BN1SDK",
+"family": "Non-Environmental",
+"material": "Aluminum alloy",
+"angle": "Straight",
+"finishes": "A,N,W,Z",
+"page": "71"
+},
+{
+"slash": 30,
+"dash": "",
+"series": "BM078SRL",
+"family": "Individual Shield",
+"material": "Aluminum alloy",
+"angle": "Straight",
+"finishes": "N,W,Z",
+"page": "60"
+},
+{
+"slash": 31,
+"dash": "",
+"series": "BG1SSJ",
+"family": "Grommet Nut",
+"material": "Aluminum alloy",
+"angle": "Straight",
+"finishes": "A,N,W,Z",
+"page": "58"
+},
+{
+"slash": 33,
+"dash": "-1",
+"series": "BC028SDK",
+"family": "Ring Adapter",
+"material": "Aluminum alloy",
+"angle": "Straight",
+"finishes": "No finish",
+"page": "24"
+},
+{
+"slash": 33,
+"dash": "-2",
+"series": "BC2SRK",
+"family": "Ring Adapter",
+"material": "Aluminum alloy",
+"angle": "Straight",
+"finishes": "N,W,Z",
+"page": "25"
+},
+{
+"slash": 34,
+"dash": "",
+"series": "BD085SD",
+"family": "Non-Environmental Thread Adapter",
+"material": "Aluminum alloy",
+"angle": "Straight",
+"finishes": "W,Z",
+"page": "85"
+},
+{
+"slash": 36,
+"dash": "",
+"series": "BM1SDK",
+"family": "Non-Environmental EMI/RFI",
+"material": "Aluminum alloy",
+"angle": "Straight",
+"finishes": "N,W,Z",
+"page": "82"
+},
+{
+"slash": 38,
+"dash": "",
+"series": "BS1SRL",
+"family": "Strain Relief Clamp",
+"material": "Aluminum alloy and stainless steel",
+"angle": "Straight",
+"finishes": "A,N,W,S",
+"page": "98"
+},
+{
+"slash": 39,
+"dash": "",
+"series": "BS1ARL",
+"family": "Strain Relief Clamp",
+"material": "Aluminum alloy and stainless steel",
+"angle": "90°",
+"finishes": "A,N,W,S",
+"page": "98"
+},
+{
+"slash": 41,
+"dash": "",
+"series": "MS3057",
+"family": "Strain Relief Clamp",
+"material": "Aluminum alloy",
+"angle": "Straight",
+"finishes": "W",
+"page": "99"
+},
+{
+"slash": 42,
+"dash": "",
+"series": "BS006SDJ",
+"family": "Strain Relief Clamp",
+"material": "Aluminum alloy",
+"angle": "Straight",
+"finishes": "N,W,Z",
+"page": "100"
+},
+{
+"slash": 43,
+"dash": "",
+"series": "BS1BRJ",
+"family": "Strain Relief Clamp",
+"material": "Aluminum alloy and stainless steel",
+"angle": "45°",
+"finishes": "A,N,W,Z,S",
+"page": "101"
+},
+{
+"slash": 47,
+"dash": "",
+"series": "BS1ARK",
+"family": "Strain Relief Clamp",
+"material": "Aluminum alloy and stainless steel",
+"angle": "90°",
+"finishes": "N,W,S",
+"page": "104"
+},
+{
+"slash": 48,
+"dash": "",
+"series": "MS2000",
+"family": "D-Sub Backshell",
+"material": "Aluminum alloy",
+"angle": "Straight",
+"finishes": "F,N",
+"page": "26"
+},
+{
+"slash": 49,
+"dash": "-2",
+"series": "BS1SRK",
+"family": "Strain Relief Clamp",
+"material": "Aluminum alloy and stainless steel",
+"angle": "Straight",
+"finishes": "A,N,W,S",
+"page": "105"
+},
+{
+"slash": 51,
+"dash": "",
+"series": "BS1ARJ",
+"family": "Strain Relief Clamp",
+"material": "Aluminum alloy and stainless steel",
+"angle": "90°",
+"finishes": "A,N,W,S",
+"page": "102"
+},
+{
+"slash": 52,
+"dash": "",
+"series": "BS1SRJ",
+"family": "Strain Relief Clamp",
+"material": "Aluminum alloy and stainless steel",
+"angle": "Straight",
+"finishes": "A,N,W,S",
+"page": "103"
+},
+{
+"slash": 53,
+"dash": "",
+"series": "BQ1SRJ",
+"family": "Tie Wrap",
+"material": "Aluminum alloy",
+"angle": "Straight",
+"finishes": "A,N,W,Z",
+"page": "118"
+},
+{
+"slash": 54,
+"dash": "",
+"series": "BQ1BRJ",
+"family": "Tie Wrap",
+"material": "Aluminum alloy",
+"angle": "45°",
+"finishes": "A,N,W,Z",
+"page": "118"
+},
+{
+"slash": 55,
+"dash": "",
+"series": "BQ1ARJ",
+"family": "Tie Wrap",
+"material": "Aluminum alloy",
+"angle": "90°",
+"finishes": "A,N,W,Z",
+"page": "119"
+},
+{
+"slash": 56,
+"dash": "",
+"series": "BQ1SRK",
+"family": "Tie Wrap",
+"material": "Aluminum alloy",
+"angle": "Straight",
+"finishes": "A,N,W,Z",
+"page": "119"
+},
+{
+"slash": 57,
+"dash": "",
+"series": "BQ1BRK",
+"family": "Tie Wrap",
+"material": "Aluminum alloy",
+"angle": "45°",
+"finishes": "A,N,W,Z",
+"page": "86"
+},
+{
+"slash": 58,
+"dash": "",
+"series": "BPTSDK",
+"family": "Potting Boot Ring",
+"material": "Aluminum alloy",
+"angle": "Straight",
+"finishes": "N,Z",
+"page": "92"
+},
+{
+"slash": 59,
+"dash": "",
+"series": "BB1SDT",
+"family": "Shrink Boot Adapter",
+"material": "Aluminum alloy",
+"angle": "Straight",
+"finishes": "A,W,Z",
+"page": "92"
+},
+{
+"slash": 60,
+"dash": "-1",
+"series": "BB1SRJ",
+"family": "Shrink Boot Adapter",
+"material": "Aluminum alloy",
+"angle": "Straight",
+"finishes": "A,N,W,Z",
+"page": "93"
+},
+{
+"slash": 60,
+"dash": "-2",
+"series": "BB2SRJ",
+"family": "Shrink Boot Adapter",
+"material": "Aluminum alloy",
+"angle": "Straight",
+"finishes": "A,N,W,Z",
+"page": "94"
+},
+{
+"slash": 61,
+"dash": "",
+"series": "BPTSDR",
+"family": "Potting Boot Ring",
+"material": "Aluminum alloy",
+"angle": "Straight",
+"finishes": "N,Z",
+"page": "87"
+},
+{
+"slash": 62,
+"dash": "",
+"series": "BB1SRK",
+"family": "Shrink Boot Adapter",
+"material": "Aluminum alloy",
+"angle": "Straight",
+"finishes": "A,N,W,Z",
+"page": "95"
+},
+{
+"slash": 63,
+"dash": "",
+"series": "BQ1ARK",
+"family": "Tie Wrap",
+"material": "Aluminum alloy",
+"angle": "90°",
+"finishes": "A,N,W,Z",
+"page": "119"
+},
+{
+"slash": 69,
+"dash": "",
+"series": "BB1SRL",
+"family": "Shrink Boot Adapter",
+"material": "Aluminum alloy",
+"angle": "Straight",
+"finishes": "A,N,W,Z",
+"page": "96"
+},
+{
+"slash": 76,
+"dash": "",
+"series": "BV1ARK",
+"family": "Environmental EMI/RFI",
+"material": "Aluminum alloy",
+"angle": "90°",
+"finishes": "N,W,Z",
+"page": "44"
+},
+{
+"slash": 77,
+"dash": "",
+"series": "BV1BRK",
+"family": "Environmental EMI/RFI",
+"material": "Aluminum alloy",
+"angle": "45°",
+"finishes": "N,W,Z",
+"page": "44"
+},
+{
+"slash": 78,
+"dash": "",
+"series": "BV1BRL",
+"family": "Environmental EMI/RFI",
+"material": "Aluminum alloy",
+"angle": "45°",
+"finishes": "N,W,Z",
+"page": "46"
+},
+{
+"slash": 79,
+"dash": "",
+"series": "BV027ARL",
+"family": "Environmental EMI/RFI",
+"material": "Aluminum alloy",
+"angle": "90°",
+"finishes": "N,W,Z",
+"page": "46"
+},
+{
+"slash": 82,
+"dash": "",
+"series": "BL1SSJ",
+"family": "Band Lock",
+"material": "Aluminum alloy",
+"angle": "Straight",
+"finishes": "N,P,W,Z,ZP",
+"page": "16"
+},
+{
+"slash": 83,
+"dash": "",
+"series": "BL1BSJ",
+"family": "Band Lock",
+"material": "Aluminum alloy",
+"angle": "45°",
+"finishes": "N,P,W,Z,ZP",
+"page": "16"
+},
+{
+"slash": 84,
+"dash": "",
+"series": "BL1ASJ",
+"family": "Band Lock",
+"material": "Aluminum alloy",
+"angle": "90°",
+"finishes": "N,P,W,Z,ZP",
+"page": "16"
+},
+{
+"slash": 85,
+"dash": "",
+"series": "BL1SSK",
+"family": "Band Lock",
+"material": "Aluminum alloy",
+"angle": "Straight",
+"finishes": "N,P,W,Z,ZP",
+"page": "17"
+},
+{
+"slash": 86,
+"dash": "",
+"series": "BL1BSK",
+"family": "Band Lock",
+"material": "Aluminum alloy",
+"angle": "45°",
+"finishes": "N,P,W,Z,ZP",
+"page": "17"
+},
+{
+"slash": 87,
+"dash": "",
+"series": "BL1ASK",
+"family": "Band Lock",
+"material": "Aluminum alloy",
+"angle": "90°",
+"finishes": "N,P,W,Z,ZP",
+"page": "17"
+},
+{
+"slash": 88,
+"dash": "",
+"series": "BL1SSL",
+"family": "Band Lock",
+"material": "Aluminum alloy and Ultem composite",
+"angle": "Straight",
+"finishes": "N,P,W,Z,ZP,J,M,L",
+"page": "18/20"
+},
+{
+"slash": 89,
+"dash": "",
+"series": "BL1BSL",
+"family": "Band Lock",
+"material": "Aluminum alloy and Ultem composite",
+"angle": "45°",
+"finishes": "N,P,W,Z,ZP,J,M,L",
+"page": "18/20"
+},
+{
+"slash": 90,
+"dash": "",
+"series": "BL1ASL",
+"family": "Band Lock",
+"material": "Aluminum alloy and Ultem composite",
+"angle": "90°",
+"finishes": "N,P,W,Z,ZP,J,M,L",
+"page": "18/20"
+},
+{
+"slash": 91,
+"dash": "",
+"series": "BS021",
+"family": "Strain Relief",
+"material": "Ultem Composite",
+"angle": "Straight",
+"finishes": "T",
+"page": "97"
+},
+{
+"slash": 92,
+"dash": "",
+"series": "BS021",
+"family": "Strain Relief",
+"material": "Ultem Composite",
+"angle": "90°",
+"finishes": "T",
+"page": "97"
+},
+{
+"slash": 93,
+"dash": "",
+"series": "BS021",
+"family": "Composite Split Ring",
+"material": "Ultem Composite",
+"angle": "-",
+"finishes": "-",
+"page": "21"
+},
+{
+"slash": 94,
+"dash": "",
+"series": "BSPN06",
+"family": "Flange mount",
+"material": "Aluminum alloy",
+"angle": "Full",
+"finishes": "A",
+"page": "49"
+},
+{
+"slash": 95,
+"dash": "",
+"series": "BSPN",
+"family": "Flange mount",
+"material": "Aluminum alloy",
+"angle": "3/4",
+"finishes": "A",
+"page": "50"
+},
+{
+"slash": 96,
+"dash": "",
+"series": "BSPN05",
+"family": "Flange mount",
+"material": "Aluminum alloy",
+"angle": "1/4",
+"finishes": "A",
+"page": "52"
+},
+{
+"slash": 103,
+"dash": "",
+"series": "BM071SSL",
+"family": "EMI/RFI Strain Relief Clamp",
+"material": "Ultem Composite",
+"angle": "Straight",
+"finishes": "Datasheet",
+"page": "113"
+},
+{
+"slash": 104,
+"dash": "",
+"series": "BM071BSL",
+"family": "EMI/RFI Strain Relief Clamp",
+"material": "Ultem Composite",
+"angle": "45°",
+"finishes": "Datasheet",
+"page": "114"
+},
+{
+"slash": 105,
+"dash": "",
+"series": "BM071ASL",
+"family": "EMI/RFI Strain Relief Clamp",
+"material": "Ultem Composite",
+"angle": "90°",
+"finishes": "Datasheet",
+"page": "115"
+},
+{
+"slash": 109,
+"dash": "",
+"series": "BH1SRJ",
+"family": "Pre-Shield Adapter",
+"material": "Aluminum alloy",
+"angle": "Straight",
+"finishes": "N,W,Z",
+"page": "88"
+},
+{
+"slash": 111,
+"dash": "",
+"series": "BH1ARJ",
+"family": "Pre-Shield Adapter",
+"material": "Aluminum alloy",
+"angle": "90°",
+"finishes": "N,W,Z",
+"page": "88"
+},
+{
+"slash": 112,
+"dash": "",
+"series": "BH1SRK",
+"family": "Pre-Shield Adapter",
+"material": "Aluminum alloy",
+"angle": "Straight",
+"finishes": "N,W,Z",
+"page": "89"
+},
+{
+"slash": 114,
+"dash": "",
+"series": "BH1ARK",
+"family": "Pre-Shield Adapter",
+"material": "Aluminum alloy",
+"angle": "90°",
+"finishes": "N,W,Z",
+"page": "89"
+},
+{
+"slash": 115,
+"dash": "",
+"series": "BH1SRL",
+"family": "Pre-Shield Adapter",
+"material": "Aluminum alloy",
+"angle": "Straight",
+"finishes": "N,W,Z",
+"page": "90"
+},
+{
+"slash": 117,
+"dash": "",
+"series": "BH1ARL",
+"family": "Pre-Shield Adapter",
+"material": "Aluminum alloy",
+"angle": "90°",
+"finishes": "N,W,Z",
+"page": "90"
+},
+{
+"slash": 118,
+"dash": "",
+"series": "BS014SSJ",
+"family": "Strain Relief Clamp",
+"material": "Aluminum alloy",
+"angle": "Straight",
+"finishes": "A,N,W,Z",
+"page": "106"
+},
+{
+"slash": 120,
+"dash": "",
+"series": "BS014ASJ",
+"family": "Strain Relief Clamp",
+"material": "Aluminum alloy",
+"angle": "90°",
+"finishes": "A,N,W,Z",
+"page": "107"
+},
+{
+"slash": 121,
+"dash": "",
+"series": "BS014SSK",
+"family": "Strain Relief Clamp",
+"material": "Aluminum alloy",
+"angle": "Straight",
+"finishes": "A,N,W,Z",
+"page": "108"
+},
+{
+"slash": 123,
+"dash": "",
+"series": "BS014ASK",
+"family": "Strain Relief Clamp",
+"material": "Aluminum alloy",
+"angle": "90°",
+"finishes": "A,N,W,Z",
+"page": "109"
+},
+{
+"slash": 124,
+"dash": "",
+"series": "BS014SS",
+"family": "Strain Relief Clamp",
+"material": "Aluminum alloy",
+"angle": "Straight",
+"finishes": "A,N,W,Z",
+"page": "110"
+},
+{
+"slash": 126,
+"dash": "",
+"series": "BS014ASL",
+"family": "Strain Relief Clamp",
+"material": "Aluminum alloy",
+"angle": "90°",
+"finishes": "A,N,W,Z",
+"page": "111"
+},
+{
+"slash": 127,
+"dash": "",
+"series": "BST1",
+"family": "Rubber Bushings",
+"material": "Silicone Rubber",
+"angle": "-",
+"finishes": "No finish",
+"page": "19"
+},
+{
+"slash": 128,
+"dash": "",
+"series": "BA1",
+"family": "Shield Termination Bands",
+"material": "Aluminum alloy",
+"angle": "-",
+"finishes": "No finish",
+"page": "91"
+},
+{
+"slash": 130,
+"dash": "",
+"series": "BSG1",
+"family": "Gasket",
+"material": "Datasheet",
+"angle": "-",
+"finishes": "F,N,S,V",
+"page": "54"
+},
+{
+"slash": 139,
+"dash": "",
+"series": "BBS1",
+"family": "Telescoping Rubber Bushings",
+"material": "Datasheet",
+"angle": "-",
+"finishes": "No finish",
+"page": "116"
+},
+{
+"slash": 144,
+"dash": "",
+"series": "BD086SRJ",
+"family": "MS “V” Thread",
+"material": "Aluminum alloy",
+"angle": "Straight",
+"finishes": "N,W,Z",
+"page": "62"
+},
+{
+"slash": 145,
+"dash": "",
+"series": "BD086BRJ",
+"family": "MS “V” Thread",
+"material": "Aluminum alloy",
+"angle": "45°",
+"finishes": "N,W,Z",
+"page": "64"
+},
+{
+"slash": 146,
+"dash": "",
+"series": "BD086ARJ",
+"family": "MS “V” Thread",
+"material": "Aluminum alloy",
+"angle": "90°",
+"finishes": "N,W,Z",
+"page": "66"
+},
+{
+"slash": 147,
+"dash": "",
+"series": "BS011SSL",
+"family": "Strain Relief Clamp",
+"material": "Aluminum alloy",
+"angle": "Straight",
+"finishes": "A,N,W,Z",
+"page": "112"
+},
+{
+"slash": 148,
+"dash": "",
+"series": "BM079SD",
+"family": "Individual Shield Termination",
+"material": "Aluminum alloy",
+"angle": "Straight",
+"finishes": "No finish",
+"page": "61"
+},
+{
+"slash": 149,
+"dash": "",
+"series": "BD087SDL",
+"family": "Extender",
+"material": "Aluminum alloy",
+"angle": "Straight",
+"finishes": "N,W,Z",
+"page": "48"
+}
+]

@@ -440,6 +440,17 @@ public class ConnectorService
         catch { return new(); }
     }
 
+    public List<dynamic> GetM85049Makers(int? slash = null)
+    {
+        try
+        {
+            using var db = Open();
+            return slash == null ? db.Query("SELECT * FROM m85049_makers ORDER BY slash").ToList()
+                                 : db.Query("SELECT * FROM m85049_makers WHERE slash = @slash", new { slash }).ToList();
+        }
+        catch { return new(); }
+    }
+
     public string? GetM85049Format(int slash)
     {
         try { using var db = Open(); return db.QueryFirstOrDefault<string>("SELECT spec_json FROM m85049_formats WHERE slash = @slash", new { slash }); } catch { return null; }

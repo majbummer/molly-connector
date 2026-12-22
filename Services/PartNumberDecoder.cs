@@ -1308,6 +1308,7 @@ public static class PartNumberDecoder
 
     public static Func<int, dynamic?>? BackshellLookup { get; set; }
     public static Func<int, string?>? BackshellFormatLookup { get; set; }
+    public static Func<int, List<dynamic>>? BackshellMakerLookup { get; set; }
     private const string M85049Title = "AS85049 (M85049) Backshell / Accessory";
 
     private static DecodeResult DecodeM85049(string pn)
@@ -1339,7 +1340,7 @@ public static class PartNumberDecoder
             using var d = System.Text.Json.JsonDocument.Parse(fmt);
             warn = $"Does not match the AS85049/{sheetNo} part number format. Example: {d.RootElement.GetProperty("example").GetString()}";
         }
-        else warn = "Sheet-level decode from the Glenair AS85049 index; the dash numbers for this sheet are not decoded yet - confirm on the slash sheet.";
+        else warn = "Sheet-level decode only; the dash numbers for this sheet are not decoded yet - confirm on the slash sheet.";
         if (rest != "") f.Add(new(rest.TrimStart('-'), "Size / Finish / Options", "Coded per the slash sheet"));
         return new DecodeResult(pn, "AS85049", M85049Title, f, warn);
     }
@@ -1348,6 +1349,9 @@ public static class PartNumberDecoder
     {
         f.Add(new($"M85049/{n}", "Slash Sheet", (string)s.description, $"{s.as_number}" + (string.IsNullOrEmpty((string?)s.superseded) ? "" : $"; replaces {s.superseded}")));
         f.Add(new((string)s.interface_code is { Length: > 0 } c ? c : "-", "Fits", (string)s.fits));
+        if (!string.IsNullOrEmpty((string?)s.glenair)) f.Add(new((string)s.glenair, "Glenair Equivalent", "Glenair series for this sheet", $"Glenair catalog {s.glenair_page}"));
+        foreach (var a in BackshellMakerLookup?.Invoke(n) ?? new())
+            f.Add(new((string)a.maker_series, "Amphenol PCD Equivalent", $"{a.family}, {a.material}, {a.angle}".Replace(", ,", ","), $"Finishes offered: {a.finishes}; Amphenol catalog {a.catalog_page}" + (string.IsNullOrEmpty((string?)a.note) ? "" : $". Note: {a.note}")));
     }
 
     private static DecodeResult? DecodeM85049Full(string pn, string norm, int n, string json)
