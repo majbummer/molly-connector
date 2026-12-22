@@ -1386,6 +1386,18 @@ public static class PartNumberDecoder
             }
             f.Add(new(val == "" ? "(none)" : val, label, meaning));
         }
+        if (spec.TryGetProperty("rules", out var rules))
+            foreach (var rule in rules.EnumerateArray())
+            {
+                bool all = true;
+                foreach (var cond in rule.GetProperty("when").EnumerateObject())
+                {
+                    string v = m.Groups[cond.Name].Value; bool any = false;
+                    foreach (var opt in cond.Value.EnumerateArray()) if (opt.GetString() == v) { any = true; break; }
+                    if (!any) { all = false; break; }
+                }
+                if (all) warnings.Insert(0, "NOT OFFERED: " + rule.GetProperty("msg").GetString());
+            }
         if (spec.TryGetProperty("new_design", out var nd)) warnings.Add($"Inactive for new design per the Glenair page - use {nd.GetString()}.");
         if (spec.TryGetProperty("note", out var note)) warnings.Add(note.GetString()!);
         warnings.Add($"Decoded from the Glenair catalog AS85049/{n} page ({spec.GetProperty("page").GetString()}); confirm on the AS85049 slash sheet.");

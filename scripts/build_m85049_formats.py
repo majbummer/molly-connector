@@ -93,13 +93,46 @@ F.append(dict(slash=42, page="B-65", example="M85049/42-10DW", superseded="MS305
         "12":"0.500-0.750 (12.7-19.1)","16":"0.625-0.937 (15.9-23.8)","20":"0.875-1.250 (22.2-31.8)","24":"1.000-1.375 (25.4-34.9)","28":"1.250-1.625 (31.8-41.3)","32":"1.437-1.875 (36.5-47.6)"})))
 F.append(dict(slash=43, page="B-66", example="M85049/43S10W", superseded="MS3415",
     pattern=r"^M85049/43(?<lock>[SN-])(?<size>3|8|10|12|14|16|18|20|22|24|28|32|36|40|44|48|61)(?<finish>[ANWXYZ])$",
-    fields=[["lock","Locking",LOCK],["size",DASH,None],["finish","Finish",{k:F7[k] for k in "ANWXYZ"}]], sizes=asizes("AS50151 / 26482 Series 2 / 83723"),
-    note="Dash 3 and 61 are non-self-locking only."))
+    fields=[["lock","Locking",LOCK],["size",DASH,None],["finish","Finish",{k:F7[k] for k in "ANWXYZ"}]], sizes=asizes("AS50151 / 26482 Series 2 / 83723")))
 F.append(dict(slash=52, page="B-77", example="M85049/52S10W", superseded="MS3417", new_design="AS85049/118",
     pattern=r"^M85049/52(?<lock>S|N|-1|-)(?<size>3|8|10|12|14|16|18|20|22|24|28|32|36|40|44|48|61)(?<finish>[ANSW])$",
     fields=[["lock","Locking",{"S":"Self-locking","N":"Self-locking, non-detented","-1":"Non-self-locking","-":"Non-self-locking"}],["size",DASH,None],
             ["finish","Material / finish",{"A":"Aluminum, black anodize","N":"Aluminum, electroless nickel","S":"Stainless steel, passivated","W":"Aluminum, 1,000 hr cadmium olive drab"}]],
-    sizes=asizes("AS50151 / 26482 Series 2 / 83723"), note="Dash 3 and 61 are not available self-locking; dash 28 and up and 61 are not available under M83723/15S."))
+    sizes=asizes("AS50151 / 26482 Series 2 / 83723"), note="Dash 28 and up and dash 61 are not available under M83723/15S."))
+
+# 600-series replacements (/118 straight and /120 90° for the "A" interface, /121 straight for 38999 Series I/II), and the /128 band
+A6 = [("03","9/16-24 UNEF","","","3",""),("08","1/2-20 UNF","8","8S","","8"),("10","5/8-24 UNEF","10","10S, 10SL","","10"),
+      ("12","3/4-20 UNEF","12","12, 12S","7","12"),("14","7/8-20 UNEF","14","14, 14S","12","14"),("16","1-20 UNEF","16","16, 16S","19","16"),
+      ("18","1 1/16-18 UNEF","18","18","27","18"),("20","1 3/16-18 UNEF","20","20","37","20"),("22","1 5/16-18 UNEF","22","22","","22"),
+      ("24","1 7/16-18 UNEF","24","24","",""),("28","1 3/4-18 UNS","","28","",""),("32","2-18 UNS","","32","",""),("36","2 1/4-16 UN","","36","",""),
+      ("40","2 1/2-16 UN","","40","",""),("44","2 3/4-16 UN","","44","",""),("48","3-16 UN","","48","",""),("61","1 1/2-18 UNEF","","","61","")]
+def a6sizes():
+    out = {}
+    for d, thr, m83723, ms, as81703, m26482 in A6:
+        refs = [x for x in [m83723 and f"MIL-DTL-83723 Series III {m83723}", ms and f"MIL-DTL-5015 MS3400 {ms}", as81703 and f"AS81703 Series III {as81703}", m26482 and f"MIL-DTL-26482 Series II {m26482}"] if x]
+        out[d] = dict(ref="; ".join(refs), thread=thr)
+    return out
+A6NOTE = "Dash 10 thread is 5/8-24 UNEF as on the AS85049/120, /43 and /52 pages (the /118 page prints 5/8-20 UNEF, which is not a UNEF thread)."
+for n, pg, kind in [(118, "B-126", "Straight"), (120, "B-128", "90°")]:
+    F.append(dict(slash=n, page=pg, example=f"M85049/{n}S08W",
+        pattern=rf"^M85049/{n}(?<lock>[SN-])(?<size>03|08|10|12|14|16|18|20|22|24|28|32|36|40|44|48|61)(?<finish>[ANSWXYZ])$",
+        fields=[["lock","Locking",LOCK],["size",DASH,None],["finish","Material / finish",F7]], sizes=a6sizes(),
+        note=f"{kind} strain relief; Glenair lists it as the new-design replacement for AS85049/{'52' if n == 118 else '51'}. " + A6NOTE))
+F.append(dict(slash=121, page="B-130", example="M85049/121S08W",
+    pattern=r"^M85049/121(?<lock>[SN-])(?<size>08|10|12|14|16|18|20|22|24)(?<finish>[ANWXYZS])$",
+    fields=[["lock","Locking",LOCK],["size",DASH,None],["finish","Material / finish",F7]],
+    sizes={("0"+s if len(s)==1 else s): v for s, v in s12sizes(cable=False).items()}, note="Straight strain relief; replacement for AS85049/49."))
+F.append(dict(slash=128, page="B-139", example="M85049/128-3",
+    pattern=r"^M85049/128-(?<size>[34])$",
+    fields=[["size","Band type",None]],
+    sizes={"3": dict(ref="Standard clamping band, flat", thread=""), "4": dict(ref="Standard clamping band, precoiled", thread="")},
+    note="300 series stainless steel, passivated; 14.256 (362.1) long. Double-wrapped bands fit diameters up to about 1.8 in (45.7). Installed with the Glenair 600-058 hand banding tool."))
+# Size / option combinations the Glenair pages say are not offered
+RULES = {43: [dict(when={"lock": ["S","N"], "size": ["3","61"]}, msg="Dash 3 and 61 are non-self-locking only.")],
+         52: [dict(when={"lock": ["S","N"], "size": ["3","61"]}, msg="Dash 3 and 61 are not available self-locking.")]}
+for f in F:
+    if f["slash"] in RULES: f["rules"] = RULES[f["slash"]]
+
 json.dump(F, open("m85049_formats.json","w"), indent=1, ensure_ascii=False)
 print(len(F), [f["slash"] for f in F])
 
