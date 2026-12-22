@@ -23,7 +23,12 @@
         {
           <tr id="@(((string)t.mil_pn).Replace("/", "-"))"><td class="amber"><b>@t.mil_pn</b></td><td><b>@t.dmc_pn</b></td><td>@t.kind
               @if (!string.IsNullOrEmpty((string?)t.note)) { <br><small>Note: @t.note</small> }</td>
-              <td>@(string.IsNullOrEmpty((string?)t.gage_go) ? "" : $"{t.gage_go} / {t.gage_nogo}")</td><td>@t.nsn</td>
+              <td>@(string.IsNullOrEmpty((string?)t.gage_go) ? "" : $"{t.gage_go} / {t.gage_nogo}")</td><td>@t.nsn
+                @foreach (var a in Model.Astro[(string)t.mil_pn].Where(a => (long)a.in_catalog == 1 || a.note != null))
+                {
+                  if (a.nsn != null && (string)a.nsn != (string?)t.nsn) { <br><small>Astro @a.astro_pn: @a.nsn</small> }
+                  if (a.note != null) { <br><small>Astro: @a.note</small> }
+                }</td>
               <td>@{ var qs = Model.Q22520[(string)t.mil_pn].ToList(); }
                 @if (qs.Count == 0) { <small>Not listed in the QPD (22 Dec 2026)</small> }
                 @foreach (var q in qs) { <div><b>@q.mfr_pn</b> <small>@ConnectorDB.Services.ConnectorService.QpdMaker(q)</small></div> }</td></tr>
@@ -60,7 +65,7 @@
   {
     <p class="g38-note">Also on QPL-AS22520 but not in the DMC cross reference above: @string.Join(", ", Model.Qpd22520NotListed).</p>
   }
-  <p class="g38-note">Qualified sources: @ConnectorDB.Services.ConnectorService.QpdSource (QPL-AS22520 and QPL-AS81969). The QPD gives CAGE codes only; supplier names are taken from the QPL supplemental information sheets for the same part numbers, and a CAGE code with no match is shown as the code. M81969 tool types: QPL-81969-16 Supplemental Information Sheet (2 June 2026). M22520 tools: Daniels Manufacturing "AS22520 to DMC Cross Reference". Gage sizes are inches. Conflicting NSNs between DMC documents are noted on the row.</p>
+  <p class="g38-note">Qualified sources: @ConnectorDB.Services.ConnectorService.QpdSource (QPL-AS22520 and QPL-AS81969). The QPD gives CAGE codes only; supplier names are taken from the QPL supplemental information sheets for the same part numbers, and a CAGE code with no match is shown as the code. Astro part numbers and NSNs: Astro Tool Corp. "Crimp Tool Cross Reference" and catalog (2025); where Astro and DMC give different NSNs for the same military number, both are shown. M81969 tool types: QPL-81969-16 Supplemental Information Sheet (2 June 2026). M22520 tools: Daniels Manufacturing "AS22520 to DMC Cross Reference". Gage sizes are inches. Conflicting NSNs between DMC documents are noted on the row.</p>
 </div>
 @section Scripts {
 <script>

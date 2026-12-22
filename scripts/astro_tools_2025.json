@@ -1,0 +1,1715 @@
+{
+"source": "Astro Tool Corp. 'Crimp Tool Cross Reference, Military Specification Number to Part Number' (2025) and 'Online Astro Catalog 2025' (07/2025)",
+"rows": [
+{
+"mil_pn": "M22520/1-01",
+"astro_pn": "615708",
+"description": "Crimp Tool",
+"nsn": "5120-00-165-3912",
+"in_xref": 1,
+"in_catalog": 1,
+"note": "Printed \"M2252/01-01\" in the catalog"
+},
+{
+"mil_pn": "M22520/1-02",
+"astro_pn": "615709",
+"description": "Turret Head",
+"nsn": "5120-00-016-6382",
+"in_xref": 1,
+"in_catalog": 1,
+"note": null
+},
+{
+"mil_pn": "M22520/1-03",
+"astro_pn": "615710",
+"description": "Turret Head",
+"nsn": "5120-00-016-6554",
+"in_xref": 1,
+"in_catalog": 1,
+"note": null
+},
+{
+"mil_pn": "M22520/1-04",
+"astro_pn": "615711",
+"description": "Turret Head",
+"nsn": "5120-00-016-7582",
+"in_xref": 1,
+"in_catalog": 1,
+"note": null
+},
+{
+"mil_pn": "M22520/1-05",
+"astro_pn": "615712",
+"description": "Universal Turret",
+"nsn": "5120-00-165-3911",
+"in_xref": 1,
+"in_catalog": 1,
+"note": null
+},
+{
+"mil_pn": "M22520/1-06",
+"astro_pn": "615713",
+"description": "Single Position Head",
+"nsn": null,
+"in_xref": 1,
+"in_catalog": 1,
+"note": null
+},
+{
+"mil_pn": "M22520/1-07",
+"astro_pn": "615714",
+"description": "Single Position Head",
+"nsn": null,
+"in_xref": 1,
+"in_catalog": 1,
+"note": null
+},
+{
+"mil_pn": "M22520/1-08",
+"astro_pn": "615715",
+"description": "Turret Head",
+"nsn": "5120-00-016-7654",
+"in_xref": 1,
+"in_catalog": 1,
+"note": null
+},
+{
+"mil_pn": "M22520/1-09",
+"astro_pn": "615821",
+"description": "Single Position Head",
+"nsn": "5120-00-132-5039",
+"in_xref": 1,
+"in_catalog": 1,
+"note": null
+},
+{
+"mil_pn": "M22520/1-10",
+"astro_pn": "615822",
+"description": "Single Position Head",
+"nsn": "5120-00-132-5095",
+"in_xref": 1,
+"in_catalog": 1,
+"note": null
+},
+{
+"mil_pn": "M22520/1-11",
+"astro_pn": "616406",
+"description": "Single Position Head",
+"nsn": "5120-01-127-5231",
+"in_xref": 1,
+"in_catalog": 1,
+"note": null
+},
+{
+"mil_pn": "M22520/1-12",
+"astro_pn": "616407",
+"description": "Turret Head",
+"nsn": "5120-01-036-9220",
+"in_xref": 1,
+"in_catalog": 1,
+"note": null
+},
+{
+"mil_pn": "M22520/1-13",
+"astro_pn": "616408",
+"description": "Turret Head",
+"nsn": "5120-01-036-9221",
+"in_xref": 1,
+"in_catalog": 1,
+"note": null
+},
+{
+"mil_pn": "M22520/1-14",
+"astro_pn": "616409",
+"description": "Turret Head",
+"nsn": "5120-01-036-9222",
+"in_xref": 1,
+"in_catalog": 1,
+"note": null
+},
+{
+"mil_pn": "M22520/1-15",
+"astro_pn": "616410",
+"description": "Single Position Head",
+"nsn": "5120-01-036-9223",
+"in_xref": 1,
+"in_catalog": 1,
+"note": null
+},
+{
+"mil_pn": "M22520/1-16",
+"astro_pn": "620172",
+"description": "Single Position Head",
+"nsn": null,
+"in_xref": 1,
+"in_catalog": 1,
+"note": null
+},
+{
+"mil_pn": "M22520/1-17",
+"astro_pn": "620537",
+"description": "Single Position Head",
+"nsn": null,
+"in_xref": 1,
+"in_catalog": 0,
+"note": null
+},
+{
+"mil_pn": "M22520/10-01",
+"astro_pn": "620215",
+"description": "Crimp Tool",
+"nsn": null,
+"in_xref": 1,
+"in_catalog": 0,
+"note": null
+},
+{
+"mil_pn": "M22520/10-02",
+"astro_pn": "620285",
+"description": "Die Set",
+"nsn": null,
+"in_xref": 1,
+"in_catalog": 0,
+"note": null
+},
+{
+"mil_pn": "M22520/10-03",
+"astro_pn": "620288",
+"description": "Die Set",
+"nsn": null,
+"in_xref": 1,
+"in_catalog": 0,
+"note": null
+},
+{
+"mil_pn": "M22520/10-04",
+"astro_pn": "620286",
+"description": "Die Set",
+"nsn": null,
+"in_xref": 1,
+"in_catalog": 0,
+"note": null
+},
+{
+"mil_pn": "M22520/10-05",
+"astro_pn": "620289",
+"description": "Die Set",
+"nsn": null,
+"in_xref": 1,
+"in_catalog": 0,
+"note": null
+},
+{
+"mil_pn": "M22520/10-06",
+"astro_pn": "620216",
+"description": "Die Set",
+"nsn": null,
+"in_xref": 1,
+"in_catalog": 0,
+"note": null
+},
+{
+"mil_pn": "M22520/10-07",
+"astro_pn": "620290",
+"description": "Die Set",
+"nsn": null,
+"in_xref": 1,
+"in_catalog": 0,
+"note": null
+},
+{
+"mil_pn": "M22520/10-08",
+"astro_pn": "X140",
+"description": "Die Set",
+"nsn": null,
+"in_xref": 1,
+"in_catalog": 0,
+"note": null
+},
+{
+"mil_pn": "M22520/10-09",
+"astro_pn": "X129",
+"description": "Die Set",
+"nsn": null,
+"in_xref": 1,
+"in_catalog": 0,
+"note": null
+},
+{
+"mil_pn": "M22520/10-10",
+"astro_pn": "X136",
+"description": "Die Set",
+"nsn": null,
+"in_xref": 1,
+"in_catalog": 0,
+"note": null
+},
+{
+"mil_pn": "M22520/10-100",
+"astro_pn": "631008",
+"description": "Die Set",
+"nsn": null,
+"in_xref": 1,
+"in_catalog": 0,
+"note": null
+},
+{
+"mil_pn": "M22520/10-101",
+"astro_pn": "631005",
+"description": "Die Set",
+"nsn": null,
+"in_xref": 1,
+"in_catalog": 0,
+"note": null
+},
+{
+"mil_pn": "M22520/10-102",
+"astro_pn": "631006",
+"description": "Die Set",
+"nsn": null,
+"in_xref": 1,
+"in_catalog": 0,
+"note": null
+},
+{
+"mil_pn": "M22520/10-103",
+"astro_pn": "631011",
+"description": "Die Set",
+"nsn": null,
+"in_xref": 1,
+"in_catalog": 0,
+"note": null
+},
+{
+"mil_pn": "M22520/10-104",
+"astro_pn": "631012",
+"description": "Die Set",
+"nsn": null,
+"in_xref": 1,
+"in_catalog": 0,
+"note": null
+},
+{
+"mil_pn": "M22520/10-11",
+"astro_pn": "X225",
+"description": "Die Set",
+"nsn": null,
+"in_xref": 1,
+"in_catalog": 0,
+"note": null
+},
+{
+"mil_pn": "M22520/10-13",
+"astro_pn": "X118",
+"description": "Die Set",
+"nsn": null,
+"in_xref": 1,
+"in_catalog": 0,
+"note": null
+},
+{
+"mil_pn": "M22520/10-15",
+"astro_pn": "X226",
+"description": "Die Set",
+"nsn": null,
+"in_xref": 1,
+"in_catalog": 0,
+"note": null
+},
+{
+"mil_pn": "M22520/10-17",
+"astro_pn": "X149",
+"description": "Die Set",
+"nsn": null,
+"in_xref": 1,
+"in_catalog": 0,
+"note": null
+},
+{
+"mil_pn": "M22520/10-19",
+"astro_pn": "X147",
+"description": "Die Set",
+"nsn": null,
+"in_xref": 1,
+"in_catalog": 0,
+"note": null
+},
+{
+"mil_pn": "M22520/10-21",
+"astro_pn": "X144",
+"description": "Die Set",
+"nsn": null,
+"in_xref": 1,
+"in_catalog": 0,
+"note": null
+},
+{
+"mil_pn": "M22520/10-23",
+"astro_pn": "X155",
+"description": "Die Set",
+"nsn": null,
+"in_xref": 1,
+"in_catalog": 0,
+"note": null
+},
+{
+"mil_pn": "M22520/10-25",
+"astro_pn": "X156",
+"description": "Die Set",
+"nsn": null,
+"in_xref": 1,
+"in_catalog": 0,
+"note": null
+},
+{
+"mil_pn": "M22520/10-27",
+"astro_pn": "X187",
+"description": "Die Set",
+"nsn": null,
+"in_xref": 1,
+"in_catalog": 0,
+"note": null
+},
+{
+"mil_pn": "M22520/17-01",
+"astro_pn": "AMT1701",
+"description": "Crimp Tool",
+"nsn": null,
+"in_xref": 1,
+"in_catalog": 0,
+"note": null
+},
+{
+"mil_pn": "M22520/17-02",
+"astro_pn": "AMT1702",
+"description": "Crimp Tool",
+"nsn": null,
+"in_xref": 1,
+"in_catalog": 0,
+"note": null
+},
+{
+"mil_pn": "M22520/18-01",
+"astro_pn": "AMTG1801",
+"description": "Crimp Gage",
+"nsn": null,
+"in_xref": 1,
+"in_catalog": 0,
+"note": "Printed \"M22520/18-1\" in the Astro cross reference"
+},
+{
+"mil_pn": "M22520/18-02",
+"astro_pn": "AMTG1802",
+"description": "Crimp Gage",
+"nsn": null,
+"in_xref": 1,
+"in_catalog": 0,
+"note": "Printed \"M22520/18-2\" in the Astro cross reference"
+},
+{
+"mil_pn": "M22520/19-01",
+"astro_pn": "MH801",
+"description": "Crimp Tool",
+"nsn": null,
+"in_xref": 1,
+"in_catalog": 0,
+"note": null
+},
+{
+"mil_pn": "M22520/19-02",
+"astro_pn": "D16P-1M",
+"description": "Bayonet Positioner",
+"nsn": null,
+"in_xref": 1,
+"in_catalog": 0,
+"note": null
+},
+{
+"mil_pn": "M22520/19-03",
+"astro_pn": "D16S-1M",
+"description": "Bayonet Positioner",
+"nsn": null,
+"in_xref": 1,
+"in_catalog": 0,
+"note": null
+},
+{
+"mil_pn": "M22520/19-04",
+"astro_pn": "D162S-1M",
+"description": "Bayonet Positioner",
+"nsn": null,
+"in_xref": 1,
+"in_catalog": 0,
+"note": null
+},
+{
+"mil_pn": "M22520/2-01",
+"astro_pn": "615717",
+"description": "Crimp Tool",
+"nsn": "5120-00-165-3910",
+"in_xref": 1,
+"in_catalog": 1,
+"note": null
+},
+{
+"mil_pn": "M22520/2-02",
+"astro_pn": "615718",
+"description": "Bayonet Positioner",
+"nsn": "5120-00-165-3913",
+"in_xref": 1,
+"in_catalog": 1,
+"note": null
+},
+{
+"mil_pn": "M22520/2-03",
+"astro_pn": "615719",
+"description": "Bayonet Positioner",
+"nsn": "5120-00-016-7657",
+"in_xref": 1,
+"in_catalog": 1,
+"note": null
+},
+{
+"mil_pn": "M22520/2-04",
+"astro_pn": "615720",
+"description": "Bayonet Positioner",
+"nsn": "5120-00-017-3640",
+"in_xref": 1,
+"in_catalog": 1,
+"note": null
+},
+{
+"mil_pn": "M22520/2-05",
+"astro_pn": "615721",
+"description": "Bayonet Positioner",
+"nsn": "5120-00-017-3742",
+"in_xref": 1,
+"in_catalog": 1,
+"note": null
+},
+{
+"mil_pn": "M22520/2-06",
+"astro_pn": "615722",
+"description": "Bayonet Positioner",
+"nsn": "5120-00-017-3809",
+"in_xref": 1,
+"in_catalog": 1,
+"note": null
+},
+{
+"mil_pn": "M22520/2-07",
+"astro_pn": "615723",
+"description": "Bayonet Positioner",
+"nsn": "5120-00-017-3827",
+"in_xref": 1,
+"in_catalog": 1,
+"note": null
+},
+{
+"mil_pn": "M22520/2-08",
+"astro_pn": "615724",
+"description": "Bayonet Positioner",
+"nsn": "5120-00-017-3921",
+"in_xref": 1,
+"in_catalog": 1,
+"note": null
+},
+{
+"mil_pn": "M22520/2-09",
+"astro_pn": "615725",
+"description": "Bayonet Positioner",
+"nsn": "5120-00-017-3927",
+"in_xref": 1,
+"in_catalog": 1,
+"note": null
+},
+{
+"mil_pn": "M22520/2-10",
+"astro_pn": "615726",
+"description": "Bayonet Positioner",
+"nsn": "5120-00-017-3932",
+"in_xref": 1,
+"in_catalog": 1,
+"note": null
+},
+{
+"mil_pn": "M22520/2-11",
+"astro_pn": "615727",
+"description": "Bayonet Positioner",
+"nsn": "5120-00-017-3934",
+"in_xref": 1,
+"in_catalog": 1,
+"note": null
+},
+{
+"mil_pn": "M22520/2-12",
+"astro_pn": "615729",
+"description": "Bayonet Positioner",
+"nsn": "5120-00-17-3935",
+"in_xref": 1,
+"in_catalog": 1,
+"note": "NSN printed \"5120-00-17-3935\" in the catalog (a digit short)"
+},
+{
+"mil_pn": "M22520/2-13",
+"astro_pn": "616031",
+"description": "Bayonet Positioner",
+"nsn": "5120-00-132-6939",
+"in_xref": 1,
+"in_catalog": 1,
+"note": null
+},
+{
+"mil_pn": "M22520/2-14",
+"astro_pn": "616032",
+"description": "Bayonet Positioner",
+"nsn": "5120-00-132-6962",
+"in_xref": 1,
+"in_catalog": 1,
+"note": null
+},
+{
+"mil_pn": "M22520/2-15",
+"astro_pn": "616033",
+"description": "Bayonet Positioner",
+"nsn": "5120-00-132-6978",
+"in_xref": 1,
+"in_catalog": 1,
+"note": null
+},
+{
+"mil_pn": "M22520/2-16",
+"astro_pn": "616034",
+"description": "Bayonet Positioner",
+"nsn": "5120-00-132-7868",
+"in_xref": 1,
+"in_catalog": 1,
+"note": null
+},
+{
+"mil_pn": "M22520/2-17",
+"astro_pn": "616035",
+"description": "Bayonet Positioner",
+"nsn": "5120-00-132-7873",
+"in_xref": 1,
+"in_catalog": 1,
+"note": null
+},
+{
+"mil_pn": "M22520/2-18",
+"astro_pn": "616036",
+"description": "Bayonet Positioner",
+"nsn": "5120-00-132-7894",
+"in_xref": 1,
+"in_catalog": 1,
+"note": null
+},
+{
+"mil_pn": "M22520/2-19",
+"astro_pn": "616037",
+"description": "Bayonet Positioner",
+"nsn": "5120-01-201-1378",
+"in_xref": 1,
+"in_catalog": 1,
+"note": null
+},
+{
+"mil_pn": "M22520/2-20",
+"astro_pn": "616038",
+"description": "Bayonet Positioner",
+"nsn": null,
+"in_xref": 1,
+"in_catalog": 1,
+"note": null
+},
+{
+"mil_pn": "M22520/2-21",
+"astro_pn": "616039",
+"description": "Bayonet Positioner",
+"nsn": "5120-00-133-0029",
+"in_xref": 1,
+"in_catalog": 1,
+"note": null
+},
+{
+"mil_pn": "M22520/2-22",
+"astro_pn": "615448",
+"description": "Bayonet Positioner",
+"nsn": null,
+"in_xref": 1,
+"in_catalog": 1,
+"note": null
+},
+{
+"mil_pn": "M22520/2-23",
+"astro_pn": "616191",
+"description": "Bayonet Positioner",
+"nsn": "5120-01-106-3731",
+"in_xref": 1,
+"in_catalog": 1,
+"note": null
+},
+{
+"mil_pn": "M22520/2-24",
+"astro_pn": "616260",
+"description": "Bayonet Positioner",
+"nsn": "5120-00-348-7531",
+"in_xref": 1,
+"in_catalog": 1,
+"note": null
+},
+{
+"mil_pn": "M22520/2-25",
+"astro_pn": "616411",
+"description": "Bayonet Positioner",
+"nsn": null,
+"in_xref": 1,
+"in_catalog": 1,
+"note": null
+},
+{
+"mil_pn": "M22520/2-26",
+"astro_pn": "616412",
+"description": "Bayonet Positioner",
+"nsn": "5120-00-133-3263",
+"in_xref": 1,
+"in_catalog": 1,
+"note": null
+},
+{
+"mil_pn": "M22520/2-27",
+"astro_pn": "616413",
+"description": "Bayonet Positioner",
+"nsn": "5120-00-124-3678",
+"in_xref": 1,
+"in_catalog": 1,
+"note": null
+},
+{
+"mil_pn": "M22520/2-28",
+"astro_pn": "616414",
+"description": "Bayonet Positioner",
+"nsn": null,
+"in_xref": 1,
+"in_catalog": 0,
+"note": null
+},
+{
+"mil_pn": "M22520/2-29",
+"astro_pn": "616415",
+"description": "Bayonet Positioner",
+"nsn": "5120-00-124-3682",
+"in_xref": 1,
+"in_catalog": 1,
+"note": null
+},
+{
+"mil_pn": "M22520/2-30",
+"astro_pn": "616416",
+"description": "Bayonet Positioner",
+"nsn": "5120-01-117-3905",
+"in_xref": 1,
+"in_catalog": 1,
+"note": null
+},
+{
+"mil_pn": "M22520/2-31",
+"astro_pn": "616417",
+"description": "Bayonet Positioner",
+"nsn": null,
+"in_xref": 1,
+"in_catalog": 1,
+"note": null
+},
+{
+"mil_pn": "M22520/2-32",
+"astro_pn": "620261",
+"description": "Bayonet Positioner",
+"nsn": "5120-01-191-5898",
+"in_xref": 1,
+"in_catalog": 1,
+"note": null
+},
+{
+"mil_pn": "M22520/2-33",
+"astro_pn": "615257",
+"description": "Bayonet Positioner",
+"nsn": "5120-00-116-7451",
+"in_xref": 1,
+"in_catalog": 1,
+"note": null
+},
+{
+"mil_pn": "M22520/2-34",
+"astro_pn": "620499",
+"description": "Bayonet Positioner",
+"nsn": null,
+"in_xref": 1,
+"in_catalog": 1,
+"note": null
+},
+{
+"mil_pn": "M22520/2-35",
+"astro_pn": "620517",
+"description": "Bayonet Positioner",
+"nsn": null,
+"in_xref": 1,
+"in_catalog": 1,
+"note": null
+},
+{
+"mil_pn": "M22520/2-36",
+"astro_pn": "616429",
+"description": "Bayonet Positioner",
+"nsn": null,
+"in_xref": 1,
+"in_catalog": 1,
+"note": null
+},
+{
+"mil_pn": "M22520/2-37",
+"astro_pn": "640001",
+"description": null,
+"nsn": null,
+"in_xref": 0,
+"in_catalog": 1,
+"note": null
+},
+{
+"mil_pn": "M22520/20-01",
+"astro_pn": "MH802",
+"description": "Crimp Tool",
+"nsn": null,
+"in_xref": 1,
+"in_catalog": 0,
+"note": null
+},
+{
+"mil_pn": "M22520/20-02",
+"astro_pn": "D16/1-1M",
+"description": "Bayonet Positioner",
+"nsn": null,
+"in_xref": 1,
+"in_catalog": 0,
+"note": null
+},
+{
+"mil_pn": "M22520/20-03",
+"astro_pn": "D16/2-1M",
+"description": "Bayonet Positioner",
+"nsn": null,
+"in_xref": 1,
+"in_catalog": 0,
+"note": null
+},
+{
+"mil_pn": "M22520/21-01",
+"astro_pn": "MH803",
+"description": "Crimp Tool",
+"nsn": null,
+"in_xref": 1,
+"in_catalog": 0,
+"note": null
+},
+{
+"mil_pn": "M22520/21-02",
+"astro_pn": "D12P-1M",
+"description": "Positioner",
+"nsn": null,
+"in_xref": 1,
+"in_catalog": 0,
+"note": null
+},
+{
+"mil_pn": "M22520/21-03",
+"astro_pn": "D12S-1M",
+"description": "Positioner",
+"nsn": null,
+"in_xref": 1,
+"in_catalog": 0,
+"note": null
+},
+{
+"mil_pn": "M22520/21-04",
+"astro_pn": "D12LS-1M",
+"description": "Positioner",
+"nsn": null,
+"in_xref": 1,
+"in_catalog": 0,
+"note": null
+},
+{
+"mil_pn": "M22520/22-01",
+"astro_pn": "MH804",
+"description": "Crimp Tool",
+"nsn": null,
+"in_xref": 1,
+"in_catalog": 0,
+"note": null
+},
+{
+"mil_pn": "M22520/22-02",
+"astro_pn": "D12/1-1M",
+"description": "Positioner",
+"nsn": null,
+"in_xref": 1,
+"in_catalog": 0,
+"note": null
+},
+{
+"mil_pn": "M22520/22-03",
+"astro_pn": "D12/2-1M",
+"description": "Positioner",
+"nsn": null,
+"in_xref": 1,
+"in_catalog": 0,
+"note": null
+},
+{
+"mil_pn": "M22520/23-01",
+"astro_pn": "AMT23B",
+"description": "Crimp Tool",
+"nsn": null,
+"in_xref": 1,
+"in_catalog": 1,
+"note": null
+},
+{
+"mil_pn": "M22520/23-02",
+"astro_pn": "AMT23002DA",
+"description": "Die Assembly",
+"nsn": "5130-01-117-3899",
+"in_xref": 1,
+"in_catalog": 1,
+"note": null
+},
+{
+"mil_pn": "M22520/23-03",
+"astro_pn": "AMT23003DA",
+"description": "Die Assembly",
+"nsn": "5120-01-618-1632",
+"in_xref": 1,
+"in_catalog": 1,
+"note": null
+},
+{
+"mil_pn": "M22520/23-04",
+"astro_pn": "AMT23004DA",
+"description": "Die Assembly",
+"nsn": "5130-00-973-7317",
+"in_xref": 1,
+"in_catalog": 1,
+"note": null
+},
+{
+"mil_pn": "M22520/23-05",
+"astro_pn": "AMT23005DA",
+"description": "Die Assembly",
+"nsn": "5130-00-808-6385",
+"in_xref": 1,
+"in_catalog": 1,
+"note": null
+},
+{
+"mil_pn": "M22520/23-06",
+"astro_pn": "AMT23006DA",
+"description": "Die Assembly",
+"nsn": null,
+"in_xref": 1,
+"in_catalog": 1,
+"note": null
+},
+{
+"mil_pn": "M22520/23-07",
+"astro_pn": "AMT23007DA",
+"description": "Die Assembly",
+"nsn": "5130-01-385-7136",
+"in_xref": 1,
+"in_catalog": 1,
+"note": null
+},
+{
+"mil_pn": "M22520/23-09",
+"astro_pn": "AMT23009L",
+"description": "Locator",
+"nsn": "5130-01-117-3890",
+"in_xref": 1,
+"in_catalog": 1,
+"note": null
+},
+{
+"mil_pn": "M22520/23-10",
+"astro_pn": "AMT23010L",
+"description": "Locator",
+"nsn": "5130-01-232-1218",
+"in_xref": 1,
+"in_catalog": 1,
+"note": null
+},
+{
+"mil_pn": "M22520/23-11",
+"astro_pn": "AMT23011L",
+"description": "Locator",
+"nsn": "5130-00-116-2902",
+"in_xref": 1,
+"in_catalog": 1,
+"note": null
+},
+{
+"mil_pn": "M22520/23-12",
+"astro_pn": "AMT23012L",
+"description": "Locator",
+"nsn": "5130-01-232-1217",
+"in_xref": 1,
+"in_catalog": 1,
+"note": null
+},
+{
+"mil_pn": "M22520/23-13",
+"astro_pn": "AMT23013L",
+"description": "Locator",
+"nsn": "5130-01-236-3959",
+"in_xref": 1,
+"in_catalog": 1,
+"note": null
+},
+{
+"mil_pn": "M22520/23-14",
+"astro_pn": "AMT23014L",
+"description": "Locator",
+"nsn": "5120-01-671-8337",
+"in_xref": 1,
+"in_catalog": 1,
+"note": null
+},
+{
+"mil_pn": "M22520/23-15",
+"astro_pn": "AMT23015L",
+"description": "Locator",
+"nsn": null,
+"in_xref": 1,
+"in_catalog": 1,
+"note": null
+},
+{
+"mil_pn": "M22520/23-16",
+"astro_pn": "AMT23016L",
+"description": "Locator",
+"nsn": null,
+"in_xref": 1,
+"in_catalog": 1,
+"note": null
+},
+{
+"mil_pn": "M22520/24-01",
+"astro_pn": "WT-110M",
+"description": "Crimp Tool",
+"nsn": null,
+"in_xref": 1,
+"in_catalog": 0,
+"note": null
+},
+{
+"mil_pn": "M22520/3-01",
+"astro_pn": "615716",
+"description": "Crimp Gage",
+"nsn": null,
+"in_xref": 1,
+"in_catalog": 0,
+"note": null
+},
+{
+"mil_pn": "M22520/3-02",
+"astro_pn": "620156",
+"description": "Crimp Gage",
+"nsn": null,
+"in_xref": 1,
+"in_catalog": 0,
+"note": null
+},
+{
+"mil_pn": "M22520/3-03",
+"astro_pn": "616337",
+"description": "Crimp Gage",
+"nsn": null,
+"in_xref": 1,
+"in_catalog": 0,
+"note": null
+},
+{
+"mil_pn": "M22520/3-04",
+"astro_pn": "621051",
+"description": "Crimp Gage",
+"nsn": null,
+"in_xref": 1,
+"in_catalog": 0,
+"note": null
+},
+{
+"mil_pn": "M22520/3-05",
+"astro_pn": "621052",
+"description": "Crimp Gage",
+"nsn": null,
+"in_xref": 1,
+"in_catalog": 0,
+"note": null
+},
+{
+"mil_pn": "M22520/3-06",
+"astro_pn": "621053",
+"description": "Crimp Gage",
+"nsn": null,
+"in_xref": 1,
+"in_catalog": 0,
+"note": null
+},
+{
+"mil_pn": "M22520/3-07",
+"astro_pn": "621054",
+"description": "Crimp Gage",
+"nsn": null,
+"in_xref": 1,
+"in_catalog": 0,
+"note": null
+},
+{
+"mil_pn": "M22520/3-08",
+"astro_pn": "621055",
+"description": "Crimp Gage",
+"nsn": null,
+"in_xref": 1,
+"in_catalog": 0,
+"note": null
+},
+{
+"mil_pn": "M22520/3-09",
+"astro_pn": "621056",
+"description": "Crimp Gage",
+"nsn": null,
+"in_xref": 1,
+"in_catalog": 0,
+"note": null
+},
+{
+"mil_pn": "M22520/3-10",
+"astro_pn": "621057",
+"description": "Crimp Gage",
+"nsn": null,
+"in_xref": 1,
+"in_catalog": 0,
+"note": null
+},
+{
+"mil_pn": "M22520/3-11",
+"astro_pn": "G263",
+"description": "Crimp Gage",
+"nsn": null,
+"in_xref": 1,
+"in_catalog": 0,
+"note": null
+},
+{
+"mil_pn": "M22520/3-12",
+"astro_pn": "G264",
+"description": "Crimp Gage",
+"nsn": null,
+"in_xref": 1,
+"in_catalog": 0,
+"note": null
+},
+{
+"mil_pn": "M22520/3-13",
+"astro_pn": "G265",
+"description": "Crimp Gage",
+"nsn": null,
+"in_xref": 1,
+"in_catalog": 0,
+"note": null
+},
+{
+"mil_pn": "M22520/3-14",
+"astro_pn": "G266",
+"description": "Crimp Gage",
+"nsn": null,
+"in_xref": 1,
+"in_catalog": 0,
+"note": null
+},
+{
+"mil_pn": "M22520/3-15",
+"astro_pn": "621062",
+"description": "Crimp Gage",
+"nsn": null,
+"in_xref": 1,
+"in_catalog": 0,
+"note": null
+},
+{
+"mil_pn": "M22520/31-01",
+"astro_pn": "GS200-1",
+"description": "Crimp Tool",
+"nsn": null,
+"in_xref": 1,
+"in_catalog": 0,
+"note": null
+},
+{
+"mil_pn": "M22520/31-02",
+"astro_pn": "G2P330",
+"description": "Positioner",
+"nsn": null,
+"in_xref": 1,
+"in_catalog": 0,
+"note": null
+},
+{
+"mil_pn": "M22520/34-01",
+"astro_pn": "39-000",
+"description": "Crimp Tool",
+"nsn": null,
+"in_xref": 1,
+"in_catalog": 0,
+"note": null
+},
+{
+"mil_pn": "M22520/34-02",
+"astro_pn": "39-102",
+"description": "Positioner",
+"nsn": null,
+"in_xref": 1,
+"in_catalog": 0,
+"note": null
+},
+{
+"mil_pn": "M22520/35",
+"astro_pn": "G345",
+"description": "Crimp Gage",
+"nsn": null,
+"in_xref": 1,
+"in_catalog": 0,
+"note": null
+},
+{
+"mil_pn": "M22520/4-01",
+"astro_pn": "GS100-1",
+"description": "Crimp Tool",
+"nsn": null,
+"in_xref": 1,
+"in_catalog": 0,
+"note": null
+},
+{
+"mil_pn": "M22520/4-02",
+"astro_pn": "GP295",
+"description": "Positioner",
+"nsn": null,
+"in_xref": 1,
+"in_catalog": 0,
+"note": null
+},
+{
+"mil_pn": "M22520/40-01",
+"astro_pn": "AMT4001",
+"description": null,
+"nsn": null,
+"in_xref": 0,
+"in_catalog": 1,
+"note": null
+},
+{
+"mil_pn": "M22520/5-01",
+"astro_pn": "620175",
+"description": "Crimp Tool",
+"nsn": "5120-00-132-6913",
+"in_xref": 1,
+"in_catalog": 1,
+"note": null
+},
+{
+"mil_pn": "M22520/5-02",
+"astro_pn": "620560",
+"description": "Die Set",
+"nsn": null,
+"in_xref": 1,
+"in_catalog": 0,
+"note": null
+},
+{
+"mil_pn": "M22520/5-03",
+"astro_pn": "620291",
+"description": "Die Set",
+"nsn": "5120-00-133-0534",
+"in_xref": 1,
+"in_catalog": 1,
+"note": null
+},
+{
+"mil_pn": "M22520/5-04",
+"astro_pn": "620292",
+"description": "Die Set",
+"nsn": "5120-00-133-0537",
+"in_xref": 1,
+"in_catalog": 1,
+"note": null
+},
+{
+"mil_pn": "M22520/5-05",
+"astro_pn": "620293",
+"description": "Die Set",
+"nsn": "5120-00-133-0577",
+"in_xref": 1,
+"in_catalog": 1,
+"note": null
+},
+{
+"mil_pn": "M22520/5-06",
+"astro_pn": "620294",
+"description": "Die Set",
+"nsn": null,
+"in_xref": 1,
+"in_catalog": 0,
+"note": null
+},
+{
+"mil_pn": "M22520/5-07",
+"astro_pn": "620295",
+"description": "Die Set",
+"nsn": null,
+"in_xref": 1,
+"in_catalog": 1,
+"note": null
+},
+{
+"mil_pn": "M22520/5-08",
+"astro_pn": "620296",
+"description": "Die Set",
+"nsn": null,
+"in_xref": 1,
+"in_catalog": 1,
+"note": null
+},
+{
+"mil_pn": "M22520/5-09",
+"astro_pn": "620365",
+"description": "Die Set",
+"nsn": null,
+"in_xref": 1,
+"in_catalog": 0,
+"note": null
+},
+{
+"mil_pn": "M22520/5-10",
+"astro_pn": "620297",
+"description": "Die Set",
+"nsn": "5120-00-133-0583",
+"in_xref": 1,
+"in_catalog": 1,
+"note": null
+},
+{
+"mil_pn": "M22520/5-100",
+"astro_pn": "620617",
+"description": "Die Set",
+"nsn": "5120-00-126-0860",
+"in_xref": 1,
+"in_catalog": 1,
+"note": null
+},
+{
+"mil_pn": "M22520/5-101",
+"astro_pn": "620218",
+"description": "Die Set",
+"nsn": null,
+"in_xref": 1,
+"in_catalog": 0,
+"note": "Astro cross reference says 620218; the Astro catalog and the QPD say 620618"
+},
+{
+"mil_pn": "M22520/5-101",
+"astro_pn": "620618",
+"description": null,
+"nsn": "5120-01-081-4213",
+"in_xref": 0,
+"in_catalog": 1,
+"note": null
+},
+{
+"mil_pn": "M22520/5-102",
+"astro_pn": "630000",
+"description": "Die Set",
+"nsn": null,
+"in_xref": 1,
+"in_catalog": 0,
+"note": null
+},
+{
+"mil_pn": "M22520/5-103",
+"astro_pn": "630001",
+"description": "Die Set",
+"nsn": null,
+"in_xref": 1,
+"in_catalog": 0,
+"note": null
+},
+{
+"mil_pn": "M22520/5-11",
+"astro_pn": "620366",
+"description": "Die Set",
+"nsn": null,
+"in_xref": 1,
+"in_catalog": 0,
+"note": null
+},
+{
+"mil_pn": "M22520/5-13",
+"astro_pn": "620367",
+"description": "Die Set",
+"nsn": null,
+"in_xref": 1,
+"in_catalog": 0,
+"note": null
+},
+{
+"mil_pn": "M22520/5-15",
+"astro_pn": "620528",
+"description": "Die Set",
+"nsn": null,
+"in_xref": 1,
+"in_catalog": 0,
+"note": null
+},
+{
+"mil_pn": "M22520/5-17",
+"astro_pn": "620298",
+"description": "Die Set",
+"nsn": "5120-00-133-0597",
+"in_xref": 1,
+"in_catalog": 1,
+"note": null
+},
+{
+"mil_pn": "M22520/5-19",
+"astro_pn": "620299",
+"description": "Die Set",
+"nsn": "5120-00-116-3159",
+"in_xref": 1,
+"in_catalog": 1,
+"note": null
+},
+{
+"mil_pn": "M22520/5-21",
+"astro_pn": "620300",
+"description": "Die Set",
+"nsn": "5120-00-116-3284",
+"in_xref": 1,
+"in_catalog": 1,
+"note": null
+},
+{
+"mil_pn": "M22520/5-23",
+"astro_pn": "620301",
+"description": "Die Set",
+"nsn": "5120-00-133-0618",
+"in_xref": 1,
+"in_catalog": 1,
+"note": null
+},
+{
+"mil_pn": "M22520/5-25",
+"astro_pn": "620368",
+"description": "Die Set",
+"nsn": null,
+"in_xref": 1,
+"in_catalog": 0,
+"note": null
+},
+{
+"mil_pn": "M22520/5-27",
+"astro_pn": "620302",
+"description": "Die Set",
+"nsn": "5120-00-133-0640",
+"in_xref": 1,
+"in_catalog": 1,
+"note": null
+},
+{
+"mil_pn": "M22520/5-29",
+"astro_pn": "620371",
+"description": "Die Set",
+"nsn": null,
+"in_xref": 1,
+"in_catalog": 0,
+"note": null
+},
+{
+"mil_pn": "M22520/5-31",
+"astro_pn": "620303",
+"description": "Die Set",
+"nsn": "5120-00-133-0642",
+"in_xref": 1,
+"in_catalog": 1,
+"note": null
+},
+{
+"mil_pn": "M22520/5-33",
+"astro_pn": "620304",
+"description": "Die Set",
+"nsn": "5120-00-116-3158",
+"in_xref": 1,
+"in_catalog": 1,
+"note": "The catalog prints the same NSN 5120-00-116-3158 for /5-33 and /5-35"
+},
+{
+"mil_pn": "M22520/5-35",
+"astro_pn": "620305",
+"description": "Die Set",
+"nsn": "5120-00-116-3158",
+"in_xref": 1,
+"in_catalog": 1,
+"note": "The catalog prints the same NSN 5120-00-116-3158 for /5-33 and /5-35"
+},
+{
+"mil_pn": "M22520/5-37",
+"astro_pn": "620306",
+"description": "Die Set",
+"nsn": "5120-00-116-3136",
+"in_xref": 1,
+"in_catalog": 1,
+"note": null
+},
+{
+"mil_pn": "M22520/5-39",
+"astro_pn": "620307",
+"description": "Die Set",
+"nsn": "5120-00-116-3134",
+"in_xref": 1,
+"in_catalog": 1,
+"note": null
+},
+{
+"mil_pn": "M22520/5-41",
+"astro_pn": "620308",
+"description": "Die Set",
+"nsn": "5120-00-116-3125",
+"in_xref": 1,
+"in_catalog": 1,
+"note": null
+},
+{
+"mil_pn": "M22520/5-43",
+"astro_pn": "620309",
+"description": "Die Set",
+"nsn": "5120-00-116-3106",
+"in_xref": 1,
+"in_catalog": 1,
+"note": null
+},
+{
+"mil_pn": "M22520/5-45",
+"astro_pn": "620310",
+"description": "Die Set",
+"nsn": "5120-00-116-3088",
+"in_xref": 1,
+"in_catalog": 1,
+"note": null
+},
+{
+"mil_pn": "M22520/5-47",
+"astro_pn": "620311",
+"description": "Die Set",
+"nsn": "5120-00-133-0643",
+"in_xref": 1,
+"in_catalog": 1,
+"note": null
+},
+{
+"mil_pn": "M22520/5-49",
+"astro_pn": "620312",
+"description": "Die Set",
+"nsn": "5120-00-133-0644",
+"in_xref": 1,
+"in_catalog": 1,
+"note": null
+},
+{
+"mil_pn": "M22520/5-51",
+"astro_pn": "620313",
+"description": "Die Set",
+"nsn": null,
+"in_xref": 1,
+"in_catalog": 1,
+"note": null
+},
+{
+"mil_pn": "M22520/5-53",
+"astro_pn": "620314",
+"description": "Die Set",
+"nsn": "5120-00-116-3160",
+"in_xref": 1,
+"in_catalog": 1,
+"note": null
+},
+{
+"mil_pn": "M22520/5-55",
+"astro_pn": "620315",
+"description": "Die Set",
+"nsn": null,
+"in_xref": 1,
+"in_catalog": 1,
+"note": null
+},
+{
+"mil_pn": "M22520/5-57",
+"astro_pn": "620369",
+"description": "Die Set",
+"nsn": null,
+"in_xref": 1,
+"in_catalog": 0,
+"note": null
+},
+{
+"mil_pn": "M22520/5-59",
+"astro_pn": "620370",
+"description": "Die Set",
+"nsn": null,
+"in_xref": 1,
+"in_catalog": 0,
+"note": null
+},
+{
+"mil_pn": "M22520/5-61",
+"astro_pn": "620316",
+"description": "Die Set",
+"nsn": "5120-00-116-3004",
+"in_xref": 1,
+"in_catalog": 1,
+"note": null
+},
+{
+"mil_pn": "M22520/5-63",
+"astro_pn": "620317",
+"description": "Die Set",
+"nsn": "5120-00-133-0533",
+"in_xref": 1,
+"in_catalog": 1,
+"note": null
+},
+{
+"mil_pn": "M22520/7-01",
+"astro_pn": "616336",
+"description": "Crimp Tool",
+"nsn": "5120-00-133-1747",
+"in_xref": 1,
+"in_catalog": 1,
+"note": null
+},
+{
+"mil_pn": "M22520/7-02",
+"astro_pn": "616327",
+"description": "Bayonet Positioner",
+"nsn": null,
+"in_xref": 1,
+"in_catalog": 1,
+"note": null
+},
+{
+"mil_pn": "M22520/7-03",
+"astro_pn": "616328",
+"description": "Bayonet Positioner",
+"nsn": "5120-00-133-1770",
+"in_xref": 1,
+"in_catalog": 1,
+"note": null
+},
+{
+"mil_pn": "M22520/7-04",
+"astro_pn": "616329",
+"description": "Bayonet Positioner",
+"nsn": "5120-00-133-1772",
+"in_xref": 1,
+"in_catalog": 1,
+"note": null
+},
+{
+"mil_pn": "M22520/7-05",
+"astro_pn": "616330",
+"description": "Bayonet Positioner",
+"nsn": null,
+"in_xref": 1,
+"in_catalog": 1,
+"note": null
+},
+{
+"mil_pn": "M22520/7-06",
+"astro_pn": "616331",
+"description": "Bayonet Positioner",
+"nsn": "5120-00-133-1781",
+"in_xref": 1,
+"in_catalog": 1,
+"note": null
+},
+{
+"mil_pn": "M22520/7-07",
+"astro_pn": "616332",
+"description": "Bayonet Positioner",
+"nsn": "5120-00-133-1782",
+"in_xref": 1,
+"in_catalog": 1,
+"note": null
+},
+{
+"mil_pn": "M22520/7-08",
+"astro_pn": "616333",
+"description": "Bayonet Positioner",
+"nsn": "5120-00-133-1785",
+"in_xref": 1,
+"in_catalog": 1,
+"note": null
+},
+{
+"mil_pn": "M22520/7-09",
+"astro_pn": "616334",
+"description": "Bayonet Positioner",
+"nsn": "5120-00-133-1790",
+"in_xref": 1,
+"in_catalog": 1,
+"note": null
+},
+{
+"mil_pn": "M22520/7-10",
+"astro_pn": "616335",
+"description": "Bayonet Positioner",
+"nsn": "5120-00-133-1792",
+"in_xref": 1,
+"in_catalog": 1,
+"note": null
+},
+{
+"mil_pn": "M22520/7-11",
+"astro_pn": "620083",
+"description": "Bayonet Positioner",
+"nsn": "5120-01-122-1201",
+"in_xref": 1,
+"in_catalog": 1,
+"note": null
+},
+{
+"mil_pn": "M22520/7-12",
+"astro_pn": "620084",
+"description": "Bayonet Positioner",
+"nsn": "5120-01-112-2925",
+"in_xref": 1,
+"in_catalog": 1,
+"note": null
+},
+{
+"mil_pn": "M22520/7-13",
+"astro_pn": "620085",
+"description": "Bayonet Positioner",
+"nsn": "5120-01-110-4472",
+"in_xref": 1,
+"in_catalog": 1,
+"note": null
+}
+]
+}

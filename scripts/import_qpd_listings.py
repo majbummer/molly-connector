@@ -24,9 +24,13 @@ for r in rows:
     if s: votes[r["cage"]][s] += 1
     if (r["gov"], key(r["mfr"])) in dmc: dmc_votes[r["cage"]] += 1
 names = {c: v.most_common(1)[0][0] for c, v in votes.items() if v.most_common(1)[0][1] >= 1}
-# Daniels' own AS22520 cross reference names it; only trust that for a CAGE where it matches broadly
+# Daniels' and Astro's own AS22520 cross references name a CAGE only where they match broadly
 for c, n in dmc_votes.items():
     if n >= 50 and c not in names: names[c] = "Daniels Manufacturing Corp."
+astro = {(r["mil_pn"], key(r["astro_pn"])) for r in json.load(open(os.path.join(here, "astro_tools_2025.json"), encoding="utf-8"))["rows"]}
+astro_votes = collections.Counter(r["cage"] for r in rows if (r["gov"], key(r["mfr"])) in astro)
+for c, n in astro_votes.items():
+    if n >= 50 and c not in names: names[c] = "Astro Tool Corp."
 db.execute("drop table if exists qpd_listings"); db.execute("drop table if exists qpd_makers")
 db.execute("create table qpd_listings (id integer primary key, qpl text, gov_pn text, cage text, supplier text, mfr_pn text, qpd_text text)")
 db.execute("create table qpd_makers (qpl text, cage text, supplier text, listings integer, note text)")
@@ -42,4 +46,4 @@ db.execute("create index ix_qpd_gov on qpd_listings(gov_pn)")
 db.commit()
 print("qpd_listings:", len(rows), "from", len(d["rows"]), "report lines")
 for c in sorted({m["cage"] for m in makers}):
-    print(f"  CAGE {c}: {names.get(c, '(no document match)')}  {dict(votes.get(c, {}))} dmc={dmc_votes.get(c,0)}")
+    print(f"  CAGE {c}: {names.get(c, '(no document match)')}  {dict(votes.get(c, {}))} dmc={dmc_votes.get(c,0)} astro={astro_votes.get(c,0)}")

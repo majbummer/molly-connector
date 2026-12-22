@@ -533,6 +533,10 @@ public class ConnectorService
     {
         try { using var db = Open(); return db.Query("SELECT * FROM m22520_tools").ToList(); } catch { return new(); }
     }
+    public List<dynamic> GetAstroTools()
+    {
+        try { using var db = Open(); return db.Query("SELECT * FROM astro_tools ORDER BY mil_pn, astro_pn").ToList(); } catch { return new(); }
+    }
     public List<dynamic> GetM81969Tools(string? milPn = null)
     {
         try
