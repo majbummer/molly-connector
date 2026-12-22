@@ -440,6 +440,11 @@ public class ConnectorService
         catch { return new(); }
     }
 
+    public string? GetM85049Format(int slash)
+    {
+        try { using var db = Open(); return db.QueryFirstOrDefault<string>("SELECT spec_json FROM m85049_formats WHERE slash = @slash", new { slash }); } catch { return null; }
+    }
+
     public dynamic? GetM85049Sheet(int slash)
     {
         try { using var db = Open(); return db.QueryFirstOrDefault("SELECT * FROM m85049_sheets WHERE slash = @slash", new { slash }); } catch { return null; }

@@ -37,6 +37,7 @@ public static class PartNumberDecoder
             _ when CrossReference.IttKJB.IsMatch(pn.Replace(" ", "")) || CrossReference.IttKJL.IsMatch(pn.Replace(" ", ""))
                    || CrossReference.IttKJ.IsMatch(pn.Replace(" ", "")) => DecodeItt(pn.Replace(" ", "")),
             _ when System.Text.RegularExpressions.Regex.IsMatch(pn, @"^(AS|M)85049/\d") => DecodeM85049(pn),
+            _ when pn.StartsWith("MS3057-") => DecodeMS3057(pn),
             _ when pn.StartsWith("MS2426") => DecodeMS26500(pn),
             _ when CrossReference.AmphenolJT.IsMatch(pn.Replace(" ", "")) => DecodeAmphenolJt(pn.Replace(" ", "")),
             _ when CrossReference.Ae26500.IsMatch(pn.Replace(" ", "")) => DecodeAe26500(pn.Replace(" ", "")),
@@ -1306,19 +1307,108 @@ public static class PartNumberDecoder
     }
 
     public static Func<int, dynamic?>? BackshellLookup { get; set; }
+    public static Func<int, string?>? BackshellFormatLookup { get; set; }
+    private const string M85049Title = "AS85049 (M85049) Backshell / Accessory";
+
     private static DecodeResult DecodeM85049(string pn)
     {
+        var norm = System.Text.RegularExpressions.Regex.Replace(pn, @"^AS85049/", "M85049/").Replace(" ", "");
+        var digits = System.Text.RegularExpressions.Regex.Match(norm, @"^M85049/(\d{1,3})").Groups[1].Value;
+        dynamic? sheet = null; int sheetNo = 0;
+        // Try the longest slash-number prefix first: M85049/1811N03 is /18, M85049/124S09W is /124.
+        for (int len = digits.Length; len >= 1; len--)
+        {
+            int n = int.Parse(digits[..len]);
+            var json = BackshellFormatLookup?.Invoke(n);
+            if (json != null)
+            {
+                var r = DecodeM85049Full(pn, norm, n, json);
+                if (r != null) return r;
+            }
+            if (sheet == null) { var sh = BackshellLookup?.Invoke(n); if (sh != null) { sheet = sh; sheetNo = n; } }
+        }
         var f = new List<DecodedField>();
-        var m = System.Text.RegularExpressions.Regex.Match(pn, @"^(?:AS|M)85049/(\d{1,3})(.*)$");
-        int n = int.Parse(m.Groups[1].Value);
-        var s = BackshellLookup?.Invoke(n);
-        if (s == null)
-            return new DecodeResult(pn, "AS85049", "AS85049 (M85049) Backshell / Accessory", f, $"Slash sheet /{n} is not in the AS85049 index on file.");
+        if (sheet == null)
+            return new DecodeResult(pn, "AS85049", M85049Title, f, $"Slash sheet /{digits} is not in the AS85049 index on file.");
+        AddSheetFields(f, sheet, sheetNo);
+        var rest = norm[($"M85049/{sheetNo}").Length..];
+        var fmt = BackshellFormatLookup?.Invoke(sheetNo);
+        string warn;
+        if (fmt != null)
+        {
+            using var d = System.Text.Json.JsonDocument.Parse(fmt);
+            warn = $"Does not match the AS85049/{sheetNo} part number format. Example: {d.RootElement.GetProperty("example").GetString()}";
+        }
+        else warn = "Sheet-level decode from the Glenair AS85049 index; the dash numbers for this sheet are not decoded yet - confirm on the slash sheet.";
+        if (rest != "") f.Add(new(rest.TrimStart('-'), "Size / Finish / Options", "Coded per the slash sheet"));
+        return new DecodeResult(pn, "AS85049", M85049Title, f, warn);
+    }
+
+    private static void AddSheetFields(List<DecodedField> f, dynamic s, int n)
+    {
         f.Add(new($"M85049/{n}", "Slash Sheet", (string)s.description, $"{s.as_number}" + (string.IsNullOrEmpty((string?)s.superseded) ? "" : $"; replaces {s.superseded}")));
         f.Add(new((string)s.interface_code is { Length: > 0 } c ? c : "-", "Fits", (string)s.fits));
-        if (!string.IsNullOrEmpty((string?)s.glenair)) f.Add(new((string)s.glenair, "Glenair Equivalent", "Glenair commercial part number for this sheet", $"catalog p. {s.glenair_page}"));
-        if (m.Groups[2].Value != "") f.Add(new(m.Groups[2].Value.TrimStart('-'), "Size / Finish / Options", "Coded per the slash sheet (shell size, finish, cable range, self-locking) - not decoded yet"));
-        return new DecodeResult(pn, "AS85049", "AS85049 (M85049) Backshell / Accessory", f, "Sheet-level decode from the Glenair AS85049 index; confirm dash numbers on the slash sheet.");
+    }
+
+    private static DecodeResult? DecodeM85049Full(string pn, string norm, int n, string json)
+    {
+        using var doc = System.Text.Json.JsonDocument.Parse(json);
+        var spec = doc.RootElement;
+        var m = System.Text.RegularExpressions.Regex.Match(norm, spec.GetProperty("pattern").GetString()!);
+        if (!m.Success) return null;
+        var f = new List<DecodedField>();
+        var sheet = BackshellLookup?.Invoke(n);
+        if (sheet != null) AddSheetFields(f, sheet, n);
+        var warnings = new List<string>();
+        string size = m.Groups["size"].Value;
+        System.Text.Json.JsonElement sz = default;
+        bool hasSize = spec.TryGetProperty("sizes", out var sizes) && sizes.TryGetProperty(size, out sz);
+        foreach (var fld in spec.GetProperty("fields").EnumerateArray())
+        {
+            string g = fld[0].GetString()!, label = fld[1].GetString()!;
+            string val = m.Groups[g].Value;
+            if (g == "size")
+            {
+                if (!hasSize) { f.Add(new(val, label, "Not a valid size on this sheet")); continue; }
+                string desc = sz.TryGetProperty("ref", out var rf) ? rf.GetString()! : val;
+                var extra = new List<string>();
+                if (sz.TryGetProperty("thread", out var th)) extra.Add($"thread {th.GetString()}");
+                if (sz.TryGetProperty("cable", out var cb)) extra.Add($"cable entry {cb.GetString()}");
+                if (sz.TryGetProperty("crimp_ring", out var cr)) extra.Add($"crimp ring {cr.GetString()}");
+                f.Add(new(val, label, desc, string.Join("; ", extra)));
+                continue;
+            }
+            string meaning = fld[2].ValueKind == System.Text.Json.JsonValueKind.Object && fld[2].TryGetProperty(val, out var mv) ? mv.GetString()! : "Not a listed code";
+            if (g == "clamp" && spec.TryGetProperty("clamp_range", out var cr2) && cr2.TryGetProperty(size, out var rng))
+            {
+                int lo = int.Parse(rng[0].GetString()!), hi = int.Parse(rng[1].GetString()!), c = int.Parse(val);
+                if (c < lo || c > hi) warnings.Add($"Clamp {val} is outside the {rng[0].GetString()}-{rng[1].GetString()} range for shell {size}.");
+            }
+            f.Add(new(val == "" ? "(none)" : val, label, meaning));
+        }
+        if (spec.TryGetProperty("new_design", out var nd)) warnings.Add($"Inactive for new design per the Glenair page - use {nd.GetString()}.");
+        if (spec.TryGetProperty("note", out var note)) warnings.Add(note.GetString()!);
+        warnings.Add($"Decoded from the Glenair catalog AS85049/{n} page ({spec.GetProperty("page").GetString()}); confirm on the AS85049 slash sheet.");
+        return new DecodeResult(pn, "AS85049", M85049Title, f, string.Join(" ", warnings));
+    }
+
+    private static DecodeResult DecodeMS3057(string pn)
+    {
+        var m = System.Text.RegularExpressions.Regex.Match(pn, @"^MS3057-(\d{1,2})([ABCD])([ACNDS]?)$");
+        if (!m.Success) return Unknown(pn, "MS3057");
+        string dash = m.Groups[1].Value, type = m.Groups[2].Value, fin = m.Groups[3].Value;
+        var (sheet, desc) = type switch { "A" => (41, "Straight non-self-locking strain relief for the general duty \"A\" end bell"), "B" => (1, "Strain relief"), "C" => (2, "Strain relief with clamping bars"), _ => (42, "Straight non-self-locking strain relief for the general duty \"A\" end bell, with metal and finish letter") };
+        var f = new List<DecodedField>
+        {
+            new("MS3057", "Basic Part Number", "Cable clamp / strain relief for MIL-DTL-5015 \"V\" thread connectors - superseded", $"Now AS85049/{sheet}"),
+            new(dash, "Dash No.", "Size (accessory thread)"),
+            new(type, "Type", desc)
+        };
+        if (type == "D")
+            f.Add(new(fin == "" ? "(none)" : fin, "Metal and Finish", fin switch { "A" => "Aluminum, cadmium olive drab over electroless nickel", "C" => "Aluminum, cadmium olive drab", "N" => "Aluminum, electroless nickel", "D" => "300 series steel, cadmium black", "S" => "300 series steel, passivated", _ => "Not given" }));
+        string eq = type == "D" ? $"M85049/{sheet}-{dash}D + finish (finish codes differ - see the AS85049/42 entry)" : $"M85049/{sheet}-{dash}{type}";
+        f.Add(new(eq, "Current Equivalent", $"AS85049/{sheet}"));
+        return new DecodeResult(pn, "MS3057", "MS3057 Strain Relief (superseded)", f, $"Superseded by AS85049/{sheet} per the Glenair catalog.");
     }
 
     private static DecodeResult Unknown(string pn, string spec) =>

@@ -41,6 +41,7 @@ var lookupSvc = app.Services.GetRequiredService<ConnectorService>();
 PartNumberDecoder.ConnectorLookup = pn => lookupSvc.GetConnectorBasic(pn);
 PartNumberDecoder.ContactLookup = pn => lookupSvc.FindContactByMakerPn(pn);
 PartNumberDecoder.BackshellLookup = n => lookupSvc.GetM85049Sheet(n);
+PartNumberDecoder.BackshellFormatLookup = n => lookupSvc.GetM85049Format(n);
 
 app.UseResponseCompression();
 app.UseStaticFiles();

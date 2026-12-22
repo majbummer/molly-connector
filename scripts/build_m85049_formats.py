@@ -1,0 +1,114 @@
+# Builds m85049_formats.json: part-number formats for the most common AS85049 sheets, hand-transcribed from the
+# Glenair Mil-Spec Backshells catalog B-pages. Each entry: regex with named groups, code tables, size table.
+import json
+S3 = ["9","11","13","15","17","19","21","23","25"]
+S3REF = dict(zip(S3, "ABCDEFGHJ"))
+S3THR = dict(zip(S3, ["M12 x 1-6H","M15 x 1-6H","M18 x 1-6H","M22 x 1-6H","M25 x 1-6H","M28 x 1-6H","M31 x 1-6H","M34 x 1-6H","M37 x 1-6H"]))
+S12 = ["8","10","12","14","16","18","20","22","24"]
+S12THR = dict(zip(S12, ["7/16-28 UNEF","9/16-24 UNEF","11/16-24 UNEF","13/16-20 UNEF","15/16-20 UNEF","1 1/16-18 UNEF","1 3/16-18 UNEF","1 5/16-18 UNEF","1 7/16-18 UNEF"]))
+CE = ["0.098-0.234 (2.5-5.9)","0.153-0.234 (3.9-5.9)","0.190-0.328 (4.8-8.3)","0.260-0.457 (6.6-11.6)","0.283-0.614 (7.2-15.6)",
+      "0.325-0.634 (8.3-16.1)","0.343-0.698 (8.7-17.7)","0.381-0.823 (9.7-20.9)","0.418-0.853 (10.6-21.7)"]
+F4 = {"A":"Aluminum, black anodize","N":"Aluminum, electroless nickel","S":"300 series stainless steel, passivated",
+      "W":"Aluminum, cadmium olive drab over electroless nickel (500 hr salt spray per Glenair page)"}
+F7 = {"A":"Aluminum, black anodize","N":"Aluminum, electroless nickel","W":"Aluminum, cadmium olive drab","X":"Aluminum, nickel fluorocarbon polymer",
+      "Y":"Aluminum, pure dense electrodeposited aluminum","Z":"Aluminum, zinc-nickel","S":"300 series stainless steel, passivated"}
+LOCK = {"S":"Self-locking (detented)","N":"Self-locking, non-detented","-":"Non-self-locking"}
+def s3sizes(cable=True):
+    return {s: dict(ref=f"Series III/IV shell {s} (code {S3REF[s]})", thread=S3THR[s], **({"cable": CE[i]} if cable else {})) for i,s in enumerate(S3)}
+def s12sizes(cable=True, key_series2=True):
+    return {s: dict(ref=f"Series II shell {s} / Series I shell {int(s)+1}", thread=S12THR[s], **({"cable": CE[i]} if cable else {})) for i,s in enumerate(S12)}
+MSV = {"3":"8S, 10S","4":"10SL, 12S, 12","6":"14S, 14","8":"16S, 16","10":"18","12":"20, 22","16":"24, 28","20":"32","24":"36","28":"40","32":"44","40":"48"}
+MSVT = {"3":"1/2-28 UNEF","4":"5/8-24 UNEF","6":"3/4-20 UNEF","8":"7/8-20 UNEF","10":"1-20 UNEF","12":"1 3/16-18 UNEF","16":"1 7/16-18 UNEF",
+        "20":"1 3/4-18 UNS","24":"2-18 UNS","28":"2 1/4-16 UN","32":"2 1/2-16 UN","40":"3-16 UN"}
+def msv(dashes, cable=None):
+    return {d: dict(ref=f"MIL-DTL-5015 shell {MSV[d]}", thread=MSVT[d], **({"cable": cable[d]} if cable and d in cable else {})) for d in dashes}
+CL18 = {"01":"0.062-0.125 (1.6-3.2)","02":"0.125-0.250 (3.2-6.4)","03":"0.250-0.375 (6.4-9.5)","04":"0.375-0.500 (9.5-12.7)","05":"0.500-0.625 (12.7-15.9)",
+        "06":"0.625-0.750 (15.9-19.1)","07":"0.750-0.875 (19.1-22.2)","08":"0.875-1.000 (22.2-25.4)","09":"1.000-1.125 (25.4-28.6)","10":"1.125-1.250 (28.6-31.8)"}
+CL21 = {"01":"0.062-0.125 (1.6-3.2)","02":"0.125-0.250 (3.2-6.4)","03":"0.250-0.375 (6.4-9.5)","04":"0.312-0.500 (7.9-12.7)","05":"0.437-0.625 (11.1-15.9)",
+        "06":"0.562-0.750 (14.3-19.1)","07":"0.687-0.875 (17.4-22.2)","08":"0.812-1.000 (20.6-25.4)","09":"0.937-1.125 (23.8-28.6)","10":"1.062-1.250 (27.0-31.8)"}
+CLR = dict(zip(S3, [("01","02"),("01","03"),("02","04"),("02","05"),("02","06"),("03","07"),("03","08"),("03","09"),("04","10")]))
+LEN = {"":"Standard length 1.500 (38.1)","A":"Length 2.500 (63.5)","B":"Length 3.500 (88.9)","C":"Length 4.500 (114.3)"}
+A_THR = {"3":".562-24 UNEF","8":".500-20 UNF","10":".625-24 UNEF","12":".750-20 UNEF","14":".875-20 UNEF","16":"1.000-20 UNEF","18":"1.062-18 UNEF",
+         "20":"1.188-18 UNEF","22":"1.313-18 UNEF","24":"1.438-18 UNEF","28":"1.750-18 UNS","32":"2.000-18 UNS","36":"2.250-16 UN","40":"2.500-16 UN",
+         "44":"2.750-16 UN","48":"3.000-16 UN","61":"1.500-18 UNEF"}
+A_CAB = {"3":"0.125-0.204 (3.2-5.2)","8":"0.125-0.204 (3.2-5.2)","10":"0.187-0.286 (4.7-7.3)","12":"0.291-0.416 (7.4-10.6)","14":"0.351-0.476 (8.9-12.1)",
+         "16":"0.501-0.625 (12.7-15.9)","18":"0.518-0.706 (13.2-17.9)","20":"0.581-0.831 (14.8-21.1)","22":"0.644-0.956 (16.4-24.3)","24":"0.706-1.081 (17.9-27.5)",
+         "28":"0.750-1.187 (19.1-30.1)","32":"0.875-1.250 (22.2-31.8)","36":"0.938-1.375 (23.8-34.9)","40":"0.938-1.500 (23.8-38.1)","44":"1.188-1.750 (30.2-44.5)",
+         "48":"1.312-1.875 (33.3-47.6)","61":"0.706-1.081 (17.9-27.5)"}
+def asizes(note):
+    return {d: dict(ref=f"Accessory thread size {d} ({note})", thread=A_THR[d], cable=A_CAB[d]) for d in A_THR}
+SZ = "Shell size"; DASH = "Dash no. (shell size)"
+F = []
+for n, pg, nd, angle in [(38,"B-62","AS85049/124","Straight"),(39,"B-63","AS85049/126","90°")]:
+    F.append(dict(slash=n, page=pg, example=f"M85049/{n}S11W", new_design=nd,
+        pattern=rf"^M85049/{n}(?<lock>[SN-])(?<size>9|11|13|15|17|19|21|23|25)(?<finish>[ANSW])$",
+        fields=[["lock","Locking",LOCK],["size",SZ,None],["finish","Material / finish",F4]], sizes=s3sizes(), size_info="cable = cable entry min-max, in (mm)"))
+for n, pg, angle in [(124,"B-134",""),(126,"B-136","")]:
+    F.append(dict(slash=n, page=pg, example=f"M85049/{n}S09W",
+        pattern=rf"^M85049/{n}(?<lock>[SN-])(?<size>09|11|13|15|17|19|21|23|25)(?<finish>[ANWXYZS])$",
+        fields=[["lock","Locking",LOCK],["size",DASH,None],["finish","Material / finish",F7]],
+        sizes={("0"+s if len(s)==1 else s): v for s, v in s3sizes(cable=False).items()}))
+F.append(dict(slash=123, page="B-132", example="M85049/123S08W",
+    pattern=r"^M85049/123(?<lock>[SN-])(?<size>08|10|12|14|16|18|20|22|24)(?<finish>[ANWXYZS])$",
+    fields=[["lock","Locking",LOCK],["size",DASH,None],["finish","Material / finish",F7]],
+    sizes={("0"+s if len(s)==1 else s): v for s, v in s12sizes(cable=False).items()}))
+F.append(dict(slash=47, page="B-70", example="M85049/47SW10", new_design="AS85049/123",
+    pattern=r"^M85049/47(?<lock>[SN]?)(?<finish>[NSW])(?<size>8|10|12|14|16|18|20|22|24)$",
+    fields=[["lock","Locking",{"S":"Self-locking","N":"Self-locking, non-detented","":"Non-self-locking (no letter)"}],
+            ["finish","Material / finish",{k:F4[k] for k in "NSW"}],["size",DASH,None]], sizes=s12sizes(),
+    note="Finish comes BEFORE the dash number on this sheet. Supersedes MS27507."))
+F.append(dict(slash=49, page="B-74", example="M85049/49-2S10W", new_design="AS85049/121",
+    pattern=r"^M85049/49-2(?<lock>[SN-]?)(?<size>8|10|12|14|16|18|20|22|24)(?<finish>[ANSW])$",
+    fields=[["lock","Locking",{"S":"Self-locking","N":"Self-locking, non-detented","-":"Non-self-locking","":"Non-self-locking"}],
+            ["size",DASH,None],["finish","Material / finish",F4]], sizes=s12sizes(), note="Straight strain relief for MIL-DTL-38999 Series I & II and MIL-DTL-27599. Supersedes MS27506."))
+F.append(dict(slash=18, page="B-38", example="M85049/1811N03A",
+    pattern=r"^M85049/18-?0?(?<size>9|11|13|15|17|19|21|23|25)(?<finish>[NWXZ])(?<clamp>0[1-9]|10)(?<len>[ABC]?)$",
+    fields=[["size",SZ,None],["finish","Finish",{"N":"Electroless nickel","W":"Cadmium olive drab over electroless nickel (1,000 hr)","X":"Aluminum, nickel fluorocarbon polymer","Z":"Aluminum, zinc-nickel, black"}],
+            ["clamp","Clamp size (cable range, in (mm))",CL18],["len","Length",LEN]], sizes=s3sizes(cable=False), clamp_range={k: list(v) for k,v in CLR.items()}, note="Glenair shows shell 9 without a leading zero; 09 is accepted."))
+F.append(dict(slash=21, page="B-42", example="M85049/2111A02",
+    pattern=r"^M85049/21-?0?(?<size>9|11|13|15|17|19|21|23|25)(?<finish>[ANWXYZ])(?<clamp>0[1-9]|10)(?<len>[ABC]?)$",
+    fields=[["size",SZ,None],["finish","Finish",{k:F7[k] for k in "ANWXYZ"}],["clamp","Clamp size (cable range, in (mm))",CL21],["len","Length",LEN]],
+    sizes=s3sizes(cable=False), clamp_range={k: list(v) for k,v in CLR.items()}, note="Glenair shows shell 9 without a leading zero; 09 is accepted."))
+F.append(dict(slash=20, page="B-41", example="M85049/20-11W",
+    pattern=r"^M85049/20-?(?<size>9|11|13|15|17|19|21|23|25)(?<finish>[NWXZ])$",
+    fields=[["size",SZ,None],["finish","Finish",{"N":"Electroless nickel","W":"Cadmium olive drab over electroless nickel (1,000 hr)","X":"Aluminum, nickel fluorocarbon polymer","Z":"Aluminum, zinc-nickel, black"}]],
+    sizes={s: dict(v, crimp_ring=f"M85049/26-2-{int(s)-1}") for s, v in s3sizes(cable=False).items()}))
+F.append(dict(slash=1, page="B-2", example="M85049/1-12B", superseded="MS3057-xxB",
+    pattern=r"^M85049/1-(?<size>3|4|6|8|10|12|16|20|24|28|32|40)B$", fields=[["size",DASH,None]], sizes=msv(list(MSV))))
+F.append(dict(slash=2, page="B-3", example="M85049/2-12C", superseded="MS3057-xxC",
+    pattern=r"^M85049/2-(?<size>3|4|6|8|10|12|16|20|24|28|32)C$", fields=[["size",DASH,None]],
+    sizes=msv([d for d in MSV if d!="40"], {"3":"max 0.219 (5.6)","4":"max 0.312 (7.9)","6":"max 0.438 (11.1)","8":"max 0.531 (13.5)","10":"max 0.625 (15.9)","12":"max 0.750 (19.1)",
+        "16":"max 0.938 (23.8)","20":"max 1.250 (31.8)","24":"max 1.375 (34.9)","28":"max 1.625 (41.3)","32":"max 1.875 (47.6)"})))
+F.append(dict(slash=41, page="B-64", example="M85049/41-3A", superseded="MS3057-xxA",
+    pattern=r"^M85049/41-(?<size>3|4|6|8|10|12|16|20|24|28|32|40)A$", fields=[["size",DASH,None]],
+    sizes=msv(list(MSV), {"3":"max 0.250 (6.4)","4":"max 0.312 (7.9)","6":"max 0.438 (11.1)","8":"max 0.562 (14.3)","10":"max 0.625 (15.9)","12":"max 0.750 (19.1)",
+        "16":"max 0.938 (23.8)","20":"max 1.250 (31.8)","24":"max 1.375 (34.9)","28":"max 1.625 (41.3)","32":"max 1.875 (47.6)","40":"max 2.375 (60.3)"}),
+    note="Finish is cadmium olive drab over electroless nickel (1,000 hr salt spray); there is no finish letter."))
+F.append(dict(slash=42, page="B-65", example="M85049/42-10DW", superseded="MS3057-xxD + finish",
+    pattern=r"^M85049/42-(?<size>4|6|8|10|12|16|20|24|28|32)D(?<finish>XS|YS|ZS|[NWXYZBS])$",
+    fields=[["size",DASH,None],["finish","Material / finish",{"N":"Aluminum, electroless nickel","W":"Aluminum, 1,000 hr cadmium over electroless nickel","X":"Aluminum, nickel fluorocarbon polymer",
+        "Y":"Aluminum, pure dense electrodeposited aluminum","Z":"Aluminum, zinc-nickel black","B":"Stainless steel, cadmium black","S":"Stainless steel, passivated",
+        "XS":"Stainless steel, nickel fluorocarbon polymer","YS":"Stainless steel, pure dense electrodeposited aluminum","ZS":"Stainless steel, zinc-nickel black"}]],
+    sizes=msv(["4","6","8","10","12","16","20","24","28","32"], {"4":"0.125-0.312 (3.2-7.9)","6":"0.250-0.437 (6.4-11.1)","8":"0.312-0.562 (7.9-14.3)","10":"0.350-0.625 (8.9-15.9)",
+        "12":"0.500-0.750 (12.7-19.1)","16":"0.625-0.937 (15.9-23.8)","20":"0.875-1.250 (22.2-31.8)","24":"1.000-1.375 (25.4-34.9)","28":"1.250-1.625 (31.8-41.3)","32":"1.437-1.875 (36.5-47.6)"})))
+F.append(dict(slash=43, page="B-66", example="M85049/43S10W", superseded="MS3415",
+    pattern=r"^M85049/43(?<lock>[SN-])(?<size>3|8|10|12|14|16|18|20|22|24|28|32|36|40|44|48|61)(?<finish>[ANWXYZ])$",
+    fields=[["lock","Locking",LOCK],["size",DASH,None],["finish","Finish",{k:F7[k] for k in "ANWXYZ"}]], sizes=asizes("AS50151 / 26482 Series 2 / 83723"),
+    note="Dash 3 and 61 are non-self-locking only."))
+F.append(dict(slash=52, page="B-77", example="M85049/52S10W", superseded="MS3417", new_design="AS85049/118",
+    pattern=r"^M85049/52(?<lock>S|N|-1|-)(?<size>3|8|10|12|14|16|18|20|22|24|28|32|36|40|44|48|61)(?<finish>[ANSW])$",
+    fields=[["lock","Locking",{"S":"Self-locking","N":"Self-locking, non-detented","-1":"Non-self-locking","-":"Non-self-locking"}],["size",DASH,None],
+            ["finish","Material / finish",{"A":"Aluminum, black anodize","N":"Aluminum, electroless nickel","S":"Stainless steel, passivated","W":"Aluminum, 1,000 hr cadmium olive drab"}]],
+    sizes=asizes("AS50151 / 26482 Series 2 / 83723"), note="Dash 3 and 61 are not available self-locking; dash 28 and up and 61 are not available under M83723/15S."))
+json.dump(F, open("m85049_formats.json","w"), indent=1, ensure_ascii=False)
+print(len(F), [f["slash"] for f in F])
+
+import sqlite3, os, sys
+if len(sys.argv) > 1:
+    db = sqlite3.connect(sys.argv[1])
+    db.execute("drop table if exists m85049_formats")
+    db.execute("create table m85049_formats (slash integer primary key, spec_json text, source text)")
+    for f in F:
+        db.execute("insert into m85049_formats values (?,?,?)", (f["slash"], json.dumps(f, ensure_ascii=False),
+                   f"Glenair Mil-Spec Backshells catalog, AS85049/{f['slash']} page {f['page']}"))
+    db.commit(); print("m85049_formats:", len(F))
