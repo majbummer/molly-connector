@@ -377,8 +377,50 @@ public class ConnectorService
         if (t == null) return null;
         return t.Contains("**") ? $"{what} {code}: inactive for new design for Air Force" : t.Contains('*') ? $"{what} {code}: inactive for new design" : "";
     }
+    public const string Qpl50151Source = "DLA QPL-50151-29 Supplemental Information Sheet, 6 Mar 2025";
+    public static readonly System.Text.RegularExpressions.Regex Qpl50151Pn = new(@"^(MS310[0-8]|MS34[05]\d|MS3436|MS3507|MS25183)([A-Z]{1,3})?(\d{1,2}[A-Z]{0,2}-\d+)([PS])([WXYZ])?$");
+    public static (string Name, string Source)? QplFor(string pn) =>
+        System.Text.RegularExpressions.Regex.IsMatch(pn, @"^(MS27\d{3}|D38999/)") ? ("QPL-38999", QplSource) :
+        Qpl50151Pn.IsMatch(pn) ? ("QPL-50151 (AS50151 / MIL-DTL-5015)", Qpl50151Source) : null;
+
+    private List<QualifiedSource> GetQualifiedSources50151(string pn)
+    {
+        var m = Qpl50151Pn.Match(pn);
+        if (!m.Success) return new();
+        string sheet = m.Groups[1].Value, cls = m.Groups[2].Value, ins = m.Groups[3].Value;
+        List<dynamic> rows;
+        try { using var db = Open(); rows = db.Query("SELECT * FROM qpl_50151 WHERE sheets_json LIKE @p ORDER BY supplier", new { p = $"%\"{sheet}\"%" }).ToList(); }
+        catch { return new(); }
+        var res = new List<QualifiedSource>();
+        var seen = new HashSet<string>();
+        foreach (var r in rows)
+        {
+            var classes = System.Text.Json.JsonSerializer.Deserialize<List<string>>((string)r.classes_json) ?? new();
+            var inserts = System.Text.Json.JsonSerializer.Deserialize<List<string>>((string)r.inserts_json) ?? new();
+            var mfr = System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, string>>((string)r.mfr_json) ?? new();
+            var notes = System.Text.Json.JsonSerializer.Deserialize<List<string>>((string)r.notes_json) ?? new();
+            if (classes.Count > 0 && !classes.Contains(cls == "" ? "-" : cls)) continue;
+            var hit = inserts.FirstOrDefault(x => x.TrimEnd('*') == ins);
+            if (hit == null) continue;
+            var nl = new List<string>();
+            int stars = hit.Length - hit.TrimEnd('*').Length;
+            if (stars > 0)
+            {
+                var fn = notes.FirstOrDefault(n => n.StartsWith(new string('*', stars)) && !n.StartsWith(new string('*', stars + 1)));
+                nl.Add(fn != null ? fn.TrimStart('*').Trim() : $"Insert {ins} is footnoted ({new string('*', stars)}) on the QPL");
+            }
+            nl.AddRange(notes.Where(n => n.StartsWith("(") && System.Text.RegularExpressions.Regex.IsMatch(n, $@"(?<![\d-]){System.Text.RegularExpressions.Regex.Escape(ins)}(?![\d])")).Select(n => "Test reference limited to certain inserts " + n));
+            string desig = mfr.TryGetValue(sheet, out var d) ? d + "( )" : "";
+            string key = (string)r.supplier + desig;
+            if (!seen.Add(key)) continue;
+            res.Add(new((string)r.supplier, desig, (string)r.test_refs, nl.Count > 0 ? string.Join("; ", nl) : null));
+        }
+        return res;
+    }
+
     public List<QualifiedSource> GetQualifiedSources(string pn)
     {
+        if (Qpl50151Pn.IsMatch(pn)) return GetQualifiedSources50151(pn);
         string sheet, cls, shellKey, ins, ct; string? fin = null;
         var m = System.Text.RegularExpressions.Regex.Match(pn, @"^(MS27\d{3})([A-Z])(\d{1,2})([A-Z])(\d{1,3})([A-Z])[A-D]?$");
         if (m.Success) { sheet = m.Groups[1].Value; cls = m.Groups[2].Value; shellKey = m.Groups[3].Value; fin = m.Groups[4].Value; ins = m.Groups[5].Value; ct = m.Groups[6].Value; }
