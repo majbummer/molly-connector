@@ -1,0 +1,38 @@
+@page "/prefix-guide"
+@model PrefixGuideModel
+@{
+    ViewData["Title"] = "Obsolete Connector Part Number Prefix Guide - Bendix, Cannon, Deutsch, Pyle, Boeing BACC";
+    ViewData["Description"] = $"{Model.Rows.Count} connector part number prefixes (Bendix, ITT Cannon, Deutsch, Amphenol, Pyle National, Souriau, Boeing BACC and more) with the MIL specification and series they belong to.";
+    ViewData["BodyClass"] = "page-scroll";
+}
+<div class="g38">
+  <div class="g38-hero">
+    <h1>Connector Part Number Prefix Guide</h1>
+    <p>What specification and series an old or commercial connector prefix belongs to - for obsolete numbers on old drawings that do not decode as a MIL part number.
+       Typing an unrecognised number into the <a href="/decode">decoder</a> or the search shows the matching rows automatically.</p>
+    <input id="pFilter" class="bs-filter" placeholder="Filter: e.g. PT, KPT, BACC63, 26482, Bendix" oninput="pFilt(this.value)" />
+  </div>
+  <section class="g38-sec">
+    <div class="g38-scroll"><table class="ref-table bs-table" id="pTable">
+      <thead><tr><th>Prefix</th><th>Specification</th><th>Series</th><th>Source (maker)</th></tr></thead>
+      <tbody>
+      @foreach (var r in Model.Rows)
+      {
+        <tr><td class="amber mono"><b>@r.prefix</b></td><td>@r.spec</td><td>@r.series</td><td>@r.source@if (r.note != null) { <br><small>@r.note</small> }</td></tr>
+      }
+      </tbody>
+    </table></div>
+  </section>
+  <p class="g38-note">Source: @ConnectorDB.Services.ConnectorService.PrefixGuideSource, printed as published. This is a tooling vendor's guide, not a connector maker's
+     document, and it is from 2004: specifications are shown with their old MIL-C names (now MIL-DTL), and makers have since merged or been renamed
+     (for example Bendix connectors became Amphenol). "( )" in a prefix stands for one or more characters. Every row whose MIL designation we could check against
+     verified connectors on this site agreed.</p>
+</div>
+@section Scripts {
+<script>
+function pFilt(q) {
+  q = q.trim().toLowerCase();
+  document.querySelectorAll('#pTable tbody tr').forEach(tr => tr.style.display = !q || tr.textContent.toLowerCase().includes(q) ? '' : 'none');
+}
+</script>
+}

@@ -133,6 +133,7 @@ async function runDecode() {
         Check the prefix and try again, or use the
         <a href="/" style="color:var(--amber)">connector search</a> to look it up directly.
       </div>
+      ${await prefixGuideHtml(pn)}
     </div>`;
     return;
   }

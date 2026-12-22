@@ -533,6 +533,27 @@ public class ConnectorService
     {
         try { using var db = Open(); return db.Query("SELECT * FROM m22520_tools").ToList(); } catch { return new(); }
     }
+    // ── Connector prefix guide (Connector Microtooling Systems, 2004) - suggestions for unrecognised / obsolete part numbers ──
+    public const string PrefixGuideSource = "Connector Microtooling Systems, \"Connector Reference Guide by Part Number Prefix\" (2004)";
+    public record PrefixGuideRow(long id, string prefix, string spec, string series, string source, long page, string regex, long literal_len, string? note);
+    private static List<(PrefixGuideRow Row, System.Text.RegularExpressions.Regex[] Rx)>? _prefixGuide;
+    public List<PrefixGuideRow> GetPrefixGuide()
+    {
+        try { using var db = Open(); return db.Query<PrefixGuideRow>("SELECT * FROM prefix_guide ORDER BY id").ToList(); } catch { return new(); }
+    }
+    /// <summary>Guide rows whose prefix matches the start of a part number, longest prefix first. Single-character prefixes only when nothing longer matches.</summary>
+    public List<PrefixGuideRow> MatchPrefixGuide(string pn)
+    {
+        _prefixGuide ??= GetPrefixGuide().Select(r => (r, System.Text.Json.JsonSerializer.Deserialize<string[]>(r.regex)!
+                              .Select(x => new System.Text.RegularExpressions.Regex(x, System.Text.RegularExpressions.RegexOptions.Compiled)).ToArray())).ToList();
+        var u = System.Text.RegularExpressions.Regex.Replace(pn.Trim().ToUpperInvariant(), @"\s+", "");
+        if (u.Length < 2) return new();
+        var hits = _prefixGuide.Where(g => g.Rx.Any(x => x.IsMatch(u))).Select(g => g.Row).OrderByDescending(r => r.literal_len).ToList();
+        if (hits.Count == 0) return hits;
+        var best = hits[0].literal_len;
+        return hits.Where(r => r.literal_len >= Math.Min(best, 3)).Take(12).ToList();
+    }
+
     public List<dynamic> GetAstroTools()
     {
         try { using var db = Open(); return db.Query("SELECT * FROM astro_tools ORDER BY mil_pn, astro_pn").ToList(); } catch { return new(); }

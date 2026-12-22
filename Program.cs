@@ -87,6 +87,9 @@ app.MapGet("/api/contacts/{partNumber}", (string partNumber, ConnectorService sv
     return result is null ? Results.NotFound() : Results.Ok(result);
 });
 
+app.MapGet("/api/prefix-guide/{**pn}", (string pn, ConnectorService svc) =>
+    Results.Ok(new { source = ConnectorService.PrefixGuideSource, matches = svc.MatchPrefixGuide(pn) }));
+
 app.MapGet("/api/decode/{partNumber}", (string partNumber) =>
 {
     var result = PartNumberDecoder.Decode(Uri.UnescapeDataString(partNumber));
@@ -165,7 +168,7 @@ app.MapMethods("/sitemap.xml", getHead, (ConnectorService svc) => Xml("index", (
 
 app.MapMethods("/sitemap-pages.xml", getHead, () => Xml("pages", () =>
 {
-    string[] paths = { "/", "/decode", "/guides", "/d38999", "/dsub", "/samtec-minimate", "/molex", "/builder", "/fai", "/contacts", "/reference", "/backshells", "/crimp-tools", "/donate" };
+    string[] paths = { "/", "/decode", "/guides", "/d38999", "/dsub", "/samtec-minimate", "/molex", "/builder", "/fai", "/contacts", "/reference", "/backshells", "/crimp-tools", "/prefix-guide", "/donate" };
     string[] priorities = { "1.0", "0.9", "0.8", "0.9", "0.9", "0.8", "0.8", "0.9", "0.9", "0.8", "0.8", "0.8", "0.8", "0.5" };
     var sb = new System.Text.StringBuilder(Head).Append($"<urlset {Ns}>");
     for (int i = 0; i < paths.Length; i++)

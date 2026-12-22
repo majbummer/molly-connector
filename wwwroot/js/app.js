@@ -96,6 +96,7 @@ function renderResults(rows, q = '') {
   if (!count) {
     document.getElementById('resultsList').innerHTML =
       `<div class="no-results"><span class="icon">🔍</span>No connectors matched.</div>`;
+    if (q) prefixGuideHtml(q).then(h => { if (h) document.getElementById('resultsList').insertAdjacentHTML('beforeend', `<div style="padding:0 16px 16px">${h}</div>`); });
     return;
   }
 
