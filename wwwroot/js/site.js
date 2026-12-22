@@ -39,7 +39,7 @@ async function prefixGuideHtml(pn) {
   if (!d || !d.matches || !d.matches.length) return '';
   const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const weak = d.matches[0].literal_len < 2;
-  const rows = d.matches.map(m => `<tr><td class="mono"><b>${esc(m.prefix)}</b></td><td>${esc(m.spec)}</td><td>${esc(m.series)}</td><td>${esc(m.source)}</td></tr>`).join('');
+  const rows = d.matches.map(m => `<tr><td class="mono"><b>${esc(m.prefix)}</b></td><td>${esc(m.spec)}</td><td>${esc(m.series)}</td><td>${esc(m.source)}${m.note ? `<br><small>${esc(m.note)}</small>` : ''}</td></tr>`).join('');
   return `<div class="prefix-guide-hit" style="margin-top:18px;text-align:left">
     <div style="font-size:14px;color:var(--text);margin-bottom:6px">Possible match by prefix${weak ? ' (one-letter prefix - a weak match)' : ''}</div>
     <table class="ref-table"><thead><tr><th>Prefix</th><th>Specification</th><th>Series</th><th>Source</th></tr></thead><tbody>${rows}</tbody></table>

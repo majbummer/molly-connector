@@ -28,6 +28,11 @@ def to_regex(lit):
     if r.endswith("\\-"): r = r[:-2] + "-?"
     return "^" + r
 
+# Rows the guide prints in a family notation rather than as a real part-number prefix
+OVERRIDES = {
+    "CA-E/R": ([r"^CA\d{4}(E|R(?!X))"], 3, 'Guide prints "CA-E/R"; matched here as CA + 4-digit shell type + E or R (e.g. CA3106E). That reading of the notation is ours, not the guide\'s.'),
+    "CA-RX": ([r"^CA\d{4}RX"], 4, 'Guide prints "CA-RX"; matched here as CA + 4-digit shell type + RX. That reading of the notation is ours, not the guide\'s.'),
+}
 db.execute("drop table if exists prefix_guide")
 db.execute("""create table prefix_guide (id integer primary key, prefix text, spec text, series text, source text, page int,
               regex text, literal_len int, note text)""")
@@ -47,11 +52,10 @@ for r in rows:
         r["db"] = "; ".join(f"{s} / {se} ({n})" for (s, se), n in r["_db"].most_common(4)); del r["_db"]
 for r in rows:
     lits = literals(r["prefix"])
+    rx, ln, note = OVERRIDES.get(r["prefix"], ([to_regex(l) for l in lits], min(len(l.replace("( )", "").rstrip("-")) for l in lits), r.get("note")))
     db.execute("insert into prefix_guide (prefix, spec, series, source, page, regex, literal_len, note) values (?,?,?,?,?,?,?,?)",
-               (r["prefix"], r["spec"], r["series"], r["source"], r["page"], json.dumps([to_regex(l) for l in lits]),
-                min(len(l.replace("( )", "").rstrip("-")) for l in lits), r.get("note")))
+               (r["prefix"], r["spec"], r["series"], r["source"], r["page"], json.dumps(rx), ln, note))
 db.commit()
 print("prefix_guide:", len(rows))
 for r in rows:
     if r.get("db"): print(f'  {r["prefix"]:<22} guide: {r["spec"]} {r["series"]:<12} | ours: {r["db"]}')
-json.dump(rows, open(os.path.join(here, "_prefix_check.json"), "w"), indent=0)
