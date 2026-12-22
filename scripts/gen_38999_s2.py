@@ -85,7 +85,7 @@ for arr in CATALOG:
                                  f"Contacts: {ctdesc}.", "Polarization " + (key if key else "N (normal, omitted)") + "."]
                         if a.get("inactive"): notes.append("Insert arrangement inactive for new design (MIL-STD-1560C).")
                         if sheet == "27473": notes.append("MS27473M (12 July 2002): inactive for new design.")
-                        if sheet == "27500": notes.append("MS27500: straight plug with 90 deg backshell; class E per the Amphenol JT/LJT catalog (JT08RE = MS27500E) and the Conesys AE200 datasheet.")
+                        if sheet == "27500": notes.append("MS27500: straight plug with 90 deg backshell; class E per the Amphenol JT/LJT catalog (JT08RE = MS27500E) and the Conesys AE200 datasheet. QPL-38999 SIS (29 Oct 2026): INACTIVE FOR NEW DESIGN - use an MS27473 plug with an MS27507 90 deg elbow.")
                         if sheet == "27472": notes.append("MS27472J (2 Feb 2012): reactivated, may be used for new and existing designs.")
                         notes.append("Series II non-scoop-proof, low silhouette, bayonet coupling - see MIL-DTL-38999M 6.1.1a "
                                      "for application cautions (blind mating, scooping). Rule-built part number.")

@@ -17,6 +17,8 @@ public class ConnectorPageModel : PageModel
     public List<(string Pn, string Maker, string Source)> Equivalents { get; private set; } = new();
     public List<ConnectorDB.Models.SeriesEquivalent> SeriesEquivalents { get; private set; } = new();
     public string FromPN { get; private set; } = "";
+    public List<ConnectorService.QualifiedSource> QualifiedSources { get; private set; } = new();
+    public bool QplCovered { get; private set; }
 
     public IActionResult OnGet(string partNumber)
     {
@@ -40,6 +42,8 @@ public class ConnectorPageModel : PageModel
         Equivalents = result.equivalents;
         SeriesEquivalents = result.seriesEquivalents;
         FromPN      = Request.Query["from"].ToString();
+        QplCovered  = System.Text.RegularExpressions.Regex.IsMatch(RequestedPN, @"^(MS27\d{3}|D38999/)");
+        if (QplCovered) QualifiedSources = _svc.GetQualifiedSources((string)Connector!.partNumber);
         return Page();
     }
 }

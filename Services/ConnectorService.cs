@@ -366,6 +366,54 @@ public class ConnectorService
             "SELECT COUNT(*) FROM connectors WHERE spec NOT LIKE '%Cross Reference%'");
     }
 
+    // ── QPL-38999 qualified sources (DLA Supplemental Information Sheet, 29 Oct 2026) ───────────────
+    public record QualifiedSource(string Supplier, string MfrDesignation, string TestRef, string? Note);
+    public const string QplSource = "DLA QPL-38999 Supplemental Information Sheet, 29 Oct 2026";
+    private static List<string> Tok(string? s) => (s ?? "").Split(',', ';').Select(t => t.Trim()).Where(t => t != "").ToList();
+    private static string Bare(string t) => System.Text.RegularExpressions.Regex.Replace(t, @"[\*#].*$", "").Trim();
+    private static string? Mark(List<string> list, string code, string what)
+    {
+        var t = list.FirstOrDefault(x => Bare(x) == code);
+        if (t == null) return null;
+        return t.Contains("**") ? $"{what} {code}: inactive for new design for Air Force" : t.Contains('*') ? $"{what} {code}: inactive for new design" : "";
+    }
+    public List<QualifiedSource> GetQualifiedSources(string pn)
+    {
+        string sheet, cls, shellKey, ins, ct; string? fin = null;
+        var m = System.Text.RegularExpressions.Regex.Match(pn, @"^(MS27\d{3})([A-Z])(\d{1,2})([A-Z])(\d{1,3})([A-Z])[A-D]?$");
+        if (m.Success) { sheet = m.Groups[1].Value; cls = m.Groups[2].Value; shellKey = m.Groups[3].Value; fin = m.Groups[4].Value; ins = m.Groups[5].Value; ct = m.Groups[6].Value; }
+        else
+        {
+            m = System.Text.RegularExpressions.Regex.Match(pn, @"^(D38999/\d{2})([A-Z])([A-HJ])(\d{1,3})([A-Z])[A-Z]$");
+            if (!m.Success) return new();
+            sheet = m.Groups[1].Value; cls = m.Groups[2].Value; shellKey = m.Groups[3].Value; ins = m.Groups[4].Value; ct = m.Groups[5].Value;
+        }
+        List<dynamic> rows;
+        try { using var db = Open(); rows = db.Query("SELECT * FROM qpl_listings WHERE gov_sheet = @sheet ORDER BY supplier", new { sheet }).ToList(); }
+        catch { return new(); }
+        var res = new List<QualifiedSource>();
+        foreach (var r in rows)
+        {
+            var notes = new List<string>();
+            var classes = Tok((string?)r.classes); var fins = Tok((string?)r.finishes); var styles = Tok((string?)r.styles);
+            if (classes.Count > 0) { var x = Mark(classes, cls, "Class"); if (x == null) continue; if (x != "") notes.Add(x); }
+            if (fin != null && fins.Count > 0) { var x = Mark(fins, fin, "Finish"); if (x == null) continue; if (x != "") notes.Add(x); }
+            if (styles.Count > 0) { var x = Mark(styles, ct, "Contact style"); if (x == null) continue; if (x != "") notes.Add(x); }
+            var insMap = System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, List<string>>>((string)r.inserts_json) ?? new();
+            if (insMap.Count > 0)
+            {
+                if (!insMap.TryGetValue(shellKey, out var list)) continue;
+                var t = list.FirstOrDefault(x => int.TryParse(Bare(x).Split(' ')[0], out var v) && v == int.Parse(ins));
+                if (t == null) continue;
+                if (t.Contains("Not valid")) notes.Add(t[(t.IndexOf('(') + 1)..].TrimEnd(')'));
+                else if (t.Contains('*')) notes.Add($"Insert {ins}: inactive for new design");
+            }
+            if (!string.IsNullOrEmpty((string?)r.note)) notes.Add((string)r.note);
+            res.Add(new((string)r.supplier, (string)r.mfr_designation, (string)r.test_ref, notes.Count > 0 ? string.Join("; ", notes) : null));
+        }
+        return res;
+    }
+
     public IEnumerable<string> GetContactPartNumbers()
     {
         using var db = Open();

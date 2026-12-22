@@ -52,7 +52,9 @@ app.MapGet("/api/equivalents/{**pn}", (string pn, ConnectorService svc) =>
     pn = Uri.UnescapeDataString(pn ?? "").Trim().ToUpperInvariant();
     var c = svc.GetConnectorBasic(pn);
     var eq = CrossReference.Equivalents(pn).Select(e => new { pn = e.Pn, maker = e.Maker, source = e.Source });
-    return Results.Ok(new { partNumber = pn, inDatabase = c != null, summary = c == null ? null : $"{c.ShellStyle}, {c.ContactCount} x size {c.ContactSize}", equivalents = eq });
+    var qs = System.Text.RegularExpressions.Regex.IsMatch(pn, @"^(MS27\d{3}|D38999/)") ? svc.GetQualifiedSources(pn) : null;
+    return Results.Ok(new { partNumber = pn, inDatabase = c != null, summary = c == null ? null : $"{c.ShellStyle}, {c.ContactCount} x size {c.ContactSize}", equivalents = eq,
+                            qualified = qs?.Select(q => new { supplier = q.Supplier, designation = q.MfrDesignation, note = q.Note }) });
 });
 app.MapGet("/api/summary", (ConnectorService svc) => svc.GetSummary());
 

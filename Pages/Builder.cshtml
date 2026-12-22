@@ -101,7 +101,10 @@ async function showEquivalents(pn) {
   const list = r.equivalents.length
     ? r.equivalents.map(e => `<div class="eq-row"><span class="eq-maker">${esc(e.maker)}</span><a class="eq-pn" href="/decode?pn=${encodeURIComponent(e.pn)}">${esc(e.pn)}</a><span class="eq-src">${esc(e.source)}</span></div>`).join('')
     : '<div class="eq-row eq-none">No manufacturer equivalents on file for this part number.</div>';
-  el.innerHTML = `<div class="suffix-notes-title">Same Part From Other Makers</div>${status}${list}`;
+  const qual = r.qualified == null ? '' : `<div class="suffix-notes-title" style="margin-top:10px">Qualified Sources (QPL-38999) · ${r.qualified.length}</div>` +
+    (r.qualified.length ? r.qualified.map(q => `<div class="eq-row"><span class="eq-maker">${esc(q.supplier)}</span><span class="eq-pn">${esc(q.designation)}</span><span class="eq-src">${esc(q.note || '')}</span></div>`).join('')
+      : '<div class="eq-row eq-none">No manufacturer on the QPL-38999 supplemental information sheet is qualified for this exact combination.</div>');
+  el.innerHTML = `<div class="suffix-notes-title">Same Part From Other Makers</div>${status}${list}${qual}`;
   el.style.display = 'block';
 }
 
