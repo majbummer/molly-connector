@@ -411,8 +411,65 @@ public static class PartNumberDecoder
     }
 
     // BACC63 (Boeing standard) as printed in the Souriau 8D catalog
+    // Boeing BACC63CM / CN stainless steel firewall connectors (MIL-DTL-83723 Series III family), from the Amphenol Pyle
+    // "MIL-DTL-83723, Series III" catalog section: How to Order - Boeing Designation, quick-reference pages and insert chart.
+    private static readonly System.Text.RegularExpressions.Regex Bacc63CmCn =
+        new(@"^BACC63(CM|CN)(\d{2})([BD]?)(\d{2})([PS])([6789NY]?)(A?)$");
+    // Boeing qualified insert arrangements (catalog insert chart, marked ***): contacts x size
+    private static readonly Dictionary<string, (int n, string size, bool ms)> Bacc63CmCnInserts = new()
+    {
+        ["12-03"] = (3, "16", true), ["14-04"] = (4, "12", true), ["14-07"] = (7, "16", true), ["16-10"] = (10, "16", true),
+        ["18-14"] = (14, "16", true), ["20-16"] = (16, "16", true), ["22-19"] = (19, "16", true), ["24-30"] = (30, "16", false), ["28-42"] = (42, "16", false)
+    };
+    private const string PyleCatalog = "Amphenol Aerospace Pyle catalog, MIL-DTL-83723 Series III section (How to Order - Boeing Designation, p. 31)";
+    private static DecodeResult DecodeBacc63CmCn(string pn)
+    {
+        var f = new List<DecodedField>();
+        if (System.Text.RegularExpressions.Regex.IsMatch(pn, @"^BACC63(BR|BT)"))
+        {
+            var now = pn.StartsWith("BACC63BR") ? "BACC63CM" : "BACC63CN";
+            f.Add(new(pn[..8], "Boeing Standard", pn.StartsWith("BACC63BR") ? "Firewall plug - superseded" : "Firewall square flange receptacle - superseded", $"Superseded by {now}"));
+            return new DecodeResult(pn, "BACC63", "Boeing BACC63 (superseded)", f,
+                $"The Pyle catalog says {now} supersedes {pn[..8]} but does not give the {pn[..8]} part number format, so the rest of the number is not decoded. Source: {PyleCatalog}.");
+        }
+        var m = Bacc63CmCn.Match(pn);
+        if (!m.Success)
+            return new DecodeResult(pn, "BACC63", "Boeing BACC63", f, "Does not follow BACC63[CM|CN][shell][B|D or none][insert][P|S][N|6|7|8|9|Y][A or none], e.g. BACC63CM18B14P8A.");
+        string sty = m.Groups[1].Value, shell = m.Groups[2].Value, mod = m.Groups[3].Value, ins = m.Groups[4].Value,
+               ct = m.Groups[5].Value, key = m.Groups[6].Value, opt = m.Groups[7].Value, arr = $"{shell}-{ins}";
+        var warn = new List<string>();
+        f.Add(new("BACC63", "Boeing Standard", "Boeing BACC63 firewall connector"));
+        f.Add(new(sty, "Shell Style", sty == "CM" ? "Threaded, non-decoupling plug, stainless steel firewall" : "Threaded, square flange receptacle, stainless steel firewall",
+                  sty == "CM" ? "Supersedes BACC63BR. Pyle lists it as a Boeing special on its M83723/95-/97 non-decoupling plug page" : "Supersedes BACC63BT. Pyle lists it as a Boeing special on its M83723/82-/83 square flange receptacle page"));
+        f.Add(new(shell, "Shell Size", $"Shell {shell}"));
+        f.Add(new(mod == "" ? "(none)" : mod, "Shell Modification", mod switch
+        {
+            "B" => "360\u00b0 accessory teeth per MS3155, plug and receptacle",
+            "D" => "360\u00b0 accessory teeth per MS3155, EMI grounding spring on plug only",
+            _ => "Accessory teeth per MIL-DTL-83723 Series III (normally 3 teeth)"
+        }));
+        if (Bacc63CmCnInserts.TryGetValue(arr, out var ia))
+            f.Add(new(ins, "Insert Arrangement", $"{arr}: {ia.n} contacts, size {ia.size}", ia.ms ? "Boeing qualified arrangement" : "Boeing qualified arrangement; the catalog marks it \"not an MS layout\""));
+        else
+        {
+            f.Add(new(ins, "Insert Arrangement", $"{arr}"));
+            warn.Add($"NOT QUALIFIED: {arr} is not one of the Boeing qualified arrangements (12-03, 14-04, 14-07, 16-10, 18-14, 20-16, 22-19, 24-30, 28-42).");
+        }
+        f.Add(new(ct, "Contact Type", ct == "P" ? "Pin contacts (crimp), gold plated per SAE AS39029" : "Socket contacts (crimp), gold plated per SAE AS39029"));
+        if (key == "") warn.Add("No keying letter: the catalog says to use N for normal keying.");
+        f.Add(new(key == "" ? "(none)" : key, "Keying", key switch { "N" => "Normal", "" => "Not given", _ => $"Alternate keying position {key} (rotation of the master key/keyway)" }));
+        f.Add(new(opt == "" ? "(none)" : opt, "Contacts Option", opt == "A" ? "With contacts and sealing plugs" : "Without contacts and sealing plugs"));
+        var bsk = string.Join(" ", new[] { "BSK", sty == "CM" ? "-12" : "-17", mod == "B" ? "E" : mod == "D" ? "F" : "", arr, ct, opt == "A" ? "D" : "E",
+                                            key is "" or "N" ? "" : key == "Y" ? "Y" : "0" + key, "Y126" }.Where(x => x != ""));
+        f.Add(new(bsk, "Pyle Commercial Equivalent", "Pyle BSK firewall connector qualified to Boeing, with variation Y126 (contact marking, required with BACC63CM/CN)",
+                  "Fields from the catalog's Boeing and commercial ordering tables, spaced as the catalog prints them; confirm the exact part number with Amphenol before ordering"));
+        warn.Add($"Decoded from the {PyleCatalog}. Confirm the exact part against the Boeing BACC63 standard.");
+        return new DecodeResult(pn, "BACC63", "Boeing BACC63CM/CN (MIL-DTL-83723 Series III family)", f, string.Join(" ", warn));
+    }
+
     private static DecodeResult DecodeBacc63(string pn)
     {
+        if (System.Text.RegularExpressions.Regex.IsMatch(pn, @"^BACC63(CM|CN|BR|BT)")) return DecodeBacc63CmCn(pn);
         var f = new List<DecodedField>();
         var m = CrossReference.Bacc63.Match(pn);
         if (!m.Success)
