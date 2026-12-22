@@ -1,6 +1,6 @@
 # Builds m85049_formats.json: part-number formats for the most common AS85049 sheets, hand-transcribed from the
 # Glenair Mil-Spec Backshells catalog B-pages. Each entry: regex with named groups, code tables, size table.
-import json
+import json, os
 S3 = ["9","11","13","15","17","19","21","23","25"]
 S3REF = dict(zip(S3, "ABCDEFGHJ"))
 S3THR = dict(zip(S3, ["M12 x 1-6H","M15 x 1-6H","M18 x 1-6H","M22 x 1-6H","M25 x 1-6H","M28 x 1-6H","M31 x 1-6H","M34 x 1-6H","M37 x 1-6H"]))
@@ -153,6 +153,151 @@ F.append(dict(slash=19, page="B-39", example="M85049/1911W03A",
     fields=[["size",SZ,None],["finish","Finish",{"N":"Electroless nickel","W":"Cadmium olive drab","X":"Nickel fluorocarbon polymer","Z":"Zinc-nickel"}],
             ["clamp","Clamp size (cable range, in (mm))",CL21],["len","Length",LEN]],
     sizes=s3sizes(cable=False), clamp_range={k: list(v) for k,v in CLR.items()}))
+
+
+# Shield-sock (pre-shield) shrink boot adapters: /109 straight + /111 90 deg (A interface), /112 + /114 (38999 I/II), /115 + /117 (38999 III/IV)
+ENTRY_D = [".250",".312",".375",".438",".500",".562",".625",".688",".750",".812",".875",".938","1.000","1.125","1.250","1.375","1.500",
+           "1.625","1.750","1.875","2.000","2.125","2.250","2.375","2.500"]
+ENTRY_MM = ["6.4","7.9","9.5","11.1","12.7","14.3","15.9","17.5","19.1","20.6","22.2","23.8","25.4","28.6","31.8","34.9","38.1","41.3","44.5","47.6","50.8","54.0","57.2","60.3","63.5"]
+ENTRY = {f"{i+1:02d}": f"Entry size {d} ({ENTRY_MM[i]}) +/- .020" for i, d in enumerate(ENTRY_D)}
+BRAID_FIN = {"T":"Tin-plated copper braid","K":"Nickel-plated copper braid"}
+SS_FIN = {"N":"Electroless nickel","W":"Cadmium olive drab over electroless nickel (1,000 hr salt spray)","X":"Nickel fluorocarbon polymer","Z":"Zinc-nickel"}
+BRAID_LEN = {str(i): f"Braid length {i} in" for i in range(6, 19)}
+DRAIN = {"":"No drain holes","D":"With drain holes"}
+SS_LOCK = {"S":"Detented, self-locking","N":"Non-detented, self-locking","-":"Non-self-locking"}
+def ssfields(size_label):
+    return [["lock","Coupling nut",SS_LOCK],["size",size_label,None],["braidfin","Shield (braid) finish",BRAID_FIN],["finish","Adapter finish",SS_FIN],
+            ["clamp","Entry size (Table II)",ENTRY],["braid","Braid length",BRAID_LEN],["drain","Drain holes",DRAIN]]
+SS_TAIL = r"(?<braidfin>[TK])(?<finish>[NWXZ])(?<clamp>0[1-9]|1\d|2[0-5])-(?<braid>[6-9]|1[0-8])(?<drain>D?)$"
+SS_A = {"03":("9/16-24 UNEF","AS81703 Series III 3"),"08":("1/2-20 UNF","MIL-DTL-26482 Series II / MIL-DTL-83723 Series III 8; MIL-DTL-5015 8S"),
+        "10":("5/8-24 UNEF","26482 Series II / 83723 Series III 10; 5015 10S & 10SL"),"12":("3/4-20 UNEF","AS81703 7; 26482 Series II / 83723 Series III 12; 5015 12S & 12"),
+        "14":("7/8-20 UNEF","AS81703 12; 26482 Series II / 83723 Series III 14; 5015 14S & 14"),"16":("1-20 UNEF","AS81703 19; 26482 Series II / 83723 Series III 16; 5015 16S & 16"),
+        "18":("1 1/16-18 UNEF","AS81703 27; 26482 Series II / 83723 Series III 18; 5015 18"),"20":("1 3/16-18 UNEF","AS81703 37; 26482 Series II / 83723 Series III 20; 5015 20"),
+        "22":("1 5/16-18 UNEF","26482 Series II / 83723 Series III 22; 5015 22"),"24":("1 7/16-18 UNEF","26482 Series II / 83723 Series III 24; 5015 24"),
+        "28":("1 3/4-18 UNS","MIL-DTL-5015 28"),"32":("2-18 UNS","MIL-DTL-5015 32"),"36":("2 1/4-16 UN","MIL-DTL-5015 36"),"40":("2 1/2-16 UN","MIL-DTL-5015 40"),
+        "44":("2 3/4-16 UN","MIL-DTL-5015 44"),"48":("3-16 UN","MIL-DTL-5015 48"),"61":("1 1/2-18 UNEF","AS81703 Series III 61")}
+SS_A_RNG = {"03":("01","01"),"08":("01","01"),"10":("01","03"),"12":("01","05"),"14":("02","06"),"16":("04","08"),"18":("05","09"),"20":("07","11"),
+            "22":("09","13"),"24":("11","14"),"28":("14","16"),"32":("16","17"),"36":("17","19"),"40":("19","21"),"44":("21","23"),"48":("23","25"),"61":("12","14")}
+SS_12_RNG = dict(zip(["08","10","12","14","16","18","20","22","24"], [("01","01"),("01","03"),("01","05"),("03","07"),("05","09"),("06","10"),("08","12"),("09","13"),("10","14")]))
+SS_3_RNG = dict(zip(["09","11","13","15","17","19","21","23","25"], SS_12_RNG.values()))
+for n, pg, ang in [(109,"B-114","Straight"),(111,"B-116","90°")]:
+    F.append(dict(slash=n, page=pg, example=f"M85049/{n}S10TW03-6D",
+        pattern=rf"^M85049/{n}(?<lock>[SN-])(?<size>03|08|10|12|14|16|18|20|22|24|28|32|36|40|44|48|61)" + SS_TAIL,
+        fields=ssfields(DASH), sizes={k: dict(ref=v[1], thread=v[0]) for k, v in SS_A.items()}, clamp_range={k: list(v) for k,v in SS_A_RNG.items()},
+        note=f"{ang} shield-sock shrink boot adapter. Shrink boot (when required) per AS5258."))
+for n, pg, ang in [(112,"B-118","Straight"),(114,"B-120","90°")]:
+    F.append(dict(slash=n, page=pg, example=f"M85049/{n}S10TW03-6D",
+        pattern=rf"^M85049/{n}(?<lock>[SN-])(?<size>08|10|12|14|16|18|20|22|24)" + SS_TAIL,
+        fields=ssfields(DASH), sizes=S12Z, clamp_range={k: list(v) for k,v in SS_12_RNG.items()},
+        note=f"{ang} shield-sock shrink boot adapter. Shrink boot (when required) per AS5258."))
+S3Z = {("0"+s if len(s)==1 else s): v for s, v in s3sizes(cable=False).items()}
+for n, pg, ang in [(115,"B-122","Straight"),(117,"B-124","90°")]:
+    F.append(dict(slash=n, page=pg, example=f"M85049/{n}S11TW03-6D",
+        pattern=rf"^M85049/{n}(?<lock>[SN-])(?<size>09|11|13|15|17|19|21|23|25)" + SS_TAIL,
+        fields=ssfields(SZ), sizes=S3Z, clamp_range={k: list(v) for k,v in SS_3_RNG.items()},
+        note=f"{ang} shield-sock shrink boot adapter. Shrink boot (when required) per AS5258."))
+
+
+# Dash-number sheets for the "A" interface (/6-/11, /23-/25; formerly MS3189, MS3188, MS3437): each dash number = shell + cable range
+DT = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "m85049_dash_tables.json")))
+DFIN = {"B":"Stainless steel, black cadmium","N":"Aluminum, electroless nickel","S":"Stainless steel, passivated",
+        "W":"Aluminum, 1,000 hr cadmium olive drab over electroless nickel","X":"Aluminum, nickel fluorocarbon polymer","Z":"Aluminum, zinc-nickel, black",
+        "XS":"Stainless steel, nickel fluorocarbon polymer","ZS":"Stainless steel, zinc-nickel, black"}
+DSH = [(6,"B-19","MS3189A","45° EMI/RFI environmental"),(7,"B-21","MS3189B","45° environmental"),(8,"B-23","MS3188A","90° EMI/RFI environmental"),
+       (9,"B-25","MS3188B","90° environmental"),(10,"B-27","MS3437A","Straight EMI/RFI environmental"),(11,"B-31","MS3437B","Straight environmental"),
+       (23,"B-43","MS3189C","45° EMI/RFI non-environmental"),(24,"B-45","MS3188C","90° EMI/RFI non-environmental"),(25,"B-47","MS3437C","Straight EMI/RFI non-environmental")]
+for n, pg, ms, kind in DSH:
+    sizes = {}
+    for dash, r in DT[str(n)].items():
+        style = r["style"] or ("2" if r["star"] else "1")
+        info = dict(ref=f"Shell {r['shell']}, style {style}",
+                    cable=f"{r['cmin'][0]}-{r['cmax'][0]} ({r['cmin'][1]}-{r['cmax'][1]})", thread=A_THR.get(r["shell"], ""))
+        if r["length"]: info["ref"] += f", length {r['length'][0]} ({r['length'][1]}) max"
+        info["ref"] += f"; M85049/42 size {r['ref42']} strain relief (ref)"
+        sizes[dash] = info
+        alt = dash.lstrip("0") if dash.startswith("0") else (dash.zfill(2) if len(dash) == 1 else None)
+        if alt and alt not in DT[str(n)]: sizes[alt] = info
+    F.append(dict(slash=n, page=pg, example=f"M85049/{n}-21W", superseded=ms,
+        pattern=rf"^M85049/{n}-(?<size>\d{{1,3}})(?<finish>XS|ZS|[BNSWXZ])$",
+        fields=[["size","Dash no. (shell + cable range)",None],["finish","Material / finish",DFIN]], sizes=sizes,
+        note=f"{kind} backshell (formerly {ms}). The dash number sets the shell size and cable range; the shell is the MIL-DTL-26482 Series 2 / 83723 Series III / AS50151 accessory size."))
+
+
+# E nuts (/31 "A" interface, /27 38999 I/II) and Qwik-Ty tie-wrap strain reliefs (/15-/16, /53-/55, /56-/57, /63)
+A_SIZES_E = {d: dict(ref=f"Accessory thread size {d}", thread=A_THR[d]) for d in A_THR}
+A_SIZES_E["22"] = dict(ref="Accessory thread size 22", thread="1.313-18 UNEF")
+F.append(dict(slash=31, page="B-57", example="M85049/31S22W", superseded="MS3416 / M83723/15N",
+    pattern=r"^M85049/31(?<lock>[SN-])(?<size>3|8|10|12|14|16|18|20|22|24|28|32|36|40|44|48|61)(?<finish>[ANWXYZ])$",
+    fields=[["lock","Locking",{"S":"Self-locking","N":"Self-locking, non-detented","-":"Non-self-locking"}],["size",DASH,None],["finish","Finish",{k:F7[k] for k in "ANWXYZ"}]],
+    sizes=A_SIZES_E, rules=[dict(when={"lock": ["S","N"], "size": ["3","61"]}, msg="No self-locking dimensions are given for dash 3 and 61 (non-self-locking only).")],
+    note="E nut (self-locking or non-self-locking). Supersedes MS3416 and M83723/15N."))
+F.append(dict(slash=27, page="B-53", example="M85049/27N10W", superseded="M38999/1",
+    pattern=r"^M85049/27(?<lock>[SN])(?<size>08|10|12|14|16|18|20|22|24)(?<finish>[NWXYZ])$",
+    fields=[["lock","Locking",{"S":"Self-locking","N":"Self-locking, non-detented"}],["size",DASH,None],
+            ["finish","Finish",{k:F7[k] for k in "NWXYZ"}]], sizes=S12Z, note="E nut for MIL-DTL-38999 Series I & II and MIL-DTL-27599. Supersedes M38999/1."))
+QT_CAB3 = dict(zip(S3, ["0.264 (6.7)","0.392 (10.0)","0.506 (12.9)","0.631 (16.0)","0.756 (19.2)","0.845 (21.5)","0.970 (24.6)","1.095 (27.8)","1.220 (31.0)"]))
+QT_CAB12 = dict(zip(S12, QT_CAB3.values()))
+QT_LOCK = {"-":"Non-self-locking","N":"Non-detented, self-locking","G":"Self-locking with ground lug","H":"Non-detented with ground lug","S":"Self-locking without ground lug"}
+FIN6 = {k:F7[k] for k in "ANWXYZ"}
+for n, ang in [(15,"45°"),(16,"90°")]:
+    F.append(dict(slash=n, page="B-36", example=f"M85049/{n}G11N",
+        pattern=rf"^M85049/{n}(?<lock>[-NGHS])0?(?<size>9|11|13|15|17|19|21|23|25)(?<finish>[ANWXYZ])$",
+        fields=[["lock","Configuration",QT_LOCK],["size",SZ,None],["finish","Finish",FIN6]],
+        sizes={k: dict(ref=f"Series III/IV shell {k}", thread=S3THR[k], cable=f"max {QT_CAB3[k]}") for k in S3},
+        note=f"{ang} Qwik-Ty strain relief (cable tie). Ground lug MS3367-1 on G and H configurations."))
+for n, ang, locks in [(56,"Straight","[-]"),(57,"45°","[-NGHS]"),(63,"90°","[-NGHS]")]:
+    rules = []
+    if n == 57: rules = [dict(when={"lock": ["-"]}, msg="Glenair lists non-self-locking (dash) for /56 only, not /57 - but Amphenol's catalog prints M85049/57-18W. Check the slash sheet.", prefix="CHECK")]
+    F.append(dict(slash=n, page="B-86" if n == 63 else "B-79", example=f"M85049/{n}{'-' if n == 56 else 'G'}16W",
+        pattern=rf"^M85049/{n}(?<lock>[-NGHS])0?(?<size>8|10|12|14|16|18|20|22|24)(?<finish>[ANWXYZ])$",
+        fields=[["lock","Configuration",QT_LOCK],["size",DASH,None],["finish","Finish",FIN6]],
+        sizes={k: dict(ref=f"Series II shell {k} / Series I shell {int(k)+1}", thread=S12THR[k], cable=f"max {QT_CAB12[k]}") for k in S12},
+        rules=rules + ([] if n != 56 else [dict(when={"lock": ["N","G","H","S"]}, msg="/56 is non-self-locking only (dash).")]),
+        note=f"{ang} Qwik-Ty strain relief (cable tie) for MIL-DTL-38999 Series I & II."))
+QT_A_CAB = {"03":"0.260 (6.6)","08":"0.260 (6.6)","10":"0.365 (9.3)","12":"0.501 (12.7)","14":"0.575 (14.6)","16":"0.700 (17.8)","18":"0.779 (19.8)",
+            "20":"0.904 (23.0)","22":"1.029 (26.1)","24":"1.144 (29.1)","28":"1.379 (35.0)"}
+QT_A_THR = {"03":".562-24 UNEF","08":".500-20 UNF","10":".625-24 UNEF","12":".750-20 UNEF","14":".875-20 UNEF","16":"1.000-20 UNEF","18":"1.062-18 UNEF",
+            "20":"1.188-18 UNEF","22":"1.313-18 UNEF","24":"1.438-18 UNEF","28":"1.750-18 UNS"}
+QT_A_LOCK = {"-":"Non-self-locking","G":"Non-self-locking with ground lug","S":"Detented, self-locking","T":"Detented, self-locking with ground lug",
+             "N":"Non-detented, self-locking","H":"Non-detented, self-locking with ground lug"}
+for n, ang in [(53,"Straight"),(54,"45°"),(55,"90°")]:
+    F.append(dict(slash=n, page="B-78", example=f"M85049/{n}{'G' if n == 55 else '-'}22N",
+        pattern=rf"^M85049/{n}(?<lock>[-GSTNH])(?<size>03|08|10|12|14|16|18|20|22|24|28)(?<finish>[ANWXYZ])$",
+        fields=[["lock","Configuration",QT_A_LOCK],["size",DASH,None],["finish","Finish",FIN6]],
+        sizes={k: dict(ref=f"Accessory thread size {k}", thread=QT_A_THR[k], cable=f"max {QT_A_CAB[k]}") for k in QT_A_THR},
+        rules=[] if n == 55 else [dict(when={"lock": ["G","S","T","N","H"]}, msg="Configurations G, S, T, H and N are only available on AS85049/55.")],
+        note=f"{ang} Qwik-Ty strain relief (cable tie). On this sheet G means NON-self-locking with ground lug (on /15, /16, /57 and /63 G is self-locking with ground lug)."))
+
+
+# Banding backshells (/82-/84 "A" interface, /85-/87 38999 I/II) and /62 shrink boot adapter
+BAND_FIN = {"N":"Electroless nickel","P":"Cadmium olive drab over electroless nickel, with polysulfide sealant strips","W":"1,000 hr cadmium olive drab over electroless nickel",
+            "X":"Aluminum, nickel fluorocarbon polymer","YP":"Aluminum, pure dense electrodeposited aluminum, with polysulfide sealant strips",
+            "Z":"Aluminum, zinc-nickel, black","ZP":"Aluminum, zinc-nickel, with polysulfide sealant strips"}
+BAND_LOCK = {"-":"Detented","N":"Non-detented"}
+BAND_ENT = {"02":"Entry size 02 (smaller cable entry - see the size line)","03":"Entry size 03 (larger cable entry - see the size line)"}
+E2 = {"12":".312 (7.9)","14":".438 (11.1)","16":".500 (12.7)","18":".625 (15.9)","20":".625 (15.9)","22":".688 (17.5)","24":".750 (19.1)","28":".875 (22.2)","61":".750 (19.05)"}
+E3 = {"08":".250 (6.4)","10":".312 (7.9)","12":".438 (11.1)","14":".562 (14.3)","16":".625 (15.9)","18":".750 (19.1)","20":".812 (20.6)","22":".938 (23.8)","24":"1.000 (25.4)","28":"1.125 (28.6)","61":"1.000 (25.40)"}
+def band_cable(k):
+    return f"max {E2[k]} with entry 02, max {E3[k]} with entry 03" if k in E2 and k in E3 else (f"max {E3[k]} with entry 03 (entry 02 N/A)" if k in E3 else "not listed on the Glenair page")
+for n, ang in [(82,"Straight"),(83,"45°"),(84,"90°")]:
+    F.append(dict(slash=n, page="B-97", example=f"M85049/{n}N16P02",
+        pattern=rf"^M85049/{n}(?<lock>[-N])(?<size>08|10|12|14|16|18|20|22|24|28|61)(?<finish>YP|ZP|[NPWXZ])(?<clamp>0[23])$",
+        fields=[["lock","Coupling",BAND_LOCK],["size",DASH,None],["finish","Finish",BAND_FIN],["clamp","Entry size",BAND_ENT]],
+        sizes={k: dict(ref=f"Accessory thread size {k}", thread=QT_A_THR.get(k, "1.500-18 UNEF"), cable=band_cable(k)) for k in ["08","10","12","14","16","18","20","22","24","28","61"]},
+        rules=[dict(when={"size": ["08","10"], "clamp": ["02"]}, msg="Entry size 02 is N/A for shell 08 and 10.")] +
+              ([] if n == 82 else [dict(when={"size": ["61"]}, msg="Shell size 61 is available in the /82 straight configuration only.")]),
+        note=f"{ang} banding backshell (shield termination band, see AS85049/128)."))
+for n, ang in [(85,"Straight"),(86,"45°"),(87,"90°")]:
+    F.append(dict(slash=n, page="B-99", example=f"M85049/{n}N16P02",
+        pattern=rf"^M85049/{n}(?<lock>[-N])(?<size>08|10|12|14|16|18|20|22|24)(?<finish>YP|ZP|[NPWXZ])(?<clamp>0[23])$",
+        fields=[["lock","Coupling",BAND_LOCK],["size",DASH,None],["finish","Finish",BAND_FIN],["clamp","Entry size",BAND_ENT]],
+        sizes={k: dict(ref=f"Series II shell {k} / Series I shell {int(k)+1}", thread=S12THR[k.lstrip('0')], cable=(band_cable(k) if k in E2 else "not listed on the Glenair page for this shell")) for k in ["08","10","12","14","16","18","20","22","24"]},
+        note=f"{ang} banding backshell for MIL-DTL-38999 Series I & II (shield termination band, see AS85049/128)."))
+F.append(dict(slash=62, page="B-85", example="M85049/62-10WD", superseded="M38999/2",
+    pattern=r"^M85049/62-0?(?<size>8|10|12|14|16|18|20|22|24)(?<finish>[AWXYZ])(?<drain>D?)$",
+    fields=[["size",DASH,None],["finish","Finish",{k:F7[k] for k in "AWXYZ"}],["drain","Drain hole",{"":"No drain hole","D":"Drain hole"}]],
+    sizes={k: dict(ref=f"Series II shell {k} / Series I shell {int(k)+1}", thread=S12THR[k]) for k in S12},
+    note="Straight shrink boot adapter for MIL-DTL-38999 Series I & II. Supersedes M38999/2."))
 
 # Size / option combinations the Glenair pages say are not offered
 RULES = {43: [dict(when={"lock": ["S","N"], "size": ["3","61"]}, msg="Dash 3 and 61 are non-self-locking only.")],

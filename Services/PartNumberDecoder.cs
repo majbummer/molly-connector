@@ -38,6 +38,7 @@ public static class PartNumberDecoder
                    || CrossReference.IttKJ.IsMatch(pn.Replace(" ", "")) => DecodeItt(pn.Replace(" ", "")),
             _ when System.Text.RegularExpressions.Regex.IsMatch(pn, @"^(AS|M)85049/\d") => DecodeM85049(pn),
             _ when pn.StartsWith("MS3057-") => DecodeMS3057(pn),
+            _ when System.Text.RegularExpressions.Regex.IsMatch(pn, @"^MS(3188|3189|3437)[ABC]") => DecodeMS318x(pn),
             _ when pn.StartsWith("MS2426") => DecodeMS26500(pn),
             _ when CrossReference.AmphenolJT.IsMatch(pn.Replace(" ", "")) => DecodeAmphenolJt(pn.Replace(" ", "")),
             _ when CrossReference.Ae26500.IsMatch(pn.Replace(" ", "")) => DecodeAe26500(pn.Replace(" ", "")),
@@ -1386,7 +1387,7 @@ public static class PartNumberDecoder
             if (g == "clamp" && spec.TryGetProperty("clamp_range", out var cr2) && cr2.TryGetProperty(size, out var rng))
             {
                 int lo = int.Parse(rng[0].GetString()!), hi = int.Parse(rng[1].GetString()!), c = int.Parse(val);
-                if (c < lo || c > hi) warnings.Add($"Clamp {val} is outside the {rng[0].GetString()}-{rng[1].GetString()} range for shell {size}.");
+                if (c < lo || c > hi) warnings.Insert(0, $"{label.Split(' ')[0]} size {val} is outside the {rng[0].GetString()}-{rng[1].GetString()} range for shell {size}.");
             }
             f.Add(new(val == "" ? "(none)" : val, label, meaning));
         }
@@ -1400,12 +1401,37 @@ public static class PartNumberDecoder
                     foreach (var opt in cond.Value.EnumerateArray()) if (opt.GetString() == v) { any = true; break; }
                     if (!any) { all = false; break; }
                 }
-                if (all) warnings.Insert(0, "NOT OFFERED: " + rule.GetProperty("msg").GetString());
+                if (all) warnings.Insert(0, (rule.TryGetProperty("prefix", out var pf) ? pf.GetString() : "NOT OFFERED") + ": " + rule.GetProperty("msg").GetString());
             }
         if (spec.TryGetProperty("new_design", out var nd)) warnings.Add($"Inactive for new design per the Glenair page - use {nd.GetString()}.");
         if (spec.TryGetProperty("note", out var note)) warnings.Add(note.GetString()!);
         warnings.Add($"Decoded from the Glenair catalog AS85049/{n} page ({spec.GetProperty("page").GetString()}); confirm on the AS85049 slash sheet.");
         return new DecodeResult(pn, "AS85049", M85049Title, f, string.Join(" ", warnings));
+    }
+
+    private static readonly Dictionary<string, int> MsBackshellToAs85049 = new()
+    {
+        ["MS3189A"] = 6, ["MS3189B"] = 7, ["MS3189C"] = 23, ["MS3188A"] = 8, ["MS3188B"] = 9, ["MS3188C"] = 24,
+        ["MS3437A"] = 10, ["MS3437B"] = 11, ["MS3437C"] = 25
+    };
+
+    /// <summary>MS3188 / MS3189 / MS3437 backshells, superseded by AS85049 sheets with the same dash numbers (Glenair catalog).</summary>
+    private static DecodeResult DecodeMS318x(string pn)
+    {
+        var m = System.Text.RegularExpressions.Regex.Match(pn, @"^(MS3188|MS3189|MS3437)([ABC])-?(\d{1,3})([ACN]?)$");
+        if (!m.Success) return Unknown(pn, m.Groups[1].Value);
+        string basic = m.Groups[1].Value + m.Groups[2].Value, dash = m.Groups[3].Value, fin = m.Groups[4].Value;
+        int n = MsBackshellToAs85049[basic];
+        var json = BackshellFormatLookup?.Invoke(n);
+        var eq = json == null ? null : DecodeM85049Full($"M85049/{n}-{dash}N", $"M85049/{n}-{dash}N", n, json);
+        var f = new List<DecodedField> { new(basic, "Basic Part Number", "Superseded MS backshell", $"Now AS85049/{n} (same dash number)") };
+        if (eq != null)
+            foreach (var x in eq.Fields)
+                if (x.FieldName != "Material / finish") f.Add(x);
+        f.Add(new(fin == "" ? "(none)" : fin, "Metal and Finish (MS)", fin switch { "A" => "Aluminum, cadmium olive drab over nickel", "C" => "Aluminum, cadmium olive drab", "N" => "Aluminum, electroless nickel", _ => "Not given" }));
+        f.Add(new($"M85049/{n}-{dash} + finish", "Current Equivalent", $"AS85049/{n}", "The AS85049 finish codes differ from the MS codes - pick the finish on the AS85049 sheet."));
+        string warn = eq == null ? $"Dash {dash} is not in the AS85049/{n} table." : $"Superseded by AS85049/{n} per the Glenair catalog.";
+        return new DecodeResult(pn, basic, $"{basic} Backshell (superseded)", f, warn);
     }
 
     private static DecodeResult DecodeMS3057(string pn)
