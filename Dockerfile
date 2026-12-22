@@ -21,9 +21,9 @@ COPY --from=build /app/publish .
 # the file will not unzip, or the result is not a SQLite database.
 RUN mkdir -p /app/Data && \
     apt-get update && apt-get install -y curl && \
-    curl -fL --retry 3 -o /app/Data/connectors.db.gz \
-    "https://github.com/majbummer/molly-connector/releases/download/v1.0/connectors.db.gz?v=44" && \
-    gunzip -f /app/Data/connectors.db.gz && \
+    curl -fL --retry 3 -o /app/Data/connectors-v45.db.gz \
+    "https://github.com/majbummer/molly-connector/releases/download/v1.0/connectors-v45.db.gz" && \
+    gunzip -f /app/Data/connectors-v45.db.gz && \
     head -c 15 /app/Data/connectors.db | grep -q "SQLite format 3" && \
     apt-get remove -y curl && apt-get autoremove -y && \
     rm -rf /var/lib/apt/lists/*
