@@ -1,7 +1,7 @@
 @page
 @model ReferenceModel
 @{ ViewData["Title"] = "Reference";
-    ViewData["Description"] = "Engineering reference for aerospace and electronics manufacturing — MIL-spec guide, crimping tools, wire reference, torque specs, finish codes, backshells, wire colors, heat shrink, crimp inspection, solder standards, ESD, and harness standards."; ViewData["BodyClass"] = "page-scroll"; }
+    ViewData["Description"] = "Engineering reference for aerospace and electronics manufacturing — MIL-spec guide, crimping tools, wire reference, torque specs, finish codes, wire colors, heat shrink, crimp inspection, solder standards, ESD, and harness standards."; ViewData["BodyClass"] = "page-scroll"; }
 
 <div class="ref-page">
   <div class="ref-hero">
@@ -14,7 +14,7 @@
       <button class="ref-tab" onclick="showTab('finishes')">Finish Codes</button>
       <button class="ref-tab" onclick="showTab('tools')">Crimping Tools</button>
       <button class="ref-tab" onclick="showTab('insertex')">Insertion / Extraction</button>
-      <button class="ref-tab" onclick="showTab('backshells')">Backshells</button>
+      @* Backshells tab hidden until M85049 data is verified *@
       <button class="ref-tab" onclick="showTab('wire')">Wire Reference</button>
       <button class="ref-tab" onclick="showTab('wire-colors')">Wire Colors</button>
       <button class="ref-tab" onclick="showTab('heat-shrink')">Heat Shrink</button>
