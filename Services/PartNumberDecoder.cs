@@ -947,7 +947,7 @@ public static class PartNumberDecoder
         [24] = ("G, M, N, D", "Plug, pin contacts, PCB tails (straight or right angle)", true),
         [25] = ("-", "Male screw lock (hardware)", false),
         [26] = ("-", "Female screw lock (hardware)", false),
-        [27] = ("G", "Receptacle, socket contacts, IDC", false),
+        [27] = ("G", "Receptacle, socket contacts, IDC (flat cable)", true),
         [28] = ("G", "Plug, pin contacts, IDC (flat cable)", true),
         [29] = ("D, G, M, N", "Plug, combination layout (2WK2, 5W1)", false),
         [30] = ("D, G, M, N", "Receptacle, combination layout (2WK2, 5W1)", false),
