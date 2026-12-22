@@ -1,0 +1,6481 @@
+{
+"source": "DLA PUB LOG FLIS data (FOIA Electronic Reading Room): REFERENCE.zip of 22 Nov 2026 and IDENTIFICATION.zip of 19 Nov 2026",
+"flis": [
+{
+"mil": "M81969/2-02",
+"nsn": "5120-00-005-8054",
+"niin": "000058054",
+"item": "INSERTER,ELECTRICAL CONTACT",
+"ty": "TY1",
+"makers": "ATML0202 (Astro); DAK126-20A (Daniels)",
+"kit": ""
+},
+{
+"mil": "M81969/3-07",
+"nsn": "5120-00-006-4536",
+"niin": "000064536",
+"item": "REMOVER,ELECTRICAL CONTACT",
+"ty": "",
+"makers": "ATML0307 (Astro); DRK125-16A (Daniels)",
+"kit": ""
+},
+{
+"mil": "M81969/2-03",
+"nsn": "5120-00-007-5752",
+"niin": "000075752",
+"item": "INSERTER,ELECTRICAL CONTACT",
+"ty": "",
+"makers": "ATML0203 (Astro); DAK126-16A (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/1-02",
+"nsn": "5120-00-016-6382",
+"niin": "000166382",
+"item": "CONTACT POSITIONER,TERMINAL CRIM",
+"ty": "",
+"makers": "55-102 (Daniels); 612552 (Astro); 615709 (Astro); TH1A (Daniels); TH219 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/1-03",
+"nsn": "5120-00-016-6554",
+"niin": "000166554",
+"item": "CONTACT POSITIONER,TERMINAL CRIM",
+"ty": "",
+"makers": "55-103 (Daniels); 615710 (Astro); TH4 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/1-04",
+"nsn": "5120-00-016-7582",
+"niin": "000167582",
+"item": "CONTACT POSITIONER,TERMINAL CRIM",
+"ty": "",
+"makers": "55-104 (Daniels); 615711 (Astro); TH163 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/1-04",
+"nsn": "5120-01-335-8836",
+"niin": "013358836",
+"item": "CONTACT POSITIONER,TERMINAL CRIM",
+"ty": "",
+"makers": "TH163 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/1-04",
+"nsn": "5120-01-478-3353",
+"niin": "014783353",
+"item": "CRIMPING TOOL,SHEET METAL PIPE,H",
+"ty": "",
+"makers": "",
+"kit": ""
+},
+{
+"mil": "M22520/1-06",
+"nsn": "5120-00-016-7647",
+"niin": "000167647",
+"item": "CONTACT POSITIONER,TERMINAL CRIM",
+"ty": "",
+"makers": "55-106 (Daniels); 615713 (Astro); TP45 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/1-08",
+"nsn": "5120-00-016-7654",
+"niin": "000167654",
+"item": "CONTACT POSITIONER,TERMINAL CRIM",
+"ty": "",
+"makers": "55-108 (Daniels); 615715 (Astro); TH199S (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/2-03",
+"nsn": "5120-00-016-7657",
+"niin": "000167657",
+"item": "CONTACT POSITIONER,TERMINAL CRIM",
+"ty": "",
+"makers": "22-103 (Daniels); 615719 (Astro); K60S (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/2-04",
+"nsn": "5120-00-017-3640",
+"niin": "000173640",
+"item": "CONTACT POSITIONER,TERMINAL CRIM",
+"ty": "",
+"makers": "612761 (Astro); 615720 (Astro); K151 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/2-05",
+"nsn": "5120-00-017-3742",
+"niin": "000173742",
+"item": "CONTACT POSITIONER,TERMINAL CRIM",
+"ty": "",
+"makers": "22-105 (Daniels); 615721 (Astro); K3 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/2-06",
+"nsn": "5120-00-017-3809",
+"niin": "000173809",
+"item": "CONTACT POSITIONER,TERMINAL CRIM",
+"ty": "",
+"makers": "22-106 (Daniels); 615722 (Astro); K41 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/2-06",
+"nsn": "5120-01-527-6957",
+"niin": "015276957",
+"item": "CONTACT POSITIONER,TERMINAL CRIM",
+"ty": "",
+"makers": "",
+"kit": ""
+},
+{
+"mil": "M22520/2-07",
+"nsn": "5120-00-017-3827",
+"niin": "000173827",
+"item": "CONTACT POSITIONER,TERMINAL CRIM",
+"ty": "",
+"makers": "22-107 (Daniels); 615714 (Astro); 615723 (Astro); K40 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/2-07",
+"nsn": "5120-01-335-8625",
+"niin": "013358625",
+"item": "CONTACT POSITIONER,TERMINAL CRIM",
+"ty": "",
+"makers": "K40 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/2-07",
+"nsn": "5120-01-477-6739",
+"niin": "014776739",
+"item": "CONTACT POSITIONER,TERMINAL CRIM",
+"ty": "",
+"makers": "",
+"kit": ""
+},
+{
+"mil": "M22520/2-07",
+"nsn": "5120-01-478-3377",
+"niin": "014783377",
+"item": "CONTACT POSITIONER,TERMINAL CRIM",
+"ty": "",
+"makers": "",
+"kit": ""
+},
+{
+"mil": "M22520/2-08",
+"nsn": "5120-00-017-3921",
+"niin": "000173921",
+"item": "CONTACT POSITIONER,TERMINAL CRIM",
+"ty": "TY3",
+"makers": "22-108 (Daniels); 615724 (Astro); K13-1 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/2-08",
+"nsn": "5120-00-042-7076",
+"niin": "000427076",
+"item": "CRIMPING TOOL,TERMINAL,HAND",
+"ty": "TY1",
+"makers": "615717 AND 615724 (Astro); AFM8 AND K13-1 (Daniels)",
+"kit": "kit: M22520/2-01, M22520/2-08"
+},
+{
+"mil": "M22520/2-08",
+"nsn": "5120-01-335-8626",
+"niin": "013358626",
+"item": "CONTACT POSITIONER,TERMINAL CRIM",
+"ty": "",
+"makers": "K13-1 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/2-08",
+"nsn": "5120-01-528-8855",
+"niin": "015288855",
+"item": "CRIMPING TOOL,TERMINAL,HAND",
+"ty": "",
+"makers": "",
+"kit": ""
+},
+{
+"mil": "M22520/2-09",
+"nsn": "5120-00-017-3927",
+"niin": "000173927",
+"item": "CONTACT POSITIONER,TERMINAL CRIM",
+"ty": "",
+"makers": "22-109 (Daniels); 615725 (Astro); K42 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/2-09",
+"nsn": "5120-01-335-8627",
+"niin": "013358627",
+"item": "CONTACT POSITIONER,TERMINAL CRIM",
+"ty": "TY3",
+"makers": "K42 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/2-09",
+"nsn": "5120-01-478-1010",
+"niin": "014781010",
+"item": "CONTACT POSITIONER,TERMINAL CRIM",
+"ty": "",
+"makers": "",
+"kit": ""
+},
+{
+"mil": "M22520/2-10",
+"nsn": "5120-00-017-3932",
+"niin": "000173932",
+"item": "CONTACT POSITIONER,TERMINAL CRIM",
+"ty": "",
+"makers": "22-110 (Daniels); 615726 (Astro); K43 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/2-10",
+"nsn": "5120-01-335-8628",
+"niin": "013358628",
+"item": "CONTACT POSITIONER,TERMINAL CRIM",
+"ty": "",
+"makers": "K43 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/2-11",
+"nsn": "5120-00-017-3934",
+"niin": "000173934",
+"item": "CONTACT POSITIONER,TERMINAL CRIM",
+"ty": "TY3",
+"makers": "22-111 (Daniels); 615727 (Astro); K287 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/2-11",
+"nsn": "5120-01-335-8629",
+"niin": "013358629",
+"item": "CONTACT POSITIONER,TERMINAL CRIM",
+"ty": "",
+"makers": "615727 (Astro); K287 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/2-11",
+"nsn": "5120-01-708-7930",
+"niin": "017087930",
+"item": "CONTACT POSITIONER,TERMINAL CRIM",
+"ty": "",
+"makers": "",
+"kit": ""
+},
+{
+"mil": "M22520/2-12",
+"nsn": "5120-00-017-3935",
+"niin": "000173935",
+"item": "CONTACT POSITIONER,TERMINAL CRIM",
+"ty": "",
+"makers": "615729 (Astro); K286 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/4-02",
+"nsn": "5120-00-017-4142",
+"niin": "000174142",
+"item": "CONTACT POSITIONER,TERMINAL CRIM",
+"ty": "",
+"makers": "GP295 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M81969/8-07",
+"nsn": "5120-00-018-0529",
+"niin": "000180529",
+"item": "INSERTER,ELECTRICAL CONTACT",
+"ty": "",
+"makers": "ATML0807B (Astro); DAK95-16A (Daniels); DAK95-16B (Daniels)",
+"kit": ""
+},
+{
+"mil": "M81969/8-07",
+"nsn": "5120-01-462-2621",
+"niin": "014622621",
+"item": "INSERTER,ELECTRICAL CONTACT",
+"ty": "",
+"makers": "ATML08207B (Astro); DAK83-16B (Daniels)",
+"kit": ""
+},
+{
+"mil": "M81969/8-09",
+"nsn": "5120-00-018-0531",
+"niin": "000180531",
+"item": "INSERTER,ELECTRICAL CONTACT",
+"ty": "",
+"makers": "ATML0809B (Astro); DAK95-12A (Daniels); DAK95-12B (Daniels)",
+"kit": ""
+},
+{
+"mil": "M81969/8-09",
+"nsn": "5120-01-451-3144",
+"niin": "014513144",
+"item": "INSERTER,ELECTRICAL CONTACT",
+"ty": "",
+"makers": "",
+"kit": ""
+},
+{
+"mil": "M81969/14-01",
+"nsn": "5120-00-018-0575",
+"niin": "000180575",
+"item": "INSERTER AND REMOVER,ELECTRICAL",
+"ty": "",
+"makers": "",
+"kit": ""
+},
+{
+"mil": "M81969/14-01",
+"nsn": "5120-01-367-0267",
+"niin": "013670267",
+"item": "INSERTER AND REMOVER,ELECTRICAL",
+"ty": "",
+"makers": "",
+"kit": ""
+},
+{
+"mil": "M81969/14-01",
+"nsn": "5120-01-425-8905",
+"niin": "014258905",
+"item": "INSERTER AND REMOVER,ELECTRICAL",
+"ty": "TY3",
+"makers": "",
+"kit": ""
+},
+{
+"mil": "M81969/14-01",
+"nsn": "5120-01-633-0901",
+"niin": "016330901",
+"item": "INSERTER AND REMOVER,ELECTRICAL",
+"ty": "",
+"makers": "",
+"kit": ""
+},
+{
+"mil": "M22520/2-01",
+"nsn": "5120-00-042-7076",
+"niin": "000427076",
+"item": "CRIMPING TOOL,TERMINAL,HAND",
+"ty": "TY1",
+"makers": "615717 AND 615724 (Astro); AFM8 AND K13-1 (Daniels)",
+"kit": "kit: M22520/2-01, M22520/2-08"
+},
+{
+"mil": "M22520/2-01",
+"nsn": "5120-00-133-9620",
+"niin": "001339620",
+"item": "CRIMPING TOOL,TERMINAL,HAND",
+"ty": "",
+"makers": "615717AND613724 (Astro); AFM8ANDK6-7-8 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/2-01",
+"nsn": "5120-00-165-3910",
+"niin": "001653910",
+"item": "CRIMPING TOOL,TERMINAL,HAND",
+"ty": "TY1,TY3",
+"makers": "22-000 (Daniels); 615717 (Astro); AFM8 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/2-01",
+"nsn": "5120-00-494-9237",
+"niin": "004949237",
+"item": "CRIMPING TOOL,TERMINAL,HAND",
+"ty": "",
+"makers": "615717AND615718 (Astro); 621144 (Astro); AFM8ANDK1S (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/2-01",
+"nsn": "5120-00-798-2126",
+"niin": "007982126",
+"item": "CRIMPING TOOL,TERMINAL,HAND",
+"ty": "",
+"makers": "61517AND616445 (Astro); AFM8ANDK24 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/2-01",
+"nsn": "5120-01-718-3024",
+"niin": "017183024",
+"item": "PLIERS,ELECTRONICS",
+"ty": "",
+"makers": "",
+"kit": ""
+},
+{
+"mil": "M22520/1-01",
+"nsn": "5120-00-042-7076",
+"niin": "000427076",
+"item": "CRIMPING TOOL,TERMINAL,HAND",
+"ty": "",
+"makers": "615717 AND 615724 (Astro); AFM8 AND K13-1 (Daniels)",
+"kit": "kit: M22520/2-01, M22520/2-08"
+},
+{
+"mil": "M22520/1-01",
+"nsn": "5120-00-165-3912",
+"niin": "001653912",
+"item": "CRIMPING TOOL,TERMINAL,HAND",
+"ty": "TY1",
+"makers": "55-000 (Daniels); 615708 (Astro); AF8 (Daniels); M1700A (Daniels); M2700B (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/1-01",
+"nsn": "5120-01-335-8571",
+"niin": "013358571",
+"item": "CRIMPING TOOL,TERMINAL,HAND",
+"ty": "TY2",
+"makers": "615708 (Astro); AF8 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/1-01",
+"nsn": "5120-01-717-6925",
+"niin": "017176925",
+"item": "CONTACT POSITIONER,TERMINAL CRIM",
+"ty": "",
+"makers": "616266 (Astro)",
+"kit": ""
+},
+{
+"mil": "M22520/5-01",
+"nsn": "5120-00-045-6870",
+"niin": "000456870",
+"item": "CRIMPING TOOL,TERMINAL,HAND",
+"ty": "",
+"makers": "",
+"kit": ""
+},
+{
+"mil": "M22520/5-01",
+"nsn": "5120-00-062-0887",
+"niin": "000620887",
+"item": "CRIMPING TOOL,TERMINAL,HAND",
+"ty": "",
+"makers": "615357 (Astro)",
+"kit": ""
+},
+{
+"mil": "M22520/5-01",
+"nsn": "5120-00-089-3159",
+"niin": "000893159",
+"item": "CRIMPING TOOL,TERMINAL,HAND",
+"ty": "",
+"makers": "HX4-131 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/5-01",
+"nsn": "5120-00-089-3160",
+"niin": "000893160",
+"item": "CRIMPING TOOL,TERMINAL,HAND",
+"ty": "",
+"makers": "620175AND620305 (Astro); HX4AND137 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/5-01",
+"nsn": "5305-00-132-6912",
+"niin": "001326912",
+"item": "SCREW,MACHINE",
+"ty": "",
+"makers": "",
+"kit": ""
+},
+{
+"mil": "M22520/5-01",
+"nsn": "5120-00-132-6913",
+"niin": "001326913",
+"item": "CRIMPING TOOL,TERMINAL,HAND",
+"ty": "",
+"makers": "44-000 (Daniels); 620175 (Astro); HX4 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/5-01",
+"nsn": "5120-00-177-6964",
+"niin": "001776964",
+"item": "CRIMPING TOOL,TERMINAL,HAND",
+"ty": "",
+"makers": "HX4-193 (Daniels)",
+"kit": "kit: M22520/5-01, M22520/5-17"
+},
+{
+"mil": "M22520/5-01",
+"nsn": "5120-00-223-3754",
+"niin": "002233754",
+"item": "CRIMPING TOOL,TERMINAL,HAND",
+"ty": "",
+"makers": "",
+"kit": ""
+},
+{
+"mil": "M22520/5-01",
+"nsn": "5120-00-459-4502",
+"niin": "004594502",
+"item": "CRIMPING TOOL,TERMINAL,HAND",
+"ty": "",
+"makers": "",
+"kit": ""
+},
+{
+"mil": "M22520/5-01",
+"nsn": "5120-00-596-9313",
+"niin": "005969313",
+"item": "CRIMPING TOOL,TERMINAL,HAND",
+"ty": "",
+"makers": "11545 (Astro); HX4-1000 (Daniels); HX4-501 (Daniels)",
+"kit": "kit: M22520/5-01, M22520/5-100"
+},
+{
+"mil": "M22520/5-01",
+"nsn": "5120-00-781-8322",
+"niin": "007818322",
+"item": "CRIMPING TOOL,TERMINAL,HAND",
+"ty": "",
+"makers": "HX4-Y204P-Y205P (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/5-01",
+"nsn": "5120-00-885-7705",
+"niin": "008857705",
+"item": "CRIMPING TOOL,TERMINAL,HAND",
+"ty": "",
+"makers": "HX4-409 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/5-01",
+"nsn": "5120-00-885-7706",
+"niin": "008857706",
+"item": "CRIMPING TOOL,TERMINAL,HAND",
+"ty": "",
+"makers": "",
+"kit": ""
+},
+{
+"mil": "M22520/5-01",
+"nsn": "5120-00-897-0188",
+"niin": "008970188",
+"item": "CRIMPING TOOL,TERMINAL,HAND",
+"ty": "TY1",
+"makers": "",
+"kit": ""
+},
+{
+"mil": "M22520/5-01",
+"nsn": "5120-00-987-6210",
+"niin": "009876210",
+"item": "CRIMPING TOOL,TERMINAL,HAND",
+"ty": "",
+"makers": "620175AND620299 (Astro); 621145 (Astro); HX4AND142 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/5-01",
+"nsn": "5120-01-038-8193",
+"niin": "010388193",
+"item": "CRIMPING TOOL,TERMINAL,HAND",
+"ty": "",
+"makers": "HX4-Y147 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/5-01",
+"nsn": "5120-01-335-8575",
+"niin": "013358575",
+"item": "CRIMPING TOOL,TERMINAL,HAND",
+"ty": "",
+"makers": "HX4 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/5-01",
+"nsn": "5120-01-454-3310",
+"niin": "014543310",
+"item": "DIE,CRIMPING TOOL",
+"ty": "TY2",
+"makers": "Y692 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/10-01",
+"nsn": "5120-00-075-0210",
+"niin": "000750210",
+"item": "CRIMPING TOOL,TERMINAL,HAND",
+"ty": "",
+"makers": "612771 (Astro); HX3-102 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/10-01",
+"nsn": "5120-00-117-3178",
+"niin": "001173178",
+"item": "CRIMPING TOOL,TERMINAL,HAND",
+"ty": "",
+"makers": "",
+"kit": ""
+},
+{
+"mil": "M22520/10-01",
+"nsn": "5120-00-117-4830",
+"niin": "001174830",
+"item": "CRIMPING TOOL,TERMINAL,HAND",
+"ty": "",
+"makers": "33-000 (Daniels); 620215 (Astro); HX3 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/10-01",
+"nsn": "5120-00-689-6369",
+"niin": "006896369",
+"item": "CRIMPING TOOL,TERMINAL,HAND",
+"ty": "",
+"makers": "",
+"kit": ""
+},
+{
+"mil": "M22520/10-01",
+"nsn": "5120-00-941-0686",
+"niin": "009410686",
+"item": "CRIMPING TOOL,TERMINAL,HAND",
+"ty": "TY2",
+"makers": "HX3-132 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/10-01",
+"nsn": "5120-01-478-3358",
+"niin": "014783358",
+"item": "CRIMPING TOOL,TERMINAL,HAND",
+"ty": "",
+"makers": "",
+"kit": ""
+},
+{
+"mil": "M81969/17-03",
+"nsn": "5120-00-079-4598",
+"niin": "000794598",
+"item": "INSERTER,ELECTRICAL CONTACT",
+"ty": "",
+"makers": "ATML1703B (Astro); DAK20B (Daniels)",
+"kit": ""
+},
+{
+"mil": "M81969/17-04",
+"nsn": "5120-00-079-4599",
+"niin": "000794599",
+"item": "INSERTER,ELECTRICAL CONTACT",
+"ty": "TY1",
+"makers": "ATML1704B (Astro); DAK16B (Daniels)",
+"kit": ""
+},
+{
+"mil": "M81969/17-04",
+"nsn": "5120-01-449-0436",
+"niin": "014490436",
+"item": "INSERTER,ELECTRICAL CONTACT",
+"ty": "",
+"makers": "",
+"kit": ""
+},
+{
+"mil": "M81969/17-01",
+"nsn": "5120-00-079-4599",
+"niin": "000794599",
+"item": "INSERTER,ELECTRICAL CONTACT",
+"ty": "",
+"makers": "ATML1704B (Astro); DAK16B (Daniels)",
+"kit": ""
+},
+{
+"mil": "M81969/17-01",
+"nsn": "5120-01-408-4370",
+"niin": "014084370",
+"item": "INSERTION TOOL",
+"ty": "",
+"makers": "",
+"kit": ""
+},
+{
+"mil": "M81969/17-05",
+"nsn": "5120-00-079-4600",
+"niin": "000794600",
+"item": "INSERTER,ELECTRICAL CONTACT",
+"ty": "",
+"makers": "ATML1705B (Astro); DAK12 (Daniels); DAK12B (Daniels)",
+"kit": ""
+},
+{
+"mil": "M81969/17-05",
+"nsn": "5120-01-449-0434",
+"niin": "014490434",
+"item": "INSERTER,ELECTRICAL CONTACT",
+"ty": "",
+"makers": "",
+"kit": ""
+},
+{
+"mil": "M81969/19-06",
+"nsn": "5120-00-079-4601",
+"niin": "000794601",
+"item": "REMOVER,ELECTRICAL CONTACT",
+"ty": "",
+"makers": "ATML1906B (Astro); DRK20 (Daniels); DRK20B (Daniels)",
+"kit": ""
+},
+{
+"mil": "M81969/19-06",
+"nsn": "5120-01-212-2432",
+"niin": "012122432",
+"item": "REMOVER,ELECTRICAL CONTACT",
+"ty": "TY2",
+"makers": "ATML1906B (Astro); DRK20B (Daniels)",
+"kit": ""
+},
+{
+"mil": "M81969/19-07",
+"nsn": "5120-00-079-4601",
+"niin": "000794601",
+"item": "REMOVER,ELECTRICAL CONTACT",
+"ty": "",
+"makers": "ATML1906B (Astro); DRK20 (Daniels); DRK20B (Daniels)",
+"kit": ""
+},
+{
+"mil": "M81969/19-07",
+"nsn": "5120-01-451-3151",
+"niin": "014513151",
+"item": "REMOVER,ELECTRICAL CONTACT",
+"ty": "",
+"makers": "AT2020 (Astro)",
+"kit": ""
+},
+{
+"mil": "M81969/19-01",
+"nsn": "5120-00-079-4602",
+"niin": "000794602",
+"item": "REMOVER,ELECTRICAL CONTACT",
+"ty": "",
+"makers": "DRK16 (Daniels); DRK16A (Daniels); DRK16B (Daniels)",
+"kit": ""
+},
+{
+"mil": "M81969/19-01",
+"nsn": "5120-00-133-0097",
+"niin": "001330097",
+"item": "REMOVER,ELECTRICAL CONTACT",
+"ty": "",
+"makers": "ATML1901B (Astro); DRK56-16 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M81969/19-01",
+"nsn": "5120-01-335-8705",
+"niin": "013358705",
+"item": "REMOVER,ELECTRICAL CONTACT",
+"ty": "TY2",
+"makers": "DRK56-16A (Daniels)",
+"kit": ""
+},
+{
+"mil": "M81969/19-01",
+"nsn": "5120-01-408-4374",
+"niin": "014084374",
+"item": "REMOVAL TOOL",
+"ty": "",
+"makers": "",
+"kit": ""
+},
+{
+"mil": "M81969/19-08",
+"nsn": "5120-00-079-4602",
+"niin": "000794602",
+"item": "REMOVER,ELECTRICAL CONTACT",
+"ty": "",
+"makers": "DRK16 (Daniels); DRK16A (Daniels); DRK16B (Daniels)",
+"kit": ""
+},
+{
+"mil": "M81969/19-09",
+"nsn": "5120-00-079-9461",
+"niin": "000799461",
+"item": "REMOVER,ELECTRICAL CONTACT",
+"ty": "",
+"makers": "ATML1909 (Astro); DRK12 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/3-01",
+"nsn": "5220-00-090-6722",
+"niin": "000906722",
+"item": "GAGE,CRIMPING TOOL",
+"ty": "",
+"makers": "615716 (Astro); 83-001 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M81969/8-10",
+"nsn": "5120-00-103-9708",
+"niin": "001039708",
+"item": "REMOVER,ELECTRICAL CONTACT",
+"ty": "",
+"makers": "ATML0810B (Astro); DRK95-12A (Daniels); DRK95-12B (Daniels)",
+"kit": ""
+},
+{
+"mil": "M81969/8-10",
+"nsn": "5120-01-451-3160",
+"niin": "014513160",
+"item": "REMOVER,ELECTRICAL CONTACT",
+"ty": "",
+"makers": "",
+"kit": ""
+},
+{
+"mil": "M81969/30-05",
+"nsn": "5120-00-104-4066",
+"niin": "001044066",
+"item": "REMOVER,ELECTRICAL CONTACT",
+"ty": "",
+"makers": "DRK110 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M81969/30-05",
+"nsn": "5120-00-148-9843",
+"niin": "001489843",
+"item": "REMOVER,ELECTRICAL CONTACT",
+"ty": "",
+"makers": "ATML3005 (Astro); DRK110-20-1 (Daniels); DRK110-20-2 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M81969/30-05",
+"nsn": "5120-01-408-2355",
+"niin": "014082355",
+"item": "REMOVAL TOOL,PIN",
+"ty": "",
+"makers": "",
+"kit": ""
+},
+{
+"mil": "M81969/30-05",
+"nsn": "4920-01-504-2359",
+"niin": "015042359",
+"item": "REV B UNWD RMV TOOL",
+"ty": "",
+"makers": "",
+"kit": ""
+},
+{
+"mil": "M81969/9-01",
+"nsn": "5120-00-113-4213",
+"niin": "001134213",
+"item": "REMOVER,ELECTRICAL CONTACT",
+"ty": "",
+"makers": "",
+"kit": ""
+},
+{
+"mil": "M81969/9-01",
+"nsn": "5120-00-477-6379",
+"niin": "004776379",
+"item": "REMOVER,ELECTRICAL CONTACT",
+"ty": "",
+"makers": "ATC2234 (Astro)",
+"kit": ""
+},
+{
+"mil": "M22520/3-02",
+"nsn": "5220-00-116-1911",
+"niin": "001161911",
+"item": "GAGE,CRIMPING TOOL",
+"ty": "",
+"makers": "620156 (Astro); 83-002 (Daniels); G120 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/23-11",
+"nsn": "5130-00-116-2902",
+"niin": "001162902",
+"item": "LOCATOR,CRIMPING TOOL",
+"ty": "",
+"makers": "WA23-11 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/10-101",
+"nsn": "5120-00-116-2992",
+"niin": "001162992",
+"item": "DIE,CRIMPING TOOL",
+"ty": "",
+"makers": "X511 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/10-101",
+"nsn": "5120-01-451-3162",
+"niin": "014513162",
+"item": "DIE,CRIMPING TOOL",
+"ty": "",
+"makers": "",
+"kit": ""
+},
+{
+"mil": "M22520/10-04",
+"nsn": "5120-00-116-3003",
+"niin": "001163003",
+"item": "DIE,CRIMPING TOOL",
+"ty": "",
+"makers": "620286 (Astro); X123 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/5-61",
+"nsn": "5120-00-116-3004",
+"niin": "001163004",
+"item": "DIE,CRIMPING TOOL",
+"ty": "",
+"makers": "44-61 (Daniels); 620316 (Astro); Y178 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/5-61",
+"nsn": "5110-01-686-3876",
+"niin": "016863876",
+"item": "CUTTER AND CRIMPER,FLEXIBLE ARMO",
+"ty": "",
+"makers": "",
+"kit": ""
+},
+{
+"mil": "M22520/5-51",
+"nsn": "5120-00-116-3040",
+"niin": "001163040",
+"item": "DIE,CRIMPING TOOL",
+"ty": "",
+"makers": "620313 (Astro); Y147 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/5-45",
+"nsn": "5120-00-116-3088",
+"niin": "001163088",
+"item": "DIE,CRIMPING TOOL",
+"ty": "",
+"makers": "44-45 (Daniels); 620310 (Astro); Y143 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/5-45",
+"nsn": "5120-00-173-4898",
+"niin": "001734898",
+"item": "DIE,CRIMPING TOOL",
+"ty": "",
+"makers": "",
+"kit": ""
+},
+{
+"mil": "M22520/5-45",
+"nsn": "5120-01-407-0161",
+"niin": "014070161",
+"item": "DIE,CRIMPING TOOL",
+"ty": "",
+"makers": "",
+"kit": ""
+},
+{
+"mil": "M22520/5-43",
+"nsn": "5120-00-116-3106",
+"niin": "001163106",
+"item": "DIE,CRIMPING TOOL",
+"ty": "",
+"makers": "44-43 (Daniels); 620309 (Astro); Y141 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/5-43",
+"nsn": "4470-01-345-6654",
+"niin": "013456654",
+"item": "SPECIAL TOOL DIE CR",
+"ty": "",
+"makers": "",
+"kit": ""
+},
+{
+"mil": "M22520/5-41",
+"nsn": "5120-00-116-3125",
+"niin": "001163125",
+"item": "DIE,CRIMPING TOOL",
+"ty": "",
+"makers": "44-41 (Daniels); 620308 (Astro); Y140 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/5-41",
+"nsn": "4470-01-345-6653",
+"niin": "013456653",
+"item": "SPECIAL TOOL DIE CR",
+"ty": "",
+"makers": "",
+"kit": ""
+},
+{
+"mil": "M22520/5-39",
+"nsn": "5120-00-116-3134",
+"niin": "001163134",
+"item": "DIE,CRIMPING TOOL",
+"ty": "",
+"makers": "44-39 (Daniels); 620307 (Astro); Y139 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/5-39",
+"nsn": "5120-01-335-8267",
+"niin": "013358267",
+"item": "DIE,CRIMPING TOOL",
+"ty": "",
+"makers": "Y139 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/5-37",
+"nsn": "5120-00-116-3136",
+"niin": "001163136",
+"item": "DIE,CRIMPING TOOL",
+"ty": "",
+"makers": "44-37 (Daniels); 620306 (Astro); Y138 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/5-35",
+"nsn": "5120-00-116-3156",
+"niin": "001163156",
+"item": "DIE,CRIMPING TOOL",
+"ty": "",
+"makers": "44-35 (Daniels); 620305 (Astro); Y137 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/5-33",
+"nsn": "5120-00-116-3158",
+"niin": "001163158",
+"item": "DIE,CRIMPING TOOL",
+"ty": "",
+"makers": "620304 (Astro); Y136 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/5-19",
+"nsn": "5120-00-116-3159",
+"niin": "001163159",
+"item": "DIE,CRIMPING TOOL",
+"ty": "",
+"makers": "44-19 (Daniels); 620299 (Astro); Y142 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/5-19",
+"nsn": "5120-01-467-5186",
+"niin": "014675186",
+"item": "DIE,CRIMPING TOOL",
+"ty": "",
+"makers": "",
+"kit": ""
+},
+{
+"mil": "M22520/5-53",
+"nsn": "5120-00-116-3160",
+"niin": "001163160",
+"item": "DIE,CRIMPING TOOL",
+"ty": "",
+"makers": "44-53 (Daniels); 620314 (Astro); Y148 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/10-02",
+"nsn": "5120-00-116-3275",
+"niin": "001163275",
+"item": "DIE,CRIMPING TOOL",
+"ty": "",
+"makers": "33-02 (Daniels); 620285 (Astro); X115 (Daniels); X115S (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/10-05",
+"nsn": "5120-00-116-3276",
+"niin": "001163276",
+"item": "DIE,CRIMPING TOOL",
+"ty": "",
+"makers": "33-05 (Daniels); 33-101 (Daniels); 620289 (Astro); X101 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/10-07",
+"nsn": "5120-00-116-3278",
+"niin": "001163278",
+"item": "DIE,CRIMPING TOOL",
+"ty": "",
+"makers": "620290 (Astro); X102 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/10-07",
+"nsn": "5120-01-335-8280",
+"niin": "013358280",
+"item": "DIE,CRIMPING TOOL",
+"ty": "",
+"makers": "X102 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/10-03",
+"nsn": "5120-00-116-3283",
+"niin": "001163283",
+"item": "DIE,CRIMPING TOOL",
+"ty": "",
+"makers": "620288 (Astro); X103 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/5-21",
+"nsn": "5120-00-116-3284",
+"niin": "001163284",
+"item": "DIE,CRIMPING TOOL",
+"ty": "",
+"makers": "620300 (Astro); Y149 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/5-21",
+"nsn": "5120-01-335-8258",
+"niin": "013358258",
+"item": "DIE,CRIMPING TOOL",
+"ty": "",
+"makers": "Y149 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/10-100",
+"nsn": "5120-00-116-3286",
+"niin": "001163286",
+"item": "DIE,CRIMPING TOOL",
+"ty": "",
+"makers": "X515 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/10-100",
+"nsn": "5120-01-527-6960",
+"niin": "015276960",
+"item": "DIE,CRIMPING TOOL",
+"ty": "",
+"makers": "",
+"kit": ""
+},
+{
+"mil": "M22520/2-33",
+"nsn": "5120-00-116-7451",
+"niin": "001167451",
+"item": "CONTACT POSITIONER,TERMINAL CRIM",
+"ty": "",
+"makers": "K745 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/2-34",
+"nsn": "5120-00-117-4706",
+"niin": "001174706",
+"item": "CONTACT POSITIONER,TERMINAL CRIM",
+"ty": "",
+"makers": "K323 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M81969/12-02",
+"nsn": "5120-00-117-4730",
+"niin": "001174730",
+"item": "INSERTER AND REMOVER,ELECTRICAL",
+"ty": "",
+"makers": "ATIR1610 (Astro)",
+"kit": ""
+},
+{
+"mil": "M81969/12-02",
+"nsn": "5120-01-361-9395",
+"niin": "013619395",
+"item": "INSERTER AND REMOVER,ELECTRICAL",
+"ty": "",
+"makers": "DRK246 (Daniels); DRK246A (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/10-06",
+"nsn": "5120-00-117-4807",
+"niin": "001174807",
+"item": "DIE,CRIMPING TOOL",
+"ty": "",
+"makers": "620216 (Astro); X125 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/17-01",
+"nsn": "5120-00-118-7079",
+"niin": "001187079",
+"item": "CRIMPING TOOL,TERMINAL,HAND",
+"ty": "",
+"makers": "",
+"kit": ""
+},
+{
+"mil": "M22520/20-03",
+"nsn": "5120-00-124-3142",
+"niin": "001243142",
+"item": "CONTACT POSITIONER,TERMINAL CRIM",
+"ty": "",
+"makers": "D16/2-1M (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/20-02",
+"nsn": "5120-00-124-3147",
+"niin": "001243147",
+"item": "CONTACT POSITIONER,TERMINAL CRIM",
+"ty": "",
+"makers": "D16/1-1M (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/19-04",
+"nsn": "5120-00-124-3337",
+"niin": "001243337",
+"item": "CONTACT POSITIONER,TERMINAL CRIM",
+"ty": "",
+"makers": "D16LS1 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/19-03",
+"nsn": "5120-00-124-3341",
+"niin": "001243341",
+"item": "CONTACT POSITIONER,TERMINAL CRIM",
+"ty": "",
+"makers": "D16S-1M (Daniels); D16S1 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/19-02",
+"nsn": "5120-00-124-3351",
+"niin": "001243351",
+"item": "CONTACT POSITIONER,TERMINAL CRIM",
+"ty": "",
+"makers": "D16P-1M (Daniels); D16P1 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/21-03",
+"nsn": "5120-00-124-3384",
+"niin": "001243384",
+"item": "CONTACT POSITIONER,TERMINAL CRIM",
+"ty": "",
+"makers": "D12S-1M (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/21-04",
+"nsn": "5120-00-124-3422",
+"niin": "001243422",
+"item": "CONTACT POSITIONER,TERMINAL CRIM",
+"ty": "",
+"makers": "D12LS-1M (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/22-02",
+"nsn": "5120-00-124-3454",
+"niin": "001243454",
+"item": "CONTACT POSITIONER,TERMINAL CRIM",
+"ty": "",
+"makers": "D12-1-1 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/22-03",
+"nsn": "5120-00-124-3458",
+"niin": "001243458",
+"item": "CONTACT POSITIONER,TERMINAL CRIM",
+"ty": "",
+"makers": "D12/2-1M (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/20-01",
+"nsn": "5120-00-124-3469",
+"niin": "001243469",
+"item": "CRIMPING TOOL,TERMINAL,HAND",
+"ty": "",
+"makers": "MH802 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/21-01",
+"nsn": "5120-00-124-3484",
+"niin": "001243484",
+"item": "CRIMPING TOOL,TERMINAL,HAND",
+"ty": "",
+"makers": "MH803 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/22-01",
+"nsn": "5120-00-124-3487",
+"niin": "001243487",
+"item": "CRIMPING TOOL,TERMINAL,HAND",
+"ty": "",
+"makers": "MH804 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/19-01",
+"nsn": "5120-00-124-3490",
+"niin": "001243490",
+"item": "CRIMPING TOOL,TERMINAL,HAND",
+"ty": "",
+"makers": "MH801 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/2-28",
+"nsn": "5120-00-124-3678",
+"niin": "001243678",
+"item": "CONTACT POSITIONER,TERMINAL CRIM",
+"ty": "",
+"makers": "616414 (Astro); K373-1 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/2-29",
+"nsn": "5120-00-124-3682",
+"niin": "001243682",
+"item": "CONTACT POSITIONER,TERMINAL CRIM",
+"ty": "",
+"makers": "616415 (Astro); K372-1 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/10-103",
+"nsn": "5120-00-124-3734",
+"niin": "001243734",
+"item": "DIE,CRIMPING TOOL",
+"ty": "",
+"makers": "X527 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/10-104",
+"nsn": "5120-00-124-3744",
+"niin": "001243744",
+"item": "DIE,CRIMPING TOOL",
+"ty": "",
+"makers": "X528 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/5-100",
+"nsn": "5120-00-126-0860",
+"niin": "001260860",
+"item": "DIE,CRIMPING TOOL",
+"ty": "",
+"makers": "620617 (Astro); Y501 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/5-100",
+"nsn": "5120-00-596-9313",
+"niin": "005969313",
+"item": "CRIMPING TOOL,TERMINAL,HAND",
+"ty": "",
+"makers": "11545 (Astro); HX4-1000 (Daniels); HX4-501 (Daniels)",
+"kit": "kit: M22520/5-01, M22520/5-100"
+},
+{
+"mil": "M22520/5-100",
+"nsn": "4470-01-345-6655",
+"niin": "013456655",
+"item": "SPECIAL TOOL DIE CR",
+"ty": "",
+"makers": "",
+"kit": ""
+},
+{
+"mil": "M81969/39-01",
+"nsn": "5120-00-132-0396",
+"niin": "001320396",
+"item": "INSERTER AND REMOVER,ELECTRICAL",
+"ty": "",
+"makers": "",
+"kit": ""
+},
+{
+"mil": "M81969/39-01",
+"nsn": "5120-01-335-8717",
+"niin": "013358717",
+"item": "INSERTER AND REMOVER,ELECTRICAL",
+"ty": "TY3",
+"makers": "",
+"kit": ""
+},
+{
+"mil": "M81969/17-06",
+"nsn": "5120-00-132-1960",
+"niin": "001321960",
+"item": "INSERTER,ELECTRICAL CONTACT",
+"ty": "",
+"makers": "ATML1706B (Astro); DAK55-8B (Daniels)",
+"kit": ""
+},
+{
+"mil": "M81969/17-06",
+"nsn": "5120-01-410-6905",
+"niin": "014106905",
+"item": "INSERTION TOOL,SPECIAL",
+"ty": "",
+"makers": "",
+"kit": ""
+},
+{
+"mil": "M81969/17-07",
+"nsn": "5120-00-132-1961",
+"niin": "001321961",
+"item": "INSERTER,ELECTRICAL CONTACT",
+"ty": "",
+"makers": "ATML1707B (Astro); DAK55-4B (Daniels)",
+"kit": ""
+},
+{
+"mil": "M81969/17-08",
+"nsn": "5120-00-132-1979",
+"niin": "001321979",
+"item": "INSERTER,ELECTRICAL CONTACT",
+"ty": "TY1",
+"makers": "ATML1708B (Astro); DAK55-0B (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/1-09",
+"nsn": "5120-00-132-5039",
+"niin": "001325039",
+"item": "CONTACT POSITIONER,TERMINAL CRIM",
+"ty": "",
+"makers": "55-109 (Daniels); 615821 (Astro); TP360 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/1-10",
+"nsn": "5120-00-132-5095",
+"niin": "001325095",
+"item": "CONTACT POSITIONER,TERMINAL CRIM",
+"ty": "",
+"makers": "55-110 (Daniels); 615822 (Astro); TP365 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M81969/16-02",
+"nsn": "5120-00-132-5218",
+"niin": "001325218",
+"item": "INSERTER AND REMOVER,ELECTRICAL",
+"ty": "",
+"makers": "81515-16 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M81969/16-02",
+"nsn": "5120-01-451-3163",
+"niin": "014513163",
+"item": "INSERTER,ELECTRICAL CONNECTOR",
+"ty": "",
+"makers": "",
+"kit": ""
+},
+{
+"mil": "M81969/16-03",
+"nsn": "5120-00-132-5451",
+"niin": "001325451",
+"item": "INSERTER AND REMOVER,ELECTRICAL",
+"ty": "",
+"makers": "81515-12 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M81969/1-02",
+"nsn": "5120-00-132-5739",
+"niin": "001325739",
+"item": "INSERTER AND REMOVER,ELECTRICAL",
+"ty": "",
+"makers": "91066-4 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M81969/1-02",
+"nsn": "5120-01-263-8208",
+"niin": "012638208",
+"item": "INSERTER,ELECTRICAL CONTACT",
+"ty": "",
+"makers": "",
+"kit": ""
+},
+{
+"mil": "M81969/1-01",
+"nsn": "5120-00-132-5791",
+"niin": "001325791",
+"item": "INSERTER AND REMOVER,ELECTRICAL",
+"ty": "",
+"makers": "91066-1 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M81969/16-04",
+"nsn": "5120-00-132-5808",
+"niin": "001325808",
+"item": "INSERTER AND REMOVER,ELECTRICAL",
+"ty": "TY3",
+"makers": "81515-23 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M81969/16-04",
+"nsn": "5120-01-335-8728",
+"niin": "013358728",
+"item": "INSERTER AND REMOVER,ELECTRICAL",
+"ty": "",
+"makers": "81515-23 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M81969/16-01",
+"nsn": "5120-00-132-6328",
+"niin": "001326328",
+"item": "INSERTER AND REMOVER,ELECTRICAL",
+"ty": "",
+"makers": "81515-20 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M81969/16-01",
+"nsn": "5120-01-324-6953",
+"niin": "013246953",
+"item": "INSERTER AND REMOVER,ELECTRICAL",
+"ty": "TY3",
+"makers": "",
+"kit": ""
+},
+{
+"mil": "M22520/2-27",
+"nsn": "5120-00-132-6928",
+"niin": "001326928",
+"item": "CONTACT POSITIONER,TERMINAL CRIM",
+"ty": "",
+"makers": "22-127 (Daniels); 616413 (Astro); K269-1 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/2-25",
+"nsn": "5120-00-132-6932",
+"niin": "001326932",
+"item": "CONTACT POSITIONER,TERMINAL CRIM",
+"ty": "",
+"makers": "616411 (Astro); K261-1 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/2-13",
+"nsn": "5120-00-132-6939",
+"niin": "001326939",
+"item": "CONTACT POSITIONER,TERMINAL CRIM",
+"ty": "",
+"makers": "22-113 (Daniels); 616031 (Astro); K338 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/2-14",
+"nsn": "5120-00-132-6962",
+"niin": "001326962",
+"item": "CONTACT POSITIONER,TERMINAL CRIM",
+"ty": "TY1",
+"makers": "22-114 (Daniels); 616032 (Astro); K340 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/2-15",
+"nsn": "5120-00-132-6978",
+"niin": "001326978",
+"item": "CONTACT POSITIONER,TERMINAL CRIM",
+"ty": "",
+"makers": "22-115 (Daniels); 616033 (Astro); K341 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/2-16",
+"nsn": "5120-00-132-7868",
+"niin": "001327868",
+"item": "CONTACT POSITIONER,TERMINAL CRIM",
+"ty": "",
+"makers": "22-116 (Daniels); 616034 (Astro); K339 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/2-17",
+"nsn": "5120-00-132-7893",
+"niin": "001327893",
+"item": "CONTACT POSITIONER,TERMINAL CRIM",
+"ty": "",
+"makers": "22-117 (Daniels); 616035 (Astro); K342 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/2-18",
+"nsn": "5120-00-132-7894",
+"niin": "001327894",
+"item": "CONTACT POSITIONER,TERMINAL CRIM",
+"ty": "",
+"makers": "22-118 (Daniels); 616036 (Astro); K343 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/2-18",
+"nsn": "5120-01-335-8636",
+"niin": "013358636",
+"item": "CONTACT POSITIONER,TERMINAL CRIM",
+"ty": "",
+"makers": "616036 (Astro); K343 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/2-21",
+"nsn": "5120-00-133-0029",
+"niin": "001330029",
+"item": "CONTACT POSITIONER,TERMINAL CRIM",
+"ty": "",
+"makers": "22-121 (Daniels); 616039 (Astro); K332-2 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M81969/2-04",
+"nsn": "5120-00-133-0031",
+"niin": "001330031",
+"item": "INSERTER,ELECTRICAL CONTACT",
+"ty": "",
+"makers": "ATML0204 (Astro); DAK126-12A (Daniels)",
+"kit": ""
+},
+{
+"mil": "M81969/10-01",
+"nsn": "5120-00-133-0032",
+"niin": "001330032",
+"item": "INSERTER,ELECTRICAL CONTACT",
+"ty": "",
+"makers": "",
+"kit": ""
+},
+{
+"mil": "M81969/3-02",
+"nsn": "5120-00-133-0096",
+"niin": "001330096",
+"item": "REMOVER,ELECTRICAL CONTACT",
+"ty": "",
+"makers": "ATML0302 (Astro); DRK129-20A (Daniels)",
+"kit": ""
+},
+{
+"mil": "M81969/19-02",
+"nsn": "5120-00-133-0098",
+"niin": "001330098",
+"item": "REMOVER,ELECTRICAL CONTACT",
+"ty": "",
+"makers": "ATML1902B (Astro); DRK56-12 (Daniels); DRK56-12A (Daniels)",
+"kit": ""
+},
+{
+"mil": "M81969/19-02",
+"nsn": "5120-01-335-8681",
+"niin": "013358681",
+"item": "REMOVER,ELECTRICAL CONTACT",
+"ty": "",
+"makers": "DRK12A (Daniels); DRK12B (Daniels)",
+"kit": ""
+},
+{
+"mil": "M81969/19-02",
+"nsn": "5120-01-408-4372",
+"niin": "014084372",
+"item": "REMOVAL TOOL",
+"ty": "",
+"makers": "",
+"kit": ""
+},
+{
+"mil": "M81969/19-04",
+"nsn": "5120-00-133-0099",
+"niin": "001330099",
+"item": "REMOVER,ELECTRICAL CONTACT",
+"ty": "",
+"makers": "ATML1904B (Astro); DRK56-4B (Daniels)",
+"kit": ""
+},
+{
+"mil": "M81969/19-05",
+"nsn": "5120-00-133-0138",
+"niin": "001330138",
+"item": "REMOVER,ELECTRICAL CONTACT",
+"ty": "",
+"makers": "ATML1905B (Astro); DRK56-0B (Daniels)",
+"kit": ""
+},
+{
+"mil": "M81969/3-08",
+"nsn": "5120-00-133-0147",
+"niin": "001330147",
+"item": "REMOVER,ELECTRICAL CONTACT",
+"ty": "",
+"makers": "ATML0308 (Astro); DRK125-12A (Daniels)",
+"kit": ""
+},
+{
+"mil": "M81969/3-06",
+"nsn": "5120-00-133-0149",
+"niin": "001330149",
+"item": "REMOVER,ELECTRICAL CONTACT",
+"ty": "",
+"makers": "ATML0306 (Astro); DRK125-20A (Daniels)",
+"kit": ""
+},
+{
+"mil": "M81969/3-06",
+"nsn": "5120-01-066-5629",
+"niin": "010665629",
+"item": "EXTRACTION TOOL",
+"ty": "",
+"makers": "",
+"kit": ""
+},
+{
+"mil": "M81969/3-04",
+"nsn": "5120-00-133-0155",
+"niin": "001330155",
+"item": "REMOVER,ELECTRICAL CONTACT",
+"ty": "",
+"makers": "ATML0304 (Astro); DRK129-12A (Daniels)",
+"kit": ""
+},
+{
+"mil": "M81969/29-03",
+"nsn": "5120-00-133-0158",
+"niin": "001330158",
+"item": "REMOVER,ELECTRICAL CONTACT",
+"ty": "TY2",
+"makers": "",
+"kit": ""
+},
+{
+"mil": "M81969/29-03",
+"nsn": "5120-01-407-3033",
+"niin": "014073033",
+"item": "REMOVER,ELECTRICAL CONTACT",
+"ty": "",
+"makers": "",
+"kit": ""
+},
+{
+"mil": "M81969/29-04",
+"nsn": "5120-00-133-0167",
+"niin": "001330167",
+"item": "REMOVER,ELECTRICAL CONTACT",
+"ty": "",
+"makers": "",
+"kit": ""
+},
+{
+"mil": "M81969/19-03",
+"nsn": "5120-00-133-0168",
+"niin": "001330168",
+"item": "REMOVER,ELECTRICAL CONTACT",
+"ty": "",
+"makers": "ATML1903B (Astro); DRK56-8B (Daniels)",
+"kit": ""
+},
+{
+"mil": "M81969/19-03",
+"nsn": "5120-01-408-4373",
+"niin": "014084373",
+"item": "REMOVAL TOOL",
+"ty": "",
+"makers": "",
+"kit": ""
+},
+{
+"mil": "M81969/10-02",
+"nsn": "5120-00-133-0169",
+"niin": "001330169",
+"item": "REMOVER,ELECTRICAL CONTACT",
+"ty": "",
+"makers": "",
+"kit": ""
+},
+{
+"mil": "M81969/30-01",
+"nsn": "5120-00-133-0351",
+"niin": "001330351",
+"item": "REMOVER,ELECTRICAL CONTACT",
+"ty": "",
+"makers": "ATML3001B (Astro); DRK130-22A (Daniels)",
+"kit": ""
+},
+{
+"mil": "M81969/30-02",
+"nsn": "5120-00-133-0366",
+"niin": "001330366",
+"item": "REMOVER,ELECTRICAL CONTACT",
+"ty": "",
+"makers": "DRK130-20 (Daniels); DRK130-20A (Daniels)",
+"kit": ""
+},
+{
+"mil": "M81969/30-03",
+"nsn": "5120-00-133-0367",
+"niin": "001330367",
+"item": "REMOVER,ELECTRICAL CONTACT",
+"ty": "",
+"makers": "ATD2090 (Astro); DRK130-16 (Daniels); DRK130-16A (Daniels)",
+"kit": ""
+},
+{
+"mil": "M81969/30-04",
+"nsn": "5120-00-133-0374",
+"niin": "001330374",
+"item": "REMOVER,ELECTRICAL CONTACT",
+"ty": "",
+"makers": "DRK130-12A (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/5-63",
+"nsn": "5120-00-133-0533",
+"niin": "001330533",
+"item": "DIE,CRIMPING TOOL",
+"ty": "",
+"makers": "44-63 (Daniels); 620317 (Astro); Y314P (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/5-03",
+"nsn": "5120-00-133-0534",
+"niin": "001330534",
+"item": "DIE,CRIMPING TOOL",
+"ty": "",
+"makers": "44-03 (Daniels); 620291 (Astro); Y196 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/5-04",
+"nsn": "5120-00-133-0537",
+"niin": "001330537",
+"item": "DIE,CRIMPING TOOL",
+"ty": "",
+"makers": "620292 (Astro); Y152 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/5-05",
+"nsn": "5120-00-133-0577",
+"niin": "001330577",
+"item": "DIE,CRIMPING TOOL",
+"ty": "",
+"makers": "44-05 (Daniels); 620293 (Astro); Y132 (Daniels); Y197 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/5-06",
+"nsn": "5120-00-133-0579",
+"niin": "001330579",
+"item": "DIE,CRIMPING TOOL",
+"ty": "",
+"makers": "44-06 (Daniels); 620294 (Astro); Y203 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/5-07",
+"nsn": "5120-00-133-0580",
+"niin": "001330580",
+"item": "DIE,CRIMPING TOOL",
+"ty": "",
+"makers": "620295 (Astro); Y195 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/5-08",
+"nsn": "5120-00-133-0581",
+"niin": "001330581",
+"item": "DIE,CRIMPING TOOL",
+"ty": "",
+"makers": "44-08 (Daniels); 620296 (Astro); Y215 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/5-10",
+"nsn": "5120-00-133-0583",
+"niin": "001330583",
+"item": "DIE,CRIMPING TOOL",
+"ty": "",
+"makers": "44-10 (Daniels); 620297 (Astro); Y189 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/5-13",
+"nsn": "5120-00-133-0585",
+"niin": "001330585",
+"item": "DIE,CRIMPING TOOL",
+"ty": "",
+"makers": "44-13 (Daniels); 44-206 (Daniels); 620367 (Astro); Y206 (Daniels); Y206P (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/5-13",
+"nsn": "4470-01-345-6652",
+"niin": "013456652",
+"item": "SPECIAL TOOL DIE CR",
+"ty": "",
+"makers": "",
+"kit": ""
+},
+{
+"mil": "M22520/5-17",
+"nsn": "5120-00-133-0597",
+"niin": "001330597",
+"item": "DIE,CRIMPING TOOL",
+"ty": "",
+"makers": "620298 (Astro); Y193 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/5-17",
+"nsn": "5120-00-177-6964",
+"niin": "001776964",
+"item": "CRIMPING TOOL,TERMINAL,HAND",
+"ty": "",
+"makers": "HX4-193 (Daniels)",
+"kit": "kit: M22520/5-01, M22520/5-17"
+},
+{
+"mil": "M22520/5-23",
+"nsn": "5120-00-133-0618",
+"niin": "001330618",
+"item": "DIE,CRIMPING TOOL",
+"ty": "",
+"makers": "44-23 (Daniels); 620301 (Astro); Y145 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/5-27",
+"nsn": "5120-00-133-0640",
+"niin": "001330640",
+"item": "DIE,CRIMPING TOOL",
+"ty": "",
+"makers": "620302 (Astro)",
+"kit": ""
+},
+{
+"mil": "M22520/5-31",
+"nsn": "5120-00-133-0642",
+"niin": "001330642",
+"item": "DIE,CRIMPING TOOL",
+"ty": "",
+"makers": "44-31 (Daniels); 620303 (Astro); Y150 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/5-47",
+"nsn": "5120-00-133-0643",
+"niin": "001330643",
+"item": "DIE,CRIMPING TOOL",
+"ty": "",
+"makers": "44-47 (Daniels); 620311 (Astro); Y144 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/5-49",
+"nsn": "5120-00-133-0644",
+"niin": "001330644",
+"item": "DIE,CRIMPING TOOL",
+"ty": "",
+"makers": "620312 (Astro); Y146 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/5-55",
+"nsn": "5120-00-133-0653",
+"niin": "001330653",
+"item": "DIE,CRIMPING TOOL",
+"ty": "",
+"makers": "44-55 (Daniels); 620315 (Astro); Y102 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/5-55",
+"nsn": "5120-01-335-8295",
+"niin": "013358295",
+"item": "DIE,CRIMPING TOOL",
+"ty": "",
+"makers": "Y102 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/5-59",
+"nsn": "5120-00-133-0683",
+"niin": "001330683",
+"item": "DIE,CRIMPING TOOL",
+"ty": "",
+"makers": "Y208P (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/7-01",
+"nsn": "5120-00-133-1747",
+"niin": "001331747",
+"item": "CRIMPING TOOL,TERMINAL,HAND",
+"ty": "",
+"makers": "616336 (Astro); MH860 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/7-01",
+"nsn": "5120-01-275-2664",
+"niin": "012752664",
+"item": "CRIMPING TOOL,TERMINAL,HAND",
+"ty": "",
+"makers": "",
+"kit": ""
+},
+{
+"mil": "M22520/7-02",
+"nsn": "5120-00-133-1769",
+"niin": "001331769",
+"item": "CONTACT POSITIONER,TERMINAL CRIM",
+"ty": "",
+"makers": "86-1S (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/7-02",
+"nsn": "5120-01-286-4421",
+"niin": "012864421",
+"item": "CONTACT POSITIONER,TERMINAL CRIM",
+"ty": "",
+"makers": "",
+"kit": ""
+},
+{
+"mil": "M22520/7-03",
+"nsn": "5120-00-133-1770",
+"niin": "001331770",
+"item": "CONTACT POSITIONER,TERMINAL CRIM",
+"ty": "",
+"makers": "616328 (Astro); 86-2 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/7-04",
+"nsn": "5120-00-133-1772",
+"niin": "001331772",
+"item": "CONTACT POSITIONER,TERMINAL CRIM",
+"ty": "",
+"makers": "616329 (Astro); 86-3 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/7-05",
+"nsn": "5120-00-133-1778",
+"niin": "001331778",
+"item": "CONTACT POSITIONER,TERMINAL CRIM",
+"ty": "",
+"makers": "616330 (Astro); 86-4 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/7-05",
+"nsn": "5120-01-527-6958",
+"niin": "015276958",
+"item": "CONTACT POSITIONER,TERMINAL CRIM",
+"ty": "",
+"makers": "",
+"kit": ""
+},
+{
+"mil": "M22520/7-06",
+"nsn": "5120-00-133-1781",
+"niin": "001331781",
+"item": "CONTACT POSITIONER,TERMINAL CRIM",
+"ty": "",
+"makers": "616331 (Astro); 86-5 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/7-06",
+"nsn": "5120-01-274-7657",
+"niin": "012747657",
+"item": "POSITIONER,CRIMP TOOL",
+"ty": "",
+"makers": "",
+"kit": ""
+},
+{
+"mil": "M22520/7-07",
+"nsn": "5120-00-133-1782",
+"niin": "001331782",
+"item": "CONTACT POSITIONER,TERMINAL CRIM",
+"ty": "",
+"makers": "616332 (Astro); 86-6 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/7-07",
+"nsn": "5120-01-274-7658",
+"niin": "012747658",
+"item": "POSITIONER,CRIMP TOOL",
+"ty": "",
+"makers": "",
+"kit": ""
+},
+{
+"mil": "M22520/7-08",
+"nsn": "5120-00-133-1785",
+"niin": "001331785",
+"item": "CONTACT POSITIONER,TERMINAL CRIM",
+"ty": "",
+"makers": "616333 (Astro); 86-7 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/7-09",
+"nsn": "5120-00-133-1790",
+"niin": "001331790",
+"item": "CONTACT POSITIONER,TERMINAL CRIM",
+"ty": "",
+"makers": "616334 (Astro); 86-11S (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/7-10",
+"nsn": "5120-00-133-1792",
+"niin": "001331792",
+"item": "CONTACT POSITIONER,TERMINAL CRIM",
+"ty": "",
+"makers": "616335 (Astro); 86-12S (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/2-26",
+"nsn": "5120-00-133-3263",
+"niin": "001333263",
+"item": "CONTACT POSITIONER,TERMINAL CRIM",
+"ty": "",
+"makers": "616412 (Astro); K262-1 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M81969/8-03",
+"nsn": "5120-00-137-9140",
+"niin": "001379140",
+"item": "INSERTER,ELECTRICAL CONTACT",
+"ty": "",
+"makers": "ATML0803B (Astro); DAK95-22 (Daniels); DAK95-22B (Daniels)",
+"kit": ""
+},
+{
+"mil": "M81969/8-04",
+"nsn": "5120-00-146-6557",
+"niin": "001466557",
+"item": "REMOVER,ELECTRICAL CONTACT",
+"ty": "",
+"makers": "ATML0804B (Astro); DRK95-22 (Daniels); DRK95-22B (Daniels)",
+"kit": ""
+},
+{
+"mil": "M81969/8-04",
+"nsn": "5120-01-335-8689",
+"niin": "013358689",
+"item": "REMOVER,ELECTRICAL CONTACT",
+"ty": "",
+"makers": "DRK95-22A (Daniels); DRK95-22B (Daniels)",
+"kit": ""
+},
+{
+"mil": "M81969/8-02",
+"nsn": "5120-00-146-6558",
+"niin": "001466558",
+"item": "REMOVER,ELECTRICAL CONTACT",
+"ty": "",
+"makers": "ATML0802B (Astro); DRK95-22M (Daniels); DRK95-22MA (Daniels); DRK95-22MB (Daniels)",
+"kit": ""
+},
+{
+"mil": "M81969/8-02",
+"nsn": "5120-01-478-3331",
+"niin": "014783331",
+"item": "REMOVER,ELECTRICAL CONTACT",
+"ty": "",
+"makers": "",
+"kit": ""
+},
+{
+"mil": "M81969/30-06",
+"nsn": "5120-00-148-9844",
+"niin": "001489844",
+"item": "REMOVER,ELECTRICAL CONTACT",
+"ty": "",
+"makers": "DRK110-16-1 (Daniels); DRK110-16-2 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M81969/30-06",
+"nsn": "5120-01-407-3034",
+"niin": "014073034",
+"item": "REMOVER,ELECTRICAL CONTACT",
+"ty": "",
+"makers": "",
+"kit": ""
+},
+{
+"mil": "M81969/30-07",
+"nsn": "5120-00-148-9845",
+"niin": "001489845",
+"item": "REMOVER,ELECTRICAL CONTACT",
+"ty": "",
+"makers": "DRK110-12-1 (Daniels); DRK507B (Daniels)",
+"kit": ""
+},
+{
+"mil": "M81969/30-07",
+"nsn": "5120-01-261-8034",
+"niin": "012618034",
+"item": "REMOVER,ELECTRICAL CONTACT",
+"ty": "",
+"makers": "",
+"kit": ""
+},
+{
+"mil": "M81969/14-04",
+"nsn": "5120-00-157-3138",
+"niin": "001573138",
+"item": "INSERTER AND REMOVER,ELECTRICAL",
+"ty": "TY3",
+"makers": "",
+"kit": ""
+},
+{
+"mil": "M81969/14-04",
+"nsn": "5120-01-335-8732",
+"niin": "013358732",
+"item": "INSERTER AND REMOVER,ELECTRICAL",
+"ty": "",
+"makers": "",
+"kit": ""
+},
+{
+"mil": "M81969/14-04",
+"nsn": "5120-01-367-0270",
+"niin": "013670270",
+"item": "INSERTER AND REMOVER,ELECTRICAL",
+"ty": "TY3",
+"makers": "",
+"kit": ""
+},
+{
+"mil": "M81969/14-04",
+"nsn": "5120-01-425-8869",
+"niin": "014258869",
+"item": "INSERTER AND REMOVER,ELECTRICAL",
+"ty": "",
+"makers": "",
+"kit": ""
+},
+{
+"mil": "M81969/14-04",
+"nsn": "5120-01-451-3382",
+"niin": "014513382",
+"item": "INSERTER AND REMOVER,ELECTRICAL",
+"ty": "",
+"makers": "",
+"kit": ""
+},
+{
+"mil": "M81969/6-01",
+"nsn": "5120-00-158-9720",
+"niin": "001589720",
+"item": "REMOVER,ELECTRICAL CONTACT",
+"ty": "",
+"makers": "",
+"kit": ""
+},
+{
+"mil": "M22520/1-05",
+"nsn": "5120-00-165-3911",
+"niin": "001653911",
+"item": "CONTACT POSITIONER,TERMINAL CRIM",
+"ty": "TY3",
+"makers": "55-105 (Daniels); 615712 (Astro); UH2-5 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/2-02",
+"nsn": "5120-00-165-3913",
+"niin": "001653913",
+"item": "CONTACT POSITIONER,TERMINAL CRIM",
+"ty": "",
+"makers": "22-102 (Daniels); 615718 (Astro); K1S (Daniels)",
+"kit": ""
+},
+{
+"mil": "M81969/3-03",
+"nsn": "5120-00-171-2084",
+"niin": "001712084",
+"item": "REMOVER,ELECTRICAL CONTACT",
+"ty": "",
+"makers": "ATML0303 (Astro); DRK129-16A (Daniels)",
+"kit": ""
+},
+{
+"mil": "M81969/8-06",
+"nsn": "5120-00-177-6966",
+"niin": "001776966",
+"item": "REMOVER,ELECTRICAL CONTACT",
+"ty": "TY2",
+"makers": "ATML0806B (Astro); DRK95-20 (Daniels); DRK95-20B (Daniels)",
+"kit": ""
+},
+{
+"mil": "M81969/8-06",
+"nsn": "5120-01-335-8688",
+"niin": "013358688",
+"item": "REMOVER,ELECTRICAL CONTACT",
+"ty": "",
+"makers": "DRK95-20A (Daniels); DRK95-20B (Daniels)",
+"kit": ""
+},
+{
+"mil": "M81969/8-06",
+"nsn": "5120-01-451-3389",
+"niin": "014513389",
+"item": "REMOVER,ELECTRICAL CONTACT",
+"ty": "",
+"makers": "",
+"kit": ""
+},
+{
+"mil": "M81969/8-05",
+"nsn": "5120-00-177-6967",
+"niin": "001776967",
+"item": "INSERTER,ELECTRICAL CONTACT",
+"ty": "",
+"makers": "DAK95-20 (Daniels); DAK95-20A (Daniels); DAK95-20B (Daniels)",
+"kit": ""
+},
+{
+"mil": "M81969/2-01",
+"nsn": "5120-00-177-7028",
+"niin": "001777028",
+"item": "INSERTER,ELECTRICAL CONTACT",
+"ty": "",
+"makers": "ATML0201 (Astro); DAK126-22 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M81969/3-01",
+"nsn": "5120-00-177-7029",
+"niin": "001777029",
+"item": "REMOVER,ELECTRICAL CONTACT",
+"ty": "",
+"makers": "ATML0301 (Astro); DRK129-23A (Daniels)",
+"kit": ""
+},
+{
+"mil": "M81969/3-05",
+"nsn": "5120-00-177-7095",
+"niin": "001777095",
+"item": "REMOVER,ELECTRICAL CONTACT",
+"ty": "",
+"makers": "ATML0305 (Astro); DRK125-23A (Daniels)",
+"kit": ""
+},
+{
+"mil": "M81969/3-05",
+"nsn": "5120-01-335-8709",
+"niin": "013358709",
+"item": "REMOVER,ELECTRICAL CONTACT",
+"ty": "",
+"makers": "DRK125-23A (Daniels)",
+"kit": ""
+},
+{
+"mil": "M81969/8-01",
+"nsn": "5120-00-251-9503",
+"niin": "002519503",
+"item": "INSERTER,ELECTRICAL CONTACT",
+"ty": "",
+"makers": "ATML0801B (Astro); DAK95-22MB (Daniels)",
+"kit": ""
+},
+{
+"mil": "M81969/8-01",
+"nsn": "5120-01-248-5409",
+"niin": "012485409",
+"item": "INSERTER AND REMOVER,ELECTRICAL",
+"ty": "",
+"makers": "ATBX1048 (Astro)",
+"kit": ""
+},
+{
+"mil": "M22520/24-01",
+"nsn": "5120-00-293-2319",
+"niin": "002932319",
+"item": "CRIMPING TOOL,TERMINAL,HAND",
+"ty": "",
+"makers": "GMT333 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/24-01",
+"nsn": "5120-01-504-2381",
+"niin": "015042381",
+"item": "CRIMPING TOOL,TERMINAL,HAND",
+"ty": "",
+"makers": "",
+"kit": ""
+},
+{
+"mil": "M22520/3-15",
+"nsn": "5220-00-302-3781",
+"niin": "003023781",
+"item": "GAGE,INSPECTION,SPECIAL",
+"ty": "",
+"makers": "83-015 (Daniels); G140 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/3-15",
+"nsn": "5220-01-518-3433",
+"niin": "015183433",
+"item": "GAGE,CRIMPING TOOL",
+"ty": "",
+"makers": "G443 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/3-03",
+"nsn": "5220-00-338-0378",
+"niin": "003380378",
+"item": "GAGE,CRIMPING TOOL",
+"ty": "",
+"makers": "616337 (Astro); 83-003 (Daniels); G145 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/3-03",
+"nsn": "5220-01-504-2373",
+"niin": "015042373",
+"item": "GAGE,PROFILE",
+"ty": "",
+"makers": "G145-ENV (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/2-24",
+"nsn": "5120-00-348-7531",
+"niin": "003487531",
+"item": "CONTACT POSITIONER,TERMINAL CRIM",
+"ty": "",
+"makers": "22-124 (Daniels); 616260 (Astro); K75S-1 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M81969/19-10",
+"nsn": "5120-00-406-6545",
+"niin": "004066545",
+"item": "REMOVER,ELECTRICAL CONTACT",
+"ty": "",
+"makers": "ATML1910B (Astro); DHK20B (Daniels)",
+"kit": ""
+},
+{
+"mil": "M81969/19-11",
+"nsn": "5120-00-406-6546",
+"niin": "004066546",
+"item": "REMOVER,ELECTRICAL CONTACT",
+"ty": "",
+"makers": "ATML1911B (Astro); DHK16B (Daniels)",
+"kit": ""
+},
+{
+"mil": "M81969/8-08",
+"nsn": "5120-00-409-5206",
+"niin": "004095206",
+"item": "REMOVER,ELECTRICAL CONTACT",
+"ty": "",
+"makers": "ATML0808B (Astro); DRK95-16B (Daniels)",
+"kit": ""
+},
+{
+"mil": "M81969/8-08",
+"nsn": "5120-01-335-8687",
+"niin": "013358687",
+"item": "REMOVER,ELECTRICAL CONTACT",
+"ty": "",
+"makers": "DRK95-16A (Daniels); DRK95-16B (Daniels)",
+"kit": ""
+},
+{
+"mil": "M81969/8-08",
+"nsn": "5120-01-453-5533",
+"niin": "014535533",
+"item": "REMOVER,ELECTRICAL CONTACT",
+"ty": "",
+"makers": "",
+"kit": ""
+},
+{
+"mil": "M81969/20-01",
+"nsn": "5120-00-410-9854",
+"niin": "004109854",
+"item": "REMOVER,ELECTRICAL CONTACT",
+"ty": "TY2",
+"makers": "AT5002 (Astro); DRK124A (Daniels)",
+"kit": ""
+},
+{
+"mil": "M81969/20-01",
+"nsn": "5120-00-875-6680",
+"niin": "008756680",
+"item": "REMOVER,ELECTRICAL CONTACT",
+"ty": "",
+"makers": "ATH2121 (Astro)",
+"kit": ""
+},
+{
+"mil": "M81969/20-01",
+"nsn": "5120-00-930-7503",
+"niin": "009307503",
+"item": "REMOVER,ELECTRICAL CONTACT",
+"ty": "",
+"makers": "ATML2001 (Astro); DRK124 (Daniels); DRK124A (Daniels)",
+"kit": ""
+},
+{
+"mil": "M81969/20-01",
+"nsn": "5120-01-335-8679",
+"niin": "013358679",
+"item": "REMOVER,ELECTRICAL CONTACT",
+"ty": "",
+"makers": "DRK124A (Daniels)",
+"kit": ""
+},
+{
+"mil": "M81969/20-01",
+"nsn": "5120-01-451-3399",
+"niin": "014513399",
+"item": "REMOVER,ELECTRICAL CONTACT",
+"ty": "",
+"makers": "ATH2102 (Astro)",
+"kit": ""
+},
+{
+"mil": "M22520/23-05",
+"nsn": "5130-00-808-6385",
+"niin": "008086385",
+"item": "DIE,CRIMPING TOOL",
+"ty": "",
+"makers": "WA23-5 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/23-05",
+"nsn": "5220-01-486-9081",
+"niin": "014869081",
+"item": "GAGE,PROFILE",
+"ty": "",
+"makers": "G696 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M81969/13-01",
+"nsn": "5120-00-904-3510",
+"niin": "009043510",
+"item": "INSERTER,ELECTRICAL CONTACT",
+"ty": "",
+"makers": "",
+"kit": ""
+},
+{
+"mil": "M81969/14-11",
+"nsn": "5120-00-915-4587",
+"niin": "009154587",
+"item": "INSERTER AND REMOVER,ELECTRICAL",
+"ty": "",
+"makers": "",
+"kit": ""
+},
+{
+"mil": "M81969/14-11",
+"nsn": "5120-01-300-0095",
+"niin": "013000095",
+"item": "INSERTER AND REMOVER,ELECTRICAL",
+"ty": "",
+"makers": "",
+"kit": ""
+},
+{
+"mil": "M81969/14-11",
+"nsn": "5120-01-425-8911",
+"niin": "014258911",
+"item": "INSERTER AND REMOVER,ELECTRICAL",
+"ty": "",
+"makers": "",
+"kit": ""
+},
+{
+"mil": "M81969/14-03",
+"nsn": "5120-00-915-4588",
+"niin": "009154588",
+"item": "INSERTER AND REMOVER,ELECTRICAL",
+"ty": "",
+"makers": "ATR1107 (Astro)",
+"kit": ""
+},
+{
+"mil": "M81969/14-03",
+"nsn": "5120-01-335-8733",
+"niin": "013358733",
+"item": "INSERTER AND REMOVER,ELECTRICAL",
+"ty": "",
+"makers": "",
+"kit": ""
+},
+{
+"mil": "M22520/15-02",
+"nsn": "5140-00-921-5770",
+"niin": "009215770",
+"item": "TOOL BOX,PORTABLE",
+"ty": "",
+"makers": "DMC 7-DX/FM/CH (Daniels)",
+"kit": ""
+},
+{
+"mil": "M81969/18-01",
+"nsn": "5120-00-930-7504",
+"niin": "009307504",
+"item": "INSERTER,ELECTRICAL CONTACT",
+"ty": "",
+"makers": "ATH1094 (Astro); DAK123A (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/23-01",
+"nsn": "5130-00-932-1518",
+"niin": "009321518",
+"item": "CRIMPING TOOL,PNEUMATIC",
+"ty": "",
+"makers": "AMT23B (Astro); WA23 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/23-01",
+"nsn": "5120-01-408-3752",
+"niin": "014083752",
+"item": "CRIMPING TOOL,TERMINAL,HAND",
+"ty": "",
+"makers": "",
+"kit": ""
+},
+{
+"mil": "M22520/23-04",
+"nsn": "5130-00-973-7317",
+"niin": "009737317",
+"item": "DIE,CRIMPING TOOL",
+"ty": "",
+"makers": "WA23-4 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M81969/1-04",
+"nsn": "5120-01-036-6929",
+"niin": "010366929",
+"item": "INSERTER AND REMOVER,ELECTRICAL",
+"ty": "",
+"makers": "",
+"kit": ""
+},
+{
+"mil": "M81969/1-04",
+"nsn": "5120-01-335-8718",
+"niin": "013358718",
+"item": "INSERTER AND REMOVER,ELECTRICAL",
+"ty": "",
+"makers": "91067-1 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M81969/1-04",
+"nsn": "5120-01-392-6914",
+"niin": "013926914",
+"item": "INSERT REMOVAL TOOL",
+"ty": "",
+"makers": "",
+"kit": ""
+},
+{
+"mil": "M22520/1-12",
+"nsn": "5120-01-036-9220",
+"niin": "010369220",
+"item": "CONTACT POSITIONER,TERMINAL CRIM",
+"ty": "",
+"makers": "55-112 (Daniels); 616407 (Astro); TH270 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/1-13",
+"nsn": "5120-01-036-9221",
+"niin": "010369221",
+"item": "CONTACT POSITIONER,TERMINAL CRIM",
+"ty": "",
+"makers": "616408 (Astro); TH285 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/1-14",
+"nsn": "5120-01-036-9222",
+"niin": "010369222",
+"item": "CONTACT POSITIONER,TERMINAL CRIM",
+"ty": "",
+"makers": "616409 (Astro); TH286 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/1-15",
+"nsn": "5120-01-036-9223",
+"niin": "010369223",
+"item": "CONTACT POSITIONER,TERMINAL CRIM",
+"ty": "",
+"makers": "616410 (Astro); TP485 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/6-005",
+"nsn": "5220-01-038-0840",
+"niin": "010380840",
+"item": "GAGE,CRIMPING TOOL",
+"ty": "",
+"makers": "G188 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/39-01",
+"nsn": "5220-01-040-0152",
+"niin": "010400152",
+"item": "GAGE,CRIMPING TOOL",
+"ty": "",
+"makers": "",
+"kit": ""
+},
+{
+"mil": "M22520/10-13",
+"nsn": "5120-01-047-8434",
+"niin": "010478434",
+"item": "DIE,CRIMPING TOOL",
+"ty": "",
+"makers": "X118 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/31-02",
+"nsn": "3436-01-063-2139",
+"niin": "010632139",
+"item": "POSITIONER,CRIMPING TOOL",
+"ty": "",
+"makers": "",
+"kit": ""
+},
+{
+"mil": "M22520/31-02",
+"nsn": "5120-01-416-4799",
+"niin": "014164799",
+"item": "CONTACT POSITIONER,TERMINAL CRIM",
+"ty": "",
+"makers": "G2P330 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M81969/23-01",
+"nsn": "5180-01-063-7463",
+"niin": "010637463",
+"item": "TOOL KIT,ELECTRICAL CONTACT",
+"ty": "TY1",
+"makers": "DAK1-16P-S (Daniels)",
+"kit": ""
+},
+{
+"mil": "M81969/12-01",
+"nsn": "5120-01-078-1917",
+"niin": "010781917",
+"item": "INSERTER AND REMOVER,ELECTRICAL",
+"ty": "",
+"makers": "ATML1201 (Astro)",
+"kit": ""
+},
+{
+"mil": "M22520/25-01",
+"nsn": "5120-01-078-9681",
+"niin": "010789681",
+"item": "CRIMPING TOOL,TERMINAL,HAND",
+"ty": "",
+"makers": "",
+"kit": ""
+},
+{
+"mil": "M22520/5-102",
+"nsn": "5120-01-081-4212",
+"niin": "010814212",
+"item": "DIE,CRIMPING TOOL",
+"ty": "",
+"makers": "630000 (Astro); Y539 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/5-101",
+"nsn": "5120-01-081-4213",
+"niin": "010814213",
+"item": "DIE,CRIMPING TOOL",
+"ty": "",
+"makers": "620618 (Astro); Y527 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/5-101",
+"nsn": "5120-01-335-8301",
+"niin": "013358301",
+"item": "DIE,CRIMPING TOOL",
+"ty": "",
+"makers": "Y527 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/5-103",
+"nsn": "5120-01-082-8985",
+"niin": "010828985",
+"item": "DIE,CRIMPING TOOL",
+"ty": "",
+"makers": "630001 (Astro); Y540 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/17-02",
+"nsn": "5120-01-083-9848",
+"niin": "010839848",
+"item": "CRIMPING TOOL,TERMINAL,HAND",
+"ty": "",
+"makers": "",
+"kit": ""
+},
+{
+"mil": "M81969/5-01",
+"nsn": "5120-01-084-3306",
+"niin": "010843306",
+"item": "INSERTER,ELECTRICAL CONTACT",
+"ty": "",
+"makers": "",
+"kit": ""
+},
+{
+"mil": "M81969/4-02",
+"nsn": "5120-01-085-1591",
+"niin": "010851591",
+"item": "REMOVER,ELECTRICAL CONTACT",
+"ty": "TY2",
+"makers": "",
+"kit": ""
+},
+{
+"mil": "M22520/1-17",
+"nsn": "5120-01-085-6103",
+"niin": "010856103",
+"item": "CONTACT POSITIONER,TERMINAL CRIM",
+"ty": "",
+"makers": "TP651 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/2-23",
+"nsn": "5120-01-106-3731",
+"niin": "011063731",
+"item": "CONTACT POSITIONER,TERMINAL CRIM",
+"ty": "",
+"makers": "22-123 (Daniels); 616191 (Astro); K267-1 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M81969/27-03",
+"nsn": "5120-01-106-7785",
+"niin": "011067785",
+"item": "REMOVER,ELECTRICAL CONTACT",
+"ty": "",
+"makers": "ATMS90562-3 (Astro); DRK178-3A (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/3-10",
+"nsn": "5220-01-108-6938",
+"niin": "011086938",
+"item": "GAGE,CRIMPING TOOL",
+"ty": "",
+"makers": "G262 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/3-09",
+"nsn": "5220-01-109-3919",
+"niin": "011093919",
+"item": "GAGE,CRIMPING TOOL",
+"ty": "",
+"makers": "83-009 (Daniels); G261 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/7-13",
+"nsn": "5120-01-110-4472",
+"niin": "011104472",
+"item": "CONTACT POSITIONER,TERMINAL CRIM",
+"ty": "",
+"makers": "620085 (Astro); 86-21 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/7-13",
+"nsn": "5120-01-286-4420",
+"niin": "012864420",
+"item": "CONTACT POSITIONER,TERMINAL CRIM",
+"ty": "",
+"makers": "",
+"kit": ""
+},
+{
+"mil": "M81969/1-03",
+"nsn": "5120-01-111-1125",
+"niin": "011111125",
+"item": "INSERTER AND REMOVER,ELECTRICAL",
+"ty": "",
+"makers": "",
+"kit": ""
+},
+{
+"mil": "M81969/1-03",
+"nsn": "5120-01-514-4377",
+"niin": "015144377",
+"item": "INSERTER AND REMOVER,ELECTRICAL",
+"ty": "",
+"makers": "",
+"kit": ""
+},
+{
+"mil": "M22520/7-12",
+"nsn": "5120-01-112-2925",
+"niin": "011122925",
+"item": "CONTACT POSITIONER,TERMINAL CRIM",
+"ty": "",
+"makers": "620084 (Astro); 86-20 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/7-12",
+"nsn": "5120-01-406-8425",
+"niin": "014068425",
+"item": "CONTACT POSITIONER,TERMINAL CRIM",
+"ty": "",
+"makers": "",
+"kit": ""
+},
+{
+"mil": "M22520/23-02",
+"nsn": "5130-01-117-3889",
+"niin": "011173889",
+"item": "DIE,CRIMPING TOOL",
+"ty": "",
+"makers": "AMT 23002DA (Astro); AMT23002 (Astro); WA23-2 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/23-02",
+"nsn": "5220-01-486-9075",
+"niin": "014869075",
+"item": "GAGE,PROFILE",
+"ty": "",
+"makers": "G693 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/23-09",
+"nsn": "5130-01-117-3890",
+"niin": "011173890",
+"item": "LOCATOR,CRIMPING TOOL",
+"ty": "",
+"makers": "WA23-9 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/5-30",
+"nsn": "5120-01-117-3905",
+"niin": "011173905",
+"item": "CONTACT POSITIONER,TERMINAL CRIM",
+"ty": "",
+"makers": "616416 (Astro); K404 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/2-30",
+"nsn": "5120-01-117-3905",
+"niin": "011173905",
+"item": "CONTACT POSITIONER,TERMINAL CRIM",
+"ty": "",
+"makers": "616416 (Astro); K404 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/37-01",
+"nsn": "5120-01-120-8721",
+"niin": "011208721",
+"item": "CRIMPING TOOL,TERMINAL,HAND",
+"ty": "TY1",
+"makers": "GMT232 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/7-11",
+"nsn": "5120-01-122-1201",
+"niin": "011221201",
+"item": "CONTACT POSITIONER,TERMINAL CRIM",
+"ty": "",
+"makers": "620083 (Astro); 86-19 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/7-11",
+"nsn": "5120-01-516-6561",
+"niin": "015166561",
+"item": "CRIMPING TOOL,TERMINAL,HAND",
+"ty": "",
+"makers": "",
+"kit": ""
+},
+{
+"mil": "M81969/15-01",
+"nsn": "5120-01-122-3892",
+"niin": "011223892",
+"item": "REMOVER,ELECTRICAL CONTACT",
+"ty": "",
+"makers": "DRK250-8 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M81969/15-02",
+"nsn": "5120-01-122-3893",
+"niin": "011223893",
+"item": "REMOVER,ELECTRICAL CONTACT",
+"ty": "",
+"makers": "DRK250-4 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M81969/15-03",
+"nsn": "5120-01-122-3894",
+"niin": "011223894",
+"item": "INSERTER AND REMOVER,ELECTRICAL",
+"ty": "",
+"makers": "DRK250-0 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M81969/27-05",
+"nsn": "5120-01-122-3897",
+"niin": "011223897",
+"item": "REMOVER,ELECTRICAL CONTACT",
+"ty": "",
+"makers": "DRK178-5 (Daniels); DRK178-5A (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/1-11",
+"nsn": "5120-01-127-5231",
+"niin": "011275231",
+"item": "CONTACT POSITIONER,TERMINAL CRIM",
+"ty": "",
+"makers": "55-111 (Daniels); 616406 (Astro); TP465 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M81969/27-01",
+"nsn": "5120-01-127-8286",
+"niin": "011278286",
+"item": "REMOVER,ELECTRICAL CONTACT",
+"ty": "TY2",
+"makers": "DRK178-1A (Daniels)",
+"kit": ""
+},
+{
+"mil": "M81969/21-01",
+"nsn": "5120-01-133-4332",
+"niin": "011334332",
+"item": "INSERTER AND REMOVER,ELECTRICAL",
+"ty": "",
+"makers": "",
+"kit": ""
+},
+{
+"mil": "M22520/5-57",
+"nsn": "5120-01-138-0125",
+"niin": "011380125",
+"item": "DIE,CRIMPING TOOL",
+"ty": "",
+"makers": "",
+"kit": ""
+},
+{
+"mil": "M22520/6-022",
+"nsn": "5220-01-143-9087",
+"niin": "011439087",
+"item": "GAGE,CRIMPING TOOL",
+"ty": "",
+"makers": "G165 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/6-031",
+"nsn": "5220-01-143-9088",
+"niin": "011439088",
+"item": "GAGE,CRIMPING TOOL",
+"ty": "",
+"makers": "G208 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/6-003",
+"nsn": "5220-01-143-9089",
+"niin": "011439089",
+"item": "GAGE,CRIMPING TOOL",
+"ty": "",
+"makers": "G155 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/6-017",
+"nsn": "5220-01-143-9090",
+"niin": "011439090",
+"item": "GAGE,CRIMPING TOOL",
+"ty": "",
+"makers": "G197 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/6-006",
+"nsn": "5220-01-143-9091",
+"niin": "011439091",
+"item": "GAGE,CRIMPING TOOL",
+"ty": "",
+"makers": "G185 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/6-029",
+"nsn": "5220-01-143-9092",
+"niin": "011439092",
+"item": "GAGE,CRIMPING TOOL",
+"ty": "",
+"makers": "G160 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/6-008",
+"nsn": "5220-01-143-9093",
+"niin": "011439093",
+"item": "GAGE,CRIMPING TOOL",
+"ty": "",
+"makers": "G180 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/3-12",
+"nsn": "5220-01-144-0585",
+"niin": "011440585",
+"item": "GAGE,CRIMPING TOOL",
+"ty": "",
+"makers": "83-012 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/3-13",
+"nsn": "5220-01-144-0586",
+"niin": "011440586",
+"item": "GAGE,CRIMPING TOOL",
+"ty": "",
+"makers": "83-013 (Daniels); G265 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/3-14",
+"nsn": "5220-01-144-0587",
+"niin": "011440587",
+"item": "GAGE,CRIMPING TOOL",
+"ty": "",
+"makers": "83-014 (Daniels); G266 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M81969/17-09",
+"nsn": "5120-01-146-6193",
+"niin": "011466193",
+"item": "INSERTER,ELECTRICAL CONTACT",
+"ty": "",
+"makers": "ATML1709B (Astro); DAK83S-20 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M81969/17-09",
+"nsn": "5120-01-413-8493",
+"niin": "014138493",
+"item": "INSERTER,ELECTRICAL CONTACT",
+"ty": "",
+"makers": "",
+"kit": ""
+},
+{
+"mil": "M22520/3-11",
+"nsn": "5220-01-151-5831",
+"niin": "011515831",
+"item": "GAGE,CRIMPING TOOL",
+"ty": "",
+"makers": "83-011 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/5-09",
+"nsn": "5120-01-160-1312",
+"niin": "011601312",
+"item": "DIE,CRIMPING TOOL",
+"ty": "",
+"makers": "44-09 (Daniels); 620365 (Astro); Y204P (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/2-36",
+"nsn": "5120-01-162-4893",
+"niin": "011624893",
+"item": "CONTACT POSITIONER,TERMINAL CRIM",
+"ty": "",
+"makers": "K473 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/5-25",
+"nsn": "5120-01-184-0130",
+"niin": "011840130",
+"item": "DIE,CRIMPING TOOL",
+"ty": "",
+"makers": "620368 (Astro); Y110P (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/5-11",
+"nsn": "5120-01-184-0131",
+"niin": "011840131",
+"item": "DIE,CRIMPING TOOL",
+"ty": "",
+"makers": "44-11 (Daniels); 620366 (Astro); Y205P (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/5-11",
+"nsn": "4470-01-346-3396",
+"niin": "013463396",
+"item": "INSTRUMENTATION,TOOL,SPECIAL",
+"ty": "",
+"makers": "",
+"kit": ""
+},
+{
+"mil": "M22520/5-29",
+"nsn": "5120-01-184-7992",
+"niin": "011847992",
+"item": "DIE,CRIMPING TOOL",
+"ty": "",
+"makers": "620371 (Astro); Y109P (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/2-32",
+"nsn": "5120-01-191-5898",
+"niin": "011915898",
+"item": "CONTACT POSITIONER,TERMINAL CRIM",
+"ty": "",
+"makers": "620261 (Astro); K496 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/2-32",
+"nsn": "5120-01-504-2375",
+"niin": "015042375",
+"item": "CONTACT POSITIONER,TERMINAL CRIM",
+"ty": "",
+"makers": "K496-ENV (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/2-32",
+"nsn": "5120-01-616-7705",
+"niin": "016167705",
+"item": "CRIMPING TOOL",
+"ty": "",
+"makers": "",
+"kit": ""
+},
+{
+"mil": "M22520/2-19",
+"nsn": "5120-01-201-1378",
+"niin": "012011378",
+"item": "CONTACT POSITIONER,TERMINAL CRIM",
+"ty": "",
+"makers": "22-119 (Daniels); 616037 (Astro); K330-2 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M81969/11-01",
+"nsn": "5120-01-201-3257",
+"niin": "012013257",
+"item": "REMOVER,ELECTRICAL CONTACT",
+"ty": "",
+"makers": "",
+"kit": ""
+},
+{
+"mil": "M81969/22-01",
+"nsn": "5120-01-216-0091",
+"niin": "012160091",
+"item": "REMOVER,ELECTRICAL CONTACT",
+"ty": "",
+"makers": "",
+"kit": ""
+},
+{
+"mil": "M81969/8-209",
+"nsn": "5120-01-223-7526",
+"niin": "012237526",
+"item": "INSERTER,ELECTRICAL CONTACT",
+"ty": "",
+"makers": "ATML08209B (Astro); ATR1160 (Astro); DAK83-12 (Daniels); DAK83-12A (Daniels); DAK83-12B (Daniels)",
+"kit": ""
+},
+{
+"mil": "M81969/08-209",
+"nsn": "5120-01-223-7526",
+"niin": "012237526",
+"item": "INSERTER,ELECTRICAL CONTACT",
+"ty": "TY1",
+"makers": "ATML08209B (Astro); ATR1160 (Astro); DAK83-12 (Daniels); DAK83-12A (Daniels); DAK83-12B (Daniels)",
+"kit": ""
+},
+{
+"mil": "M81969/18-02",
+"nsn": "5120-01-227-3173",
+"niin": "012273173",
+"item": "INSERTER,ELECTRICAL CONTACT",
+"ty": "",
+"makers": "DAK123-22A (Daniels)",
+"kit": ""
+},
+{
+"mil": "M81969/33-01",
+"nsn": "5120-01-230-1506",
+"niin": "012301506",
+"item": "INSERTER,ELECTRICAL CONTACT",
+"ty": "",
+"makers": "ATML3301 (Astro); DAK55-22SA (Daniels)",
+"kit": ""
+},
+{
+"mil": "M81969/34-01",
+"nsn": "5120-01-230-1507",
+"niin": "012301507",
+"item": "REMOVER,ELECTRICAL CONTACT",
+"ty": "",
+"makers": "DRK56-22A (Daniels)",
+"kit": ""
+},
+{
+"mil": "M81969/34-01",
+"nsn": "5120-01-653-2827",
+"niin": "016532827",
+"item": "REMOVER,ELECTRICAL CONTACT",
+"ty": "TY2",
+"makers": "",
+"kit": ""
+},
+{
+"mil": "M22520/23-12",
+"nsn": "5130-01-232-1217",
+"niin": "012321217",
+"item": "LOCATOR,CRIMPING TOOL",
+"ty": "",
+"makers": "WA23-12 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/23-10",
+"nsn": "5130-01-232-1218",
+"niin": "012321218",
+"item": "LOCATOR,CRIMPING TOOL",
+"ty": "",
+"makers": "WA23-10 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/23-10",
+"nsn": "5120-01-641-7598",
+"niin": "016417598",
+"item": "CONTACT POSITIONER,TERMINAL CRIM",
+"ty": "",
+"makers": "",
+"kit": ""
+},
+{
+"mil": "M81969/14-09",
+"nsn": "5120-01-235-5425",
+"niin": "012355425",
+"item": "INSERTER AND REMOVER,ELECTRICAL",
+"ty": "",
+"makers": "",
+"kit": ""
+},
+{
+"mil": "M81969/14-09",
+"nsn": "5120-01-367-0273",
+"niin": "013670273",
+"item": "INSERTER AND REMOVER,ELECTRICAL",
+"ty": "TY3",
+"makers": "",
+"kit": ""
+},
+{
+"mil": "M22520/23-13",
+"nsn": "5130-01-236-3959",
+"niin": "012363959",
+"item": "LOCATOR,CRIMPING TOOL",
+"ty": "",
+"makers": "WA23-13 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/34-02",
+"nsn": "5120-01-242-1041",
+"niin": "012421041",
+"item": "CONTACT POSITIONER,TERMINAL CRIM",
+"ty": "",
+"makers": "39-102 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/34-01",
+"nsn": "5120-01-242-3516",
+"niin": "012423516",
+"item": "CRIMPING TOOL,TERMINAL,HAND",
+"ty": "TY1",
+"makers": "39-000 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/18-01",
+"nsn": "5220-01-246-0262",
+"niin": "012460262",
+"item": "GAGE,COMPARATOR,AIR",
+"ty": "",
+"makers": "",
+"kit": ""
+},
+{
+"mil": "M22520/36-06",
+"nsn": "5120-01-251-1726",
+"niin": "012511726",
+"item": "LOCATOR PIN,CRIMPING TOOL",
+"ty": "",
+"makers": "",
+"kit": ""
+},
+{
+"mil": "M81969/23-02",
+"nsn": "5180-01-259-6748",
+"niin": "012596748",
+"item": "TOOL KIT,ELECTRICAL CONTACT",
+"ty": "",
+"makers": "DAK1-16S-S (Daniels)",
+"kit": ""
+},
+{
+"mil": "M81969/28-01",
+"nsn": "5120-01-295-9837",
+"niin": "012959837",
+"item": "REMOVER,ELECTRICAL CONTACT",
+"ty": "",
+"makers": "ATML2801 (Astro); DRK310 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/18-02",
+"nsn": "5220-01-300-9376",
+"niin": "013009376",
+"item": "GAGE,CRIMPING TOOL",
+"ty": "",
+"makers": "",
+"kit": ""
+},
+{
+"mil": "M81969/14-10",
+"nsn": "5120-01-305-0029",
+"niin": "013050029",
+"item": "INSERTER AND REMOVER,ELECTRICAL",
+"ty": "",
+"makers": "",
+"kit": ""
+},
+{
+"mil": "M81969/14-10",
+"nsn": "5120-01-330-3822",
+"niin": "013303822",
+"item": "INSERTER AND REMOVER,ELECTRICAL",
+"ty": "",
+"makers": "",
+"kit": ""
+},
+{
+"mil": "M81969/14-10",
+"nsn": "5120-01-517-0841",
+"niin": "015170841",
+"item": "INSERTER,ELECTRICAL CONTACT",
+"ty": "",
+"makers": "",
+"kit": ""
+},
+{
+"mil": "M22520/10-102",
+"nsn": "5120-01-335-8274",
+"niin": "013358274",
+"item": "DIE,CRIMPING TOOL",
+"ty": "",
+"makers": "X525 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/10-23",
+"nsn": "5120-01-335-8290",
+"niin": "013358290",
+"item": "DIE,CRIMPING TOOL",
+"ty": "",
+"makers": "X155 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/4-01",
+"nsn": "5120-01-335-8576",
+"niin": "013358576",
+"item": "CRIMPING TOOL,TERMINAL,HAND",
+"ty": "",
+"makers": "GS100-1 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/31-01",
+"nsn": "5120-01-335-8577",
+"niin": "013358577",
+"item": "CRIMPING TOOL,TERMINAL,HAND",
+"ty": "",
+"makers": "GS200-1 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/2-31",
+"nsn": "5120-01-335-8619",
+"niin": "013358619",
+"item": "CONTACT POSITIONER,TERMINAL CRIM",
+"ty": "",
+"makers": "K406 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/2-31",
+"nsn": "5120-01-504-2372",
+"niin": "015042372",
+"item": "CONTACT POSITIONER,TERMINAL CRIM",
+"ty": "",
+"makers": "K406-ENV (Daniels)",
+"kit": ""
+},
+{
+"mil": "M81969/8-207",
+"nsn": "5120-01-335-8673",
+"niin": "013358673",
+"item": "INSERTER,ELECTRICAL CONTACT",
+"ty": "",
+"makers": "DAK83-16 (Daniels); DAK83-16A (Daniels); DAK83-16B (Daniels); DAK83-16B-ENV (Daniels)",
+"kit": ""
+},
+{
+"mil": "M81969/8-207",
+"nsn": "5120-01-462-2621",
+"niin": "014622621",
+"item": "INSERTER,ELECTRICAL CONTACT",
+"ty": "",
+"makers": "ATML08207B (Astro); DAK83-16B (Daniels)",
+"kit": ""
+},
+{
+"mil": "M81969/8-207",
+"nsn": "5120-01-481-0887",
+"niin": "014810887",
+"item": "INSERTER,ELECTRICAL CONTACT",
+"ty": "",
+"makers": "",
+"kit": ""
+},
+{
+"mil": "M81969/29-02",
+"nsn": "5120-01-335-8697",
+"niin": "013358697",
+"item": "REMOVER,ELECTRICAL CONTACT",
+"ty": "",
+"makers": "CET8-2 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M81969/8-210",
+"nsn": "5120-01-335-8714",
+"niin": "013358714",
+"item": "REMOVER,ELECTRICAL CONTACT",
+"ty": "",
+"makers": "ATML08210B (Astro); DRK83-12 (Daniels); DRK83-12B (Daniels)",
+"kit": ""
+},
+{
+"mil": "M81969/8-208",
+"nsn": "5120-01-335-8715",
+"niin": "013358715",
+"item": "REMOVER,ELECTRICAL CONTACT",
+"ty": "",
+"makers": "DRK83-16 (Daniels); DRK83-16B (Daniels); DRK83-16B-ENV (Daniels)",
+"kit": ""
+},
+{
+"mil": "M81969/8-208",
+"nsn": "5120-01-430-8597",
+"niin": "014308597",
+"item": "INSERTER,ELECTRICAL CONTACT",
+"ty": "",
+"makers": "ATML08208B (Astro); DRK83-16B (Daniels)",
+"kit": ""
+},
+{
+"mil": "M81969/8-208",
+"nsn": "5120-01-481-0889",
+"niin": "014810889",
+"item": "INSERTER,ELECTRICAL CONTACT",
+"ty": "",
+"makers": "",
+"kit": ""
+},
+{
+"mil": "M81969/8-206",
+"nsn": "5120-01-335-8716",
+"niin": "013358716",
+"item": "REMOVER,ELECTRICAL CONTACT",
+"ty": "",
+"makers": "DRK83-20 (Daniels); DRK83-20B (Daniels)",
+"kit": ""
+},
+{
+"mil": "M81969/20-02",
+"nsn": "5120-01-338-2697",
+"niin": "013382697",
+"item": "REMOVER,ELECTRICAL CONTACT",
+"ty": "",
+"makers": "ATML2002 (Astro); DRK124-22A (Daniels)",
+"kit": ""
+},
+{
+"mil": "M81969/27-06",
+"nsn": "5120-01-351-2073",
+"niin": "013512073",
+"item": "REMOVER,ELECTRICAL CONTACT",
+"ty": "",
+"makers": "DRK178-6A (Daniels)",
+"kit": ""
+},
+{
+"mil": "M81969/28-03",
+"nsn": "5120-01-355-6229",
+"niin": "013556229",
+"item": "REMOVER,ELECTRICAL CONTACT",
+"ty": "",
+"makers": "DRK656 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M81969/30-33",
+"nsn": "5120-01-361-9364",
+"niin": "013619364",
+"item": "REMOVER,ELECTRICAL CONTACT",
+"ty": "",
+"makers": "DRK105-12-1 (Daniels); DRK105-12-2 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M81969/30-33",
+"nsn": "5120-01-462-2573",
+"niin": "014622573",
+"item": "REMOVER,ELECTRICAL CONTACT",
+"ty": "",
+"makers": "DRK533B (Daniels)",
+"kit": ""
+},
+{
+"mil": "M81969/20-2",
+"nsn": "5120-01-361-9386",
+"niin": "013619386",
+"item": "REMOVER,ELECTRICAL CONTACT",
+"ty": "",
+"makers": "DRK130-20-2 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M81969/14-02",
+"nsn": "5120-01-367-0268",
+"niin": "013670268",
+"item": "INSERTER AND REMOVER,ELECTRICAL",
+"ty": "TY3",
+"makers": "",
+"kit": ""
+},
+{
+"mil": "M81969/14-02",
+"nsn": "5120-01-687-7704",
+"niin": "016877704",
+"item": "INSERTER AND REMOVER,ELECTRICAL",
+"ty": "",
+"makers": "",
+"kit": ""
+},
+{
+"mil": "M81969/14-06",
+"nsn": "5120-01-367-0271",
+"niin": "013670271",
+"item": "INSERTER AND REMOVER,ELECTRICAL",
+"ty": "TY3",
+"makers": "",
+"kit": ""
+},
+{
+"mil": "M81969/14-07",
+"nsn": "5120-01-367-0272",
+"niin": "013670272",
+"item": "REMOVER,ELECTRICAL CONTACT",
+"ty": "",
+"makers": "",
+"kit": ""
+},
+{
+"mil": "M81969/14-07",
+"nsn": "5120-01-621-6946",
+"niin": "016216946",
+"item": "REMOVER,ELECTRICAL CONTACT",
+"ty": "",
+"makers": "",
+"kit": ""
+},
+{
+"mil": "M81969/14-12",
+"nsn": "5120-01-367-0276",
+"niin": "013670276",
+"item": "INSERTER AND REMOVER,ELECTRICAL",
+"ty": "",
+"makers": "",
+"kit": ""
+},
+{
+"mil": "M81969/14-12",
+"nsn": "5120-01-481-7708",
+"niin": "014817708",
+"item": "REMOVER,ELECTRICAL CONTACT",
+"ty": "",
+"makers": "",
+"kit": ""
+},
+{
+"mil": "M81969/28-02",
+"nsn": "5120-01-377-0180",
+"niin": "013770180",
+"item": "REMOVER,ELECTRICAL CONTACT",
+"ty": "",
+"makers": "DRK337 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/6-001",
+"nsn": "5220-01-380-6257",
+"niin": "013806257",
+"item": "GAGE,CRIMPING TOOL",
+"ty": "",
+"makers": "G150 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/2-20",
+"nsn": "5120-01-382-7890",
+"niin": "013827890",
+"item": "CONTACT POSITIONER,TERMINAL CRIM",
+"ty": "",
+"makers": "616038 (Astro); K331 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M81969/33-02",
+"nsn": "5120-01-383-4719",
+"niin": "013834719",
+"item": "INSERTER,ELECTRICAL CONTACT",
+"ty": "",
+"makers": "ATML3302 (Astro); DAK55-22JA (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/23-07",
+"nsn": "5130-01-385-7136",
+"niin": "013857136",
+"item": "DIE,CRIMPING TOOL",
+"ty": "",
+"makers": "AMT23007DA (Astro); WA23-7 (Astro)",
+"kit": ""
+},
+{
+"mil": "M22520/23-07",
+"nsn": "5130-01-641-7596",
+"niin": "016417596",
+"item": "DIE,CRIMPING TOOL",
+"ty": "",
+"makers": "",
+"kit": ""
+},
+{
+"mil": "M22520/6-014",
+"nsn": "5220-01-394-0683",
+"niin": "013940683",
+"item": "GAGE,CRIMPING TOOL",
+"ty": "",
+"makers": "G194 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/6-011",
+"nsn": "5220-01-399-5223",
+"niin": "013995223",
+"item": "GAGE,CRIMPING TOOL",
+"ty": "",
+"makers": "G-170 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M81969/14-05",
+"nsn": "5120-01-407-7290",
+"niin": "014077290",
+"item": "INSERTER AND REMOVER,ELECTRICAL",
+"ty": "",
+"makers": "",
+"kit": ""
+},
+{
+"mil": "M81969/14-08",
+"nsn": "5120-01-407-7292",
+"niin": "014077292",
+"item": "INSERTER AND REMOVER,ELECTRICAL",
+"ty": "",
+"makers": "",
+"kit": ""
+},
+{
+"mil": "M81969/17-02",
+"nsn": "5120-01-408-4371",
+"niin": "014084371",
+"item": "INSERTER,ELECTRICAL CONTACT",
+"ty": "",
+"makers": "DAK55-12A (Daniels)",
+"kit": ""
+},
+{
+"mil": "M81969/17-02",
+"nsn": "5120-01-516-0280",
+"niin": "015160280",
+"item": "INSERTER,ELECTRICAL CONNECTOR",
+"ty": "",
+"makers": "",
+"kit": ""
+},
+{
+"mil": "M22520/6-007",
+"nsn": "5220-01-417-9612",
+"niin": "014179612",
+"item": "GAGE,CRIMPING TOOL",
+"ty": "",
+"makers": "G189 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/2-37",
+"nsn": "5120-01-446-9405",
+"niin": "014469405",
+"item": "CONTACT POSITIONER,TERMINAL CRIM",
+"ty": "",
+"makers": "",
+"kit": ""
+},
+{
+"mil": "M22520/5-104",
+"nsn": "5120-01-454-3310",
+"niin": "014543310",
+"item": "DIE,CRIMPING TOOL",
+"ty": "",
+"makers": "Y692 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/6-016",
+"nsn": "5220-01-458-5301",
+"niin": "014585301",
+"item": "GAGE,CRIMPING TOOL",
+"ty": "",
+"makers": "G196 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M81969/30-26",
+"nsn": "5120-01-462-2563",
+"niin": "014622563",
+"item": "REMOVER,ELECTRICAL CONTACT",
+"ty": "",
+"makers": "DRK526B (Daniels)",
+"kit": ""
+},
+{
+"mil": "M81969/30-26",
+"nsn": "4920-01-504-2376",
+"niin": "015042376",
+"item": "REV B UNWD RMV PROB",
+"ty": "",
+"makers": "DRK526B (Daniels)",
+"kit": ""
+},
+{
+"mil": "M81969/30-27",
+"nsn": "5120-01-462-2566",
+"niin": "014622566",
+"item": "REMOVER,ELECTRICAL CONTACT",
+"ty": "",
+"makers": "DRK527B (Daniels)",
+"kit": ""
+},
+{
+"mil": "M81969/30-25",
+"nsn": "5120-01-462-2567",
+"niin": "014622567",
+"item": "REMOVER,ELECTRICAL CONTACT",
+"ty": "",
+"makers": "DRK525B (Daniels)",
+"kit": ""
+},
+{
+"mil": "M81969/30-28",
+"nsn": "5120-01-462-2568",
+"niin": "014622568",
+"item": "REMOVER,ELECTRICAL CONTACT",
+"ty": "",
+"makers": "DRK528B (Daniels)",
+"kit": ""
+},
+{
+"mil": "M81969/30-32",
+"nsn": "5120-01-462-2569",
+"niin": "014622569",
+"item": "REMOVER,ELECTRICAL CONTACT",
+"ty": "",
+"makers": "DRK532B (Daniels)",
+"kit": ""
+},
+{
+"mil": "M81969/30-31",
+"nsn": "5120-01-462-2572",
+"niin": "014622572",
+"item": "REMOVER,ELECTRICAL CONTACT",
+"ty": "",
+"makers": "DRK531B (Daniels)",
+"kit": ""
+},
+{
+"mil": "M81969/8-205",
+"nsn": "5120-01-462-2619",
+"niin": "014622619",
+"item": "INSERTER,ELECTRICAL CONTACT",
+"ty": "",
+"makers": "ATML08205B (Astro); DAK83-20B (Daniels)",
+"kit": ""
+},
+{
+"mil": "M81969/30-23",
+"nsn": "5120-01-481-7705",
+"niin": "014817705",
+"item": "REMOVER,ELECTRICAL CONTACT",
+"ty": "",
+"makers": "DRK523B (Daniels)",
+"kit": ""
+},
+{
+"mil": "M81969/30-22",
+"nsn": "5120-01-481-7706",
+"niin": "014817706",
+"item": "REMOVER,ELECTRICAL CONTACT",
+"ty": "",
+"makers": "DRK522B (Daniels)",
+"kit": ""
+},
+{
+"mil": "M81969/30-29",
+"nsn": "5120-01-481-7707",
+"niin": "014817707",
+"item": "REMOVER,ELECTRICAL CONTACT",
+"ty": "",
+"makers": "DRK529B (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/2-35",
+"nsn": "5120-01-481-7781",
+"niin": "014817781",
+"item": "CONTACT POSITIONER,TERMINAL CRIM",
+"ty": "",
+"makers": "22 135 (Daniels); K532-1 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/6-009",
+"nsn": "5220-01-496-1285",
+"niin": "014961285",
+"item": "GAGE,CRIMPING TOOL",
+"ty": "",
+"makers": "G190 (Daniels); G190-ENV (Daniels)",
+"kit": ""
+},
+{
+"mil": "M81969/30-08",
+"nsn": "4920-01-504-2363",
+"niin": "015042363",
+"item": "REMOVER,ELECTRICAL,",
+"ty": "",
+"makers": "",
+"kit": ""
+},
+{
+"mil": "M81969/30-09",
+"nsn": "4920-01-504-2364",
+"niin": "015042364",
+"item": "REMOVER,ELECTRICAL,",
+"ty": "",
+"makers": "",
+"kit": ""
+},
+{
+"mil": "M22520/1-16",
+"nsn": "4920-01-504-2371",
+"niin": "015042371",
+"item": "SINGLE PSTN HD ASSY",
+"ty": "",
+"makers": "",
+"kit": ""
+},
+{
+"mil": "M22520/1-16",
+"nsn": "5120-01-653-7184",
+"niin": "016537184",
+"item": "CONTACT POSITIONER,TERMINAL CRIM",
+"ty": "",
+"makers": "",
+"kit": ""
+},
+{
+"mil": "M81969/30-13",
+"nsn": "5120-01-504-2374",
+"niin": "015042374",
+"item": "REMOVER,ELECTRICAL CONTACT",
+"ty": "",
+"makers": "DRK513B-ENV (Daniels)",
+"kit": ""
+},
+{
+"mil": "M81969/30-11",
+"nsn": "5120-01-504-2379",
+"niin": "015042379",
+"item": "REMOVER,ELECTRICAL CONTACT",
+"ty": "",
+"makers": "DRK511B (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/5-200",
+"nsn": "5120-01-520-8381",
+"niin": "015208381",
+"item": "CONTACT POSITIONER,TERMINAL CRIM",
+"ty": "",
+"makers": "",
+"kit": ""
+},
+{
+"mil": "M81969/30-10",
+"nsn": "5120-01-522-2751",
+"niin": "015222751",
+"item": "REMOVER,ELECTRICAL CONTACT",
+"ty": "",
+"makers": "DRK510B (Daniels)",
+"kit": ""
+},
+{
+"mil": "M81969/30-12",
+"nsn": "5120-01-522-2771",
+"niin": "015222771",
+"item": "REMOVER,ELECTRICAL CONTACT",
+"ty": "",
+"makers": "",
+"kit": ""
+},
+{
+"mil": "M81969/30-30",
+"nsn": "5120-01-522-2807",
+"niin": "015222807",
+"item": "REMOVER,ELECTRICAL CONTACT",
+"ty": "",
+"makers": "DRK530B (Daniels)",
+"kit": ""
+},
+{
+"mil": "M81969/30-24",
+"nsn": "5120-01-532-2517",
+"niin": "015322517",
+"item": "REMOVER,ELECTRICAL CONTACT",
+"ty": "",
+"makers": "DRK524B (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/6-010",
+"nsn": "5220-01-561-5204",
+"niin": "015615204",
+"item": "GAGE,CRIMPING TOOL",
+"ty": "",
+"makers": "G191 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M81969/14-0",
+"nsn": "5120-01-596-6059",
+"niin": "015966059",
+"item": "INSERT-EXTRACT,SPEC",
+"ty": "",
+"makers": "",
+"kit": ""
+},
+{
+"mil": "M22520/44-01",
+"nsn": "5120-01-597-4088",
+"niin": "015974088",
+"item": "CRIMPING TOOL,TERMINAL,HAND",
+"ty": "TY1",
+"makers": "GMT1090 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/40-01",
+"nsn": "5120-01-611-5683",
+"niin": "016115683",
+"item": "CRIMPING TOOL,TERMINAL,HAND",
+"ty": "",
+"makers": "AMT4001 (Astro); AMT4001 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/23-03",
+"nsn": "5130-01-612-4166",
+"niin": "016124166",
+"item": "DIE,CRIMPING TOOL",
+"ty": "",
+"makers": "",
+"kit": ""
+},
+{
+"mil": "M22520/23-03",
+"nsn": "5120-01-618-1632",
+"niin": "016181632",
+"item": "DIE,CRIMPING TOOL",
+"ty": "",
+"makers": "",
+"kit": ""
+},
+{
+"mil": "M22520/23-03",
+"nsn": "5130-01-641-7595",
+"niin": "016417595",
+"item": "DIE,CRIMPING TOOL",
+"ty": "",
+"makers": "",
+"kit": ""
+},
+{
+"mil": "M81969/30-21",
+"nsn": "5120-01-631-6041",
+"niin": "016316041",
+"item": "REMOVER,ELECTRICAL CONTACT",
+"ty": "",
+"makers": "DRK521B (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/23-16",
+"nsn": "5120-01-641-7771",
+"niin": "016417771",
+"item": "CONTACT POSITIONER,TERMINAL CRIM",
+"ty": "",
+"makers": "WA23-16 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/39-03",
+"nsn": "5220-01-647-6932",
+"niin": "016476932",
+"item": "GAGE,PROFILE",
+"ty": "",
+"makers": "",
+"kit": ""
+},
+{
+"mil": "M22520/2-22",
+"nsn": "5120-01-653-7185",
+"niin": "016537185",
+"item": "CONTACT POSITIONER,TERMINAL CRIM",
+"ty": "",
+"makers": "",
+"kit": ""
+},
+{
+"mil": "M22520/5-15",
+"nsn": "5120-01-653-7190",
+"niin": "016537190",
+"item": "DIE,CRIMPING TOOL",
+"ty": "",
+"makers": "",
+"kit": ""
+},
+{
+"mil": "M22520/6-020",
+"nsn": "5220-01-654-3062",
+"niin": "016543062",
+"item": "GAGE,CRIMPING TOOL",
+"ty": "",
+"makers": "",
+"kit": ""
+},
+{
+"mil": "M22520/10-15",
+"nsn": "5120-01-657-0399",
+"niin": "016570399",
+"item": "DIE,CRIMPING TOOL",
+"ty": "",
+"makers": "X226 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M81969/1-05",
+"nsn": "5120-01-671-3031",
+"niin": "016713031",
+"item": "INSERTER AND REMOVER,ELECTRICAL",
+"ty": "",
+"makers": "",
+"kit": ""
+},
+{
+"mil": "M22520/23-14",
+"nsn": "5120-01-671-8337",
+"niin": "016718337",
+"item": "CONTACT POSITIONER,TERMINAL CRIM",
+"ty": "",
+"makers": "WA23-14 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M81969/8-14",
+"nsn": "5120-01-675-3084",
+"niin": "016753084",
+"item": "INSERTER AND REMOVER,ELECTRICAL",
+"ty": "",
+"makers": "",
+"kit": ""
+},
+{
+"mil": "M22520/5-105",
+"nsn": "5935-01-678-9205",
+"niin": "016789205",
+"item": "CONNECTOR,PLUG,ELECTRICAL",
+"ty": "",
+"makers": "",
+"kit": ""
+},
+{
+"mil": "M22520/23-15",
+"nsn": "5120-01-688-4058",
+"niin": "016884058",
+"item": "CRIMPING TOOL,TERMINAL,HAND",
+"ty": "",
+"makers": "WA23-15 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/23-06",
+"nsn": "5120-01-688-4061",
+"niin": "016884061",
+"item": "CRIMPING TOOL,TERMINAL,HAND",
+"ty": "",
+"makers": "WA23-6 (Daniels)",
+"kit": ""
+},
+{
+"mil": "M22520/2-109",
+"nsn": "5120-01-699-5483",
+"niin": "016995483",
+"item": "CONTACT POSITIONER,TERMINAL CRIM",
+"ty": "",
+"makers": "",
+"kit": ""
+},
+{
+"mil": "M81969/8-11",
+"nsn": "5120-01-719-1833",
+"niin": "017191833",
+"item": "INSERTER,ELECTRICAL CONTACT",
+"ty": "",
+"makers": "",
+"kit": ""
+},
+{
+"mil": "M81969/8-12",
+"nsn": "5120-01-719-2070",
+"niin": "017192070",
+"item": "REMOVER,ELECTRICAL CONTACT",
+"ty": "",
+"makers": "",
+"kit": ""
+}
+],
+"doc_status": [
+{
+"doc": "DMC",
+"mil": "M22520/1-01",
+"mpn": "AF8",
+"nsn": "5120-01-335-8571",
+"status": "ok",
+"note": "Current NSN for M22520/1-01 in DLA FLIS"
+},
+{
+"doc": "DMC",
+"mil": "M22520/1-02",
+"mpn": "TH1A",
+"nsn": "5120-01-335-8834",
+"status": "cancelled",
+"note": "Cancelled by DLA (02-JUL-2026); replaced by 5120-00-016-6382"
+},
+{
+"doc": "DMC",
+"mil": "M22520/1-03",
+"mpn": "TH4",
+"nsn": "5120-01-335-8835",
+"status": "maker",
+"note": "Filed only against the maker part number in DLA FLIS, not against M22520/1-03"
+},
+{
+"doc": "DMC",
+"mil": "M22520/1-04",
+"mpn": "TH163",
+"nsn": "5120-01-335-8836",
+"status": "ok",
+"note": "Current NSN for M22520/1-04 in DLA FLIS"
+},
+{
+"doc": "DMC",
+"mil": "M22520/1-05",
+"mpn": "UH2-5",
+"nsn": "5120-01-335-8583",
+"status": "maker",
+"note": "Filed only against the maker part number in DLA FLIS, not against M22520/1-05"
+},
+{
+"doc": "DMC",
+"mil": "M22520/1-06",
+"mpn": "TP45",
+"nsn": "5120-01-335-8584",
+"status": "maker",
+"note": "Filed only against the maker part number in DLA FLIS, not against M22520/1-06"
+},
+{
+"doc": "DMC",
+"mil": "M22520/1-07",
+"mpn": "TP85",
+"nsn": "5120-01-335-8585",
+"status": "maker",
+"note": "Filed only against the maker part number in DLA FLIS, not against M22520/1-07"
+},
+{
+"doc": "DMC",
+"mil": "M22520/1-08",
+"mpn": "TH199S",
+"nsn": "5120-01-335-8837",
+"status": "cancelled",
+"note": "Cancelled by DLA (02-JUL-2026); replaced by 5120-00-016-7654"
+},
+{
+"doc": "DMC",
+"mil": "M22520/1-09",
+"mpn": "TP360",
+"nsn": "5120-01-335-8586",
+"status": "maker",
+"note": "Filed only against the maker part number in DLA FLIS, not against M22520/1-09"
+},
+{
+"doc": "DMC",
+"mil": "M22520/1-10",
+"mpn": "TP365",
+"nsn": "5120-01-335-8587",
+"status": "maker",
+"note": "Filed only against the maker part number in DLA FLIS, not against M22520/1-10"
+},
+{
+"doc": "DMC",
+"mil": "M22520/1-11",
+"mpn": "TP465",
+"nsn": "5120-01-335-8588",
+"status": "maker",
+"note": "Filed only against the maker part number in DLA FLIS, not against M22520/1-11"
+},
+{
+"doc": "DMC",
+"mil": "M22520/1-12",
+"mpn": "TH270",
+"nsn": "5120-01-335-8838",
+"status": "cancelled",
+"note": "Cancelled by DLA (22-JUL-2026); replaced by 5120-01-036-9220"
+},
+{
+"doc": "DMC",
+"mil": "M22520/1-13",
+"mpn": "TH285",
+"nsn": "5120-01-335-8839",
+"status": "cancelled",
+"note": "Cancelled by DLA (02-JUL-2026); replaced by 5120-01-036-9221"
+},
+{
+"doc": "DMC",
+"mil": "M22520/1-14",
+"mpn": "TH286",
+"nsn": "5120-01-335-8840",
+"status": "cancelled",
+"note": "Cancelled by DLA (02-JUL-2026); replaced by 5120-01-036-9222"
+},
+{
+"doc": "DMC",
+"mil": "M22520/1-15",
+"mpn": "TP485",
+"nsn": "5120-01-335-8589",
+"status": "maker",
+"note": "Filed only against the maker part number in DLA FLIS, not against M22520/1-15"
+},
+{
+"doc": "DMC",
+"mil": "M22520/1-16",
+"mpn": "TP513",
+"nsn": "5120-01-335-8590",
+"status": "maker",
+"note": "Filed only against the maker part number in DLA FLIS, not against M22520/1-16"
+},
+{
+"doc": "DMC",
+"mil": "M22520/1-17",
+"mpn": "TP651",
+"nsn": "5120-01-335-8591",
+"status": "maker",
+"note": "Filed only against the maker part number in DLA FLIS, not against M22520/1-17"
+},
+{
+"doc": "DMC",
+"mil": "M22520/2-01",
+"mpn": "AFM8",
+"nsn": "5120-01-335-8572",
+"status": "cancelled",
+"note": "Cancelled by DLA (22-JUL-2026); replaced by 5120-00-165-3910"
+},
+{
+"doc": "DMC",
+"mil": "M22520/2-02",
+"mpn": "K1S",
+"nsn": "5120-01-335-8592",
+"status": "maker",
+"note": "Filed only against the maker part number in DLA FLIS, not against M22520/2-02"
+},
+{
+"doc": "DMC",
+"mil": "M22520/2-03",
+"mpn": "K60S",
+"nsn": "5120-01-335-8593",
+"status": "maker",
+"note": "Filed only against the maker part number in DLA FLIS, not against M22520/2-03"
+},
+{
+"doc": "DMC",
+"mil": "M22520/2-04",
+"mpn": "K151",
+"nsn": "5120-01-335-8594",
+"status": "maker",
+"note": "Filed only against the maker part number in DLA FLIS, not against M22520/2-04"
+},
+{
+"doc": "DMC",
+"mil": "M22520/2-05",
+"mpn": "K3",
+"nsn": "5120-01-335-8595",
+"status": "maker",
+"note": "Filed only against the maker part number in DLA FLIS, not against M22520/2-05"
+},
+{
+"doc": "DMC",
+"mil": "M22520/2-06",
+"mpn": "K41",
+"nsn": "5120-01-335-8624",
+"status": "maker",
+"note": "Filed only against the maker part number in DLA FLIS, not against M22520/2-06"
+},
+{
+"doc": "DMC",
+"mil": "M22520/2-07",
+"mpn": "K40",
+"nsn": "5120-01-335-8625",
+"status": "ok",
+"note": "Current NSN for M22520/2-07 in DLA FLIS"
+},
+{
+"doc": "DMC",
+"mil": "M22520/2-08",
+"mpn": "K13-1",
+"nsn": "5120-01-335-8626",
+"status": "ok",
+"note": "Current NSN for M22520/2-08 in DLA FLIS"
+},
+{
+"doc": "DMC",
+"mil": "M22520/2-09",
+"mpn": "K42",
+"nsn": "5120-01-335-8627",
+"status": "ok",
+"note": "Current NSN for M22520/2-09 in DLA FLIS"
+},
+{
+"doc": "DMC",
+"mil": "M22520/2-10",
+"mpn": "K43",
+"nsn": "5120-01-335-8628",
+"status": "ok",
+"note": "Current NSN for M22520/2-10 in DLA FLIS"
+},
+{
+"doc": "DMC",
+"mil": "M22520/2-11",
+"mpn": "K287",
+"nsn": "5120-01-335-8629",
+"status": "ok",
+"note": "Current NSN for M22520/2-11 in DLA FLIS"
+},
+{
+"doc": "DMC",
+"mil": "M22520/2-12",
+"mpn": "K286",
+"nsn": "5120-01-335-8630",
+"status": "maker",
+"note": "Filed only against the maker part number in DLA FLIS, not against M22520/2-12"
+},
+{
+"doc": "DMC",
+"mil": "M22520/2-13",
+"mpn": "K338",
+"nsn": "5120-01-335-8631",
+"status": "maker",
+"note": "Filed only against the maker part number in DLA FLIS, not against M22520/2-13"
+},
+{
+"doc": "DMC",
+"mil": "M22520/2-14",
+"mpn": "K340",
+"nsn": "5120-01-335-8632",
+"status": "maker",
+"note": "Filed only against the maker part number in DLA FLIS, not against M22520/2-14"
+},
+{
+"doc": "DMC",
+"mil": "M22520/2-15",
+"mpn": "K341",
+"nsn": "5120-01-335-8633",
+"status": "maker",
+"note": "Filed only against the maker part number in DLA FLIS, not against M22520/2-15"
+},
+{
+"doc": "DMC",
+"mil": "M22520/2-16",
+"mpn": "K339",
+"nsn": "5120-01-335-8634",
+"status": "maker",
+"note": "Filed only against the maker part number in DLA FLIS, not against M22520/2-16"
+},
+{
+"doc": "DMC",
+"mil": "M22520/2-17",
+"mpn": "K342",
+"nsn": "5120-01-335-8635",
+"status": "maker",
+"note": "Filed only against the maker part number in DLA FLIS, not against M22520/2-17"
+},
+{
+"doc": "DMC",
+"mil": "M22520/2-18",
+"mpn": "K343",
+"nsn": "5120-01-335-8636",
+"status": "ok",
+"note": "Current NSN for M22520/2-18 in DLA FLIS"
+},
+{
+"doc": "DMC",
+"mil": "M22520/2-19",
+"mpn": "K330-2",
+"nsn": "5120-01-335-8637",
+"status": "maker",
+"note": "Filed only against the maker part number in DLA FLIS, not against M22520/2-19"
+},
+{
+"doc": "DMC",
+"mil": "M22520/2-20",
+"mpn": "K331-2",
+"nsn": "5120-01-335-8638",
+"status": "maker",
+"note": "Filed only against the maker part number in DLA FLIS, not against M22520/2-20"
+},
+{
+"doc": "DMC",
+"mil": "M22520/2-21",
+"mpn": "K332-2",
+"nsn": "5120-01-335-8609",
+"status": "maker",
+"note": "Filed only against the maker part number in DLA FLIS, not against M22520/2-21"
+},
+{
+"doc": "DMC",
+"mil": "M22520/2-22",
+"mpn": "K212",
+"nsn": "5120-01-335-8610",
+"status": "maker",
+"note": "Filed only against the maker part number in DLA FLIS, not against M22520/2-22"
+},
+{
+"doc": "DMC",
+"mil": "M22520/2-23",
+"mpn": "K267-1",
+"nsn": "5120-01-335-8611",
+"status": "maker",
+"note": "Filed only against the maker part number in DLA FLIS, not against M22520/2-23"
+},
+{
+"doc": "DMC",
+"mil": "M22520/2-24",
+"mpn": "K75S-1",
+"nsn": "5120-01-335-8612",
+"status": "maker",
+"note": "Filed only against the maker part number in DLA FLIS, not against M22520/2-24"
+},
+{
+"doc": "DMC",
+"mil": "M22520/2-25",
+"mpn": "K261-1",
+"nsn": "5120-01-335-8613",
+"status": "maker",
+"note": "Filed only against the maker part number in DLA FLIS, not against M22520/2-25"
+},
+{
+"doc": "DMC",
+"mil": "M22520/2-26",
+"mpn": "K262-1",
+"nsn": "5120-01-335-8614",
+"status": "maker",
+"note": "Filed only against the maker part number in DLA FLIS, not against M22520/2-26"
+},
+{
+"doc": "DMC",
+"mil": "M22520/2-27",
+"mpn": "K269-1",
+"nsn": "5120-01-335-8615",
+"status": "maker",
+"note": "Filed only against the maker part number in DLA FLIS, not against M22520/2-27"
+},
+{
+"doc": "DMC",
+"mil": "M22520/2-28",
+"mpn": "K373-1",
+"nsn": "5120-01-335-8616",
+"status": "maker",
+"note": "Filed only against the maker part number in DLA FLIS, not against M22520/2-28"
+},
+{
+"doc": "DMC",
+"mil": "M22520/2-29",
+"mpn": "K372-1",
+"nsn": "5120-01-335-8617",
+"status": "maker",
+"note": "Filed only against the maker part number in DLA FLIS, not against M22520/2-29"
+},
+{
+"doc": "DMC",
+"mil": "M22520/2-30",
+"mpn": "K404",
+"nsn": "5120-01-335-8618",
+"status": "maker",
+"note": "Filed only against the maker part number in DLA FLIS, not against M22520/2-30"
+},
+{
+"doc": "DMC",
+"mil": "M22520/2-31",
+"mpn": "K406",
+"nsn": "5120-01-335-8619",
+"status": "ok",
+"note": "Current NSN for M22520/2-31 in DLA FLIS"
+},
+{
+"doc": "DMC",
+"mil": "M22520/2-32",
+"mpn": "K496",
+"nsn": "5120-01-335-8620",
+"status": "maker",
+"note": "Filed only against the maker part number in DLA FLIS, not against M22520/2-32"
+},
+{
+"doc": "DMC",
+"mil": "M22520/2-33",
+"mpn": "K74S",
+"nsn": "5120-01-335-8621",
+"status": "maker",
+"note": "Filed only against the maker part number in DLA FLIS, not against M22520/2-33"
+},
+{
+"doc": "DMC",
+"mil": "M22520/2-34",
+"mpn": "K323",
+"nsn": "5120-01-335-8622",
+"status": "maker",
+"note": "Filed only against the maker part number in DLA FLIS, not against M22520/2-34"
+},
+{
+"doc": "DMC",
+"mil": "M22520/2-35",
+"mpn": "K532-1",
+"nsn": "5120-01-335-8623",
+"status": "maker",
+"note": "Filed only against the maker part number in DLA FLIS, not against M22520/2-35"
+},
+{
+"doc": "DMC",
+"mil": "M22520/2-36",
+"mpn": "K473",
+"nsn": "5120-01-335-8596",
+"status": "maker",
+"note": "Filed only against the maker part number in DLA FLIS, not against M22520/2-36"
+},
+{
+"doc": "DMC",
+"mil": "M22520/2-37",
+"mpn": "K709",
+"nsn": "5120-01-361-9666",
+"status": "maker",
+"note": "Filed only against the maker part number in DLA FLIS, not against M22520/2-37"
+},
+{
+"doc": "DMC",
+"mil": "M22520/3-01",
+"mpn": "G125",
+"nsn": "5220-01-329-6002",
+"status": "maker",
+"note": "Filed only against the maker part number in DLA FLIS, not against M22520/3-01"
+},
+{
+"doc": "DMC",
+"mil": "M22520/3-02",
+"mpn": "G120",
+"nsn": "5220-00-116-1911",
+"status": "ok",
+"note": "Current NSN for M22520/3-02 in DLA FLIS"
+},
+{
+"doc": "DMC",
+"mil": "M22520/3-03",
+"mpn": "G145",
+"nsn": "5120-00-338-0378",
+"status": "fsc",
+"note": "DLA files this NIIN under class 5220 (5220-00-338-0378)"
+},
+{
+"doc": "DMC",
+"mil": "M22520/3-04",
+"mpn": "G256",
+"nsn": "5220-01-016-6002",
+"status": "maker",
+"note": "Filed only against the maker part number in DLA FLIS, not against M22520/3-04"
+},
+{
+"doc": "DMC",
+"mil": "M22520/3-05",
+"mpn": "G257",
+"nsn": "5220-00-116-1911",
+"status": "wrong",
+"note": "This NSN belongs to M22520/3-02 in DLA FLIS"
+},
+{
+"doc": "DMC",
+"mil": "M22520/3-06",
+"mpn": "G258",
+"nsn": "5220-00-338-0378",
+"status": "wrong",
+"note": "This NSN belongs to M22520/3-03 in DLA FLIS"
+},
+{
+"doc": "DMC",
+"mil": "M22520/3-12",
+"mpn": "G264",
+"nsn": "5220-01-109-3919",
+"status": "wrong",
+"note": "This NSN belongs to M22520/3-09 in DLA FLIS"
+},
+{
+"doc": "DMC",
+"mil": "M22520/3-13",
+"mpn": "G265",
+"nsn": "5220-01-448-1358",
+"status": "cancelled",
+"note": "Cancelled by DLA (02-JUL-2026); replaced by 5220-01-108-6938 (which is not filed against M22520/3-13)"
+},
+{
+"doc": "DMC",
+"mil": "M22520/3-15",
+"mpn": "G443",
+"nsn": "5220-01-518-3433",
+"status": "ok",
+"note": "Current NSN for M22520/3-15 in DLA FLIS"
+},
+{
+"doc": "DMC",
+"mil": "M22520/4-01",
+"mpn": "GS100-1",
+"nsn": "5120-01-335-8576",
+"status": "ok",
+"note": "Current NSN for M22520/4-01 in DLA FLIS"
+},
+{
+"doc": "DMC",
+"mil": "M22520/4-02",
+"mpn": "GP295",
+"nsn": "5120-01-335-8640",
+"status": "maker",
+"note": "Filed only against the maker part number in DLA FLIS, not against M22520/4-02"
+},
+{
+"doc": "DMC",
+"mil": "M22520/5-01",
+"mpn": "HX4",
+"nsn": "5120-01-335-8575",
+"status": "ok",
+"note": "Current NSN for M22520/5-01 in DLA FLIS"
+},
+{
+"doc": "DMC",
+"mil": "M22520/5-02",
+"mpn": "Y200P",
+"nsn": "5120-01-335-8244",
+"status": "maker",
+"note": "Filed only against the maker part number in DLA FLIS, not against M22520/5-02"
+},
+{
+"doc": "DMC",
+"mil": "M22520/5-03",
+"mpn": "Y196",
+"nsn": "5120-01-335-8245",
+"status": "maker",
+"note": "Filed only against the maker part number in DLA FLIS, not against M22520/5-03"
+},
+{
+"doc": "DMC",
+"mil": "M22520/5-04",
+"mpn": "Y152",
+"nsn": "5120-01-335-8246",
+"status": "maker",
+"note": "Filed only against the maker part number in DLA FLIS, not against M22520/5-04"
+},
+{
+"doc": "DMC",
+"mil": "M22520/5-05",
+"mpn": "Y197",
+"nsn": "5120-01-335-8247",
+"status": "maker",
+"note": "Filed only against the maker part number in DLA FLIS, not against M22520/5-05"
+},
+{
+"doc": "DMC",
+"mil": "M22520/5-06",
+"mpn": "Y203",
+"nsn": "5120-01-335-8248",
+"status": "maker",
+"note": "Filed only against the maker part number in DLA FLIS, not against M22520/5-06"
+},
+{
+"doc": "DMC",
+"mil": "M22520/5-07",
+"mpn": "Y195",
+"nsn": "5120-01-335-8249",
+"status": "maker",
+"note": "Filed only against the maker part number in DLA FLIS, not against M22520/5-07"
+},
+{
+"doc": "DMC",
+"mil": "M22520/5-08",
+"mpn": "Y215",
+"nsn": "5120-01-335-8250",
+"status": "maker",
+"note": "Filed only against the maker part number in DLA FLIS, not against M22520/5-08"
+},
+{
+"doc": "DMC",
+"mil": "M22520/5-09",
+"mpn": "Y204P",
+"nsn": "5120-01-335-8251",
+"status": "maker",
+"note": "Filed only against the maker part number in DLA FLIS, not against M22520/5-09"
+},
+{
+"doc": "DMC",
+"mil": "M22520/5-10",
+"mpn": "Y189",
+"nsn": "5120-01-335-8252",
+"status": "maker",
+"note": "Filed only against the maker part number in DLA FLIS, not against M22520/5-10"
+},
+{
+"doc": "DMC",
+"mil": "M22520/5-11",
+"mpn": "Y205P",
+"nsn": "5120-01-335-8253",
+"status": "maker",
+"note": "Filed only against the maker part number in DLA FLIS, not against M22520/5-11"
+},
+{
+"doc": "DMC",
+"mil": "M22520/5-13",
+"mpn": "Y206P",
+"nsn": "5120-01-335-8254",
+"status": "cancelled",
+"note": "Cancelled by DLA (02-JUL-2026); replaced by 5120-00-133-0585"
+},
+{
+"doc": "DMC",
+"mil": "M22520/5-15",
+"mpn": "Y207P",
+"nsn": "5120-01-335-8255",
+"status": "maker",
+"note": "Filed only against the maker part number in DLA FLIS, not against M22520/5-15"
+},
+{
+"doc": "DMC",
+"mil": "M22520/5-17",
+"mpn": "Y193",
+"nsn": "5120-01-335-8256",
+"status": "cancelled",
+"note": "Cancelled by DLA (02-JUL-2026); replaced by 5120-00-133-0597"
+},
+{
+"doc": "DMC",
+"mil": "M22520/5-19",
+"mpn": "Y142",
+"nsn": "5120-01-335-8257",
+"status": "maker",
+"note": "Filed only against the maker part number in DLA FLIS, not against M22520/5-19"
+},
+{
+"doc": "DMC",
+"mil": "M22520/5-21",
+"mpn": "Y149",
+"nsn": "5120-01-335-8258",
+"status": "ok",
+"note": "Current NSN for M22520/5-21 in DLA FLIS"
+},
+{
+"doc": "DMC",
+"mil": "M22520/5-23",
+"mpn": "Y145",
+"nsn": "5120-01-335-8259",
+"status": "maker",
+"note": "Filed only against the maker part number in DLA FLIS, not against M22520/5-23"
+},
+{
+"doc": "DMC",
+"mil": "M22520/5-25",
+"mpn": "Y110P",
+"nsn": "5120-01-335-8260",
+"status": "maker",
+"note": "Filed only against the maker part number in DLA FLIS, not against M22520/5-25"
+},
+{
+"doc": "DMC",
+"mil": "M22520/5-27",
+"mpn": "Y151",
+"nsn": "5120-01-335-8261",
+"status": "maker",
+"note": "Filed only against the maker part number in DLA FLIS, not against M22520/5-27"
+},
+{
+"doc": "DMC",
+"mil": "M22520/5-29",
+"mpn": "Y109P",
+"nsn": "5120-01-335-8262",
+"status": "maker",
+"note": "Filed only against the maker part number in DLA FLIS, not against M22520/5-29"
+},
+{
+"doc": "DMC",
+"mil": "M22520/5-31",
+"mpn": "Y150",
+"nsn": "5120-01-335-8263",
+"status": "maker",
+"note": "Filed only against the maker part number in DLA FLIS, not against M22520/5-31"
+},
+{
+"doc": "DMC",
+"mil": "M22520/5-33",
+"mpn": "Y136",
+"nsn": "5120-01-335-8264",
+"status": "maker",
+"note": "Filed only against the maker part number in DLA FLIS, not against M22520/5-33"
+},
+{
+"doc": "DMC",
+"mil": "M22520/5-35",
+"mpn": "Y137",
+"nsn": "5120-01-335-8265",
+"status": "maker",
+"note": "Filed only against the maker part number in DLA FLIS, not against M22520/5-35"
+},
+{
+"doc": "DMC",
+"mil": "M22520/5-37",
+"mpn": "Y138",
+"nsn": "5120-01-335-8266",
+"status": "maker",
+"note": "Filed only against the maker part number in DLA FLIS, not against M22520/5-37"
+},
+{
+"doc": "DMC",
+"mil": "M22520/5-39",
+"mpn": "Y139",
+"nsn": "5120-01-335-8267",
+"status": "ok",
+"note": "Current NSN for M22520/5-39 in DLA FLIS"
+},
+{
+"doc": "DMC",
+"mil": "M22520/5-41",
+"mpn": "Y140",
+"nsn": "5120-01-335-8268",
+"status": "maker",
+"note": "Filed only against the maker part number in DLA FLIS, not against M22520/5-41"
+},
+{
+"doc": "DMC",
+"mil": "M22520/5-43",
+"mpn": "Y141",
+"nsn": "5120-01-335-8269",
+"status": "maker",
+"note": "Filed only against the maker part number in DLA FLIS, not against M22520/5-43"
+},
+{
+"doc": "DMC",
+"mil": "M22520/5-45",
+"mpn": "Y143",
+"nsn": "5120-01-335-8270",
+"status": "maker",
+"note": "Filed only against the maker part number in DLA FLIS, not against M22520/5-45"
+},
+{
+"doc": "DMC",
+"mil": "M22520/5-47",
+"mpn": "Y144",
+"nsn": "5120-01-335-8271",
+"status": "cancelled",
+"note": "Cancelled by DLA (22-JUL-2026); replaced by 5120-00-133-0643"
+},
+{
+"doc": "DMC",
+"mil": "M22520/5-49",
+"mpn": "Y146",
+"nsn": "5120-01-335-8292",
+"status": "cancelled",
+"note": "Cancelled by DLA (02-JUL-2026); replaced by 5120-00-133-0644"
+},
+{
+"doc": "DMC",
+"mil": "M22520/5-51",
+"mpn": "Y147",
+"nsn": "5120-01-335-8293",
+"status": "cancelled",
+"note": "Cancelled by DLA (02-JUL-2026); replaced by 5120-00-116-3040"
+},
+{
+"doc": "DMC",
+"mil": "M22520/5-53",
+"mpn": "Y148",
+"nsn": "5120-01-335-8294",
+"status": "maker",
+"note": "Filed only against the maker part number in DLA FLIS, not against M22520/5-53"
+},
+{
+"doc": "DMC",
+"mil": "M22520/5-55",
+"mpn": "Y102",
+"nsn": "5120-01-335-8295",
+"status": "ok",
+"note": "Current NSN for M22520/5-55 in DLA FLIS"
+},
+{
+"doc": "DMC",
+"mil": "M22520/5-57",
+"mpn": "Y209P",
+"nsn": "5120-01-335-8296",
+"status": "maker",
+"note": "Filed only against the maker part number in DLA FLIS, not against M22520/5-57"
+},
+{
+"doc": "DMC",
+"mil": "M22520/5-59",
+"mpn": "Y208P",
+"nsn": "5120-01-335-8297",
+"status": "maker",
+"note": "Filed only against the maker part number in DLA FLIS, not against M22520/5-59"
+},
+{
+"doc": "DMC",
+"mil": "M22520/5-61",
+"mpn": "Y178",
+"nsn": "5120-01-335-8298",
+"status": "maker",
+"note": "Filed only against the maker part number in DLA FLIS, not against M22520/5-61"
+},
+{
+"doc": "DMC",
+"mil": "M22520/5-63",
+"mpn": "Y314P",
+"nsn": "5120-01-335-8299",
+"status": "maker",
+"note": "Filed only against the maker part number in DLA FLIS, not against M22520/5-63"
+},
+{
+"doc": "DMC",
+"mil": "M22520/5-100",
+"mpn": "Y501",
+"nsn": "5120-01-335-8300",
+"status": "cancelled",
+"note": "Cancelled by DLA (02-JUL-2026); replaced by 5120-00-126-0860"
+},
+{
+"doc": "DMC",
+"mil": "M22520/5-101",
+"mpn": "Y527",
+"nsn": "5120-01-335-8301",
+"status": "ok",
+"note": "Current NSN for M22520/5-101 in DLA FLIS"
+},
+{
+"doc": "DMC",
+"mil": "M22520/5-102",
+"mpn": "Y539",
+"nsn": "5120-01-335-8302",
+"status": "maker",
+"note": "Filed only against the maker part number in DLA FLIS, not against M22520/5-102"
+},
+{
+"doc": "DMC",
+"mil": "M22520/5-103",
+"mpn": "Y540",
+"nsn": "5120-01-335-8303",
+"status": "maker",
+"note": "Filed only against the maker part number in DLA FLIS, not against M22520/5-103"
+},
+{
+"doc": "DMC",
+"mil": "M22520/5-104",
+"mpn": "Y692",
+"nsn": "5120-01-454-3310",
+"status": "ok",
+"note": "Current NSN for M22520/5-104 in DLA FLIS"
+},
+{
+"doc": "DMC",
+"mil": "M22520/5-105",
+"mpn": "Y631",
+"nsn": "5120-01-361-9554",
+"status": "maker",
+"note": "Filed only against the maker part number in DLA FLIS, not against M22520/5-105"
+},
+{
+"doc": "DMC",
+"mil": "M22520/6-001",
+"mpn": "G150",
+"nsn": "5220-01-380-6257",
+"status": "ok",
+"note": "Current NSN for M22520/6-001 in DLA FLIS"
+},
+{
+"doc": "DMC",
+"mil": "M22520/6-003",
+"mpn": "G155",
+"nsn": "5220-01-143-9089",
+"status": "ok",
+"note": "Current NSN for M22520/6-003 in DLA FLIS"
+},
+{
+"doc": "DMC",
+"mil": "M22520/6-004",
+"mpn": "G187",
+"nsn": "5220-01-458-8046",
+"status": "maker",
+"note": "Filed only against the maker part number in DLA FLIS, not against M22520/6-004"
+},
+{
+"doc": "DMC",
+"mil": "M22520/6-005",
+"mpn": "G188",
+"nsn": "5120-01-038-0840",
+"status": "fsc",
+"note": "DLA files this NIIN under class 5220 (5220-01-038-0840)"
+},
+{
+"doc": "DMC",
+"mil": "M22520/6-006",
+"mpn": "G185",
+"nsn": "5220-01-143-9091",
+"status": "ok",
+"note": "Current NSN for M22520/6-006 in DLA FLIS"
+},
+{
+"doc": "DMC",
+"mil": "M22520/6-007",
+"mpn": "G189",
+"nsn": "5220-01-417-9612",
+"status": "ok",
+"note": "Current NSN for M22520/6-007 in DLA FLIS"
+},
+{
+"doc": "DMC",
+"mil": "M22520/6-008",
+"mpn": "G180",
+"nsn": "5220-01-143-9093",
+"status": "ok",
+"note": "Current NSN for M22520/6-008 in DLA FLIS"
+},
+{
+"doc": "DMC",
+"mil": "M22520/6-009",
+"mpn": "G190",
+"nsn": "5220-01-496-1285",
+"status": "ok",
+"note": "Current NSN for M22520/6-009 in DLA FLIS"
+},
+{
+"doc": "DMC",
+"mil": "M22520/6-011",
+"mpn": "G170",
+"nsn": "5220-01-399-5223",
+"status": "ok",
+"note": "Current NSN for M22520/6-011 in DLA FLIS"
+},
+{
+"doc": "DMC",
+"mil": "M22520/6-014",
+"mpn": "G194",
+"nsn": "5220-01-394-0683",
+"status": "ok",
+"note": "Current NSN for M22520/6-014 in DLA FLIS"
+},
+{
+"doc": "DMC",
+"mil": "M22520/6-016",
+"mpn": "G196",
+"nsn": "5220-01-458-5301",
+"status": "ok",
+"note": "Current NSN for M22520/6-016 in DLA FLIS"
+},
+{
+"doc": "DMC",
+"mil": "M22520/6-017",
+"mpn": "G197",
+"nsn": "5220-01-143-9090",
+"status": "ok",
+"note": "Current NSN for M22520/6-017 in DLA FLIS"
+},
+{
+"doc": "DMC",
+"mil": "M22520/6-022",
+"mpn": "G165",
+"nsn": "5220-01-143-9087",
+"status": "ok",
+"note": "Current NSN for M22520/6-022 in DLA FLIS"
+},
+{
+"doc": "DMC",
+"mil": "M22520/6-029",
+"mpn": "G160",
+"nsn": "5220-01-143-9092",
+"status": "ok",
+"note": "Current NSN for M22520/6-029 in DLA FLIS"
+},
+{
+"doc": "DMC",
+"mil": "M22520/6-031",
+"mpn": "G208",
+"nsn": "5220-01-143-9088",
+"status": "ok",
+"note": "Current NSN for M22520/6-031 in DLA FLIS"
+},
+{
+"doc": "DMC",
+"mil": "M22520/7-01",
+"mpn": "MH860",
+"nsn": "5120-01-335-8573",
+"status": "maker",
+"note": "Filed only against the maker part number in DLA FLIS, not against M22520/7-01"
+},
+{
+"doc": "DMC",
+"mil": "M22520/7-02",
+"mpn": "86-1S",
+"nsn": "5120-01-335-8597",
+"status": "maker",
+"note": "Filed only against the maker part number in DLA FLIS, not against M22520/7-02"
+},
+{
+"doc": "DMC",
+"mil": "M22520/7-03",
+"mpn": "86-2",
+"nsn": "5120-01-335-8598",
+"status": "maker",
+"note": "Filed only against the maker part number in DLA FLIS, not against M22520/7-03"
+},
+{
+"doc": "DMC",
+"mil": "M22520/7-04",
+"mpn": "86-3",
+"nsn": "5120-01-335-8599",
+"status": "maker",
+"note": "Filed only against the maker part number in DLA FLIS, not against M22520/7-04"
+},
+{
+"doc": "DMC",
+"mil": "M22520/7-05",
+"mpn": "86-4",
+"nsn": "5120-01-335-8600",
+"status": "maker",
+"note": "Filed only against the maker part number in DLA FLIS, not against M22520/7-05"
+},
+{
+"doc": "DMC",
+"mil": "M22520/7-06",
+"mpn": "86-5",
+"nsn": "5120-01-335-8601",
+"status": "maker",
+"note": "Filed only against the maker part number in DLA FLIS, not against M22520/7-06"
+},
+{
+"doc": "DMC",
+"mil": "M22520/7-07",
+"mpn": "86-6",
+"nsn": "5120-01-335-8602",
+"status": "maker",
+"note": "Filed only against the maker part number in DLA FLIS, not against M22520/7-07"
+},
+{
+"doc": "DMC",
+"mil": "M22520/7-08",
+"mpn": "86-7",
+"nsn": "5120-01-335-8603",
+"status": "maker",
+"note": "Filed only against the maker part number in DLA FLIS, not against M22520/7-08"
+},
+{
+"doc": "DMC",
+"mil": "M22520/7-09",
+"mpn": "86-11S",
+"nsn": "5120-01-335-8604",
+"status": "maker",
+"note": "Filed only against the maker part number in DLA FLIS, not against M22520/7-09"
+},
+{
+"doc": "DMC",
+"mil": "M22520/7-10",
+"mpn": "86-12S",
+"nsn": "5120-01-335-8605",
+"status": "maker",
+"note": "Filed only against the maker part number in DLA FLIS, not against M22520/7-10"
+},
+{
+"doc": "DMC",
+"mil": "M22520/7-11",
+"mpn": "86-19",
+"nsn": "5120-01-335-8606",
+"status": "maker",
+"note": "Filed only against the maker part number in DLA FLIS, not against M22520/7-11"
+},
+{
+"doc": "DMC",
+"mil": "M22520/7-12",
+"mpn": "86-20",
+"nsn": "5120-01-335-8607",
+"status": "maker",
+"note": "Filed only against the maker part number in DLA FLIS, not against M22520/7-12"
+},
+{
+"doc": "DMC",
+"mil": "M22520/7-13",
+"mpn": "86-21",
+"nsn": "5120-01-335-8608",
+"status": "maker",
+"note": "Filed only against the maker part number in DLA FLIS, not against M22520/7-13"
+},
+{
+"doc": "DMC",
+"mil": "M22520/10-01",
+"mpn": "HX3",
+"nsn": "5120-01-335-8582",
+"status": "cancelled",
+"note": "Cancelled by DLA (02-JUL-2026); replaced by 5120-00-117-4830"
+},
+{
+"doc": "DMC",
+"mil": "M22520/10-02",
+"mpn": "X115S",
+"nsn": "5120-01-335-8304",
+"status": "empty",
+"note": "This NSN exists in DLA FLIS (item name \"UNKNOWN\") but has no part numbers filed against it"
+},
+{
+"doc": "DMC",
+"mil": "M22520/10-03",
+"mpn": "X103",
+"nsn": "5120-01-335-8305",
+"status": "empty",
+"note": "This NSN exists in DLA FLIS (item name \"UNKNOWN\") but has no part numbers filed against it"
+},
+{
+"doc": "DMC",
+"mil": "M22520/10-04",
+"mpn": "X123",
+"nsn": "5120-01-335-8277",
+"status": "empty",
+"note": "This NSN exists in DLA FLIS (item name \"UNKNOWN\") but has no part numbers filed against it"
+},
+{
+"doc": "DMC",
+"mil": "M22520/10-05",
+"mpn": "X101",
+"nsn": "5120-01-335-8278",
+"status": "empty",
+"note": "This NSN exists in DLA FLIS (item name \"UNKNOWN\") but has no part numbers filed against it"
+},
+{
+"doc": "DMC",
+"mil": "M22520/10-06",
+"mpn": "X125",
+"nsn": "5120-01-335-8279",
+"status": "empty",
+"note": "This NSN exists in DLA FLIS (item name \"UNKNOWN\") but has no part numbers filed against it"
+},
+{
+"doc": "DMC",
+"mil": "M22520/10-07",
+"mpn": "X102",
+"nsn": "5120-01-335-8280",
+"status": "ok",
+"note": "Current NSN for M22520/10-07 in DLA FLIS"
+},
+{
+"doc": "DMC",
+"mil": "M22520/10-08",
+"mpn": "X140",
+"nsn": "5120-01-335-8281",
+"status": "empty",
+"note": "This NSN exists in DLA FLIS (item name \"UNKNOWN\") but has no part numbers filed against it"
+},
+{
+"doc": "DMC",
+"mil": "M22520/10-09",
+"mpn": "X129",
+"nsn": "5120-01-335-8282",
+"status": "empty",
+"note": "This NSN exists in DLA FLIS (item name \"UNKNOWN\") but has no part numbers filed against it"
+},
+{
+"doc": "DMC",
+"mil": "M22520/10-10",
+"mpn": "X136",
+"nsn": "5120-01-335-8283",
+"status": "maker",
+"note": "Filed only against the maker part number in DLA FLIS, not against M22520/10-10"
+},
+{
+"doc": "DMC",
+"mil": "M22520/10-11",
+"mpn": "X225",
+"nsn": "5120-01-335-8284",
+"status": "empty",
+"note": "This NSN exists in DLA FLIS (item name \"UNKNOWN\") but has no part numbers filed against it"
+},
+{
+"doc": "DMC",
+"mil": "M22520/10-13",
+"mpn": "X118",
+"nsn": "5120-01-335-8285",
+"status": "empty",
+"note": "This NSN exists in DLA FLIS (item name \"UNKNOWN\") but has no part numbers filed against it"
+},
+{
+"doc": "DMC",
+"mil": "M22520/10-15",
+"mpn": "X226",
+"nsn": "5120-01-335-8286",
+"status": "empty",
+"note": "This NSN exists in DLA FLIS (item name \"UNKNOWN\") but has no part numbers filed against it"
+},
+{
+"doc": "DMC",
+"mil": "M22520/10-17",
+"mpn": "X149",
+"nsn": "5120-01-335-8287",
+"status": "empty",
+"note": "This NSN exists in DLA FLIS (item name \"UNKNOWN\") but has no part numbers filed against it"
+},
+{
+"doc": "DMC",
+"mil": "M22520/10-19",
+"mpn": "X147",
+"nsn": "5120-01-335-8288",
+"status": "empty",
+"note": "This NSN exists in DLA FLIS (item name \"UNKNOWN\") but has no part numbers filed against it"
+},
+{
+"doc": "DMC",
+"mil": "M22520/10-21",
+"mpn": "X144",
+"nsn": "5120-01-335-8289",
+"status": "maker",
+"note": "Filed only against the maker part number in DLA FLIS, not against M22520/10-21"
+},
+{
+"doc": "DMC",
+"mil": "M22520/10-23",
+"mpn": "X155",
+"nsn": "5120-01-335-8290",
+"status": "ok",
+"note": "Current NSN for M22520/10-23 in DLA FLIS"
+},
+{
+"doc": "DMC",
+"mil": "M22520/10-27",
+"mpn": "X187",
+"nsn": "5120-01-335-8291",
+"status": "empty",
+"note": "This NSN exists in DLA FLIS (item name \"UNKNOWN\") but has no part numbers filed against it"
+},
+{
+"doc": "DMC",
+"mil": "M22520/10-100",
+"mpn": "X515",
+"nsn": "5120-01-335-8272",
+"status": "cancelled",
+"note": "Cancelled by DLA (02-JUL-2026); replaced by 5120-00-116-3286"
+},
+{
+"doc": "DMC",
+"mil": "M22520/10-101",
+"mpn": "X511",
+"nsn": "5120-01-335-8273",
+"status": "cancelled",
+"note": "Cancelled by DLA (02-JUL-2026); replaced by 5120-00-116-2992"
+},
+{
+"doc": "DMC",
+"mil": "M22520/10-102",
+"mpn": "X525",
+"nsn": "5120-01-335-8274",
+"status": "ok",
+"note": "Current NSN for M22520/10-102 in DLA FLIS"
+},
+{
+"doc": "DMC",
+"mil": "M22520/10-103",
+"mpn": "X527",
+"nsn": "5120-01-335-8275",
+"status": "cancelled",
+"note": "Cancelled by DLA (02-JUL-2026); replaced by 5120-00-124-3734"
+},
+{
+"doc": "DMC",
+"mil": "M22520/10-104",
+"mpn": "X528",
+"nsn": "5120-01-335-8276",
+"status": "maker",
+"note": "Filed only against the maker part number in DLA FLIS, not against M22520/10-104"
+},
+{
+"doc": "DMC",
+"mil": "M22520/23-01",
+"mpn": "WA23",
+"nsn": "5120-00-932-1518",
+"status": "fsc",
+"note": "DLA files this NIIN under class 5130 (5130-00-932-1518)"
+},
+{
+"doc": "DMC",
+"mil": "M22520/23-02",
+"mpn": "WA23-2",
+"nsn": "5130-01-117-3889",
+"status": "ok",
+"note": "Current NSN for M22520/23-02 in DLA FLIS"
+},
+{
+"doc": "DMC",
+"mil": "M22520/23-08",
+"mpn": "WA23-8",
+"nsn": "5130-01-459-6544",
+"status": "empty",
+"note": "This NSN exists in DLA FLIS (item name \"UNKNOWN\") but has no part numbers filed against it"
+},
+{
+"doc": "DMC",
+"mil": "M22520/23-09",
+"mpn": "WA23-9",
+"nsn": "5120-01-117-3890",
+"status": "fsc",
+"note": "DLA files this NIIN under class 5130 (5130-01-117-3890)"
+},
+{
+"doc": "DMC",
+"mil": "M22520/31-01",
+"mpn": "GS200-1",
+"nsn": "5120-01-335-8577",
+"status": "ok",
+"note": "Current NSN for M22520/31-01 in DLA FLIS"
+},
+{
+"doc": "DMC",
+"mil": "M22520/31-02",
+"mpn": "G2P330",
+"nsn": "5120-01-416-4799",
+"status": "ok",
+"note": "Current NSN for M22520/31-02 in DLA FLIS"
+},
+{
+"doc": "DMC",
+"mil": "M22520/34-01",
+"mpn": "39-000",
+"nsn": "5120-01-242-3516",
+"status": "ok",
+"note": "Current NSN for M22520/34-01 in DLA FLIS"
+},
+{
+"doc": "DMC",
+"mil": "M22520/34-02",
+"mpn": "39-102",
+"nsn": "5120-01-242-1041",
+"status": "ok",
+"note": "Current NSN for M22520/34-02 in DLA FLIS"
+},
+{
+"doc": "DMC",
+"mil": "M22520/35-01",
+"mpn": "G345",
+"nsn": "5220-01-392-1065",
+"status": "maker",
+"note": "Filed only against the maker part number in DLA FLIS, not against M22520/35-01"
+},
+{
+"doc": "DMC",
+"mil": "M22520/37-01",
+"mpn": "GMT232",
+"nsn": "5120-01-361-9615",
+"status": "maker",
+"note": "Filed only against the maker part number in DLA FLIS, not against M22520/37-01"
+},
+{
+"doc": "DMC",
+"mil": "M22520/44-01",
+"mpn": "GMT1090",
+"nsn": "5120-01-597-4088",
+"status": "ok",
+"note": "Current NSN for M22520/44-01 in DLA FLIS"
+},
+{
+"doc": "Astro",
+"mil": "M22520/1-01",
+"mpn": "615708",
+"nsn": "5120-00-165-3912",
+"status": "ok",
+"note": "Current NSN for M22520/1-01 in DLA FLIS"
+},
+{
+"doc": "Astro",
+"mil": "M22520/1-02",
+"mpn": "615709",
+"nsn": "5120-00-016-6382",
+"status": "ok",
+"note": "Current NSN for M22520/1-02 in DLA FLIS"
+},
+{
+"doc": "Astro",
+"mil": "M22520/1-03",
+"mpn": "615710",
+"nsn": "5120-00-016-6554",
+"status": "ok",
+"note": "Current NSN for M22520/1-03 in DLA FLIS"
+},
+{
+"doc": "Astro",
+"mil": "M22520/1-04",
+"mpn": "615711",
+"nsn": "5120-00-016-7582",
+"status": "ok",
+"note": "Current NSN for M22520/1-04 in DLA FLIS"
+},
+{
+"doc": "Astro",
+"mil": "M22520/1-05",
+"mpn": "615712",
+"nsn": "5120-00-165-3911",
+"status": "ok",
+"note": "Current NSN for M22520/1-05 in DLA FLIS"
+},
+{
+"doc": "Astro",
+"mil": "M22520/1-08",
+"mpn": "615715",
+"nsn": "5120-00-016-7654",
+"status": "ok",
+"note": "Current NSN for M22520/1-08 in DLA FLIS"
+},
+{
+"doc": "Astro",
+"mil": "M22520/1-09",
+"mpn": "615821",
+"nsn": "5120-00-132-5039",
+"status": "ok",
+"note": "Current NSN for M22520/1-09 in DLA FLIS"
+},
+{
+"doc": "Astro",
+"mil": "M22520/1-10",
+"mpn": "615822",
+"nsn": "5120-00-132-5095",
+"status": "ok",
+"note": "Current NSN for M22520/1-10 in DLA FLIS"
+},
+{
+"doc": "Astro",
+"mil": "M22520/1-11",
+"mpn": "616406",
+"nsn": "5120-01-127-5231",
+"status": "ok",
+"note": "Current NSN for M22520/1-11 in DLA FLIS"
+},
+{
+"doc": "Astro",
+"mil": "M22520/1-12",
+"mpn": "616407",
+"nsn": "5120-01-036-9220",
+"status": "ok",
+"note": "Current NSN for M22520/1-12 in DLA FLIS"
+},
+{
+"doc": "Astro",
+"mil": "M22520/1-13",
+"mpn": "616408",
+"nsn": "5120-01-036-9221",
+"status": "ok",
+"note": "Current NSN for M22520/1-13 in DLA FLIS"
+},
+{
+"doc": "Astro",
+"mil": "M22520/1-14",
+"mpn": "616409",
+"nsn": "5120-01-036-9222",
+"status": "ok",
+"note": "Current NSN for M22520/1-14 in DLA FLIS"
+},
+{
+"doc": "Astro",
+"mil": "M22520/1-15",
+"mpn": "616410",
+"nsn": "5120-01-036-9223",
+"status": "ok",
+"note": "Current NSN for M22520/1-15 in DLA FLIS"
+},
+{
+"doc": "Astro",
+"mil": "M22520/2-01",
+"mpn": "615717",
+"nsn": "5120-00-165-3910",
+"status": "ok",
+"note": "Current NSN for M22520/2-01 in DLA FLIS"
+},
+{
+"doc": "Astro",
+"mil": "M22520/2-02",
+"mpn": "615718",
+"nsn": "5120-00-165-3913",
+"status": "ok",
+"note": "Current NSN for M22520/2-02 in DLA FLIS"
+},
+{
+"doc": "Astro",
+"mil": "M22520/2-03",
+"mpn": "615719",
+"nsn": "5120-00-016-7657",
+"status": "ok",
+"note": "Current NSN for M22520/2-03 in DLA FLIS"
+},
+{
+"doc": "Astro",
+"mil": "M22520/2-04",
+"mpn": "615720",
+"nsn": "5120-00-017-3640",
+"status": "ok",
+"note": "Current NSN for M22520/2-04 in DLA FLIS"
+},
+{
+"doc": "Astro",
+"mil": "M22520/2-05",
+"mpn": "615721",
+"nsn": "5120-00-017-3742",
+"status": "ok",
+"note": "Current NSN for M22520/2-05 in DLA FLIS"
+},
+{
+"doc": "Astro",
+"mil": "M22520/2-06",
+"mpn": "615722",
+"nsn": "5120-00-017-3809",
+"status": "ok",
+"note": "Current NSN for M22520/2-06 in DLA FLIS"
+},
+{
+"doc": "Astro",
+"mil": "M22520/2-07",
+"mpn": "615723",
+"nsn": "5120-00-017-3827",
+"status": "ok",
+"note": "Current NSN for M22520/2-07 in DLA FLIS"
+},
+{
+"doc": "Astro",
+"mil": "M22520/2-08",
+"mpn": "615724",
+"nsn": "5120-00-017-3921",
+"status": "ok",
+"note": "Current NSN for M22520/2-08 in DLA FLIS"
+},
+{
+"doc": "Astro",
+"mil": "M22520/2-09",
+"mpn": "615725",
+"nsn": "5120-00-017-3927",
+"status": "ok",
+"note": "Current NSN for M22520/2-09 in DLA FLIS"
+},
+{
+"doc": "Astro",
+"mil": "M22520/2-10",
+"mpn": "615726",
+"nsn": "5120-00-017-3932",
+"status": "ok",
+"note": "Current NSN for M22520/2-10 in DLA FLIS"
+},
+{
+"doc": "Astro",
+"mil": "M22520/2-11",
+"mpn": "615727",
+"nsn": "5120-00-017-3934",
+"status": "ok",
+"note": "Current NSN for M22520/2-11 in DLA FLIS"
+},
+{
+"doc": "Astro",
+"mil": "M22520/2-12",
+"mpn": "615729",
+"nsn": "5120-00-17-3935",
+"status": "bad",
+"note": "Printed \"5120-00-17-3935\", a digit short; DLA FLIS has 5120-00-017-3935 for M22520/2-12"
+},
+{
+"doc": "Astro",
+"mil": "M22520/2-13",
+"mpn": "616031",
+"nsn": "5120-00-132-6939",
+"status": "ok",
+"note": "Current NSN for M22520/2-13 in DLA FLIS"
+},
+{
+"doc": "Astro",
+"mil": "M22520/2-14",
+"mpn": "616032",
+"nsn": "5120-00-132-6962",
+"status": "ok",
+"note": "Current NSN for M22520/2-14 in DLA FLIS"
+},
+{
+"doc": "Astro",
+"mil": "M22520/2-15",
+"mpn": "616033",
+"nsn": "5120-00-132-6978",
+"status": "ok",
+"note": "Current NSN for M22520/2-15 in DLA FLIS"
+},
+{
+"doc": "Astro",
+"mil": "M22520/2-16",
+"mpn": "616034",
+"nsn": "5120-00-132-7868",
+"status": "ok",
+"note": "Current NSN for M22520/2-16 in DLA FLIS"
+},
+{
+"doc": "Astro",
+"mil": "M22520/2-17",
+"mpn": "616035",
+"nsn": "5120-00-132-7873",
+"status": "wrong",
+"note": "Not a crimping item: DLA class 2530 (Unknown)"
+},
+{
+"doc": "Astro",
+"mil": "M22520/2-18",
+"mpn": "616036",
+"nsn": "5120-00-132-7894",
+"status": "ok",
+"note": "Current NSN for M22520/2-18 in DLA FLIS"
+},
+{
+"doc": "Astro",
+"mil": "M22520/2-19",
+"mpn": "616037",
+"nsn": "5120-01-201-1378",
+"status": "ok",
+"note": "Current NSN for M22520/2-19 in DLA FLIS"
+},
+{
+"doc": "Astro",
+"mil": "M22520/2-21",
+"mpn": "616039",
+"nsn": "5120-00-133-0029",
+"status": "ok",
+"note": "Current NSN for M22520/2-21 in DLA FLIS"
+},
+{
+"doc": "Astro",
+"mil": "M22520/2-23",
+"mpn": "616191",
+"nsn": "5120-01-106-3731",
+"status": "ok",
+"note": "Current NSN for M22520/2-23 in DLA FLIS"
+},
+{
+"doc": "Astro",
+"mil": "M22520/2-24",
+"mpn": "616260",
+"nsn": "5120-00-348-7531",
+"status": "ok",
+"note": "Current NSN for M22520/2-24 in DLA FLIS"
+},
+{
+"doc": "Astro",
+"mil": "M22520/2-26",
+"mpn": "616412",
+"nsn": "5120-00-133-3263",
+"status": "ok",
+"note": "Current NSN for M22520/2-26 in DLA FLIS"
+},
+{
+"doc": "Astro",
+"mil": "M22520/2-27",
+"mpn": "616413",
+"nsn": "5120-00-124-3678",
+"status": "wrong",
+"note": "This NSN belongs to M22520/2-28 in DLA FLIS"
+},
+{
+"doc": "Astro",
+"mil": "M22520/2-29",
+"mpn": "616415",
+"nsn": "5120-00-124-3682",
+"status": "ok",
+"note": "Current NSN for M22520/2-29 in DLA FLIS"
+},
+{
+"doc": "Astro",
+"mil": "M22520/2-30",
+"mpn": "616416",
+"nsn": "5120-01-117-3905",
+"status": "ok",
+"note": "Current NSN for M22520/2-30 in DLA FLIS"
+},
+{
+"doc": "Astro",
+"mil": "M22520/2-32",
+"mpn": "620261",
+"nsn": "5120-01-191-5898",
+"status": "ok",
+"note": "Current NSN for M22520/2-32 in DLA FLIS"
+},
+{
+"doc": "Astro",
+"mil": "M22520/2-33",
+"mpn": "615257",
+"nsn": "5120-00-116-7451",
+"status": "ok",
+"note": "Current NSN for M22520/2-33 in DLA FLIS"
+},
+{
+"doc": "Astro",
+"mil": "M22520/23-02",
+"mpn": "AMT23002DA",
+"nsn": "5130-01-117-3899",
+"status": "cancelled",
+"note": "Cancelled by DLA (02-JUL-2026); replaced by ????-01-138-5015 (which is not filed against M22520/23-02)"
+},
+{
+"doc": "Astro",
+"mil": "M22520/23-03",
+"mpn": "AMT23003DA",
+"nsn": "5120-01-618-1632",
+"status": "ok",
+"note": "Current NSN for M22520/23-03 in DLA FLIS"
+},
+{
+"doc": "Astro",
+"mil": "M22520/23-04",
+"mpn": "AMT23004DA",
+"nsn": "5130-00-973-7317",
+"status": "ok",
+"note": "Current NSN for M22520/23-04 in DLA FLIS"
+},
+{
+"doc": "Astro",
+"mil": "M22520/23-05",
+"mpn": "AMT23005DA",
+"nsn": "5130-00-808-6385",
+"status": "ok",
+"note": "Current NSN for M22520/23-05 in DLA FLIS"
+},
+{
+"doc": "Astro",
+"mil": "M22520/23-07",
+"mpn": "AMT23007DA",
+"nsn": "5130-01-385-7136",
+"status": "ok",
+"note": "Current NSN for M22520/23-07 in DLA FLIS"
+},
+{
+"doc": "Astro",
+"mil": "M22520/23-09",
+"mpn": "AMT23009L",
+"nsn": "5130-01-117-3890",
+"status": "ok",
+"note": "Current NSN for M22520/23-09 in DLA FLIS"
+},
+{
+"doc": "Astro",
+"mil": "M22520/23-10",
+"mpn": "AMT23010L",
+"nsn": "5130-01-232-1218",
+"status": "ok",
+"note": "Current NSN for M22520/23-10 in DLA FLIS"
+},
+{
+"doc": "Astro",
+"mil": "M22520/23-11",
+"mpn": "AMT23011L",
+"nsn": "5130-00-116-2902",
+"status": "ok",
+"note": "Current NSN for M22520/23-11 in DLA FLIS"
+},
+{
+"doc": "Astro",
+"mil": "M22520/23-12",
+"mpn": "AMT23012L",
+"nsn": "5130-01-232-1217",
+"status": "ok",
+"note": "Current NSN for M22520/23-12 in DLA FLIS"
+},
+{
+"doc": "Astro",
+"mil": "M22520/23-13",
+"mpn": "AMT23013L",
+"nsn": "5130-01-236-3959",
+"status": "ok",
+"note": "Current NSN for M22520/23-13 in DLA FLIS"
+},
+{
+"doc": "Astro",
+"mil": "M22520/23-14",
+"mpn": "AMT23014L",
+"nsn": "5120-01-671-8337",
+"status": "ok",
+"note": "Current NSN for M22520/23-14 in DLA FLIS"
+},
+{
+"doc": "Astro",
+"mil": "M22520/5-01",
+"mpn": "620175",
+"nsn": "5120-00-132-6913",
+"status": "ok",
+"note": "Current NSN for M22520/5-01 in DLA FLIS"
+},
+{
+"doc": "Astro",
+"mil": "M22520/5-03",
+"mpn": "620291",
+"nsn": "5120-00-133-0534",
+"status": "ok",
+"note": "Current NSN for M22520/5-03 in DLA FLIS"
+},
+{
+"doc": "Astro",
+"mil": "M22520/5-04",
+"mpn": "620292",
+"nsn": "5120-00-133-0537",
+"status": "ok",
+"note": "Current NSN for M22520/5-04 in DLA FLIS"
+},
+{
+"doc": "Astro",
+"mil": "M22520/5-05",
+"mpn": "620293",
+"nsn": "5120-00-133-0577",
+"status": "ok",
+"note": "Current NSN for M22520/5-05 in DLA FLIS"
+},
+{
+"doc": "Astro",
+"mil": "M22520/5-10",
+"mpn": "620297",
+"nsn": "5120-00-133-0583",
+"status": "ok",
+"note": "Current NSN for M22520/5-10 in DLA FLIS"
+},
+{
+"doc": "Astro",
+"mil": "M22520/5-100",
+"mpn": "620617",
+"nsn": "5120-00-126-0860",
+"status": "ok",
+"note": "Current NSN for M22520/5-100 in DLA FLIS"
+},
+{
+"doc": "Astro",
+"mil": "M22520/5-101",
+"mpn": "620618",
+"nsn": "5120-01-081-4213",
+"status": "ok",
+"note": "Current NSN for M22520/5-101 in DLA FLIS"
+},
+{
+"doc": "Astro",
+"mil": "M22520/5-17",
+"mpn": "620298",
+"nsn": "5120-00-133-0597",
+"status": "ok",
+"note": "Current NSN for M22520/5-17 in DLA FLIS"
+},
+{
+"doc": "Astro",
+"mil": "M22520/5-19",
+"mpn": "620299",
+"nsn": "5120-00-116-3159",
+"status": "ok",
+"note": "Current NSN for M22520/5-19 in DLA FLIS"
+},
+{
+"doc": "Astro",
+"mil": "M22520/5-21",
+"mpn": "620300",
+"nsn": "5120-00-116-3284",
+"status": "ok",
+"note": "Current NSN for M22520/5-21 in DLA FLIS"
+},
+{
+"doc": "Astro",
+"mil": "M22520/5-23",
+"mpn": "620301",
+"nsn": "5120-00-133-0618",
+"status": "ok",
+"note": "Current NSN for M22520/5-23 in DLA FLIS"
+},
+{
+"doc": "Astro",
+"mil": "M22520/5-27",
+"mpn": "620302",
+"nsn": "5120-00-133-0640",
+"status": "ok",
+"note": "Current NSN for M22520/5-27 in DLA FLIS"
+},
+{
+"doc": "Astro",
+"mil": "M22520/5-31",
+"mpn": "620303",
+"nsn": "5120-00-133-0642",
+"status": "ok",
+"note": "Current NSN for M22520/5-31 in DLA FLIS"
+},
+{
+"doc": "Astro",
+"mil": "M22520/5-33",
+"mpn": "620304",
+"nsn": "5120-00-116-3158",
+"status": "ok",
+"note": "Current NSN for M22520/5-33 in DLA FLIS"
+},
+{
+"doc": "Astro",
+"mil": "M22520/5-35",
+"mpn": "620305",
+"nsn": "5120-00-116-3158",
+"status": "wrong",
+"note": "This NSN belongs to M22520/5-33 in DLA FLIS"
+},
+{
+"doc": "Astro",
+"mil": "M22520/5-37",
+"mpn": "620306",
+"nsn": "5120-00-116-3136",
+"status": "ok",
+"note": "Current NSN for M22520/5-37 in DLA FLIS"
+},
+{
+"doc": "Astro",
+"mil": "M22520/5-39",
+"mpn": "620307",
+"nsn": "5120-00-116-3134",
+"status": "ok",
+"note": "Current NSN for M22520/5-39 in DLA FLIS"
+},
+{
+"doc": "Astro",
+"mil": "M22520/5-41",
+"mpn": "620308",
+"nsn": "5120-00-116-3125",
+"status": "ok",
+"note": "Current NSN for M22520/5-41 in DLA FLIS"
+},
+{
+"doc": "Astro",
+"mil": "M22520/5-43",
+"mpn": "620309",
+"nsn": "5120-00-116-3106",
+"status": "ok",
+"note": "Current NSN for M22520/5-43 in DLA FLIS"
+},
+{
+"doc": "Astro",
+"mil": "M22520/5-45",
+"mpn": "620310",
+"nsn": "5120-00-116-3088",
+"status": "ok",
+"note": "Current NSN for M22520/5-45 in DLA FLIS"
+},
+{
+"doc": "Astro",
+"mil": "M22520/5-47",
+"mpn": "620311",
+"nsn": "5120-00-133-0643",
+"status": "ok",
+"note": "Current NSN for M22520/5-47 in DLA FLIS"
+},
+{
+"doc": "Astro",
+"mil": "M22520/5-49",
+"mpn": "620312",
+"nsn": "5120-00-133-0644",
+"status": "ok",
+"note": "Current NSN for M22520/5-49 in DLA FLIS"
+},
+{
+"doc": "Astro",
+"mil": "M22520/5-53",
+"mpn": "620314",
+"nsn": "5120-00-116-3160",
+"status": "ok",
+"note": "Current NSN for M22520/5-53 in DLA FLIS"
+},
+{
+"doc": "Astro",
+"mil": "M22520/5-61",
+"mpn": "620316",
+"nsn": "5120-00-116-3004",
+"status": "ok",
+"note": "Current NSN for M22520/5-61 in DLA FLIS"
+},
+{
+"doc": "Astro",
+"mil": "M22520/5-63",
+"mpn": "620317",
+"nsn": "5120-00-133-0533",
+"status": "ok",
+"note": "Current NSN for M22520/5-63 in DLA FLIS"
+},
+{
+"doc": "Astro",
+"mil": "M22520/7-01",
+"mpn": "616336",
+"nsn": "5120-00-133-1747",
+"status": "ok",
+"note": "Current NSN for M22520/7-01 in DLA FLIS"
+},
+{
+"doc": "Astro",
+"mil": "M22520/7-03",
+"mpn": "616328",
+"nsn": "5120-00-133-1770",
+"status": "ok",
+"note": "Current NSN for M22520/7-03 in DLA FLIS"
+},
+{
+"doc": "Astro",
+"mil": "M22520/7-04",
+"mpn": "616329",
+"nsn": "5120-00-133-1772",
+"status": "ok",
+"note": "Current NSN for M22520/7-04 in DLA FLIS"
+},
+{
+"doc": "Astro",
+"mil": "M22520/7-06",
+"mpn": "616331",
+"nsn": "5120-00-133-1781",
+"status": "ok",
+"note": "Current NSN for M22520/7-06 in DLA FLIS"
+},
+{
+"doc": "Astro",
+"mil": "M22520/7-07",
+"mpn": "616332",
+"nsn": "5120-00-133-1782",
+"status": "ok",
+"note": "Current NSN for M22520/7-07 in DLA FLIS"
+},
+{
+"doc": "Astro",
+"mil": "M22520/7-08",
+"mpn": "616333",
+"nsn": "5120-00-133-1785",
+"status": "ok",
+"note": "Current NSN for M22520/7-08 in DLA FLIS"
+},
+{
+"doc": "Astro",
+"mil": "M22520/7-09",
+"mpn": "616334",
+"nsn": "5120-00-133-1790",
+"status": "ok",
+"note": "Current NSN for M22520/7-09 in DLA FLIS"
+},
+{
+"doc": "Astro",
+"mil": "M22520/7-10",
+"mpn": "616335",
+"nsn": "5120-00-133-1792",
+"status": "ok",
+"note": "Current NSN for M22520/7-10 in DLA FLIS"
+},
+{
+"doc": "Astro",
+"mil": "M22520/7-11",
+"mpn": "620083",
+"nsn": "5120-01-122-1201",
+"status": "ok",
+"note": "Current NSN for M22520/7-11 in DLA FLIS"
+},
+{
+"doc": "Astro",
+"mil": "M22520/7-12",
+"mpn": "620084",
+"nsn": "5120-01-112-2925",
+"status": "ok",
+"note": "Current NSN for M22520/7-12 in DLA FLIS"
+},
+{
+"doc": "Astro",
+"mil": "M22520/7-13",
+"mpn": "620085",
+"nsn": "5120-01-110-4472",
+"status": "ok",
+"note": "Current NSN for M22520/7-13 in DLA FLIS"
+}
+]
+}

@@ -17,18 +17,19 @@
     <section class="g38-sec bs-group">
       <h2>@g.Key <small style="font-weight:normal;opacity:.7">@Model.SheetName(g.Key)</small></h2>
       <div class="g38-scroll"><table class="ref-table bs-table">
-        <thead><tr><th>Military P/N</th><th>DMC P/N</th><th>Item</th><th>GO / NO-GO</th><th>NSN</th><th>Qualified sources (QPL-AS22520)</th></tr></thead>
+        <thead><tr><th>Military P/N</th><th>DMC P/N</th><th>Item</th><th>GO / NO-GO</th><th>NSN (DLA FLIS)</th><th>Qualified sources (QPL-AS22520)</th></tr></thead>
         <tbody>
         @foreach (var t in g)
         {
           <tr id="@(((string)t.mil_pn).Replace("/", "-"))"><td class="amber"><b>@t.mil_pn</b></td><td><b>@t.dmc_pn</b></td><td>@t.kind
               @if (!string.IsNullOrEmpty((string?)t.note)) { <br><small>Note: @t.note</small> }</td>
-              <td>@(string.IsNullOrEmpty((string?)t.gage_go) ? "" : $"{t.gage_go} / {t.gage_nogo}")</td><td>@t.nsn
-                @foreach (var a in Model.Astro[(string)t.mil_pn].Where(a => (long)a.in_catalog == 1 || a.note != null))
-                {
-                  if (a.nsn != null && (string)a.nsn != (string?)t.nsn) { <br><small>Astro @a.astro_pn: @a.nsn</small> }
-                  if (a.note != null) { <br><small>Astro: @a.note</small> }
-                }</td>
+              <td>@(string.IsNullOrEmpty((string?)t.gage_go) ? "" : $"{t.gage_go} / {t.gage_nogo}")</td><td>@{ var fl = Model.Flis[(string)t.mil_pn].ToList(); }
+                @if (fl.Count == 0) { <small>No NSN filed against this number in DLA FLIS</small> }
+                @foreach (var n in fl) { <div><b>@n.nsn</b>@(string.IsNullOrEmpty((string?)n.ty) ? "" : $" ({n.ty})") <small>@(((string)n.item_name).ToLowerInvariant())@(n.kit == null ? "" : $" - {n.kit}")</small></div> }
+                @foreach (var s in Model.DocNsn[(string)t.mil_pn].Where(s => (string)s.status != "ok"))
+                { <div><small>@(s.doc == "DMC" ? "DMC" : "Astro") @s.maker_pn is listed with @s.doc_nsn: @s.note</small></div> }
+                @foreach (var a in Model.Astro[(string)t.mil_pn].Where(a => a.note != null && !((string)a.note).Contains("NSN")))
+                { <div><small>Astro: @a.note</small></div> }</td>
               <td>@{ var qs = Model.Q22520[(string)t.mil_pn].ToList(); }
                 @if (qs.Count == 0) { <small>Not listed in the QPD (22 Dec 2026)</small> }
                 @foreach (var q in qs) { <div><b>@q.mfr_pn</b> <small>@ConnectorDB.Services.ConnectorService.QpdMaker(q)</small></div> }</td></tr>
@@ -40,7 +41,7 @@
   <section class="g38-sec bs-group">
     <h2>M81969 Contact Insertion and Removal Tools <small style="font-weight:normal;opacity:.7">qualified sources</small></h2>
     <div class="g38-scroll"><table class="ref-table bs-table">
-      <thead><tr><th>Military P/N</th><th>Maker P/N</th><th>Maker</th><th>Type</th></tr></thead>
+      <thead><tr><th>Military P/N</th><th>Maker P/N</th><th>Maker</th><th>Type</th><th>NSN (DLA FLIS)</th></tr></thead>
       <tbody>
       @if (Model.InsertionQpd.Count > 0)
       {
@@ -48,7 +49,8 @@
         foreach (var t in Model.InsertionQpd)
         {
           var first = t.mil_pn != last; last = t.mil_pn;
-          <tr id="@(first ? t.mil_pn.Replace("/", "-") : null)"><td class="amber"><b>@t.mil_pn</b></td><td><b>@t.maker_pn</b></td><td>@t.supplier@if (t.note != null) { <br><small>@t.note</small> }</td><td>@t.tool_type</td></tr>
+          <tr id="@(first ? t.mil_pn.Replace("/", "-") : null)"><td class="amber"><b>@t.mil_pn</b></td><td><b>@t.maker_pn</b></td><td>@t.supplier@if (t.note != null) { <br><small>@t.note</small> }</td><td>@t.tool_type</td>
+            <td>@if (first) { foreach (var n in Model.Flis[t.mil_pn]) { <div>@n.nsn</div> } }</td></tr>
         }
       }
       else
@@ -65,7 +67,7 @@
   {
     <p class="g38-note">Also on QPL-AS22520 but not in the DMC cross reference above: @string.Join(", ", Model.Qpd22520NotListed).</p>
   }
-  <p class="g38-note">Qualified sources: @ConnectorDB.Services.ConnectorService.QpdSource (QPL-AS22520 and QPL-AS81969). The QPD gives CAGE codes only; supplier names are taken from the QPL supplemental information sheets for the same part numbers, and a CAGE code with no match is shown as the code. Astro part numbers and NSNs: Astro Tool Corp. "Crimp Tool Cross Reference" and catalog (2025); where Astro and DMC give different NSNs for the same military number, both are shown. M81969 tool types: QPL-81969-16 Supplemental Information Sheet (2 June 2026). M22520 tools: Daniels Manufacturing "AS22520 to DMC Cross Reference". Gage sizes are inches. Conflicting NSNs between DMC documents are noted on the row.</p>
+  <p class="g38-note">Qualified sources: @ConnectorDB.Services.ConnectorService.QpdSource (QPL-AS22520 and QPL-AS81969). The QPD gives CAGE codes only; supplier names are taken from the QPL supplemental information sheets for the same part numbers, and a CAGE code with no match is shown as the code. Astro part numbers and NSNs: Astro Tool Corp. "Crimp Tool Cross Reference" and catalog (2025); NSNs: the NSNs DLA files against each military number in its public FLIS data (PUB LOG, November 2026); TY1/TY2/TY3 are DLA's own markers where one military number has more than one NSN. Where the Daniels or Astro document quotes a different NSN, the note says what DLA shows for it (cancelled and replaced, filed only against the maker part number, or belonging to another number). M81969 tool types: QPL-81969-16 Supplemental Information Sheet (2 June 2026). M22520 tools: Daniels Manufacturing "AS22520 to DMC Cross Reference". Gage sizes are inches. Conflicting NSNs between DMC documents are noted on the row.</p>
 </div>
 @section Scripts {
 <script>

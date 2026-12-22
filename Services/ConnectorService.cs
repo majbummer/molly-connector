@@ -554,6 +554,16 @@ public class ConnectorService
         return hits.Where(r => r.literal_len >= Math.Min(best, 3)).Take(12).ToList();
     }
 
+    public const string FlisSource = "DLA PUB LOG FLIS data (FOIA Electronic Reading Room), November 2026";
+    public List<dynamic> GetFlisNsn()
+    {
+        try { using var db = Open(); return db.Query("SELECT * FROM flis_nsn ORDER BY id").ToList(); } catch { return new(); }
+    }
+    public List<dynamic> GetFlisDocNsn()
+    {
+        try { using var db = Open(); return db.Query("SELECT * FROM flis_doc_nsn ORDER BY doc, id").ToList(); } catch { return new(); }
+    }
+
     public List<dynamic> GetAstroTools()
     {
         try { using var db = Open(); return db.Query("SELECT * FROM astro_tools ORDER BY mil_pn, astro_pn").ToList(); } catch { return new(); }

@@ -14,6 +14,8 @@ public class CrimpToolsModel : PageModel
     public ILookup<string, dynamic> Q22520 { get; private set; } = Enumerable.Empty<dynamic>().ToLookup(x => "", x => x);
     public List<string> Qpd22520NotListed { get; private set; } = new();
     public ILookup<string, dynamic> Astro { get; private set; } = Enumerable.Empty<dynamic>().ToLookup(x => "", x => x);
+    public ILookup<string, dynamic> Flis { get; private set; } = Enumerable.Empty<dynamic>().ToLookup(x => "", x => x);
+    public ILookup<string, dynamic> DocNsn { get; private set; } = Enumerable.Empty<dynamic>().ToLookup(x => "", x => x);
     public string SheetName(string sheet)
     {
         var kinds = Tools.Where(t => ((string)t.mil_pn).StartsWith(sheet + "-")).Select(t => (string)t.kind).Distinct().ToList();
@@ -25,6 +27,8 @@ public class CrimpToolsModel : PageModel
         Insertion = _svc.GetM81969Tools();
         Tools = _svc.GetM22520Tools().OrderBy(t => Ord((string)t.mil_pn)).ToList();
         Astro = _svc.GetAstroTools().ToLookup(a => (string)a.mil_pn, a => a);
+        Flis = _svc.GetFlisNsn().ToLookup(a => (string)a.mil_pn, a => a);
+        DocNsn = _svc.GetFlisDocNsn().ToLookup(a => (string)a.mil_pn, a => a);
         var q22 = _svc.GetQpdListings("QPL-AS22520");
         Q22520 = q22.ToLookup(r => (string)r.gov_pn, r => r);
         var ours = Tools.Select(t => (string)t.mil_pn).ToHashSet();
