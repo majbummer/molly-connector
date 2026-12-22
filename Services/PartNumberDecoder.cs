@@ -964,6 +964,48 @@ public static class PartNumberDecoder
         [41] = ("D, G, M, N", "Plug or receptacle, combination layout (8W2, 19W1, 45W2)", false),
     };
 
+    /// <summary>QPL-24308 qualified sources for a government part number (supplier, maker part number), set at startup.</summary>
+    public static Func<string, List<(string Supplier, string Mfr)>>? Qpl24308Lookup { get; set; }
+
+    // MIL-DTL-24308/26M w/Amendment 1 (6 Feb 2023): female screw-lock assembly, rack and panel
+    private static DecodeResult DecodeM24308Sheet26(string pn, string dash, string fin)
+    {
+        const string src = "MIL-DTL-24308/26M w/Amendment 1, 6 February 2023";
+        var f = new List<DecodedField>();
+        var warn = new List<string>();
+        f.Add(new("M24308/26", "Slash Sheet", "Female screw-lock assembly, rack and panel (hardware for polarized-shell miniature rectangular connectors)", src));
+        f.Add(new(dash, "Dash Number", dash switch
+        {
+            "1" => "Dimension A = .312 \u00b1 .015 in (7.92 mm)",
+            "2" => "Dimension A = .625 \u00b1 .015 in (15.88 mm)",
+            _ => "Not in Table I"
+        }, "Table I"));
+        if (dash is not ("1" or "2")) warn.Add($"dash number -{dash} is not listed in Table I (only -1 and -2)");
+        f.Add(new(fin == "" ? "(none)" : fin, "Finish", fin switch
+        {
+            "F" => "Yellow chromate over cadmium per SAE AMS-QQ-P-416",
+            "Z" => "Electrodeposited zinc per ASTM F1941/F1941M (classification code optional, except type must be AN or BN)",
+            "K" => "Zinc nickel per ASTM B841 (class or grade optional, but type AN or BN), over a suitable underplate",
+            "T" => "Nickel fluorocarbon polymer over a suitable underplate",
+            "A" => "Pure aluminum per MIL-DTL-83488",
+            "P" => "Corrosion resistant steel, passivated per SAE AMS2700 Method 1, Type 6 or 7, no post treatment",
+            "" => "Not given - the part number requires a finish letter",
+            _ => "Not a finish code on this sheet"
+        }, fin == "F" ? "The sheet notes cadmium and hexavalent chromium are listed hazardous substances (R1, R2, D1)" : null));
+        if (fin == "") warn.Add("no finish letter (A, F, K, P, T or Z)");
+        else if ("AFKPTZ".IndexOf(fin) < 0) warn.Add($"{fin} is not a finish code (A, F, K, P, T or Z)");
+        f.Add(new("Material", "Material", "Cold rolled steel or corrosion resistant steel per ASTM A582/A582M; washer and lock washer cold rolled or corrosion resistant steel per ASTM A582/A582M or ASTM A666"));
+        f.Add(new("Hardware", "Configuration", "Hex screw-lock .188 \u00b1 .015 across flats with .112-40 UNC-2B internal thread; .112-40 UNC-2A stud, .219 min full thread; flat washer, lock washer and nut",
+                  "Figure 1 prints the threads as \"112-40\" (no leading decimal). Flat washer is a spacer when a tab-type shell is front mounted (note 3); sold individually, not per pair (note 4)"));
+        f.Add(new("Torque", "Torque", "Jackpost installation 5 in-lb min, 6 in-lb max; jackpost mating 4 in-lb max"));
+        f.Add(new("Qualification", "Qualification", "Per MIL-DTL-24308/25"));
+        var q = Qpl24308Lookup?.Invoke(pn) ?? new();
+        foreach (var (s, m) in q) f.Add(new(m, "Qualified Source", s, "QPL-24308 (published 17 Oct 2026), from the DLA QPD"));
+        if (q.Count == 0 && fin != "" && warn.Count == 0) warn.Add($"No qualified source is listed on QPL-24308 (17 Oct 2026) for {pn}; qualified finishes on the QPL are F, P and Z");
+        warn.Add($"Decoded from {src}.");
+        return new DecodeResult(pn, "MIL-DTL-24308", "MIL-DTL-24308/26 Female Screw-Lock Assembly", f, string.Join(". ", warn.Select(w => char.ToUpper(w[0]) + w[1..])));
+    }
+
     private static DecodeResult DecodeM24308(string pn)
     {
         const string spec = "MIL-DTL-24308";
@@ -982,6 +1024,7 @@ public static class PartNumberDecoder
             fields.Add(new($"M24308/{sheet}", "Slash Sheet", "Not a MIL-DTL-24308 specification sheet"));
             return new DecodeResult(pn, spec, name, fields, $"M24308/{sheet} is not listed in MIL-DTL-24308K Table XIV.");
         }
+        if (sheet == 26) return DecodeM24308Sheet26(pn, dash, fin);
         fields.Add(new($"M24308/{sheet}", "Slash Sheet", info.desc, $"Classes {info.classes}"));
 
         // the dash number's meaning: look the connector up (D/M/H/K PINs have no suffix; G/N PINs need one)

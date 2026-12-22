@@ -46,6 +46,7 @@ PartNumberDecoder.BackshellMakerLookup = n => lookupSvc.GetM85049Makers(n);
 PartNumberDecoder.BackshellQplLookup = n => lookupSvc.GetQpl85049(n);
 PartNumberDecoder.ToolLookup = pn => lookupSvc.GetM22520Tool(pn);
 PartNumberDecoder.InsertionToolLookup = pn => lookupSvc.GetM81969Tools(pn);
+PartNumberDecoder.Qpl24308Lookup = pn => lookupSvc.GetQualifiedSources(pn).Select(q => (q.Supplier, q.MfrDesignation)).ToList();
 
 app.UseResponseCompression();
 app.UseStaticFiles();
