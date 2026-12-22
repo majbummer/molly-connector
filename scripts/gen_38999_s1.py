@@ -23,7 +23,7 @@ import sqlite3, sys, os, json
 HERE = os.path.dirname(os.path.abspath(__file__))
 DB = os.path.join(HERE, "..", "Data", "connectors.db")
 APPLY = "--apply" in sys.argv
-SRC = "Rule-built: MIL-C-38999J PIN + Conesys and TE Series I catalogs + MIL-STD-1560C arrangement - confirm on MS sheet or QPL"
+SRC = "Rule-built (QPL-38999 SIS 29 Oct 2026 lists a qualified source for every arrangement, class and finish built): MIL-C-38999J PIN + Conesys and TE Series I catalogs + MIL-STD-1560C arrangement - confirm on MS sheet or QPL"
 
 STD = json.load(open(os.path.join(HERE, "mil-std-1560c-inserts.json")))["arrangements"]
 T1560 = {(a["shell"], a["insert"]): a for a in STD if a["series"] == "I/III/IV"}
@@ -36,19 +36,20 @@ CATALOG = ["9-35", "9-98", "11-2", "11-4", "11-5", "11-35", "11-98", "11-99", "1
 LETTER = {9: "A", 11: "B", 13: "C", 15: "D", 17: "E", 19: "F", 21: "G", 23: "H", 25: "J"}
 
 SHEETS = {  # sheet: (type, style, mounting, classes)
-    "27466": ("Receptacle", "Wall Mount Receptacle, Front Panel Mount", "Panel Wall", "TE"),
-    "27467": ("Plug", "Straight Plug with EMI Grounding Fingers", "Cable", "TE"),
-    "27468": ("Receptacle", "Jam Nut Receptacle", "Panel Jam Nut", "TE"),
-    "27656": ("Receptacle", "Wall Mount Receptacle, Rear Panel Mount", "Panel Wall", "TE"),
-    "27496": ("Receptacle", "Box Mount Receptacle, Front Panel Mount", "Panel Box", "E"),
-    "27505": ("Receptacle", "Box Mount Receptacle, Rear Panel Mount", "Panel Box", "E"),
+    "27466": ("Receptacle", "Wall Mount Receptacle, Front Panel Mount", "Panel Wall", "TEP"),
+    "27467": ("Plug", "Straight Plug with EMI Grounding Fingers", "Cable", "TEP"),
+    "27468": ("Receptacle", "Jam Nut Receptacle", "Panel Jam Nut", "TEP"),
+    "27656": ("Receptacle", "Wall Mount Receptacle, Rear Panel Mount", "Panel Wall", "TEP"),
+    "27496": ("Receptacle", "Box Mount Receptacle, Front Panel Mount", "Panel Box", "EP"),
+    "27505": ("Receptacle", "Box Mount Receptacle, Rear Panel Mount", "Panel Box", "EP"),
 }
 RCPTS = ["27466", "27468", "27656"]
-FINISH = {"A": "Cadmium, Bright (over nickel)", "B": "Cadmium, Olive Drab", "F": "Electroless Nickel"}
+FINISH = {"A": "Cadmium, Bright (over nickel)", "B": "Cadmium, Olive Drab", "F": "Electroless Nickel", "C": "Anodic, black (non-conductive)"}  # C: qualified per QPL-38999 SIS (Corsair)
 CONTACT = {"P": ("P", "S", "500-cycle pin"), "S": ("S", "P", "500-cycle socket"),
            "H": ("P", "J", "1500-cycle pin"), "J": ("S", "H", "1500-cycle socket")}
 
 def class_note(sheet, cls):
+    if cls == "P": return "Class P: for potting (inactive for new design for Air Force, MIL-DTL-38999M 6.1.1d); qualified per QPL-38999 SIS."
     if sheet in ("27496", "27505"): return "Class E: environment resisting, box mount, no accessory thread."
     if cls == "T": return "Class T: environment resisting, accessory thread."
     return "Class E: same as class T but not approved for new design (E-nut not included)."

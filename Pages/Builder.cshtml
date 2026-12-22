@@ -264,6 +264,7 @@ const SPECS = {
         options: [
           { code: 'T', desc: 'T - Environment resisting, with accessory thread', when: s => !['27496','27505'].includes(s.ms_number) },
           { code: 'E', desc: 'E - Box mount, no accessory thread (on the other sheets: same as T, inactive for new design)' },
+          { code: 'P', desc: 'P - Potting (inactive for new design for Air Force)' },
         ] },
       { id: 'shell_number', label: 'Shell Size', color: '#2dd67a', note: 'Series I uses odd shell sizes, written without a leading zero (9, not 09).',
         options: ['9','11','13','15','17','19','21','23','25'].map(code => ({ code, desc: `Shell ${code}` })) },
@@ -271,6 +272,7 @@ const SPECS = {
         options: [
           { code: 'B', desc: 'B - Olive drab cadmium, 175 °C' },
           { code: 'F', desc: 'F - Electroless nickel, 200 °C' },
+          { code: 'C', desc: 'C - Anodic, black (non-conductive), 200 °C' },
           { code: 'A', desc: 'A - Bright cadmium over nickel (inactive for new design)' },
         ] },
       { id: 'insert', label: 'Insert Arrangement', color: '#f55f5f', note: 'Pick a shell size first. The insert number is not the contact count.',
@@ -289,7 +291,7 @@ const SPECS = {
     notes: [
       'Series I: bayonet coupling, scoop-proof. Plug MS27467 mates any Series I receptacle with the same shell, insert and key and the opposite contacts.',
       'Not built here: hermetic sheets (MS27470 / MS27471), space grade (class G) and less-contact (A / B) versions.',
-      'Sources: MIL-DTL-38999M part numbering, MIL-STD-1560C arrangements, Conesys / TE DEUTSCH / Amphenol Series I catalogs.',
+      'Sources: MIL-DTL-38999M part numbering, MIL-STD-1560C arrangements, QPL-38999 Supplemental Information Sheet (29 Oct 2026), Conesys / TE DEUTSCH / Amphenol catalogs.',
     ]
   },
 
@@ -313,7 +315,7 @@ const SPECS = {
         options: [
           { code: 'T', desc: 'T - Environment resisting, with accessory thread', when: s => !['27499','27508','27513','27500'].includes(s.ms_number) },
           { code: 'E', desc: 'E - Box mount, no accessory thread (on wall / jam nut / plug sheets: inactive for new design)' },
-          { code: 'P', desc: 'P - Potting (ring and potting boot) - MS27472 and MS27473 sheets', when: s => ['27472','27473'].includes(s.ms_number) },
+          { code: 'P', desc: 'P - Potting (inactive for new design for Air Force)', when: s => s.ms_number !== '27500' },
         ] },
       { id: 'shell_number', label: 'Shell Size', color: '#2dd67a', note: 'Series II uses even shell sizes, written without a leading zero (8, not 08).',
         options: ['8','10','12','14','16','18','20','22','24'].map(code => ({ code, desc: `Shell ${code}` })) },
@@ -321,6 +323,7 @@ const SPECS = {
         options: [
           { code: 'B', desc: 'B - Olive drab cadmium, 175 °C' },
           { code: 'F', desc: 'F - Electroless nickel, 200 °C' },
+          { code: 'C', desc: 'C - Anodic, black (non-conductive), 200 °C' },
           { code: 'A', desc: 'A - Bright cadmium over nickel (inactive for new design)' },
         ] },
       { id: 'insert', label: 'Insert Arrangement', color: '#f55f5f', note: 'Pick a shell size first. The insert number is not the contact count.',
@@ -335,7 +338,7 @@ const SPECS = {
     suffixes: [],
     notes: [
       'Series II: bayonet coupling, low profile, not scoop-proof.',
-      'MIL-DTL-38999M also lists finish C (anodic, non-conductive) for Series I and II; it is not built here yet.',
+      'Classes, finishes and arrangements offered here all have a qualified source on the QPL-38999 Supplemental Information Sheet (29 Oct 2026).',
       'MS27500 (90° plug) is class E only (Amphenol JT08RE, Conesys AE200). Not built here: hermetic sheets, space grade (class G) and less-contact versions.',
     ]
   },

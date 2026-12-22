@@ -28,7 +28,7 @@ import sqlite3, sys, os, json
 HERE = os.path.dirname(os.path.abspath(__file__))
 DB = os.path.join(HERE, "..", "Data", "connectors.db")
 APPLY = "--apply" in sys.argv
-SRC = "Rule-built: MIL-DTL-38999M PIN + Amphenol, Socapex and ITT Cannon series II catalogs + MIL-STD-1560C arrangement - confirm on MS sheet or QPL"
+SRC = "Rule-built (QPL-38999 SIS 29 Oct 2026 lists a qualified source for every arrangement, class and finish built): MIL-DTL-38999M PIN + Amphenol, Socapex and ITT Cannon series II catalogs + MIL-STD-1560C arrangement - confirm on MS sheet or QPL"
 SHEET_SRC = {"27500": "Rule-built: MIL-DTL-38999M PIN + Amphenol JT/LJT catalog 12-090 (JT08RE = MS27500E) + Conesys AE200 datasheet + MIL-STD-1560C arrangement",
              "27472": "Rule-built: MS27472J sheet (classes E, P, T) + MIL-DTL-38999M PIN + MIL-STD-1560C arrangement",
              "27473": "Rule-built: MS27473M sheet (classes E, P, T; inactive for new design) + MIL-DTL-38999M PIN + MIL-STD-1560C arrangement"}
@@ -45,18 +45,18 @@ CATALOG = ["8-6", "8-35", "8-98", "10-5", "10-13", "10-35", "10-98", "10-99", "1
 
 SHEETS = {  # sheet: (type, style, mounting, classes)
     "27472": ("Receptacle", "Wall Mount Receptacle, Front Panel Mount", "Panel Wall", "TEP"),   # MS27472J: classes E, P, T
-    "27497": ("Receptacle", "Wall Mount Receptacle, Back Panel Mount", "Panel Wall", "TE"),
-    "27474": ("Receptacle", "Jam Nut Receptacle", "Panel Jam Nut", "TE"),
+    "27497": ("Receptacle", "Wall Mount Receptacle, Back Panel Mount", "Panel Wall", "TEP"),
+    "27474": ("Receptacle", "Jam Nut Receptacle", "Panel Jam Nut", "TEP"),
     "27473": ("Plug", "Straight Plug", "Cable", "TEP"),   # MS27473M: classes E, P, T; inactive for new design
-    "27484": ("Plug", "Straight Plug with EMI Grounding Fingers", "Cable", "TE"),
-    "27499": ("Receptacle", "Box Mount Receptacle, Front Panel Mount", "Panel Box", "E"),
-    "27508": ("Receptacle", "Box Mount Receptacle, Back Panel Mount", "Panel Box", "E"),
-    "27513": ("Receptacle", "Box Mount Receptacle with Grommet", "Panel Box", "E"),
+    "27484": ("Plug", "Straight Plug with EMI Grounding Fingers", "Cable", "TEP"),
+    "27499": ("Receptacle", "Box Mount Receptacle, Front Panel Mount", "Panel Box", "EP"),
+    "27508": ("Receptacle", "Box Mount Receptacle, Back Panel Mount", "Panel Box", "EP"),
+    "27513": ("Receptacle", "Box Mount Receptacle with Grommet", "Panel Box", "EP"),
     "27500": ("Plug", "Plug with 90 deg Backshell", "Cable", "E"),   # class E only: Amphenol JT08RE (MS27500E), Conesys AE200 (MS27500E14B15PD)
 }
 PLUGS = ["27473", "27484", "27500"]
 RCPT_MATES = [("27472", "T"), ("27497", "T"), ("27474", "T"), ("27499", "E"), ("27508", "E"), ("27513", "E")]
-FINISH = {"A": "Cadmium, Bright (over nickel)", "B": "Cadmium, Olive Drab", "F": "Electroless Nickel"}
+FINISH = {"A": "Cadmium, Bright (over nickel)", "B": "Cadmium, Olive Drab", "F": "Electroless Nickel", "C": "Anodic, black (non-conductive)"}  # C: QPL-38999 SIS, 3-6 qualified sources per sheet
 CONTACT = {"P": ("P", "S", "500-cycle pin"), "S": ("S", "P", "500-cycle socket")}
 
 def class_note(sheet, cls):
