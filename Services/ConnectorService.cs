@@ -388,7 +388,9 @@ public class ConnectorService
         System.Text.RegularExpressions.Regex.IsMatch(pn, @"^(MS27\d{3}|D38999/)") ? ("QPL-38999", QplSource) :
         Qpl50151Pn.IsMatch(pn) ? ("QPL-50151 (AS50151 / MIL-DTL-5015)", Qpl50151Source) :
         Qpl26482Pn.IsMatch(pn) ? ("QPL-26482", Qpl26482Source) :
-        Qpl83723Pn.IsMatch(pn) ? ("QPL-83723", Qpl83723Source) : null;
+        Qpl83723Pn.IsMatch(pn) ? ("QPL-83723", Qpl83723Source) :
+        pn.StartsWith("M24308/") ? ("QPL-24308", Qpl24308Source) : null;
+    public const string Qpl24308Source = "DLA QPD, QPL-24308 (published 17 Oct 2026, MIL-DTL-24308K(1)), report pulled 22 Dec 2026";
 
     private List<QualifiedSource> GetQualifiedSourcesSis(string sheet, string cls, string shell, string ins, string? style)
     {
@@ -451,6 +453,16 @@ public class ConnectorService
     public List<QualifiedSource> GetQualifiedSources(string pn)
     {
         if (Qpl50151Pn.IsMatch(pn)) return GetQualifiedSources50151(pn);
+        if (pn.StartsWith("M24308/"))
+        {
+            try
+            {
+                using var db = Open();
+                return db.Query("SELECT supplier, cage, mfr_pn FROM qpl_24308 WHERE gov_pn = @pn ORDER BY supplier", new { pn })
+                         .Select(r => new QualifiedSource((string)r.supplier, (string)r.mfr_pn, $"CAGE {r.cage}", null)).ToList();
+            }
+            catch { return new(); }
+        }
         var mq = Qpl26482Pn.Match(pn);
         if (mq.Success) return GetQualifiedSourcesSis(mq.Groups[1].Value, mq.Groups[2].Value, mq.Groups[3].Value, mq.Groups[4].Value, mq.Groups[5].Value);
         mq = Qpl83723Pn.Match(pn);
