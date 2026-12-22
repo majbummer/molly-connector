@@ -945,8 +945,8 @@ public static class PartNumberDecoder
         [9]  = ("H, K", "Plug, pin contacts, hermetic, solder cup or eyelet", true),
         [23] = ("G, M, N, D", "Receptacle, socket contacts, PCB tails (straight or right angle)", true),
         [24] = ("G, M, N, D", "Plug, pin contacts, PCB tails (straight or right angle)", true),
-        [25] = ("-", "Male screw lock (hardware)", false),
-        [26] = ("-", "Female screw lock (hardware)", false),
+        [25] = ("-", "Male screw lock (hardware)", true),
+        [26] = ("-", "Female screw lock (hardware)", true),
         [27] = ("G", "Receptacle, socket contacts, IDC (flat cable)", true),
         [28] = ("G", "Plug, pin contacts, IDC (flat cable)", true),
         [29] = ("D, G, M, N", "Plug, combination layout (2WK2, 5W1)", false),
@@ -966,6 +966,57 @@ public static class PartNumberDecoder
 
     /// <summary>QPL-24308 qualified sources for a government part number (supplier, maker part number), set at startup.</summary>
     public static Func<string, List<(string Supplier, string Mfr)>>? Qpl24308Lookup { get; set; }
+
+    // MIL-DTL-24308/25K w/Amendment 4 (5 Dec 2022): male screw-lock (jackscrew) assembly, rack and panel
+    private static DecodeResult DecodeM24308Sheet25(string pn, string dash, string fin)
+    {
+        const string src = "MIL-DTL-24308/25K w/Amendment 4, 5 December 2022";
+        var f = new List<DecodedField>();
+        var warn = new List<string>();
+        f.Add(new("M24308/25", "Slash Sheet", "Male screw-lock (jackscrew) assembly, rack and panel - captive .112-40 UNC-2A screw in a spring clip that holds on .030-.070 in panels", src));
+        var (desc, use, detail) = dash switch
+        {
+            "6" => ("Configuration B clip. A: see configuration B; B = .250 +.000/-.031 in",
+                    "Without shields: connectors MIL-DTL-24308/1, /2, /3, /4, shell sizes 1-6", "Clip .280 \u00b1 .025 wide, .265 \u00b1 .015 tall; alternate configuration B also allowed"),
+            "7" => ("Configuration A. A = .555 \u00b1 .015 in, B = .312 \u00b1 .010 in",
+                    "With shields per SAE-AS85049/48-2, -3: connectors /3, /4, shell sizes 3 and 4", null),
+            "8" => ("Configuration A. A = .656 \u00b1 .015 in, B = .312 \u00b1 .010 in",
+                    "With shields per SAE-AS85049/48-2, -3: connectors /3, /4, shell size 5", null),
+            "9" => ("Configuration A. A = .555 \u00b1 .015 in, B = .281 \u00b1 .010 in",
+                    "Without shields: connectors /1, /2, /3, /4, shell sizes 1-4. With shields: connectors /3, /4 shell sizes 1-2, and /1, /2 shell sizes 1-4", "Supersedes -1, -2, -3 and -4"),
+            "10" => ("Configuration A. A = .656 \u00b1 .015 in, B = .281 \u00b1 .010 in",
+                    "Without shields: connectors /1, /2, /3, /4, shell size 5. With shields: connectors /1, /2, shell size 5", "Supersedes -5"),
+            "1" or "2" or "3" or "4" => ("Inactive for new design - superseded by M24308/25-9", "", null),
+            "5" => ("Inactive for new design - superseded by M24308/25-10", "", null),
+            _ => ("Not in the figure 1 table", "", null)
+        };
+        f.Add(new(dash, "Dash Number", desc, detail));
+        if (use != "") f.Add(new(dash, "Applicability", use));
+        if (dash is "1" or "2" or "3" or "4" or "5") warn.Add($"M24308/25-{dash} is inactive for new design (note 4); new design and logistic support should use M24308/25-{(dash == "5" ? "10" : "9")}{fin}");
+        else if (dash is not ("6" or "7" or "8" or "9" or "10")) warn.Add($"dash number -{dash} is not on the sheet (-6 to -10 active, -1 to -5 inactive)");
+        f.Add(new(fin == "" ? "(none)" : fin, "Finish", fin switch
+        {
+            "F" => "Yellow chromate over cadmium per SAE AMS-QQ-P-416",
+            "K" => "Zinc nickel per ASTM B841 (class or grade optional, but type AN or BN); underplate optional",
+            "T" => "Nickel fluorocarbon polymer; underplate optional",
+            "A" => "Pure aluminum per MIL-DTL-83488",
+            "Z" => "Zinc: screw per ASTM F1941/F1941M (type AN or BN); clip per ASTM B633 (type V or VI) or aluminum coating",
+            "P" => "Corrosion resistant steel, passivated per SAE AMS2700 Method 1, Type 6 or 7, no post treatment",
+            "" => "Not given - the part number requires a finish letter",
+            _ => "Not a finish code on this sheet"
+        }, fin == "F" ? "The sheet notes cadmium and hexavalent chromium are listed hazardous substances (R1, R2, D1)" : null));
+        if (fin == "") warn.Add("no finish letter (A, F, K, P, T or Z)");
+        else if ("AFKPTZ".IndexOf(fin) < 0) warn.Add($"{fin} is not a finish code (A, F, K, P, T or Z)");
+        f.Add(new("Material", "Material", "Screws: cold rolled steel or corrosion resistant steel per ASTM A582/A582M, A555/A555M or A493. Clips: sheet steel or corrosion resistant steel per ASTM A666",
+                  "Stainless screws go with stainless clips and cold rolled screws with sheet steel clips; the screw is captive in the clip after assembly by the end user. Socket head cap screws are permitted (note 5)"));
+        f.Add(new("Qualification", "Qualification", "Visual examination, shock, vibration, visual examination on 3 samples, each assembled to a mated connector pair with M24308/26-1 or M24308/26-2 attached",
+                  "Supplied as an individual order, not by the pair (note 1)"));
+        var q = Qpl24308Lookup?.Invoke(pn) ?? new();
+        foreach (var (s, m) in q) f.Add(new(m, "Qualified Source", s, "QPL-24308 (published 17 Oct 2026), from the DLA QPD"));
+        if (q.Count == 0 && fin != "" && warn.Count == 0) warn.Add($"No qualified source is listed on QPL-24308 (17 Oct 2026) for {pn}; qualified finishes on the QPL are F, P and Z");
+        warn.Add($"Decoded from {src}.");
+        return new DecodeResult(pn, "MIL-DTL-24308", "MIL-DTL-24308/25 Male Screw-Lock Assembly", f, string.Join(". ", warn.Select(w => char.ToUpper(w[0]) + w[1..])));
+    }
 
     // MIL-DTL-24308/26M w/Amendment 1 (6 Feb 2023): female screw-lock assembly, rack and panel
     private static DecodeResult DecodeM24308Sheet26(string pn, string dash, string fin)
@@ -1025,6 +1076,7 @@ public static class PartNumberDecoder
             return new DecodeResult(pn, spec, name, fields, $"M24308/{sheet} is not listed in MIL-DTL-24308K Table XIV.");
         }
         if (sheet == 26) return DecodeM24308Sheet26(pn, dash, fin);
+        if (sheet == 25) return DecodeM24308Sheet25(pn, dash, fin);
         fields.Add(new($"M24308/{sheet}", "Slash Sheet", info.desc, $"Classes {info.classes}"));
 
         // the dash number's meaning: look the connector up (D/M/H/K PINs have no suffix; G/N PINs need one)
