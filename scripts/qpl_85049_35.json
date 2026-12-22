@@ -1,0 +1,8793 @@
+[
+{
+"sheet": 1,
+"supplier": "Glenair, Inc.",
+"mfr_designation": "GS85049/1-",
+"mfr_lines": [
+"GS85049/1- 3 B MT",
+"thru AL",
+"40 ZR"
+],
+"gov_lines": [
+"M85049/1- 3 B X",
+"thru Y",
+"40 Z"
+],
+"test_refs": [
+"04410202.AB/12-04-2017"
+],
+"page": 6
+},
+{
+"sheet": 2,
+"supplier": "Glenair, Inc.",
+"mfr_designation": "GS85049/2-",
+"mfr_lines": [
+"GS85049/2- 3 C MT",
+"thru AL",
+"33 ZR"
+],
+"gov_lines": [
+"M85049/2- 3 C X",
+"thru Y",
+"33 Z"
+],
+"test_refs": [
+"04410202.AB/12-04-2017"
+],
+"page": 6
+},
+{
+"sheet": 3,
+"supplier": "Glenair, Inc.",
+"mfr_designation": "GS85049/3",
+"mfr_lines": [
+"GS85049/3 C 1 A 1",
+"NF thru B",
+"MT 29",
+"AL",
+"ZR"
+],
+"gov_lines": [
+"M85049/3 A 1 A 1",
+"W thru B",
+"X 29",
+"Y",
+"Z"
+],
+"test_refs": [
+"04410202.AB/12-04-2017"
+],
+"page": 7
+},
+{
+"sheet": 3,
+"supplier": "Glenair, Inc.",
+"mfr_designation": "GS85049/3",
+"mfr_lines": [
+"GS85049/3 C 1 A 2",
+"NF thru B",
+"MT 12",
+"AL",
+"ZR"
+],
+"gov_lines": [
+"M85049/3 A 1 A 2",
+"W thru B",
+"X 12",
+"Y",
+"Z"
+],
+"test_refs": [
+"04410202.AB/12-04-2017"
+],
+"page": 7
+},
+{
+"sheet": 3,
+"supplier": "Glenair, Inc.",
+"mfr_designation": "GS85049/3",
+"mfr_lines": [
+"GS85049/3 C 1 A 3",
+"NF thru B",
+"MT 26",
+"AL",
+"ZR"
+],
+"gov_lines": [
+"M85049/3 A 1 A 3",
+"W thru B",
+"X 26",
+"Y",
+"Z"
+],
+"test_refs": [
+"04410202.AB/12-04-2017"
+],
+"page": 7
+},
+{
+"sheet": 4,
+"supplier": "Glenair, Inc.",
+"mfr_designation": "GS85049/4",
+"mfr_lines": [
+"GS85049/4 C 1 A 1",
+"NF thru B",
+"MT 35",
+"AL",
+"ZR"
+],
+"gov_lines": [
+"M85049/4 A 1 A 1",
+"W thru B",
+"X 35",
+"Y",
+"Z"
+],
+"test_refs": [
+"04410202.AB/12-04-2017"
+],
+"page": 8
+},
+{
+"sheet": 4,
+"supplier": "Glenair, Inc.",
+"mfr_designation": "GS85049/4",
+"mfr_lines": [
+"GS85049/4 C 1 A 2",
+"NF thru B",
+"MT 13",
+"AL",
+"ZR"
+],
+"gov_lines": [
+"M85049/4 A 1 A 2",
+"W thru B",
+"X 13",
+"Y",
+"Z"
+],
+"test_refs": [
+"04410202.AB/12-04-2017"
+],
+"page": 8
+},
+{
+"sheet": 4,
+"supplier": "Glenair, Inc.",
+"mfr_designation": "GS85049/4",
+"mfr_lines": [
+"GS85049/4 C 1 A 3",
+"NF thru B",
+"MT 33",
+"AL",
+"ZR"
+],
+"gov_lines": [
+"M85049/4 A 1 A 3",
+"W thru B",
+"X 33",
+"Y",
+"Z"
+],
+"test_refs": [
+"04410202.AB/12-04-2017"
+],
+"page": 8
+},
+{
+"sheet": 5,
+"supplier": "Glenair, Inc.",
+"mfr_designation": "GS85049/5",
+"mfr_lines": [
+"GS85049/5 C 1 A 1",
+"NF thru B",
+"MT 48",
+"AL",
+"ZR"
+],
+"gov_lines": [
+"M85049/5 A 1 A 1",
+"W thru B",
+"X 48",
+"Y",
+"Z"
+],
+"test_refs": [
+"04410202.AB/12-04-2017"
+],
+"page": 9
+},
+{
+"sheet": 5,
+"supplier": "Glenair, Inc.",
+"mfr_designation": "GS85049/5",
+"mfr_lines": [
+"GS85049/5 C 1 A 2",
+"NF thru B",
+"MT 20",
+"AL",
+"ZR"
+],
+"gov_lines": [
+"M85049/5 A 1 A 2",
+"W thru B",
+"X 20",
+"Y",
+"Z"
+],
+"test_refs": [
+"04410202.AB/12-04-2017"
+],
+"page": 9
+},
+{
+"sheet": 5,
+"supplier": "Glenair, Inc.",
+"mfr_designation": "GS85049/5",
+"mfr_lines": [
+"GS85049/5 C 1 A 3",
+"NF thru B",
+"MT 42",
+"AL",
+"ZR"
+],
+"gov_lines": [
+"M85049/5 A 1 A 3",
+"W thru B",
+"X 42",
+"Y",
+"Z"
+],
+"test_refs": [
+"04410202.AB/12-04-2017"
+],
+"page": 9
+},
+{
+"sheet": 6,
+"supplier": "Amphenol India",
+"mfr_designation": "A85049/6",
+"mfr_lines": [
+"A85049/6 1 N",
+"thru W",
+"75 Z"
+],
+"gov_lines": [
+"M85049/6 1 N",
+"thru W",
+"75 Z"
+],
+"test_refs": [
+"04440907.AC/12-04-2017"
+],
+"page": 10
+},
+{
+"sheet": 6,
+"supplier": "Glenair, Inc.",
+"mfr_designation": "GS85049/6",
+"mfr_lines": [
+"GS85049/6 1 NF",
+"thru M",
+"75 Z1",
+"ZU",
+"MT",
+"ZR",
+"ZMT",
+"ZZR"
+],
+"gov_lines": [
+"M85049/6 1 W",
+"thru N",
+"75 S",
+"B",
+"X",
+"Z",
+"XZ",
+"ZS"
+],
+"test_refs": [
+"04410202.AB/12-04-2017"
+],
+"page": 10
+},
+{
+"sheet": 6,
+"supplier": "Joslyn Sunbank Corporation",
+"mfr_designation": "S85049/6",
+"mfr_lines": [
+"S85049/6 1 W",
+"thru S",
+"75 B",
+"N"
+],
+"gov_lines": [
+"M85049/6 1 W",
+"thru S",
+"75 B",
+"N"
+],
+"test_refs": [
+"04430601.AM/12-04-2017"
+],
+"page": 10
+},
+{
+"sheet": 7,
+"supplier": "Amphenol India",
+"mfr_designation": "A85049/7-",
+"mfr_lines": [
+"A85049/7- 1 N",
+"thru W",
+"75 Z"
+],
+"gov_lines": [
+"M85049/7- 1 N",
+"thru W",
+"75 Z"
+],
+"test_refs": [
+"04440907.AC/12-04-2017"
+],
+"page": 11
+},
+{
+"sheet": 7,
+"supplier": "Glenair, Inc.",
+"mfr_designation": "GS85049/7-",
+"mfr_lines": [
+"GS85049/7- 1 NF",
+"thru M",
+"75 Z1",
+"ZU",
+"MT",
+"AL",
+"ZR",
+"ZMT",
+"ZAL",
+"ZZR"
+],
+"gov_lines": [
+"M85049/7- 1 W",
+"thru N",
+"75 S",
+"B",
+"X",
+"Y",
+"Z",
+"XS",
+"YS",
+"ZS"
+],
+"test_refs": [
+"04410202.AB/12-04-2017"
+],
+"page": 11
+},
+{
+"sheet": 7,
+"supplier": "Joslyn Sunbank Corporation",
+"mfr_designation": "S85049/7-",
+"mfr_lines": [
+"S85049/7- 1 W",
+"thru S",
+"75 B",
+"N"
+],
+"gov_lines": [
+"M85049/7- 1 W",
+"thru S",
+"75 B",
+"N"
+],
+"test_refs": [
+"04430601.AM/12-04-2017"
+],
+"page": 11
+},
+{
+"sheet": 8,
+"supplier": "Amphenol India",
+"mfr_designation": "A85049/8-",
+"mfr_lines": [
+"A85049/8- 1 N",
+"thru W",
+"75 Z"
+],
+"gov_lines": [
+"M85049/8- 1 N",
+"thru W",
+"75 Z"
+],
+"test_refs": [
+"04440907.AC/12-04-2017"
+],
+"page": 12
+},
+{
+"sheet": 8,
+"supplier": "Glenair, Inc.",
+"mfr_designation": "GS85049/8-",
+"mfr_lines": [
+"GS85049/8- 1 NF",
+"thru M",
+"75 Z1",
+"ZU",
+"MT",
+"ZR",
+"ZMT",
+"ZZR"
+],
+"gov_lines": [
+"M85049/8- 1 W",
+"thru N",
+"75 S",
+"B",
+"X",
+"Z",
+"XS",
+"ZS"
+],
+"test_refs": [
+"04410202.AB/12-04-2017"
+],
+"page": 12
+},
+{
+"sheet": 8,
+"supplier": "Joslyn Sunbank Corporation",
+"mfr_designation": "S85049/8-",
+"mfr_lines": [
+"S85049/8- 1 W",
+"thru S",
+"75 B",
+"N"
+],
+"gov_lines": [
+"M85049/8- 1 W",
+"thru S",
+"75 B",
+"N"
+],
+"test_refs": [
+"04430601.AM/12-04-2017"
+],
+"page": 12
+},
+{
+"sheet": 9,
+"supplier": "Amphenol India",
+"mfr_designation": "A85049/9-",
+"mfr_lines": [
+"A85049/9- 1 N",
+"thru W",
+"75 Z"
+],
+"gov_lines": [
+"M85049/9- 1 N",
+"thru W",
+"75 Z"
+],
+"test_refs": [
+"04440907.AC/12-04-2017"
+],
+"page": 13
+},
+{
+"sheet": 9,
+"supplier": "Glenair, Inc.",
+"mfr_designation": "GS85049/9-",
+"mfr_lines": [
+"GS85049/9- 1 NF",
+"thru M",
+"75 Z1",
+"ZU",
+"MT",
+"AL",
+"ZR",
+"ZMT",
+"ZAL",
+"ZZR"
+],
+"gov_lines": [
+"M85049/9- 1 W",
+"thru N",
+"75 S",
+"B",
+"X",
+"Y",
+"Z",
+"XS",
+"YS",
+"ZS"
+],
+"test_refs": [
+"04410202.AB/12-04-2017"
+],
+"page": 13
+},
+{
+"sheet": 9,
+"supplier": "Joslyn Sunbank Corporation",
+"mfr_designation": "S85049/9-",
+"mfr_lines": [
+"S85049/9- 1 W",
+"thru S",
+"75 B",
+"N"
+],
+"gov_lines": [
+"M85049/9- 1 W",
+"thru S",
+"75 B",
+"N"
+],
+"test_refs": [
+"04430601.AM/12-04-2017"
+],
+"page": 13
+},
+{
+"sheet": 10,
+"supplier": "Amphenol India",
+"mfr_designation": "A85049/10-",
+"mfr_lines": [
+"A85049/10- 01 N",
+"thru W",
+"157 Z"
+],
+"gov_lines": [
+"M85049/10- 01 N",
+"thru W",
+"157 Z"
+],
+"test_refs": [
+"04440907.AC/12-04-2017"
+],
+"page": 14
+},
+{
+"sheet": 10,
+"supplier": "Glenair, Inc.",
+"mfr_designation": "GS85049/10-",
+"mfr_lines": [
+"GS85049/10- 01 NF",
+"thru M",
+"157 Z1",
+"ZU",
+"MT",
+"ZR",
+"ZMT",
+"ZZR"
+],
+"gov_lines": [
+"M85049/10- 01 W",
+"thru N",
+"157 S",
+"B",
+"X",
+"Z",
+"XS",
+"ZS"
+],
+"test_refs": [
+"04410202.AB/12-04-2017"
+],
+"page": 14
+},
+{
+"sheet": 10,
+"supplier": "Joslyn Sunbank Corporation",
+"mfr_designation": "S85049/10-",
+"mfr_lines": [
+"S85049/10- 01 W",
+"thru S",
+"157 B",
+"N"
+],
+"gov_lines": [
+"M85049/10- 01 W",
+"thru S",
+"157 B",
+"N"
+],
+"test_refs": [
+"04430601.AM/12-04-2017"
+],
+"page": 14
+},
+{
+"sheet": 11,
+"supplier": "Amphenol India",
+"mfr_designation": "A85049/11-",
+"mfr_lines": [
+"A85049/11- 01 N",
+"thru W",
+"157 Z"
+],
+"gov_lines": [
+"M85049/11- 01 N",
+"thru W",
+"157 Z"
+],
+"test_refs": [
+"04440907.AC/12-04-2017"
+],
+"page": 15
+},
+{
+"sheet": 11,
+"supplier": "Glenair, Inc.",
+"mfr_designation": "GS85049/11-",
+"mfr_lines": [
+"GS85049/11- 01 NF",
+"thru M",
+"157 Z1",
+"ZU",
+"MT",
+"AL",
+"ZR",
+"ZMT",
+"ZAL",
+"ZZR"
+],
+"gov_lines": [
+"M85049/11- 01 W",
+"thru N",
+"157 S",
+"B",
+"X",
+"Y",
+"Z",
+"XS",
+"YS",
+"ZS"
+],
+"test_refs": [
+"04410202.AB/12-04-2017"
+],
+"page": 15
+},
+{
+"sheet": 11,
+"supplier": "Joslyn Sunbank Corporation",
+"mfr_designation": "S85049/11-",
+"mfr_lines": [
+"S85049/11- 01 W",
+"thru S",
+"157 B",
+"N"
+],
+"gov_lines": [
+"M85049/11- 01 W",
+"thru S",
+"157 B",
+"N"
+],
+"test_refs": [
+"04430601.AM/12-04-2017"
+],
+"page": 15
+},
+{
+"sheet": 14,
+"supplier": "Amphenol India",
+"mfr_designation": "A85049/14",
+"mfr_lines": [
+"A85049/14 - 9 N",
+"S thru W",
+"25 Z"
+],
+"gov_lines": [
+"M85049/14 - 9 N",
+"S thru W",
+"25 Z"
+],
+"test_refs": [
+"04440907.AC/12-04-2017"
+],
+"page": 16
+},
+{
+"sheet": 14,
+"supplier": "Glenair, Inc.",
+"mfr_designation": "GS85049/14",
+"mfr_lines": [
+"GS85049/14 - 9 M",
+"N thru NF",
+"S 25 MT",
+"AL",
+"ZR"
+],
+"gov_lines": [
+"M85049/14 - 9 N",
+"N thru W",
+"S 25 X",
+"Y",
+"Z"
+],
+"test_refs": [
+"04410202.AB/12-04-2017"
+],
+"page": 16
+},
+{
+"sheet": 14,
+"supplier": "Joslyn Sunbank Corporation",
+"mfr_designation": "S85049/14",
+"mfr_lines": [
+"S85049/14 - 9 N",
+"N thru W",
+"S 25"
+],
+"gov_lines": [
+"M85049/14 - 9 N",
+"N thru W",
+"S 25"
+],
+"test_refs": [
+"04430601.AM/12-04-2017"
+],
+"page": 16
+},
+{
+"sheet": 14,
+"supplier": "Souriau",
+"mfr_designation": "8DAB01A",
+"mfr_lines": [
+"8DAB01A 9 F",
+"thru W S",
+"25"
+],
+"gov_lines": [
+"M85049/14 - 9 N",
+"S thru W",
+"25"
+],
+"test_refs": [
+"04435006.AB/12-04-2017"
+],
+"page": 16
+},
+{
+"sheet": 14,
+"supplier": "TE Connectivity",
+"mfr_designation": "R85049/14",
+"mfr_lines": [
+"R85049/14 - 09 N",
+"S thru W",
+"25 Z"
+],
+"gov_lines": [
+"M85049/14 - 9 N",
+"S thru W",
+"25 Z"
+],
+"test_refs": [
+"04420210.AE/03-06-2019"
+],
+"page": 16
+},
+{
+"sheet": 15,
+"supplier": "Amphenol India",
+"mfr_designation": "A85049/15",
+"mfr_lines": [
+"A85049/15 - 9 A",
+"N thru N",
+"S 25 W",
+"G Z",
+"H"
+],
+"gov_lines": [
+"M85049/15 - 9 A",
+"N thru N",
+"S 25 W",
+"G Z",
+"H"
+],
+"test_refs": [
+"04440907.AC/12-04-2017"
+],
+"page": 17
+},
+{
+"sheet": 15,
+"supplier": "Glenair, Inc.",
+"mfr_designation": "GS85049/15",
+"mfr_lines": [
+"GS85049/15 - 9 C",
+"N thru M",
+"S 25 NF",
+"G MT",
+"H AL",
+"ZR"
+],
+"gov_lines": [
+"M85049/15 - 9 A",
+"N thru N",
+"S 25 W",
+"G X",
+"H Y",
+"Z"
+],
+"test_refs": [
+"04410202.AB/12-04-2017"
+],
+"page": 17
+},
+{
+"sheet": 15,
+"supplier": "Joslyn Sunbank Corporation",
+"mfr_designation": "S85049/15",
+"mfr_lines": [
+"S85049/15 - 9 N",
+"N thru W",
+"S 25",
+"G",
+"H"
+],
+"gov_lines": [
+"M85049/15 - 9 N",
+"N thru W",
+"S 25",
+"G",
+"H"
+],
+"test_refs": [
+"04430601.AM/12-04-2017"
+],
+"page": 17
+},
+{
+"sheet": 16,
+"supplier": "Amphenol India",
+"mfr_designation": "A85049/16",
+"mfr_lines": [
+"A85049/16 - 9 A",
+"N thru N",
+"S 25 W",
+"G Z",
+"H"
+],
+"gov_lines": [
+"M85049/16 - 9 A",
+"N thru N",
+"S 25 W",
+"G Z",
+"H"
+],
+"test_refs": [
+"04440907.AC/12-04-2017"
+],
+"page": 18
+},
+{
+"sheet": 16,
+"supplier": "Glenair, Inc.",
+"mfr_designation": "GS85049/16",
+"mfr_lines": [
+"GS85049/16 - 9 C",
+"N thru M",
+"S 25 NF",
+"G MT",
+"H AL",
+"ZR"
+],
+"gov_lines": [
+"M85049/16 - 9 A",
+"N thru N",
+"S 25 W",
+"G X",
+"H Y",
+"Z"
+],
+"test_refs": [
+"04410202.AB/12-04-2017"
+],
+"page": 18
+},
+{
+"sheet": 16,
+"supplier": "Joslyn Sunbank Corporation",
+"mfr_designation": "S85049/16",
+"mfr_lines": [
+"S85049/16 - 9 N",
+"N thru W",
+"S 25",
+"G",
+"H"
+],
+"gov_lines": [
+"M85049/16 - 9 N",
+"N thru W",
+"S 25",
+"G",
+"H"
+],
+"test_refs": [
+"04430601.AM/12-04-2017"
+],
+"page": 18
+},
+{
+"sheet": 17,
+"supplier": "Amphenol India",
+"mfr_designation": "A85049/17-",
+"mfr_lines": [
+"A85049/17- 08 N 01 STD",
+"thru W thru A",
+"24 Z 10 B",
+"C"
+],
+"gov_lines": [
+"M85049/17- 08 N 01 STD",
+"thru W thru A",
+"24 Z 10 B",
+"C"
+],
+"test_refs": [
+"04440907.AC/12-04-2017"
+],
+"page": 19
+},
+{
+"sheet": 17,
+"supplier": "Electro-Adapter",
+"mfr_designation": "100-85049/17-",
+"mfr_lines": [
+"100-85049/17- 08 N 01 STD",
+"thru W thru A",
+"24 10 B",
+"C"
+],
+"gov_lines": [
+"M85049/17- 08 N 01 STD",
+"thru W thru A",
+"24 10 B",
+"C"
+],
+"test_refs": [
+"04408001.AJ/12-04-2017"
+],
+"page": 19
+},
+{
+"sheet": 17,
+"supplier": "Glenair, Inc.",
+"mfr_designation": "GS85049/17-",
+"mfr_lines": [
+"GS85049/17- 08 M 01 STD",
+"thru NF thru A",
+"24 MT 10 B",
+"ZR C"
+],
+"gov_lines": [
+"M85049/17- 08 N 01 STD",
+"thru W thru A",
+"24 X 10 B",
+"Z C"
+],
+"test_refs": [
+"04410202.AB/12-04-2017"
+],
+"page": 19
+},
+{
+"sheet": 17,
+"supplier": "Joslyn Sunbank Corporation",
+"mfr_designation": "S85049/17-",
+"mfr_lines": [
+"S85049/17- 08 N 01 STD",
+"thru W thru A",
+"24 10 B",
+"C"
+],
+"gov_lines": [
+"M85049/17- 08 N 01 STD",
+"thru W thru A",
+"24 10 B",
+"C"
+],
+"test_refs": [
+"04430601.AM/12-04-2017"
+],
+"page": 19
+},
+{
+"sheet": 18,
+"supplier": "Amphenol India",
+"mfr_designation": "A85049/18",
+"mfr_lines": [
+"A85049/18 9 N 01 STD",
+"thru W thru A",
+"25 Z 10 B",
+"C"
+],
+"gov_lines": [
+"M85049/18 9 N 01 STD",
+"thru W thru A",
+"25 Z 10 B",
+"C"
+],
+"test_refs": [
+"04440907.AC/12-04-2017"
+],
+"page": 20
+},
+{
+"sheet": 18,
+"supplier": "Electro-Adapter",
+"mfr_designation": "100-85049/18",
+"mfr_lines": [
+"100-85049/18 9 N 01 STD",
+"thru W thru A",
+"25 10 B",
+"C"
+],
+"gov_lines": [
+"M85049/18 9 N 01 STD",
+"thru W thru A",
+"25 10 B",
+"C"
+],
+"test_refs": [
+"04408001.AJ/12-04-2017"
+],
+"page": 20
+},
+{
+"sheet": 18,
+"supplier": "Glenair, Inc.",
+"mfr_designation": "GS85049/18",
+"mfr_lines": [
+"GS85049/18 9 M 01 STD",
+"thru NF thru A",
+"25 MT 10 B",
+"ZR C"
+],
+"gov_lines": [
+"M85049/18 9 N 01 STD",
+"thru W thru A",
+"25 X 10 B",
+"Z C"
+],
+"test_refs": [
+"04410202.AB/12-04-2017"
+],
+"page": 20
+},
+{
+"sheet": 18,
+"supplier": "Joslyn Sunbank Corporation",
+"mfr_designation": "S85049/18",
+"mfr_lines": [
+"S85049/18 9 N 01 STD",
+"thru W thru A",
+"25 10 B",
+"C"
+],
+"gov_lines": [
+"M85049/18 9 N 01 STD",
+"thru W thru A",
+"25 10 B",
+"C"
+],
+"test_refs": [
+"04430601.AM/12-04-2017"
+],
+"page": 20
+},
+{
+"sheet": 19,
+"supplier": "Amphenol India",
+"mfr_designation": "A85049/19",
+"mfr_lines": [
+"A85049/19 9 N 01 STD",
+"thru W thru A",
+"25 Z 10 B",
+"C"
+],
+"gov_lines": [
+"M85049/19 9 N 01 STD",
+"thru W thru A",
+"25 Z 10 B",
+"C"
+],
+"test_refs": [
+"04440907.AC/12-04-2017"
+],
+"page": 21
+},
+{
+"sheet": 19,
+"supplier": "Electro-Adapter",
+"mfr_designation": "100-85049/19",
+"mfr_lines": [
+"100-85049/19 9 N 01 STD",
+"thru W thru A",
+"25 10 B",
+"C"
+],
+"gov_lines": [
+"M85049/19 9 N 01 STD",
+"thru W thru A",
+"25 10 B",
+"C"
+],
+"test_refs": [
+"04408001.AJ/12-04-2017"
+],
+"page": 21
+},
+{
+"sheet": 19,
+"supplier": "Glenair, Inc.",
+"mfr_designation": "GS85049/19",
+"mfr_lines": [
+"GS85049/19 9 M 01 STD",
+"thru NF thru A",
+"25 MT 10 B",
+"ZR C"
+],
+"gov_lines": [
+"M85049/19 9 N 01 STD",
+"thru W thru A",
+"25 X 10 B",
+"Z C"
+],
+"test_refs": [
+"04410202.AB/12-04-2017"
+],
+"page": 21
+},
+{
+"sheet": 19,
+"supplier": "Joslyn Sunbank Corporation",
+"mfr_designation": "S85049/19",
+"mfr_lines": [
+"S85049/19 9 N 01 STD",
+"thru W thru A",
+"25 10 B",
+"C"
+],
+"gov_lines": [
+"M85049/19 9 N 01 STD",
+"thru W thru A",
+"25 10 B",
+"C"
+],
+"test_refs": [
+"04430601.AM/12-04-2017"
+],
+"page": 21
+},
+{
+"sheet": 20,
+"supplier": "Amphenol India",
+"mfr_designation": "A85049/20-",
+"mfr_lines": [
+"A85049/20- 9 N",
+"thru W",
+"25 Z"
+],
+"gov_lines": [
+"M85049/20- 9 N",
+"thru W",
+"25 Z"
+],
+"test_refs": [
+"04440907.AC/12-04-2017"
+],
+"page": 22
+},
+{
+"sheet": 20,
+"supplier": "Electro-Adapter",
+"mfr_designation": "100-85049/20-",
+"mfr_lines": [
+"100-85049/20- 9 N",
+"thru W",
+"25"
+],
+"gov_lines": [
+"M85049/20- 9 N",
+"thru W",
+"25"
+],
+"test_refs": [
+"04408001.AJ/12-04-2017"
+],
+"page": 22
+},
+{
+"sheet": 20,
+"supplier": "Glenair, Inc.",
+"mfr_designation": "GS85049/20-",
+"mfr_lines": [
+"GS85049/20- 9 M",
+"thru NF",
+"25 MT",
+"ZR"
+],
+"gov_lines": [
+"M85049/20- 9 N",
+"thru W",
+"25 X",
+"Z"
+],
+"test_refs": [
+"04410202.AB/12-04-2017"
+],
+"page": 22
+},
+{
+"sheet": 20,
+"supplier": "Joslyn Sunbank Corporation",
+"mfr_designation": "S85049/20-",
+"mfr_lines": [
+"S85049/20- 9 N",
+"thru W",
+"25"
+],
+"gov_lines": [
+"M85049/20- 9 N",
+"thru W",
+"25"
+],
+"test_refs": [
+"04430601.AM/12-04-2017"
+],
+"page": 22
+},
+{
+"sheet": 20,
+"supplier": "Souriau",
+"mfr_designation": "8DAB04A",
+"mfr_lines": [
+"8DAB04A 9 F",
+"thru W",
+"25"
+],
+"gov_lines": [
+"M85049/20- 9 N",
+"thru W",
+"25"
+],
+"test_refs": [
+"04435006.AB/12-04-2017"
+],
+"page": 22
+},
+{
+"sheet": 21,
+"supplier": "Amphenol India",
+"mfr_designation": "A85049/21",
+"mfr_lines": [
+"A85049/21 9 A 01 STD",
+"thru N thru A",
+"25 W 10 B",
+"Z C"
+],
+"gov_lines": [
+"M85049/21 9 A 01 STD",
+"thru N thru A",
+"25 W 10 B",
+"Z C"
+],
+"test_refs": [
+"04440907.AC/12-04-2017"
+],
+"page": 23
+},
+{
+"sheet": 21,
+"supplier": "Electro-Adapter",
+"mfr_designation": "100-85049/21",
+"mfr_lines": [
+"100-85049/21 9 A 01 STD",
+"thru N thru A",
+"25 W 10 B",
+"C"
+],
+"gov_lines": [
+"M85049/21 9 A 01 STD",
+"thru N thru A",
+"25 W 10 B",
+"C"
+],
+"test_refs": [
+"04408001.AJ/12-04-2017"
+],
+"page": 23
+},
+{
+"sheet": 21,
+"supplier": "Glenair, Inc.",
+"mfr_designation": "GS85049/21",
+"mfr_lines": [
+"GS85049/21 9 C 01 STD",
+"thru M thru A",
+"25 NF 10 B",
+"MT C",
+"AL",
+"ZR"
+],
+"gov_lines": [
+"M85049/21 9 A 01 STD",
+"thru N thru A",
+"25 W 10 B",
+"X C",
+"Y",
+"Z"
+],
+"test_refs": [
+"04410202.AB/12-04-2017"
+],
+"page": 23
+},
+{
+"sheet": 21,
+"supplier": "Joslyn Sunbank Corporation",
+"mfr_designation": "S85049/21",
+"mfr_lines": [
+"S85049/21 9 A 01 STD",
+"thru N thru A",
+"25 W 10 B",
+"C"
+],
+"gov_lines": [
+"M85049/21 9 A 01 STD",
+"thru N thru A",
+"25 W 10 B",
+"C"
+],
+"test_refs": [
+"04430601.AM/12-04-2017"
+],
+"page": 23
+},
+{
+"sheet": 23,
+"supplier": "Amphenol India",
+"mfr_designation": "A85049/23-",
+"mfr_lines": [
+"A85049/23- 1 N",
+"thru W",
+"75 Z"
+],
+"gov_lines": [
+"M85049/23- 1 N",
+"thru W",
+"75 Z"
+],
+"test_refs": [
+"04440907.AC/12-04-2017"
+],
+"page": 24
+},
+{
+"sheet": 23,
+"supplier": "Electro-Adapter",
+"mfr_designation": "100-85049/23-",
+"mfr_lines": [
+"100-85049/23- 1 N",
+"thru W",
+"75"
+],
+"gov_lines": [
+"M85049/23- 1 N",
+"thru W",
+"75"
+],
+"test_refs": [
+"04408001.AJ/12-04-2017"
+],
+"page": 24
+},
+{
+"sheet": 23,
+"supplier": "Glenair, Inc.",
+"mfr_designation": "GS85049/23-",
+"mfr_lines": [
+"GS85049/23- 1 M",
+"thru NF",
+"75 MT",
+"ZR",
+"ZU",
+"ZI",
+"ZMT",
+"ZZR"
+],
+"gov_lines": [
+"M85049/23- 1 N",
+"thru W",
+"75 X",
+"Z",
+"B",
+"S",
+"XS",
+"ZS"
+],
+"test_refs": [
+"04410202.AB/12-04-2017"
+],
+"page": 24
+},
+{
+"sheet": 23,
+"supplier": "Joslyn Sunbank Corporation",
+"mfr_designation": "S85049/23-",
+"mfr_lines": [
+"S85049/23- 1 N",
+"thru W",
+"75 S",
+"B"
+],
+"gov_lines": [
+"M85049/23- 1 N",
+"thru W",
+"75 B",
+"S"
+],
+"test_refs": [
+"04430601.AM/12-04-2017"
+],
+"page": 24
+},
+{
+"sheet": 24,
+"supplier": "Amphenol India",
+"mfr_designation": "A85049/24-",
+"mfr_lines": [
+"A85049/24- 1 N",
+"thru W",
+"75 Z"
+],
+"gov_lines": [
+"M85049/24- 1 N",
+"thru W",
+"75 Z"
+],
+"test_refs": [
+"04440907.AC/12-04-2017"
+],
+"page": 25
+},
+{
+"sheet": 24,
+"supplier": "Glenair, Inc.",
+"mfr_designation": "GS85049/24-",
+"mfr_lines": [
+"GS85049/24- 1 M",
+"thru NF",
+"75 MT",
+"ZR",
+"ZU",
+"ZI",
+"ZMT",
+"ZZR"
+],
+"gov_lines": [
+"M85049/24- 1 N",
+"thru W",
+"75 X",
+"Z",
+"B",
+"S",
+"XS",
+"ZS"
+],
+"test_refs": [
+"04410202.AB/12-04-2017"
+],
+"page": 25
+},
+{
+"sheet": 24,
+"supplier": "Joslyn Sunbank Corporation",
+"mfr_designation": "S85049/24-",
+"mfr_lines": [
+"S85049/24- 1 N",
+"thru W",
+"75 S",
+"B"
+],
+"gov_lines": [
+"M85049/24- 1 N",
+"thru W",
+"75 B",
+"S"
+],
+"test_refs": [
+"04430601.AM/12-04-2017"
+],
+"page": 25
+},
+{
+"sheet": 25,
+"supplier": "Amphenol India",
+"mfr_designation": "A85049/25-",
+"mfr_lines": [
+"A85049/25- 01 N",
+"thru W",
+"157 Z"
+],
+"gov_lines": [
+"M85049/25- 01 N",
+"thru W",
+"157 Z"
+],
+"test_refs": [
+"04440907.AC/12-04-2017"
+],
+"page": 26
+},
+{
+"sheet": 25,
+"supplier": "Glenair, Inc.",
+"mfr_designation": "GS85049/25-",
+"mfr_lines": [
+"GS85049/25- 01 M",
+"thru NF",
+"157 MT",
+"ZR",
+"ZU",
+"ZI",
+"ZMT",
+"ZZR"
+],
+"gov_lines": [
+"M85049/25- 01 N",
+"thru W",
+"157 X",
+"Z",
+"B",
+"S",
+"XS",
+"ZS"
+],
+"test_refs": [
+"04410202.AB/12-04-2017"
+],
+"page": 26
+},
+{
+"sheet": 25,
+"supplier": "Joslyn Sunbank Corporation",
+"mfr_designation": "S85049/25-",
+"mfr_lines": [
+"S85049/25- 01 N",
+"thru W",
+"157 S",
+"B"
+],
+"gov_lines": [
+"M85049/25- 01 N",
+"thru W",
+"157 B",
+"S"
+],
+"test_refs": [
+"04430601.AM/12-04-2017"
+],
+"page": 26
+},
+{
+"sheet": 26,
+"supplier": "Amphenol India",
+"mfr_designation": "A85049/26-",
+"mfr_lines": [
+"A85049/26- 1- 3 N",
+"thru W",
+"61 Z"
+],
+"gov_lines": [
+"M85049/26- 1- 3 N",
+"thru W",
+"61 Z"
+],
+"test_refs": [
+"04440907.AC/12-04-2017"
+],
+"page": 27
+},
+{
+"sheet": 26,
+"supplier": "Amphenol India",
+"mfr_designation": "A85049/26-",
+"mfr_lines": [
+"A85049/26- 2- 8",
+"thru",
+"61"
+],
+"gov_lines": [
+"M85049/26- 2- 8",
+"thru",
+"61"
+],
+"test_refs": [
+"04440907.AC/12-04-2017"
+],
+"page": 27
+},
+{
+"sheet": 26,
+"supplier": "Amphenol India",
+"mfr_designation": "A85049/26-",
+"mfr_lines": [
+"A85049/26- 3- 3 N",
+"thru W",
+"61 Z"
+],
+"gov_lines": [
+"M85049/26- 3- 3 N",
+"thru W",
+"61 Z"
+],
+"test_refs": [
+"04440907.AC/12-04-2017"
+],
+"page": 27
+},
+{
+"sheet": 26,
+"supplier": "Electro-Adapter",
+"mfr_designation": "100-85049/26-",
+"mfr_lines": [
+"100-85049/26- 1- 3 N",
+"thru W",
+"61"
+],
+"gov_lines": [
+"M85049/26- 1- 3 N",
+"thru W",
+"61"
+],
+"test_refs": [
+"04408001.AJ/12-04-2017"
+],
+"page": 27
+},
+{
+"sheet": 26,
+"supplier": "Glenair, Inc.",
+"mfr_designation": "GS85049/26-",
+"mfr_lines": [
+"GS85049/26- 1- 3 M",
+"thru NF",
+"61 MT",
+"ZR"
+],
+"gov_lines": [
+"M85049/26- 1- 3 N",
+"thru W",
+"61 X",
+"Z"
+],
+"test_refs": [
+"04410202.AB/12-04-2017"
+],
+"page": 27
+},
+{
+"sheet": 26,
+"supplier": "Glenair, Inc.",
+"mfr_designation": "GS85049/26-",
+"mfr_lines": [
+"GS85049/26- 2- 8",
+"thru",
+"61"
+],
+"gov_lines": [
+"M85049/26- 2- 8",
+"thru",
+"61"
+],
+"test_refs": [
+"04410202.AB/12-04-2017"
+],
+"page": 27
+},
+{
+"sheet": 26,
+"supplier": "Glenair, Inc.",
+"mfr_designation": "GS85049/26-",
+"mfr_lines": [
+"GS85049/26- 3- 3 M",
+"thru NF",
+"61 MT",
+"ZR"
+],
+"gov_lines": [
+"M85049/26- 3- 3 N",
+"thru W",
+"61 X",
+"Z"
+],
+"test_refs": [
+"04410202.AB/12-04-2017"
+],
+"page": 27
+},
+{
+"sheet": 26,
+"supplier": "Joslyn Sunbank Corporation",
+"mfr_designation": "N",
+"mfr_lines": [
+"N S85049/26- 1- 3 N",
+"W thru W",
+"61"
+],
+"gov_lines": [
+"M85049/26- 1- 3",
+"thru",
+"61"
+],
+"test_refs": [
+"04430601.AM/12-04-2017"
+],
+"page": 28
+},
+{
+"sheet": 26,
+"supplier": "Joslyn Sunbank Corporation",
+"mfr_designation": "S85049/26-",
+"mfr_lines": [
+"S85049/26- 2- 8",
+"thru",
+"61"
+],
+"gov_lines": [
+"M85049/26- 2- 8",
+"thru",
+"61"
+],
+"test_refs": [
+"04430601.AM/12-04-2017"
+],
+"page": 28
+},
+{
+"sheet": 26,
+"supplier": "Joslyn Sunbank Corporation",
+"mfr_designation": "N",
+"mfr_lines": [
+"N S85049/26- 3- 3 N",
+"W thru W",
+"61"
+],
+"gov_lines": [
+"M85049/26- 3- 3",
+"thru",
+"61"
+],
+"test_refs": [
+"04430601.AM/12-04-2017"
+],
+"page": 28
+},
+{
+"sheet": 27,
+"supplier": "Amphenol India",
+"mfr_designation": "A85049/27",
+"mfr_lines": [
+"A85049/27 - 8 N",
+"S thru W",
+"24 Z"
+],
+"gov_lines": [
+"M85049/27 - 8 N",
+"S thru W",
+"24 Z"
+],
+"test_refs": [
+"04440907.AC/12-04-2017"
+],
+"page": 29
+},
+{
+"sheet": 27,
+"supplier": "Electro-Adapter",
+"mfr_designation": "100-85049/27",
+"mfr_lines": [
+"100-85049/27 - 8 N",
+"S thru W",
+"24"
+],
+"gov_lines": [
+"M85049/27 - 8 N",
+"S thru W",
+"24"
+],
+"test_refs": [
+"04408001.AJ/12-04-2017"
+],
+"page": 29
+},
+{
+"sheet": 27,
+"supplier": "Glenair, Inc.",
+"mfr_designation": "GS85049/27",
+"mfr_lines": [
+"GS85049/27 - 8 M",
+"S thru NF",
+"N 24 MT",
+"AL",
+"ZR"
+],
+"gov_lines": [
+"M85049/27 - 8 N",
+"S thru W",
+"N 24 X",
+"Y",
+"Z"
+],
+"test_refs": [
+"04410202.AB/12-04-2017"
+],
+"page": 29
+},
+{
+"sheet": 27,
+"supplier": "Joslyn Sunbank Corporation",
+"mfr_designation": "S85049/27",
+"mfr_lines": [
+"S85049/27 - 8 N",
+"S thru W",
+"N 24"
+],
+"gov_lines": [
+"M85049/27 - 8 N",
+"S thru W",
+"N 24"
+],
+"test_refs": [
+"04430601.AM/12-04-2017"
+],
+"page": 29
+},
+{
+"sheet": 27,
+"supplier": "Souriau",
+"mfr_designation": "8TAB01A",
+"mfr_lines": [
+"8TAB01A 8 F",
+"thru W S",
+"24"
+],
+"gov_lines": [
+"M85049/27 - 8 N",
+"S thru W",
+"24"
+],
+"test_refs": [
+"04435006.AB/12-04-2017"
+],
+"page": 29
+},
+{
+"sheet": 27,
+"supplier": "TE Connectivity",
+"mfr_designation": "R85049/27",
+"mfr_lines": [
+"R85049/27 - 8 N",
+"S Thru W",
+"24 Z"
+],
+"gov_lines": [
+"M85049/27 - 8 N",
+"S thru W",
+"24 Z"
+],
+"test_refs": [
+"04420210.AE/03-06-2019"
+],
+"page": 29
+},
+{
+"sheet": 28,
+"supplier": "Glenair, Inc.",
+"mfr_designation": "GS85049/28-",
+"mfr_lines": [
+"GS85049/28- 1",
+"2",
+"3",
+"4"
+],
+"gov_lines": [
+"M85049/28- 1",
+"2",
+"3",
+"4"
+],
+"test_refs": [
+"04410202.AB/12-04-2017"
+],
+"page": 30
+},
+{
+"sheet": 29,
+"supplier": "Amphenol India",
+"mfr_designation": "A85049/29",
+"mfr_lines": [
+"A85049/29 08 A 01 STD",
+"thru N thru A",
+"24 W 10 B",
+"Z C"
+],
+"gov_lines": [
+"M85049/29 08 A 01 STD",
+"thru N thru A",
+"24 W 10 B",
+"Z C"
+],
+"test_refs": [
+"04440907.AC/12-04-2017"
+],
+"page": 31
+},
+{
+"sheet": 29,
+"supplier": "Electro-Adapter",
+"mfr_designation": "100-85049/29",
+"mfr_lines": [
+"100-85049/29 08 A 01 STD",
+"thru N thru A",
+"24 W 10 B",
+"C"
+],
+"gov_lines": [
+"M85049/29 08 A 01 STD",
+"thru N thru A",
+"24 W 10 B",
+"C"
+],
+"test_refs": [
+"04408001.AJ/12-04-2017"
+],
+"page": 31
+},
+{
+"sheet": 29,
+"supplier": "Glenair, Inc.",
+"mfr_designation": "GS85049/29",
+"mfr_lines": [
+"GS85049/29 08 C 01 STD",
+"thru M thru A",
+"24 NF 10 B",
+"MT C",
+"AL",
+"ZR"
+],
+"gov_lines": [
+"M85049/29 08 A 01 STD",
+"thru N thru A",
+"24 W 10 B",
+"X C",
+"Y",
+"Z"
+],
+"test_refs": [
+"04410202.AB/12-04-2017"
+],
+"page": 31
+},
+{
+"sheet": 29,
+"supplier": "Joslyn Sunbank Corporation",
+"mfr_designation": "S85049/29",
+"mfr_lines": [
+"S85049/29 08 A 01 STD",
+"thru N thru A",
+"24 W 10 B",
+"C"
+],
+"gov_lines": [
+"M85049/29 08 A 01 STD",
+"thru N thru A",
+"24 W 10 B",
+"C"
+],
+"test_refs": [
+"04430601.AM/12-04-2017"
+],
+"page": 31
+},
+{
+"sheet": 30,
+"supplier": "Glenair, Inc.",
+"mfr_designation": "GS85049/30-",
+"mfr_lines": [
+"GS85049/30- 08 M",
+"thru NF",
+"24 MT",
+"ZR"
+],
+"gov_lines": [
+"M85049/30- 08 N",
+"thru W",
+"24 X",
+"Z"
+],
+"test_refs": [
+"04410202.AB/12-04-2017"
+],
+"page": 32
+},
+{
+"sheet": 31,
+"supplier": "Amphenol India",
+"mfr_designation": "A85049/31",
+"mfr_lines": [
+"A85049/31 - 3 A",
+"S thru N",
+"61 W",
+"Z"
+],
+"gov_lines": [
+"M85049/31 - 3 A",
+"S thru N",
+"61 W",
+"Z"
+],
+"test_refs": [
+"04440907.AC/12-04-2017"
+],
+"page": 33
+},
+{
+"sheet": 31,
+"supplier": "Electro-Adapter",
+"mfr_designation": "100-85049/31",
+"mfr_lines": [
+"100-85049/31 - 3 A",
+"S thru N",
+"61 W"
+],
+"gov_lines": [
+"M85049/31 - 3 A",
+"S thru N",
+"61 W"
+],
+"test_refs": [
+"04408001.AJ/12-04-2017"
+],
+"page": 33
+},
+{
+"sheet": 31,
+"supplier": "Glenair, Inc.",
+"mfr_designation": "GS85049/31",
+"mfr_lines": [
+"GS85049/31 - 3 C",
+"S thru M",
+"N 61 NF",
+"MT",
+"AL",
+"ZR"
+],
+"gov_lines": [
+"M85049/31 - 3 A",
+"S thru N",
+"N 61 W",
+"X",
+"Y",
+"Z"
+],
+"test_refs": [
+"04410202.AB/12-04-2017"
+],
+"page": 33
+},
+{
+"sheet": 31,
+"supplier": "Joslyn Sunbank Corporation",
+"mfr_designation": "S85049/31",
+"mfr_lines": [
+"S85049/31 - 8 A",
+"S thru N",
+"N 24 W"
+],
+"gov_lines": [
+"M85049/31 - 3 A",
+"S thru N",
+"N 61 W"
+],
+"test_refs": [
+"04430601.AM/12-04-2017"
+],
+"page": 33
+},
+{
+"sheet": 31,
+"supplier": "TE Connectivity",
+"mfr_designation": "R85049/31",
+"mfr_lines": [
+"R85049/31 - 3 N",
+"S thru W",
+"61 Z"
+],
+"gov_lines": [
+"M85049/31 - 3 N",
+"S thru W",
+"61 Z"
+],
+"test_refs": [
+"04420210.AE/03-06-2019"
+],
+"page": 33
+},
+{
+"sheet": 33,
+"supplier": "Amphenol India",
+"mfr_designation": "A85049/33-",
+"mfr_lines": [
+"A85049/33- 1- 8",
+"thru",
+"24"
+],
+"gov_lines": [
+"M85049/33- 1- 8",
+"thru",
+"24"
+],
+"test_refs": [
+"04440907.AC/12-04-2017"
+],
+"page": 34
+},
+{
+"sheet": 33,
+"supplier": "Amphenol India",
+"mfr_designation": "A85049/33-",
+"mfr_lines": [
+"A85049/33- 2- 08 N",
+"thru W",
+"24 Z"
+],
+"gov_lines": [
+"M85049/33- 2- 08 N",
+"thru W",
+"24 Z"
+],
+"test_refs": [
+"04440907.AC/12-04-2017"
+],
+"page": 34
+},
+{
+"sheet": 33,
+"supplier": "Electro-Adapter",
+"mfr_designation": "100-85049/33-",
+"mfr_lines": [
+"100-85049/33- 2- 08 N",
+"thru W",
+"24"
+],
+"gov_lines": [
+"M85049/33- 2- 08 N",
+"thru W",
+"24"
+],
+"test_refs": [
+"04408001.AJ/12-04-2017"
+],
+"page": 34
+},
+{
+"sheet": 33,
+"supplier": "Glenair, Inc.",
+"mfr_designation": "GS85049/33-",
+"mfr_lines": [
+"GS85049/33- 2- 08 M",
+"thru NF",
+"24 MT"
+],
+"gov_lines": [
+"M85049/33- 2- 08 N",
+"thru W",
+"24 X"
+],
+"test_refs": [
+"04410202.AB/12-04-2017"
+],
+"page": 34
+},
+{
+"sheet": 33,
+"supplier": "Joslyn Sunbank Corporation",
+"mfr_designation": "S85049/33-",
+"mfr_lines": [
+"S85049/33- 2- 08 N",
+"thru W",
+"24"
+],
+"gov_lines": [
+"M85049/33- 2- 08 N",
+"thru W",
+"24"
+],
+"test_refs": [
+"04430601.AM/12-04-2017"
+],
+"page": 34
+},
+{
+"sheet": 33,
+"supplier": "Souriau",
+"mfr_designation": "8TAB04A",
+"mfr_lines": [
+"8TAB04A 08 F",
+"thru W",
+"24"
+],
+"gov_lines": [
+"M85049/33- 2- 08 N",
+"thru W",
+"24"
+],
+"test_refs": [
+"04435006.AB/12-04-2017"
+],
+"page": 34
+},
+{
+"sheet": 34,
+"supplier": "Glenair, Inc.",
+"mfr_designation": "GS85049/34-",
+"mfr_lines": [
+"GS85049/34- 08 NF",
+"thru MT",
+"24 AL",
+"ZR"
+],
+"gov_lines": [
+"M85049/34- 08 W",
+"thru X",
+"24 Y",
+"Z"
+],
+"test_refs": [
+"04410202.AB/12-04-2017"
+],
+"page": 35
+},
+{
+"sheet": 34,
+"supplier": "Joslyn Sunbank Corporation",
+"mfr_designation": "S85049/34-",
+"mfr_lines": [
+"S85049/34- 08 W",
+"thru",
+"24"
+],
+"gov_lines": [
+"M85049/34- 08 W",
+"thru",
+"24"
+],
+"test_refs": [
+"04430601.AM/12-04-2017"
+],
+"page": 35
+},
+{
+"sheet": 36,
+"supplier": "Amphenol India",
+"mfr_designation": "A85049/36",
+"mfr_lines": [
+"A85049/36 08 N 01 STD",
+"thru W thru A",
+"24 Z 10 B",
+"C"
+],
+"gov_lines": [
+"M85049/36 08 N 01 STD",
+"thru W thru A",
+"24 Z 10 B",
+"C"
+],
+"test_refs": [
+"04440907.AC/12-04-2017"
+],
+"page": 36
+},
+{
+"sheet": 36,
+"supplier": "Electro-Adapter",
+"mfr_designation": "100-85049/36",
+"mfr_lines": [
+"100-85049/36 08 N 01 STD",
+"thru W thru A",
+"24 10 B",
+"C"
+],
+"gov_lines": [
+"M85049/36 08 N 01 STD",
+"thru W thru A",
+"24 10 B",
+"C"
+],
+"test_refs": [
+"04408001.AJ/12-04-2017"
+],
+"page": 36
+},
+{
+"sheet": 36,
+"supplier": "Glenair, Inc.",
+"mfr_designation": "GS85049/36",
+"mfr_lines": [
+"GS85049/36 08 M 01 STD",
+"thru NF thru A",
+"24 MT 10 B",
+"ZR C"
+],
+"gov_lines": [
+"M85049/36 08 N 01 STD",
+"thru W thru A",
+"24 X 10 B",
+"Z C"
+],
+"test_refs": [
+"04410202.AB/12-04-2017"
+],
+"page": 36
+},
+{
+"sheet": 36,
+"supplier": "Joslyn Sunbank Corporation",
+"mfr_designation": "S85049/36",
+"mfr_lines": [
+"S85049/36 08 N 01 STD",
+"thru W thru A",
+"24 10 B",
+"C"
+],
+"gov_lines": [
+"M85049/36 08 N 01 STD",
+"thru W thru A",
+"24 10 B",
+"C"
+],
+"test_refs": [
+"04430601.AM/12-04-2017"
+],
+"page": 36
+},
+{
+"sheet": 37,
+"supplier": "Electro-Adapter",
+"mfr_designation": "100-85049/37",
+"mfr_lines": [
+"100-85049/37 8 N 01 L",
+"thru W thru D",
+"24 09"
+],
+"gov_lines": [
+"M85049/37 8 N 01 L",
+"thru W thru D",
+"24 09"
+],
+"test_refs": [
+"04408001.AJ/12-04-2017"
+],
+"page": 37
+},
+{
+"sheet": 37,
+"supplier": "Glenair, Inc.",
+"mfr_designation": "GS85049/37",
+"mfr_lines": [
+"GS85049/37 8 M 01 L",
+"thru NF thru D",
+"24 MT 09",
+"ZR"
+],
+"gov_lines": [
+"M85049/37 8 N 01 L",
+"thru W thru D",
+"24 X 09",
+"Z"
+],
+"test_refs": [
+"04410202.AB/12-04-2017"
+],
+"page": 37
+},
+{
+"sheet": 37,
+"supplier": "Joslyn Sunbank Corporation",
+"mfr_designation": "S85049/37",
+"mfr_lines": [
+"S85049/37 8 N 01 L",
+"thru W thru D",
+"24 09"
+],
+"gov_lines": [
+"M85049/37 8 N 01 L",
+"thru W thru D",
+"24 09"
+],
+"test_refs": [
+"04430601.AM/12-04-2017"
+],
+"page": 37
+},
+{
+"sheet": 38,
+"supplier": "Amphenol India",
+"mfr_designation": "A85049/38",
+"mfr_lines": [
+"A85049/38 - 9 A",
+"S thru N",
+"N 25 W"
+],
+"gov_lines": [
+"M85049/38 - 9 A",
+"S thru N",
+"N 25 W"
+],
+"test_refs": [
+"04440907.AC/12-04-2017"
+],
+"page": 38
+},
+{
+"sheet": 38,
+"supplier": "Electro-Adapter",
+"mfr_designation": "100-85049/38",
+"mfr_lines": [
+"100-85049/38 - 9 A",
+"S thru N",
+"25 W"
+],
+"gov_lines": [
+"M85049/38 - 9 A",
+"S thru N",
+"25 W"
+],
+"test_refs": [
+"04408001.AJ/12-04-2017"
+],
+"page": 38
+},
+{
+"sheet": 38,
+"supplier": "Glenair, Inc.",
+"mfr_designation": "GS85049/38",
+"mfr_lines": [
+"GS85049/38 - 9 C",
+"S thru M",
+"N 25 NF",
+"Z1"
+],
+"gov_lines": [
+"M85049/38 - 9 A",
+"S thru N",
+"N 25 W",
+"S"
+],
+"test_refs": [
+"04410202.AB/12-04-2017"
+],
+"page": 38
+},
+{
+"sheet": 38,
+"supplier": "Joslyn Sunbank Corporation",
+"mfr_designation": "S85049/38",
+"mfr_lines": [
+"S85049/38 - 9 A",
+"S thru N",
+"N 25 W",
+"S"
+],
+"gov_lines": [
+"M85049/38 - 9 A",
+"S thru N",
+"N 25 W",
+"S"
+],
+"test_refs": [
+"04430601.AM/12-04-2017"
+],
+"page": 38
+},
+{
+"sheet": 38,
+"supplier": "Souriau",
+"mfr_designation": "8DAB02A",
+"mfr_lines": [
+"8DAB02A 9 A",
+"thru F S",
+"25 W"
+],
+"gov_lines": [
+"M85049/38 - 9 A",
+"S thru N",
+"25 W"
+],
+"test_refs": [
+"04435006.AB/12-04-2017"
+],
+"page": 38
+},
+{
+"sheet": 39,
+"supplier": "Amphenol India",
+"mfr_designation": "A85049/39",
+"mfr_lines": [
+"A85049/39 - 9 A",
+"S thru N",
+"N 25 W"
+],
+"gov_lines": [
+"M85049/39 - 9 A",
+"S thru N",
+"N 25 W"
+],
+"test_refs": [
+"04440907.AC/12-04-2017"
+],
+"page": 39
+},
+{
+"sheet": 39,
+"supplier": "Electro-Adapter",
+"mfr_designation": "100-85049/39",
+"mfr_lines": [
+"100-85049/39 - 9 A",
+"S thru N",
+"25 W"
+],
+"gov_lines": [
+"M85049/39 - 9 A",
+"S thru N",
+"25 W"
+],
+"test_refs": [
+"04408001.AJ/12-04-2017"
+],
+"page": 39
+},
+{
+"sheet": 39,
+"supplier": "Glenair, Inc.",
+"mfr_designation": "GS85049/39",
+"mfr_lines": [
+"GS85049/39 - 9 C",
+"S thru M",
+"N 25 NF",
+"Z1"
+],
+"gov_lines": [
+"M85049/39 - 9 A",
+"S thru N",
+"N 25 W",
+"S"
+],
+"test_refs": [
+"04410202.AB/12-04-2017"
+],
+"page": 39
+},
+{
+"sheet": 39,
+"supplier": "Joslyn Sunbank Corporation",
+"mfr_designation": "S85049/39",
+"mfr_lines": [
+"S85049/39 - 9 A",
+"S thru N",
+"N 25 W",
+"S"
+],
+"gov_lines": [
+"M85049/39 - 9 A",
+"S thru N",
+"N 25 W",
+"S"
+],
+"test_refs": [
+"04430601.AM/12-04-2017"
+],
+"page": 39
+},
+{
+"sheet": 39,
+"supplier": "Souriau",
+"mfr_designation": "8DAB02B",
+"mfr_lines": [
+"8DAB02B 9 A",
+"thru F S",
+"25 W"
+],
+"gov_lines": [
+"M85049/39 - 9 A",
+"S thru N",
+"25 W"
+],
+"test_refs": [
+"04435006.AB/12-04-2017"
+],
+"page": 39
+},
+{
+"sheet": 41,
+"supplier": "Amphenol India",
+"mfr_designation": "A85049/41-",
+"mfr_lines": [
+"A85049/41- 3A",
+"thru",
+"40A"
+],
+"gov_lines": [
+"M85049/41- 3A",
+"thru",
+"40A"
+],
+"test_refs": [
+"04440907.AC/12-04-2017"
+],
+"page": 40
+},
+{
+"sheet": 41,
+"supplier": "Electro-Adapter",
+"mfr_designation": "100-85049/41-",
+"mfr_lines": [
+"100-85049/41- 3A",
+"thru",
+"40A"
+],
+"gov_lines": [
+"M85049/41- 3A",
+"thru",
+"40A"
+],
+"test_refs": [
+"04408001.AJ/12-04-2017"
+],
+"page": 40
+},
+{
+"sheet": 41,
+"supplier": "Glenair, Inc.",
+"mfr_designation": "GS85049/41-",
+"mfr_lines": [
+"GS85049/41- 3A",
+"thru",
+"40A"
+],
+"gov_lines": [
+"M85049/41- 3A",
+"thru",
+"40A"
+],
+"test_refs": [
+"04410202.AB/12-04-2017"
+],
+"page": 40
+},
+{
+"sheet": 42,
+"supplier": "Amphenol India",
+"mfr_designation": "A85049/42-",
+"mfr_lines": [
+"A85049/42- 4D N",
+"thru W",
+"32D Z"
+],
+"gov_lines": [
+"M85049/42- 4D N",
+"thru W",
+"32D Z"
+],
+"test_refs": [
+"04440907.AC/12-04-2017"
+],
+"page": 41
+},
+{
+"sheet": 42,
+"supplier": "Glenair, Inc.",
+"mfr_designation": "GS85049/42-",
+"mfr_lines": [
+"GS85049/42- 4D M",
+"thru NF",
+"32D MT",
+"AL",
+"ZR",
+"ZU",
+"Z1",
+"ZMT",
+"ZAL",
+"ZZR"
+],
+"gov_lines": [
+"M85049/42- 4D N",
+"thru W",
+"32D X",
+"Y",
+"Z",
+"B",
+"S",
+"XS",
+"YS",
+"ZS"
+],
+"test_refs": [
+"04410202.AB/12-04-2017"
+],
+"page": 41
+},
+{
+"sheet": 42,
+"supplier": "Joslyn Sunbank Corporation",
+"mfr_designation": "S85049/42-",
+"mfr_lines": [
+"S85049/42- 4D N",
+"thru W",
+"32D B",
+"S"
+],
+"gov_lines": [
+"M85049/42- 4D N",
+"thru W",
+"32D B",
+"S"
+],
+"test_refs": [
+"04430601.AM/12-04-2017"
+],
+"page": 41
+},
+{
+"sheet": 43,
+"supplier": "Amphenol India",
+"mfr_designation": "A85049/43",
+"mfr_lines": [
+"A85049/43 - 3 A",
+"S thru N",
+"N 61 W",
+"Z"
+],
+"gov_lines": [
+"M85049/43 - 3 A",
+"S thru N",
+"N 61 W",
+"Z"
+],
+"test_refs": [
+"04440907.AC/12-04-2017"
+],
+"page": 42
+},
+{
+"sheet": 43,
+"supplier": "Glenair, Inc.",
+"mfr_designation": "GS85049/43",
+"mfr_lines": [
+"GS85049/43 - 3 C",
+"S thru M",
+"N 61 NF",
+"MT",
+"AL",
+"ZR"
+],
+"gov_lines": [
+"M85049/43 - 3 A",
+"S thru N",
+"N 61 W",
+"X",
+"Y",
+"Z"
+],
+"test_refs": [
+"04410202.AB/12-04-2017"
+],
+"page": 42
+},
+{
+"sheet": 43,
+"supplier": "Joslyn Sunbank Corporation",
+"mfr_designation": "S85049/43",
+"mfr_lines": [
+"S85049/43 - 3 A",
+"S thru N",
+"N 61 W"
+],
+"gov_lines": [
+"M85049/43 - 3 A",
+"S thru N",
+"N 61 W"
+],
+"test_refs": [
+"04430601.AM/12-04-2017"
+],
+"page": 42
+},
+{
+"sheet": 44,
+"supplier": "Glenair, Inc.",
+"mfr_designation": "GS85049/44-",
+"mfr_lines": [
+"GS85049/44- 1",
+"2",
+"3",
+"4"
+],
+"gov_lines": [
+"M85049/44- 1",
+"2",
+"3",
+"4"
+],
+"test_refs": [
+"04410202.AB/12-04-2017"
+],
+"page": 43
+},
+{
+"sheet": 45,
+"supplier": "Glenair, Inc.",
+"mfr_designation": "GS85049/45",
+"mfr_lines": [
+"GS85049/45 C 8",
+"NF thru",
+"MT 24",
+"AL",
+"ZR"
+],
+"gov_lines": [
+"M85049/45 A 8",
+"W thru",
+"X 24",
+"Y",
+"Z"
+],
+"test_refs": [
+"04410202.AB/12-04-2017"
+],
+"page": 44
+},
+{
+"sheet": 45,
+"supplier": "Joslyn Sunbank Corporation",
+"mfr_designation": "S85049/45",
+"mfr_lines": [
+"S85049/45 A 8",
+"W thru",
+"24"
+],
+"gov_lines": [
+"M85049/45 A 8",
+"W thru",
+"24"
+],
+"test_refs": [
+"04430601.AM/12-04-2017"
+],
+"page": 44
+},
+{
+"sheet": 46,
+"supplier": "Glenair, Inc.",
+"mfr_designation": "GS85049/46",
+"mfr_lines": [
+"GS85049/46 C 8",
+"NF thru",
+"MT 24",
+"AL",
+"ZR"
+],
+"gov_lines": [
+"M85049/46 A 8",
+"W thru",
+"X 24",
+"Y",
+"Z"
+],
+"test_refs": [
+"04410202.AB/12-04-2017"
+],
+"page": 45
+},
+{
+"sheet": 46,
+"supplier": "Joslyn Sunbank Corporation",
+"mfr_designation": "S85049/46",
+"mfr_lines": [
+"S85049/46 A 8",
+"W thru",
+"24"
+],
+"gov_lines": [
+"M85049/46 A 8",
+"W thru",
+"24"
+],
+"test_refs": [
+"04430601.AM/12-04-2017"
+],
+"page": 45
+},
+{
+"sheet": 47,
+"supplier": "Amphenol India",
+"mfr_designation": "A85049/47",
+"mfr_lines": [
+"A85049/47 S N 8",
+"N W thru",
+"24"
+],
+"gov_lines": [
+"M85049/47 S N 8",
+"N W thru",
+"24"
+],
+"test_refs": [
+"04440907.AC/12-04-2017"
+],
+"page": 46
+},
+{
+"sheet": 47,
+"supplier": "Electro-Adapter",
+"mfr_designation": "100-85049/47",
+"mfr_lines": [
+"100-85049/47 S N 8",
+"W thru",
+"24"
+],
+"gov_lines": [
+"M85049/47 S N 8",
+"W thru",
+"24"
+],
+"test_refs": [
+"04408001.AJ/12-04-2017"
+],
+"page": 46
+},
+{
+"sheet": 47,
+"supplier": "Glenair, Inc.",
+"mfr_designation": "GS85049/47",
+"mfr_lines": [
+"GS85049/47 S M 8",
+"N NF thru",
+"Z1 24"
+],
+"gov_lines": [
+"M85049/47 S N 8",
+"N W thru",
+"S 24"
+],
+"test_refs": [
+"04410202.AB/12-04-2017"
+],
+"page": 46
+},
+{
+"sheet": 47,
+"supplier": "Joslyn Sunbank Corporation",
+"mfr_designation": "S85049/47",
+"mfr_lines": [
+"S85049/47 S N 8",
+"N W thru",
+"24"
+],
+"gov_lines": [
+"M85049/47 S N 8",
+"N W thru",
+"24"
+],
+"test_refs": [
+"04430601.AM/12-04-2017"
+],
+"page": 46
+},
+{
+"sheet": 47,
+"supplier": "Souriau",
+"mfr_designation": "8TAB02B",
+"mfr_lines": [
+"8TAB02B F 8 S",
+"W thru",
+"24"
+],
+"gov_lines": [
+"M85049/47 S N 8",
+"W thru",
+"24"
+],
+"test_refs": [
+"04435006.AB/12-04-2017"
+],
+"page": 46
+},
+{
+"sheet": 48,
+"supplier": "Amphenol India",
+"mfr_designation": "M2000/48-",
+"mfr_lines": [
+"M2000/48- 2- 1 F",
+"2 N",
+"3",
+"4",
+"5",
+"6",
+"7",
+"8",
+"9",
+"10"
+],
+"gov_lines": [
+"M85049/48- 2- 1 F",
+"2 N",
+"3",
+"4",
+"5",
+"6",
+"7",
+"8",
+"9",
+"10"
+],
+"test_refs": [
+"04440902.AE/12-04-2017"
+],
+"page": 47
+},
+{
+"sheet": 48,
+"supplier": "ITT Cannon Electric",
+"mfr_designation": "F",
+"mfr_lines": [
+"F DE24657",
+"DA24658",
+"DB24659",
+"DC24660",
+"DD24661",
+"DE24657-5",
+"DA24658-2",
+"DB24659-2",
+"DC24660-11",
+"DD24661-4"
+],
+"gov_lines": [
+"M85049/48- 1- 1",
+"1- 2",
+"1- 3",
+"1- 4",
+"1- 5",
+"1- 6",
+"1- 7",
+"1- 8",
+"1- 9",
+"1- 10"
+],
+"test_refs": [
+"04412901.AD/12-04-2017"
+],
+"page": 48
+},
+{
+"sheet": 48,
+"supplier": "ITT Cannon Electric",
+"mfr_designation": "F",
+"mfr_lines": [
+"F DE44994",
+"DA20961",
+"DB20962",
+"DC20963",
+"DD20964",
+"DE44994-3",
+"DA20961-3",
+"DB20962-8",
+"DC20963-8",
+"DD20964-8"
+],
+"gov_lines": [
+"M85049/48- 2- 1",
+"2- 2",
+"2- 3",
+"2- 4",
+"2- 5",
+"2- 6",
+"2- 7",
+"2- 8",
+"2- 9",
+"2- 10"
+],
+"test_refs": [
+"04412901.AD/12-04-2017"
+],
+"page": 48
+},
+{
+"sheet": 48,
+"supplier": "ITT Cannon Electric",
+"mfr_designation": "F",
+"mfr_lines": [
+"F DA19678-1",
+"DB19678-2",
+"DC19678-3",
+"DD19678-4",
+"DA19678-38",
+"DB19678-53",
+"DC19678-85",
+"DD19678-55"
+],
+"gov_lines": [
+"M85049/48- 3- 2",
+"3- 3",
+"3- 4",
+"3- 5",
+"3- 7",
+"3- 8",
+"3- 9",
+"3- 10"
+],
+"test_refs": [
+"04412901.AD/12-04-2017"
+],
+"page": 48
+},
+{
+"sheet": 49,
+"supplier": "Amphenol India",
+"mfr_designation": "A85049/49-2",
+"mfr_lines": [
+"A85049/49-2 - 8 A",
+"S thru N",
+"24 W"
+],
+"gov_lines": [
+"M85049/49-2 - 8 A",
+"S thru N",
+"24 W"
+],
+"test_refs": [
+"04440907.AC/12-04-2017"
+],
+"page": 49
+},
+{
+"sheet": 49,
+"supplier": "Electro-Adapter",
+"mfr_designation": "100-85049/49-2",
+"mfr_lines": [
+"100-85049/49-2 - 8 A",
+"S thru N",
+"24 W"
+],
+"gov_lines": [
+"M85049/49-2 - 8 A",
+"S thru N",
+"24 W"
+],
+"test_refs": [
+"04408001.AJ/12-04-2017"
+],
+"page": 49
+},
+{
+"sheet": 49,
+"supplier": "Glenair, Inc.",
+"mfr_designation": "GS85049/49-2",
+"mfr_lines": [
+"GS85049/49-2 - 8 C",
+"S thru M",
+"N 24 NF",
+"Z1"
+],
+"gov_lines": [
+"M85049/49-2 - 8 A",
+"S thru N",
+"N 24 W",
+"S"
+],
+"test_refs": [
+"04410202.AB/12-04-2017"
+],
+"page": 49
+},
+{
+"sheet": 49,
+"supplier": "Joslyn Sunbank Corporation",
+"mfr_designation": "S85049/49-2",
+"mfr_lines": [
+"S85049/49-2 - 8 A",
+"S thru N",
+"N 24 W",
+"S"
+],
+"gov_lines": [
+"M85049/49-2 - 8 A",
+"S thru N",
+"N 24 W",
+"S"
+],
+"test_refs": [
+"04430601.AM/12-04-2017"
+],
+"page": 49
+},
+{
+"sheet": 49,
+"supplier": "Souriau",
+"mfr_designation": "8TAB02A",
+"mfr_lines": [
+"8TAB02A 8 A",
+"thru F S",
+"24 W"
+],
+"gov_lines": [
+"M85049/49-2 - 8 A",
+"S thru N",
+"24 W"
+],
+"test_refs": [
+"04435006.AB/12-04-2017"
+],
+"page": 49
+},
+{
+"sheet": 50,
+"supplier": "ITT Cannon Electric",
+"mfr_designation": "DE19977-5",
+"mfr_lines": [
+"DE19977-5",
+"DA19977-1",
+"DB19977-2",
+"DC19977-3",
+"DD19977-4",
+"DE19977-20",
+"DA19977-6",
+"DB19977-17",
+"DC19977-18",
+"DD19977-19"
+],
+"gov_lines": [
+"M85049/50- 1 F",
+"2",
+"3",
+"4",
+"5",
+"6",
+"7",
+"8",
+"9",
+"10"
+],
+"test_refs": [
+"04412901.AD/12-04-2017"
+],
+"page": 50
+},
+{
+"sheet": 51,
+"supplier": "Amphenol India",
+"mfr_designation": "A85049/51",
+"mfr_lines": [
+"A85049/51 S 3 A",
+"N thru N",
+"-1- 61 W"
+],
+"gov_lines": [
+"M85049/51 S 3 A",
+"N thru N",
+"-1- 61 W"
+],
+"test_refs": [
+"04440907.AC/12-04-2017"
+],
+"page": 51
+},
+{
+"sheet": 51,
+"supplier": "Electro-Adapter",
+"mfr_designation": "100-85049/51",
+"mfr_lines": [
+"100-85049/51 S 3 A",
+"-1- thru N",
+"61 W"
+],
+"gov_lines": [
+"M85049/51 S 3 A",
+"-1- thru N",
+"61 W"
+],
+"test_refs": [
+"04408001.AJ/12-04-2017"
+],
+"page": 51
+},
+{
+"sheet": 51,
+"supplier": "Glenair, Inc.",
+"mfr_designation": "GS85049/51",
+"mfr_lines": [
+"GS85049/51 S 3 C",
+"N thru M",
+"-1- 61 NF",
+"Z1"
+],
+"gov_lines": [
+"M85049/51 S 3 A",
+"N thru N",
+"-1- 61 W",
+"S"
+],
+"test_refs": [
+"04410202.AB/12-04-2017"
+],
+"page": 51
+},
+{
+"sheet": 51,
+"supplier": "Joslyn Sunbank Corporation",
+"mfr_designation": "S85049/51",
+"mfr_lines": [
+"S85049/51 S 3 A",
+"N thru N",
+"-1- 61 W"
+],
+"gov_lines": [
+"M85049/51 S 3 A",
+"N thru N",
+"-1- 61 W"
+],
+"test_refs": [
+"04430601.AM/12-04-2017"
+],
+"page": 51
+},
+{
+"sheet": 52,
+"supplier": "Amphenol India",
+"mfr_designation": "A85049/52",
+"mfr_lines": [
+"A85049/52 S 3 A",
+"N thru N",
+"-1- 61 W"
+],
+"gov_lines": [
+"M85049/52 S 3 A",
+"N thru N",
+"-1- 61 W"
+],
+"test_refs": [
+"04440907.AC/12-04-2017"
+],
+"page": 52
+},
+{
+"sheet": 52,
+"supplier": "Electro-Adapter",
+"mfr_designation": "100-85049/52",
+"mfr_lines": [
+"100-85049/52 S 3 A",
+"-1- thru N",
+"61 W"
+],
+"gov_lines": [
+"M85049/52 S 3 A",
+"-1- thru N",
+"61 W"
+],
+"test_refs": [
+"04408001.AJ/12-04-2017"
+],
+"page": 52
+},
+{
+"sheet": 52,
+"supplier": "Glenair, Inc.",
+"mfr_designation": "GS85049/52",
+"mfr_lines": [
+"GS85049/52 S 3 C",
+"N thru M",
+"-1- 61 NF",
+"Z1"
+],
+"gov_lines": [
+"M85049/52 S 3 A",
+"N thru N",
+"-1- 61 W",
+"S"
+],
+"test_refs": [
+"04410202.AB/12-04-2017"
+],
+"page": 52
+},
+{
+"sheet": 52,
+"supplier": "Joslyn Sunbank Corporation",
+"mfr_designation": "S85049/52",
+"mfr_lines": [
+"S85049/52 S 3 A",
+"N thru N",
+"-1- 61 W"
+],
+"gov_lines": [
+"M85049/52 S 3 A",
+"N thru N",
+"-1- 61 W"
+],
+"test_refs": [
+"04430601.AM/12-04-2017"
+],
+"page": 52
+},
+{
+"sheet": 53,
+"supplier": "Amphenol India",
+"mfr_designation": "A85049/53",
+"mfr_lines": [
+"A85049/53 03 A",
+"thru N",
+"28 W",
+"Z"
+],
+"gov_lines": [
+"M85049/53 03 A",
+"thru N",
+"28 W",
+"Z"
+],
+"test_refs": [
+"04440907.AC/12-04-2017"
+],
+"page": 53
+},
+{
+"sheet": 53,
+"supplier": "Electro-Adapter",
+"mfr_designation": "100-85049/53",
+"mfr_lines": [
+"100-85049/53 03 A",
+"thru N",
+"28 W"
+],
+"gov_lines": [
+"M85049/53 03 A",
+"thru N",
+"28 W"
+],
+"test_refs": [
+"04408001.AJ/12-04-2017"
+],
+"page": 53
+},
+{
+"sheet": 53,
+"supplier": "Glenair, Inc.",
+"mfr_designation": "GS85049/53",
+"mfr_lines": [
+"GS85049/53 03 C",
+"thru M",
+"28 NF",
+"MT",
+"AL",
+"ZR"
+],
+"gov_lines": [
+"M85049/53 03 A",
+"thru N",
+"28 W",
+"X",
+"Y",
+"Z"
+],
+"test_refs": [
+"04410202.AB/12-04-2017"
+],
+"page": 53
+},
+{
+"sheet": 53,
+"supplier": "Joslyn Sunbank Corporation",
+"mfr_designation": "S85049/53",
+"mfr_lines": [
+"S85049/53 03 A",
+"thru N",
+"28 W"
+],
+"gov_lines": [
+"M85049/53 03 A",
+"thru N",
+"28 W"
+],
+"test_refs": [
+"04430601.AM/12-04-2017"
+],
+"page": 53
+},
+{
+"sheet": 54,
+"supplier": "Amphenol India",
+"mfr_designation": "A85049/54",
+"mfr_lines": [
+"A85049/54 03 A",
+"thru N",
+"28 W",
+"Z"
+],
+"gov_lines": [
+"M85049/54 03 A",
+"thru N",
+"28 W",
+"Z"
+],
+"test_refs": [
+"04440907.AC/12-04-2017"
+],
+"page": 54
+},
+{
+"sheet": 54,
+"supplier": "Electro-Adapter",
+"mfr_designation": "100-85049/54",
+"mfr_lines": [
+"100-85049/54 03 A",
+"thru N",
+"28 W"
+],
+"gov_lines": [
+"M85049/54 03 A",
+"thru N",
+"28 W"
+],
+"test_refs": [
+"04408001.AJ/12-04-2017"
+],
+"page": 54
+},
+{
+"sheet": 54,
+"supplier": "Glenair, Inc.",
+"mfr_designation": "GS85049/54",
+"mfr_lines": [
+"GS85049/54 03 C",
+"thru M",
+"28 NF",
+"MT",
+"AL",
+"ZR"
+],
+"gov_lines": [
+"M85049/54 03 A",
+"thru N",
+"28 W",
+"X",
+"Y",
+"Z"
+],
+"test_refs": [
+"04410202.AB/12-04-2017"
+],
+"page": 54
+},
+{
+"sheet": 54,
+"supplier": "Joslyn Sunbank Corporation",
+"mfr_designation": "S85049/54",
+"mfr_lines": [
+"S85049/54 03 A",
+"thru N",
+"28 W"
+],
+"gov_lines": [
+"M85049/54 03 A",
+"thru N",
+"28 W"
+],
+"test_refs": [
+"04430601.AM/12-04-2017"
+],
+"page": 54
+},
+{
+"sheet": 55,
+"supplier": "Amphenol India",
+"mfr_designation": "A85049/55",
+"mfr_lines": [
+"A85049/55 - 03 A",
+"N thru N",
+"S 28 W",
+"T Z",
+"G",
+"H"
+],
+"gov_lines": [
+"M85049/55 - 03 A",
+"N thru N",
+"S 28 W",
+"T Z",
+"G",
+"H"
+],
+"test_refs": [
+"04440907.AC/12-04-2017"
+],
+"page": 55
+},
+{
+"sheet": 55,
+"supplier": "Electro-Adapter",
+"mfr_designation": "100-85049/55",
+"mfr_lines": [
+"100-85049/55 S 03 A",
+"G thru N",
+"28 W"
+],
+"gov_lines": [
+"M85049/55 S 03 A",
+"G thru N",
+"28 W"
+],
+"test_refs": [
+"04408001.AJ/12-04-2017"
+],
+"page": 55
+},
+{
+"sheet": 55,
+"supplier": "Glenair, Inc.",
+"mfr_designation": "A85049/55",
+"mfr_lines": [
+"A85049/55 - 03 C",
+"N thru M",
+"S 28 NF",
+"T MT",
+"G AL",
+"H ZR"
+],
+"gov_lines": [
+"M85049/55 - 03 A",
+"N thru N",
+"S 28 W",
+"T X",
+"G Y",
+"H Z"
+],
+"test_refs": [
+"04410202.AB/12-04-2017"
+],
+"page": 55
+},
+{
+"sheet": 55,
+"supplier": "Joslyn Sunbank Corporation",
+"mfr_designation": "S85049/55",
+"mfr_lines": [
+"S85049/55 - 03 A",
+"N thru N",
+"S 28 W",
+"T",
+"G",
+"H"
+],
+"gov_lines": [
+"M85049/55 - 03 A",
+"N thru N",
+"S 28 W",
+"T",
+"G",
+"H"
+],
+"test_refs": [
+"04430601.AM/12-04-2017"
+],
+"page": 55
+},
+{
+"sheet": 56,
+"supplier": "Amphenol India",
+"mfr_designation": "A85049/56-",
+"mfr_lines": [
+"A85049/56- 8 A",
+"thru N",
+"24 W",
+"Z"
+],
+"gov_lines": [
+"M85049/56- 8 A",
+"thru N",
+"24 W",
+"Z"
+],
+"test_refs": [
+"04440907.AC/12-04-2017"
+],
+"page": 56
+},
+{
+"sheet": 56,
+"supplier": "Electro-Adapter",
+"mfr_designation": "100-85049/56-",
+"mfr_lines": [
+"100-85049/56- 8 A",
+"thru N",
+"28 W"
+],
+"gov_lines": [
+"M85049/56- 8 A",
+"thru N",
+"28 W"
+],
+"test_refs": [
+"04408001.AJ/12-04-2017"
+],
+"page": 56
+},
+{
+"sheet": 56,
+"supplier": "Glenair, Inc.",
+"mfr_designation": "GS85049/56-",
+"mfr_lines": [
+"GS85049/56- 8 C",
+"thru M",
+"24 NF",
+"MT",
+"AL",
+"ZR"
+],
+"gov_lines": [
+"M85049/56- 8 A",
+"thru N",
+"24 W",
+"X",
+"Y",
+"Z"
+],
+"test_refs": [
+"04410202.AB/12-04-2017"
+],
+"page": 56
+},
+{
+"sheet": 57,
+"supplier": "Amphenol India",
+"mfr_designation": "A85049/57",
+"mfr_lines": [
+"A85049/57 - 8 A",
+"N thru N",
+"S 24 W",
+"G Z",
+"H"
+],
+"gov_lines": [
+"M85049/57 - 8 A",
+"N thru N",
+"S 24 W",
+"G Z",
+"H"
+],
+"test_refs": [
+"04440907.AC/12-04-2017"
+],
+"page": 57
+},
+{
+"sheet": 57,
+"supplier": "Glenair, Inc.",
+"mfr_designation": "GS85049/57",
+"mfr_lines": [
+"GS85049/57 - 8 C",
+"N thru M",
+"S 24 NF",
+"G MT",
+"H AL",
+"ZR"
+],
+"gov_lines": [
+"M85049/57 - 8 A",
+"N thru N",
+"S 24 W",
+"G X",
+"H Y",
+"Z"
+],
+"test_refs": [
+"04410202.AB/12-04-2017"
+],
+"page": 57
+},
+{
+"sheet": 57,
+"supplier": "Joslyn Sunbank Corporation",
+"mfr_designation": "GS85049/57",
+"mfr_lines": [
+"GS85049/57 - 8 A",
+"N thru N",
+"S 24 W",
+"G",
+"H"
+],
+"gov_lines": [
+"M85049/57 - 8 A",
+"N thru N",
+"S 24 W",
+"G",
+"H"
+],
+"test_refs": [
+"04430601.AM/12-04-2017"
+],
+"page": 57
+},
+{
+"sheet": 58,
+"supplier": "Glenair, Inc.",
+"mfr_designation": "GS85049/58-",
+"mfr_lines": [
+"GS85049/58- 8 M",
+"thru (omit for NF)",
+"24 MT",
+"AL",
+"ZR"
+],
+"gov_lines": [
+"M85049/58- 8 N",
+"thru (omit for W)",
+"24 X",
+"Y",
+"Z"
+],
+"test_refs": [
+"04410202.AB/12-04-2017"
+],
+"page": 58
+},
+{
+"sheet": 58,
+"supplier": "Joslyn Sunbank Corporation",
+"mfr_designation": "S85049/58-",
+"mfr_lines": [
+"S85049/58- 8 N",
+"thru (omit for W)",
+"24"
+],
+"gov_lines": [
+"M85049/58- 8 N",
+"thru (omit for W)",
+"24"
+],
+"test_refs": [
+"04430601.AM/12-04-2017"
+],
+"page": 58
+},
+{
+"sheet": 59,
+"supplier": "Electro-Adapter",
+"mfr_designation": "100-85049/59",
+"mfr_lines": [
+"100-85049/59 A 12",
+"W thru",
+"44"
+],
+"gov_lines": [
+"M85049/59 A 12",
+"W thru",
+"44"
+],
+"test_refs": [
+"04408001.AJ/12-04-2017"
+],
+"page": 59
+},
+{
+"sheet": 59,
+"supplier": "Glenair, Inc.",
+"mfr_designation": "GS85049/59",
+"mfr_lines": [
+"GS85049/59 C 12",
+"NF thru",
+"MT 44",
+"AL",
+"ZR"
+],
+"gov_lines": [
+"M85049/59 A 12",
+"W thru",
+"X 44",
+"Y",
+"Z"
+],
+"test_refs": [
+"04410202.AB/12-04-2017"
+],
+"page": 59
+},
+{
+"sheet": 59,
+"supplier": "Joslyn Sunbank Corporation",
+"mfr_designation": "S85049/59",
+"mfr_lines": [
+"S85049/59 A 12",
+"W thru",
+"44"
+],
+"gov_lines": [
+"M85049/59 A 12",
+"W thru",
+"44"
+],
+"test_refs": [
+"04430601.AM/12-04-2017"
+],
+"page": 59
+},
+{
+"sheet": 59,
+"supplier": "TE Connectivity",
+"mfr_designation": "R85049/59",
+"mfr_lines": [
+"R85049/59 W 12",
+"Z thru",
+"44"
+],
+"gov_lines": [
+"M85049/59 W 12",
+"Z thru",
+"44"
+],
+"test_refs": [
+"04420210.AB/12-04-2017"
+],
+"page": 59
+},
+{
+"sheet": 60,
+"supplier": "Amphenol India",
+"mfr_designation": "A85049/60-",
+"mfr_lines": [
+"A85049/60- 1 A 3",
+"N thru",
+"W 61",
+"Z"
+],
+"gov_lines": [
+"M85049/60- 1 A 3",
+"N thru",
+"W 61",
+"Z"
+],
+"test_refs": [
+"04440907.AC/12-04-2017"
+],
+"page": 60
+},
+{
+"sheet": 60,
+"supplier": "Amphenol India",
+"mfr_designation": "A85049/60-",
+"mfr_lines": [
+"A85049/60- 2G 3 A",
+"thru N",
+"61 W",
+"Z"
+],
+"gov_lines": [
+"M85049/60- 2G 3 A",
+"thru N",
+"61 W",
+"Z"
+],
+"test_refs": [
+"04440907.AC/12-04-2017"
+],
+"page": 60
+},
+{
+"sheet": 60,
+"supplier": "Electro-Adapter",
+"mfr_designation": "100-85049/60-",
+"mfr_lines": [
+"100-85049/60- 1 A 3",
+"N thru",
+"W 61"
+],
+"gov_lines": [
+"M85049/60- 1 A 3",
+"N thru",
+"W 61"
+],
+"test_refs": [
+"04408001.AJ/12-04-2017"
+],
+"page": 60
+},
+{
+"sheet": 60,
+"supplier": "Electro-Adapter",
+"mfr_designation": "100-85049/60-",
+"mfr_lines": [
+"100-85049/60- 2G 3 A",
+"thru N",
+"61 W"
+],
+"gov_lines": [
+"M85049/60- 2G 3 A",
+"thru N",
+"61 W"
+],
+"test_refs": [
+"04408001.AJ/12-04-2017"
+],
+"page": 60
+},
+{
+"sheet": 60,
+"supplier": "Glenair, Inc.",
+"mfr_designation": "GS85049/60-",
+"mfr_lines": [
+"GS85049/60- 1 C 3",
+"M thru",
+"NF 61",
+"MT",
+"AL",
+"AR"
+],
+"gov_lines": [
+"M85049/60- 1 A 3",
+"N thru",
+"W 61",
+"X",
+"Y",
+"Z"
+],
+"test_refs": [
+"04410202.AB/12-04-2017"
+],
+"page": 60
+},
+{
+"sheet": 60,
+"supplier": "Glenair, Inc.",
+"mfr_designation": "GS85049/60-",
+"mfr_lines": [
+"GS85049/60- 2G 3 C",
+"thru M",
+"61 NF",
+"MT",
+"AL",
+"AR"
+],
+"gov_lines": [
+"M85049/60- 2G 3 A",
+"thru N",
+"61 W",
+"X",
+"Y",
+"Z"
+],
+"test_refs": [
+"04410202.AB/12-04-2017"
+],
+"page": 60
+},
+{
+"sheet": 60,
+"supplier": "Joslyn Sunbank Corporation",
+"mfr_designation": "S85049/60-",
+"mfr_lines": [
+"S85049/60- 1 A 3",
+"N thru",
+"W 61"
+],
+"gov_lines": [
+"M85049/60- 1 A 3",
+"N thru",
+"W 61"
+],
+"test_refs": [
+"04430601.AM/12-04-2017"
+],
+"page": 61
+},
+{
+"sheet": 60,
+"supplier": "Joslyn Sunbank Corporation",
+"mfr_designation": "S85049/60-",
+"mfr_lines": [
+"S85049/60- 2G 3 A",
+"thru N",
+"61 W"
+],
+"gov_lines": [
+"M85049/60- 2G 3 A",
+"thru N",
+"61 W"
+],
+"test_refs": [
+"04430601.AM/12-04-2017"
+],
+"page": 61
+},
+{
+"sheet": 60,
+"supplier": "TE Connectivity",
+"mfr_designation": "R85049/60-",
+"mfr_lines": [
+"R85049/60- 1 N 3",
+"W thru",
+"Z 61"
+],
+"gov_lines": [
+"M85049/60- 1 N 3",
+"W thru",
+"Z 61"
+],
+"test_refs": [
+"04420210.AB/12-04-2017"
+],
+"page": 61
+},
+{
+"sheet": 60,
+"supplier": "TE Connectivity",
+"mfr_designation": "R85049/60-",
+"mfr_lines": [
+"R85049/60- 2G 3 N",
+"thru W",
+"61 Z"
+],
+"gov_lines": [
+"M85049/60- 2G 3 N",
+"thru W",
+"61 Z"
+],
+"test_refs": [
+"04420210.AB/12-04-2017"
+],
+"page": 61
+},
+{
+"sheet": 61,
+"supplier": "Electro-Adapter",
+"mfr_designation": "100-85049/61-",
+"mfr_lines": [
+"100-85049/61- 8 N",
+"thru (omit for W)",
+"24"
+],
+"gov_lines": [
+"M85049/61- 8 N",
+"thru (omit for W)",
+"24"
+],
+"test_refs": [
+"04408001.AJ/12-04-2017"
+],
+"page": 62
+},
+{
+"sheet": 61,
+"supplier": "Glenair, Inc.",
+"mfr_designation": "GS85049/61-",
+"mfr_lines": [
+"GS85049/61- 8 M",
+"thru (omit for NF)",
+"24 MT",
+"AL",
+"ZR"
+],
+"gov_lines": [
+"M85049/61- 8 N",
+"thru (omit for W)",
+"24 X",
+"Y",
+"Z"
+],
+"test_refs": [
+"04410202.AB/12-04-2017"
+],
+"page": 62
+},
+{
+"sheet": 61,
+"supplier": "Joslyn Sunbank Corporation",
+"mfr_designation": "S85049/61-",
+"mfr_lines": [
+"S85049/61- 8 N",
+"thru (omit for W)",
+"24"
+],
+"gov_lines": [
+"M85049/61- 8 N",
+"thru (omit for W)",
+"24"
+],
+"test_refs": [
+"04430601.AM/12-04-2017"
+],
+"page": 62
+},
+{
+"sheet": 62,
+"supplier": "Amphenol India",
+"mfr_designation": "A85049/62",
+"mfr_lines": [
+"A85049/62 08 A D",
+"thru N (omit for none)",
+"24 W",
+"Z"
+],
+"gov_lines": [
+"M85049/62 08 A D",
+"thru N (omit for none)",
+"24 W",
+"Z"
+],
+"test_refs": [
+"04440907.AC/12-04-2017"
+],
+"page": 63
+},
+{
+"sheet": 62,
+"supplier": "Electro-Adapter",
+"mfr_designation": "100-85049/62",
+"mfr_lines": [
+"100-85049/62 08 A D",
+"thru N (omit for none)",
+"24 W"
+],
+"gov_lines": [
+"M85049/62 08 A D",
+"thru N (omit for none)",
+"24 W"
+],
+"test_refs": [
+"04408001.AJ/12-04-2017"
+],
+"page": 63
+},
+{
+"sheet": 62,
+"supplier": "Glenair, Inc.",
+"mfr_designation": "GS85049/62",
+"mfr_lines": [
+"GS85049/62 08 C D",
+"thru M (omit for none)",
+"24 NF",
+"MT",
+"AL",
+"ZR"
+],
+"gov_lines": [
+"M85049/62 08 A D",
+"thru N (omit for none)",
+"24 W",
+"X",
+"Y",
+"Z"
+],
+"test_refs": [
+"04410202.AB/12-04-2017"
+],
+"page": 63
+},
+{
+"sheet": 62,
+"supplier": "Joslyn Sunbank Corporation",
+"mfr_designation": "S85049/62",
+"mfr_lines": [
+"S85049/62 08 A D",
+"thru N (omit for none)",
+"24 W"
+],
+"gov_lines": [
+"M85049/62 08 A D",
+"thru N (omit for none)",
+"24 W"
+],
+"test_refs": [
+"04430601.AM/12-04-2017"
+],
+"page": 63
+},
+{
+"sheet": 62,
+"supplier": "Souriau",
+"mfr_designation": "8TAB03A",
+"mfr_lines": [
+"8TAB03A 08 A D",
+"thru F (omit for none)",
+"24 W"
+],
+"gov_lines": [
+"M85049/62 08 A D",
+"thru N (omit for none)",
+"24 W"
+],
+"test_refs": [
+"04435006.AB/12-04-2017"
+],
+"page": 63
+},
+{
+"sheet": 62,
+"supplier": "TE Connectivity",
+"mfr_designation": "R85049/62",
+"mfr_lines": [
+"R85049/62 08 N D",
+"thru W (omit for none)",
+"24 Z"
+],
+"gov_lines": [
+"M85049/62 08 N D",
+"thru W (omit for none)",
+"24 Z"
+],
+"test_refs": [
+"04420210.AB/12-04-2017"
+],
+"page": 63
+},
+{
+"sheet": 63,
+"supplier": "Amphenol India",
+"mfr_designation": "A85049/63",
+"mfr_lines": [
+"A85049/63 - 8 A",
+"N thru N",
+"S 24 W",
+"G Z",
+"H"
+],
+"gov_lines": [
+"M85049/63 - 8 A",
+"N thru N",
+"S 24 W",
+"G Z",
+"H"
+],
+"test_refs": [
+"04440907.AC/12-04-2017"
+],
+"page": 64
+},
+{
+"sheet": 63,
+"supplier": "Electro-Adapter",
+"mfr_designation": "100-85049/63",
+"mfr_lines": [
+"100-85049/63 - 8 A",
+"S thru N",
+"G 24 W"
+],
+"gov_lines": [
+"M85049/63 - 8 A",
+"S thru N",
+"G 24 W"
+],
+"test_refs": [
+"04408001.AJ/12-04-2017"
+],
+"page": 64
+},
+{
+"sheet": 63,
+"supplier": "Glenair, Inc.",
+"mfr_designation": "GS85049/63",
+"mfr_lines": [
+"GS85049/63 - 8 C",
+"N thru M",
+"S 24 NF",
+"G MT",
+"H AL",
+"ZR"
+],
+"gov_lines": [
+"M85049/63 - 8 A",
+"N thru N",
+"S 24 W",
+"G X",
+"H Y",
+"Z"
+],
+"test_refs": [
+"04410202.AB/12-04-2017"
+],
+"page": 64
+},
+{
+"sheet": 63,
+"supplier": "Joslyn Sunbank Corporation",
+"mfr_designation": "S85049/63",
+"mfr_lines": [
+"S85049/63 - 8 A",
+"G thru N",
+"H 24 W"
+],
+"gov_lines": [
+"M85049/63 - 8 A",
+"G thru N",
+"H 24 W"
+],
+"test_refs": [
+"04430601.AM/12-04-2017"
+],
+"page": 64
+},
+{
+"sheet": 69,
+"supplier": "Amphenol India",
+"mfr_designation": "A85049/69",
+"mfr_lines": [
+"A85049/69 9 A D",
+"thru N (omit for none)",
+"25 W",
+"Z"
+],
+"gov_lines": [
+"M85049/69 9 A D",
+"thru N (omit for none)",
+"25 W",
+"Z"
+],
+"test_refs": [
+"04440907.AC/12-04-2017"
+],
+"page": 65
+},
+{
+"sheet": 69,
+"supplier": "Electro-Adapter",
+"mfr_designation": "100-85049/69",
+"mfr_lines": [
+"100-85049/69 9 A D",
+"thru N (omit for none)",
+"25 W"
+],
+"gov_lines": [
+"M85049/69 9 A D",
+"thru N (omit for none)",
+"25 W"
+],
+"test_refs": [
+"04408001.AJ/12-04-2017"
+],
+"page": 65
+},
+{
+"sheet": 69,
+"supplier": "Glenair, Inc.",
+"mfr_designation": "GS85049/69",
+"mfr_lines": [
+"GS85049/69 9 C D",
+"thru M (omit for none)",
+"25 NF",
+"MT",
+"AL",
+"ZR"
+],
+"gov_lines": [
+"M85049/69 9 A D",
+"thru N (omit for none)",
+"25 W",
+"X",
+"Y",
+"Z"
+],
+"test_refs": [
+"04410202.AB/12-04-2017"
+],
+"page": 65
+},
+{
+"sheet": 69,
+"supplier": "Joslyn Sunbank Corporation",
+"mfr_designation": "S85049/69",
+"mfr_lines": [
+"S85049/69 9 A D",
+"thru N (omit for none)",
+"25 W"
+],
+"gov_lines": [
+"M85049/69 9 A D",
+"thru N (omit for none)",
+"25 W"
+],
+"test_refs": [
+"04430601.AM/12-04-2017"
+],
+"page": 65
+},
+{
+"sheet": 69,
+"supplier": "Souriau",
+"mfr_designation": "8DAB03A",
+"mfr_lines": [
+"8DAB03A 9 A D",
+"thru F (omit for none)",
+"25 W"
+],
+"gov_lines": [
+"M85049/69 9 A D",
+"thru N (omit for none)",
+"25 W"
+],
+"test_refs": [
+"04435006.AB/12-04-2017"
+],
+"page": 65
+},
+{
+"sheet": 69,
+"supplier": "TE Connectivity",
+"mfr_designation": "R85049/69",
+"mfr_lines": [
+"R85049/69 9 N D",
+"thru W (omit for none)",
+"25 Z"
+],
+"gov_lines": [
+"M85049/69 9 N D",
+"thru W (omit for none)",
+"25 Z"
+],
+"test_refs": [
+"04420210.AB/12-04-2017"
+],
+"page": 65
+},
+{
+"sheet": 74,
+"supplier": "Glenair, Inc.",
+"mfr_designation": "GS85049/74-",
+"mfr_lines": [
+"GS85049/74- 8 -1",
+"thru -2",
+"24"
+],
+"gov_lines": [
+"M85049/74- 8 -1",
+"thru -2",
+"24"
+],
+"test_refs": [
+"04410202.AF/06-03-2019"
+],
+"page": 66
+},
+{
+"sheet": 75,
+"supplier": "Glenair, Inc.",
+"mfr_designation": "GS85049/75-",
+"mfr_lines": [
+"GS85049/75- 8 -1",
+"thru -2",
+"24"
+],
+"gov_lines": [
+"M85049/75- 8 -1",
+"thru -2",
+"24"
+],
+"test_refs": [
+"04410202.AB/12-04-2017"
+],
+"page": 66
+},
+{
+"sheet": 76,
+"supplier": "Amphenol India",
+"mfr_designation": "A85049/76-",
+"mfr_lines": [
+"A85049/76- 08 N 01",
+"thru W thru",
+"24 Z 10"
+],
+"gov_lines": [
+"M85049/76- 08 N 01",
+"thru W thru",
+"24 Z 10"
+],
+"test_refs": [
+"04440907.AC/12-04-2017"
+],
+"page": 67
+},
+{
+"sheet": 76,
+"supplier": "Glenair, Inc.",
+"mfr_designation": "GS85049/76-",
+"mfr_lines": [
+"GS85049/76- 08 M 01",
+"thru NF thru",
+"24 MT 10",
+"ZR"
+],
+"gov_lines": [
+"M85049/76- 08 N 01",
+"thru W thru",
+"24 X 10",
+"Z"
+],
+"test_refs": [
+"04410202.AB/12-04-2017"
+],
+"page": 67
+},
+{
+"sheet": 76,
+"supplier": "Joslyn Sunbank Corporation",
+"mfr_designation": "S85049/76-",
+"mfr_lines": [
+"S85049/76- 08 N 01",
+"thru W thru",
+"24 10"
+],
+"gov_lines": [
+"M85049/76- 08 N 01",
+"thru W thru",
+"24 10"
+],
+"test_refs": [
+"04430601.AM/12-04-2017"
+],
+"page": 67
+},
+{
+"sheet": 77,
+"supplier": "Amphenol India",
+"mfr_designation": "A85049/77-",
+"mfr_lines": [
+"A85049/77- 08 N 01",
+"thru W thru",
+"24 Z 10"
+],
+"gov_lines": [
+"M85049/77- 08 N 01",
+"thru W thru",
+"24 Z 10"
+],
+"test_refs": [
+"04440907.AC/12-04-2017"
+],
+"page": 68
+},
+{
+"sheet": 77,
+"supplier": "Glenair, Inc.",
+"mfr_designation": "GS85049/77-",
+"mfr_lines": [
+"GS85049/77- 08 M 01",
+"thru NF thru",
+"24 MT 10",
+"ZR"
+],
+"gov_lines": [
+"M85049/77- 08 N 01",
+"thru W thru",
+"24 X 10",
+"Z"
+],
+"test_refs": [
+"04410202.AB/12-04-2017"
+],
+"page": 68
+},
+{
+"sheet": 77,
+"supplier": "Joslyn Sunbank Corporation",
+"mfr_designation": "S85049/77-",
+"mfr_lines": [
+"S85049/77- 08 N 01",
+"thru W thru",
+"24 10"
+],
+"gov_lines": [
+"M85049/77- 08 N 01",
+"thru W thru",
+"24 10"
+],
+"test_refs": [
+"04430601.AM/12-04-2017"
+],
+"page": 68
+},
+{
+"sheet": 78,
+"supplier": "Amphenol India",
+"mfr_designation": "A85049/78-",
+"mfr_lines": [
+"A85049/78- 09 N 01",
+"thru W thru",
+"25 Z 10"
+],
+"gov_lines": [
+"M85049/78- 09 N 01",
+"thru W thru",
+"25 Z 10"
+],
+"test_refs": [
+"04440907.AC/12-04-2017"
+],
+"page": 69
+},
+{
+"sheet": 78,
+"supplier": "Glenair, Inc.",
+"mfr_designation": "GS85049/78-",
+"mfr_lines": [
+"GS85049/78- 09 M 01",
+"thru NF thru",
+"25 MT 10",
+"ZR"
+],
+"gov_lines": [
+"M85049/78- 09 N 01",
+"thru W thru",
+"25 X 10",
+"Z"
+],
+"test_refs": [
+"04410202.AB/12-04-2017"
+],
+"page": 69
+},
+{
+"sheet": 78,
+"supplier": "Joslyn Sunbank Corporation",
+"mfr_designation": "S85049/78-",
+"mfr_lines": [
+"S85049/78- 09 N 01",
+"thru W thru",
+"25 10"
+],
+"gov_lines": [
+"M85049/78- 09 N 01",
+"thru W thru",
+"25 10"
+],
+"test_refs": [
+"04430601.AM/12-04-2017"
+],
+"page": 69
+},
+{
+"sheet": 79,
+"supplier": "Amphenol India",
+"mfr_designation": "A85049/79-",
+"mfr_lines": [
+"A85049/79- 09 N 01",
+"thru W thru",
+"25 Z 10"
+],
+"gov_lines": [
+"M85049/79- 09 N 01",
+"thru W thru",
+"25 Z 10"
+],
+"test_refs": [
+"04440907.AC/12-04-2017"
+],
+"page": 70
+},
+{
+"sheet": 79,
+"supplier": "Glenair, Inc.",
+"mfr_designation": "GS85049/79-",
+"mfr_lines": [
+"GS85049/79- 09 M 01",
+"thru NF thru",
+"25 MT 10",
+"ZR"
+],
+"gov_lines": [
+"M85049/79- 09 N 01",
+"thru W thru",
+"25 X 10",
+"Z"
+],
+"test_refs": [
+"04410202.AB/12-04-2017"
+],
+"page": 70
+},
+{
+"sheet": 79,
+"supplier": "Joslyn Sunbank Corporation",
+"mfr_designation": "S85049/79-",
+"mfr_lines": [
+"S85049/79- 09 N 01",
+"thru W thru",
+"25 10"
+],
+"gov_lines": [
+"M85049/79- 09 N 01",
+"thru W thru",
+"25 10"
+],
+"test_refs": [
+"04430601.AM/12-04-2017"
+],
+"page": 70
+},
+{
+"sheet": 80,
+"supplier": "Amphenol Aerospace",
+"mfr_designation": "T3-4012-58P",
+"mfr_lines": [
+"T3-4012-58P",
+"T3-4008-59P"
+],
+"gov_lines": [
+"M85049/80- 8",
+"12"
+],
+"test_refs": [
+"04401401.AH/03-06-2019"
+],
+"page": 71
+},
+{
+"sheet": 80,
+"supplier": "Glenair, Inc.",
+"mfr_designation": "GS85049/80-",
+"mfr_lines": [
+"GS85049/80- 8",
+"12",
+"16"
+],
+"gov_lines": [
+"M85049/80- 8",
+"12",
+"16"
+],
+"test_refs": [
+"04410202.AB/12-04-2017"
+],
+"page": 71
+},
+{
+"sheet": 81,
+"supplier": "Amphenol Aerospace",
+"mfr_designation": "T3-4010-59P",
+"mfr_lines": [
+"T3-4010-59P"
+],
+"gov_lines": [
+"M85049/81- 10"
+],
+"test_refs": [],
+"page": 71
+},
+{
+"sheet": 81,
+"supplier": "Glenair, Inc.",
+"mfr_designation": "GS85049/81-10",
+"mfr_lines": [
+"GS85049/81-10"
+],
+"gov_lines": [
+"M85049/81- 10"
+],
+"test_refs": [
+"04401401.AH/03-06-2019"
+],
+"page": 71
+},
+{
+"sheet": 82,
+"supplier": "Amphenol India",
+"mfr_designation": "A85049/82",
+"mfr_lines": [
+"A85049/82 - 08 N 02",
+"N thru P 03",
+"61 W",
+"Z",
+"ZP"
+],
+"gov_lines": [
+"M85049/82 - 08 N 02",
+"N thru P 03",
+"61 W",
+"Z",
+"ZP"
+],
+"test_refs": [
+"04410202.AB/12-04-2017",
+"04440907.AD/4-25-2017"
+],
+"page": 72
+},
+{
+"sheet": 82,
+"supplier": "Electro-Adapter",
+"mfr_designation": "100-85049/82",
+"mfr_lines": [
+"100-85049/82 - 08 N 02",
+"thru P 03",
+"28 W"
+],
+"gov_lines": [
+"M85049/82 - 08 N 02",
+"thru P 03",
+"28 W"
+],
+"test_refs": [
+"04408001.AJ/12-04-2017"
+],
+"page": 72
+},
+{
+"sheet": 82,
+"supplier": "Glenair, Inc.",
+"mfr_designation": "GS85049/82",
+"mfr_lines": [
+"GS85049/82 - 08 M 02",
+"N thru NFP 03",
+"61 NF",
+"MT",
+"ZR",
+"ALP",
+"ZS"
+],
+"gov_lines": [
+"M85049/82 - 08 N 02",
+"N thru P 03",
+"61 W",
+"X",
+"Z",
+"YP",
+"ZP"
+],
+"test_refs": [
+"04410202.AB/12-04-2017"
+],
+"page": 72
+},
+{
+"sheet": 82,
+"supplier": "Joslyn Sunbank Corporation",
+"mfr_designation": "S85049/82",
+"mfr_lines": [
+"S85049/82 - 08 N 02",
+"N thru P 03",
+"61 W"
+],
+"gov_lines": [
+"M85049/82 - 08 N 02",
+"N thru P 03",
+"61 W"
+],
+"test_refs": [
+"04430601.AM/12-04-2017"
+],
+"page": 72
+},
+{
+"sheet": 82,
+"supplier": "TE Connectivity",
+"mfr_designation": "R85049/82",
+"mfr_lines": [
+"R85049/82 - 08 N 02",
+"thru P 03",
+"61 W",
+"Z"
+],
+"gov_lines": [
+"M85049/82 - 08 N 02",
+"thru P 03",
+"61 W",
+"Z"
+],
+"test_refs": [
+"04420210.AB/12-04-2017"
+],
+"page": 72
+},
+{
+"sheet": 83,
+"supplier": "Amphenol India",
+"mfr_designation": "A85049/83",
+"mfr_lines": [
+"A85049/83 - 08 N 02",
+"N thru P 03",
+"28 W",
+"Z",
+"ZP"
+],
+"gov_lines": [
+"M85049/83 - 08 N 02",
+"N thru P 03",
+"28 W",
+"Z",
+"ZP"
+],
+"test_refs": [
+"04440907.AD/4-25-2017"
+],
+"page": 73
+},
+{
+"sheet": 83,
+"supplier": "Electro-Adapter",
+"mfr_designation": "100-85049/83",
+"mfr_lines": [
+"100-85049/83 - 08 N 02",
+"thru P 03",
+"28 W"
+],
+"gov_lines": [
+"M85049/83 - 08 N 02",
+"thru P 03",
+"28 W"
+],
+"test_refs": [
+"04408001.AJ/12-04-2017"
+],
+"page": 73
+},
+{
+"sheet": 83,
+"supplier": "Glenair, Inc.",
+"mfr_designation": "GS85049/83",
+"mfr_lines": [
+"GS85049/83 - 08 M 02",
+"N thru NFP 03",
+"28 NF",
+"MT",
+"ZR",
+"ALP",
+"ZS"
+],
+"gov_lines": [
+"M85049/83 - 08 N 02",
+"N thru P 03",
+"28 W",
+"X",
+"Z",
+"YP",
+"ZP"
+],
+"test_refs": [
+"04410202.AB/12-04-2017"
+],
+"page": 73
+},
+{
+"sheet": 83,
+"supplier": "Joslyn Sunbank Corporation",
+"mfr_designation": "S85049/83",
+"mfr_lines": [
+"S85049/83 - 08 N 02",
+"N thru P 03",
+"28 W"
+],
+"gov_lines": [
+"M85049/83 - 08 N 02",
+"N thru P 03",
+"28 W"
+],
+"test_refs": [
+"04430601.AM/12-04-2017"
+],
+"page": 73
+},
+{
+"sheet": 83,
+"supplier": "TE Connectivity",
+"mfr_designation": "R85049/83",
+"mfr_lines": [
+"R85049/83 - 08 N 02",
+"thru P 03",
+"28 W",
+"Z"
+],
+"gov_lines": [
+"M85049/83 - 08 N 02",
+"thru P 03",
+"28 W",
+"Z"
+],
+"test_refs": [
+"04420210.AB/12-04-2017"
+],
+"page": 73
+},
+{
+"sheet": 84,
+"supplier": "Amphenol India",
+"mfr_designation": "A85049/84",
+"mfr_lines": [
+"A85049/84 - 08 N 02",
+"N thru P 03",
+"28 W",
+"Z",
+"ZP"
+],
+"gov_lines": [
+"M85049/84 - 08 N 02",
+"N thru P 03",
+"28 W",
+"Z",
+"ZP"
+],
+"test_refs": [
+"04440907.AD/4-25-2017"
+],
+"page": 74
+},
+{
+"sheet": 84,
+"supplier": "Electro-Adapter",
+"mfr_designation": "100-85049/84",
+"mfr_lines": [
+"100-85049/84 - 08 N 02",
+"thru P 03",
+"28 W"
+],
+"gov_lines": [
+"M85049/84 - 08 N 02",
+"thru P 03",
+"28 W"
+],
+"test_refs": [
+"04408001.AJ/12-04-2017"
+],
+"page": 74
+},
+{
+"sheet": 84,
+"supplier": "Glenair, Inc.",
+"mfr_designation": "GS85049/84",
+"mfr_lines": [
+"GS85049/84 - 08 M 02",
+"N thru NFP 03",
+"28 NF",
+"MT",
+"ZR",
+"ALP",
+"ZS"
+],
+"gov_lines": [
+"M85049/84 - 08 N 02",
+"N thru P 03",
+"28 W",
+"X",
+"Z",
+"YP",
+"ZP"
+],
+"test_refs": [
+"04410202.AB/12-04-2017"
+],
+"page": 74
+},
+{
+"sheet": 84,
+"supplier": "Joslyn Sunbank Corporation",
+"mfr_designation": "S85049/84",
+"mfr_lines": [
+"S85049/84 - 08 N 02",
+"N thru P 03",
+"28 W"
+],
+"gov_lines": [
+"M85049/84 - 08 N 02",
+"N thru P 03",
+"28 W"
+],
+"test_refs": [
+"04430601.AM/12-04-2017"
+],
+"page": 74
+},
+{
+"sheet": 84,
+"supplier": "TE Connectivity",
+"mfr_designation": "R85049/84",
+"mfr_lines": [
+"R85049/84 - 08 N 02",
+"thru P 03",
+"28 W",
+"Z"
+],
+"gov_lines": [
+"M85049/84 - 08 N 02",
+"thru P 03",
+"28 W",
+"Z"
+],
+"test_refs": [
+"04420210.AB/12-04-2017"
+],
+"page": 74
+},
+{
+"sheet": 85,
+"supplier": "Amphenol India",
+"mfr_designation": "A85049/85",
+"mfr_lines": [
+"A85049/85 - 08 N 01",
+"N thru P 02",
+"24 W",
+"Z",
+"ZP"
+],
+"gov_lines": [
+"M85049/85 - 08 N 01",
+"N thru P 02",
+"24 W",
+"Z",
+"ZP"
+],
+"test_refs": [
+"04440907.AD/4-25-2017"
+],
+"page": 75
+},
+{
+"sheet": 85,
+"supplier": "Electro-Adapter",
+"mfr_designation": "100-85049/85",
+"mfr_lines": [
+"100-85049/85 - 08 N 01",
+"thru P 02",
+"24 W"
+],
+"gov_lines": [
+"M85049/85 - 08 N 01",
+"thru P 02",
+"24 W"
+],
+"test_refs": [
+"04408001.AJ/12-04-2017"
+],
+"page": 75
+},
+{
+"sheet": 85,
+"supplier": "Glenair, Inc.",
+"mfr_designation": "GS85049/85",
+"mfr_lines": [
+"GS85049/85 - 08 M 01",
+"N thru NFP 02",
+"24 NF",
+"MT",
+"ZR",
+"ALP",
+"ZS"
+],
+"gov_lines": [
+"M85049/85 - 08 N 01",
+"N thru P 02",
+"24 W",
+"X",
+"Z",
+"YP",
+"ZP"
+],
+"test_refs": [
+"04410202.AB/12-04-2017"
+],
+"page": 75
+},
+{
+"sheet": 85,
+"supplier": "Joslyn Sunbank Corporation",
+"mfr_designation": "S85049/85",
+"mfr_lines": [
+"S85049/85 - 08 N 01",
+"N thru P 02",
+"24 W"
+],
+"gov_lines": [
+"M85049/85 - 08 N 01",
+"N thru P 02",
+"24 W"
+],
+"test_refs": [
+"04430601.AM/12-04-2017"
+],
+"page": 75
+},
+{
+"sheet": 85,
+"supplier": "Souriau",
+"mfr_designation": "8TAB05A",
+"mfr_lines": [
+"8TAB05A - 08 F S 01",
+"thru W 02",
+"24"
+],
+"gov_lines": [
+"M85049/85 - 08 N 01",
+"thru W 02",
+"24"
+],
+"test_refs": [
+"04435006.AB/12-04-2017"
+],
+"page": 75
+},
+{
+"sheet": 85,
+"supplier": "TE Connectivity",
+"mfr_designation": "R85049/85",
+"mfr_lines": [
+"R85049/85 - 08 N 01",
+"thru P 02",
+"24 W",
+"Z"
+],
+"gov_lines": [
+"M85049/85 - 08 N 01",
+"thru P 02",
+"24 W",
+"Z"
+],
+"test_refs": [
+"04420210.AB/12-04-2017"
+],
+"page": 75
+},
+{
+"sheet": 86,
+"supplier": "Amphenol India",
+"mfr_designation": "A85049/86",
+"mfr_lines": [
+"A85049/86 - 08 N 02",
+"N thru P 03",
+"24 W",
+"Z",
+"ZP"
+],
+"gov_lines": [
+"M85049/86 - 08 N 02",
+"N thru P 03",
+"24 W",
+"Z",
+"ZP"
+],
+"test_refs": [
+"04440907.AD/4-25-2017"
+],
+"page": 76
+},
+{
+"sheet": 86,
+"supplier": "Electro-Adapter",
+"mfr_designation": "100-85049/86",
+"mfr_lines": [
+"100-85049/86 - 08 N 02",
+"thru P 03",
+"24 W"
+],
+"gov_lines": [
+"M85049/86 - 08 N 02",
+"thru P 03",
+"24 W"
+],
+"test_refs": [
+"04408001.AJ/12-04-2017"
+],
+"page": 76
+},
+{
+"sheet": 86,
+"supplier": "Glenair, Inc.",
+"mfr_designation": "GS85049/86",
+"mfr_lines": [
+"GS85049/86 - 08 M 02",
+"N thru NFP 03",
+"24 NF",
+"MT",
+"ZR",
+"ALP",
+"ZS"
+],
+"gov_lines": [
+"M85049/86 - 08 N 02",
+"N thru P 03",
+"24 W",
+"X",
+"Z",
+"YP",
+"ZP"
+],
+"test_refs": [
+"04410202.AB/12-04-2017"
+],
+"page": 76
+},
+{
+"sheet": 86,
+"supplier": "Joslyn Sunbank Corporation",
+"mfr_designation": "S85049/86",
+"mfr_lines": [
+"S85049/86 - 08 N 02",
+"N thru P 03",
+"24 W"
+],
+"gov_lines": [
+"M85049/86 - 08 N 02",
+"N thru P 03",
+"24 W"
+],
+"test_refs": [
+"04430601.AM/12-04-2017"
+],
+"page": 76
+},
+{
+"sheet": 86,
+"supplier": "TE Connectivity",
+"mfr_designation": "R85049/86",
+"mfr_lines": [
+"R85049/86 - 08 N 02",
+"thru P 03",
+"24 W",
+"Z"
+],
+"gov_lines": [
+"M85049/86 - 08 N 02",
+"thru P 03",
+"24 W",
+"Z"
+],
+"test_refs": [
+"04420210.AB/12-04-2017"
+],
+"page": 76
+},
+{
+"sheet": 87,
+"supplier": "Amphenol India",
+"mfr_designation": "A85049/87",
+"mfr_lines": [
+"A85049/87 - 08 N 02",
+"N thru P 03",
+"24 W",
+"Z",
+"ZP"
+],
+"gov_lines": [
+"M85049/87 - 08 N 02",
+"N thru P 03",
+"24 W",
+"Z",
+"ZP"
+],
+"test_refs": [
+"04440907.AD/4-25-2017"
+],
+"page": 77
+},
+{
+"sheet": 87,
+"supplier": "Electro-Adapter",
+"mfr_designation": "100-85049/87",
+"mfr_lines": [
+"100-85049/87 - 08 N 02",
+"thru P 03",
+"24 W"
+],
+"gov_lines": [
+"M85049/87 - 08 N 02",
+"thru P 03",
+"24 W"
+],
+"test_refs": [
+"04408001.AJ/12-04-2017"
+],
+"page": 77
+},
+{
+"sheet": 87,
+"supplier": "Glenair, Inc.",
+"mfr_designation": "GS85049/87",
+"mfr_lines": [
+"GS85049/87 - 08 M 02",
+"N thru NFP 03",
+"24 NF",
+"MT",
+"ZR",
+"ALP",
+"ZS"
+],
+"gov_lines": [
+"M85049/87 - 08 N 02",
+"N thru P 03",
+"24 W",
+"X",
+"Z",
+"YP",
+"ZP"
+],
+"test_refs": [
+"04410202.AB/12-04-2017"
+],
+"page": 77
+},
+{
+"sheet": 87,
+"supplier": "Joslyn Sunbank Corporation",
+"mfr_designation": "S85049/87",
+"mfr_lines": [
+"S85049/87 - 08 N 02",
+"N thru P 03",
+"24 W"
+],
+"gov_lines": [
+"M85049/87 - 08 N 02",
+"N thru P 03",
+"24 W"
+],
+"test_refs": [
+"04430601.AM/12-04-2017"
+],
+"page": 77
+},
+{
+"sheet": 87,
+"supplier": "TE Connectivity",
+"mfr_designation": "R85049/87",
+"mfr_lines": [
+"R85049/87 - 08 N 02",
+"thru P 03",
+"24 W",
+"Z"
+],
+"gov_lines": [
+"M85049/87 - 08 N 02",
+"thru P 03",
+"24 W",
+"Z"
+],
+"test_refs": [
+"04420210.AB/12-04-2017"
+],
+"page": 77
+},
+{
+"sheet": 88,
+"supplier": "Amphenol India",
+"mfr_designation": "A85049/88",
+"mfr_lines": [
+"A85049/88 - 9 N 02",
+"N thru P 03",
+"25 W",
+"Z",
+"ZP"
+],
+"gov_lines": [
+"M85049/88 - 9 N 02",
+"N thru P 03",
+"25 W",
+"Z",
+"ZP"
+],
+"test_refs": [
+"04440907.AD/4-25-2017"
+],
+"page": 78
+},
+{
+"sheet": 88,
+"supplier": "Electro-Adapter",
+"mfr_designation": "100-85049/88",
+"mfr_lines": [
+"100-85049/88 - 9 N 02",
+"thru P 03",
+"25 W"
+],
+"gov_lines": [
+"M85049/88 - 9 N 02",
+"thru P 03",
+"25 W"
+],
+"test_refs": [
+"04408001.AJ/12-04-2017"
+],
+"page": 78
+},
+{
+"sheet": 88,
+"supplier": "Glenair, Inc.",
+"mfr_designation": "GS85049/88",
+"mfr_lines": [
+"GS85049/88 - 9 M 02",
+"N thru NFP 03",
+"25 NF",
+"XW",
+"XX",
+"XM",
+"MT",
+"ZR",
+"ALP",
+"ZS",
+"XMT",
+"XZR",
+"XAP",
+"XZS"
+],
+"gov_lines": [
+"M85049/88 - 9 N 02",
+"N thru P 03",
+"25 W",
+"J",
+"L",
+"M",
+"X",
+"Z",
+"YP",
+"ZP",
+"XC",
+"ZC",
+"YL",
+"ZL"
+],
+"test_refs": [
+"04410202.AB/12-04-2017"
+],
+"page": 78
+},
+{
+"sheet": 88,
+"supplier": "Joslyn Sunbank Corporation",
+"mfr_designation": "S85049/88",
+"mfr_lines": [
+"S85049/88 - 9 N 02",
+"N thru P 03",
+"25 W",
+"M",
+"J"
+],
+"gov_lines": [
+"M85049/88 - 9 N 02",
+"N thru P 03",
+"25 W",
+"M",
+"J"
+],
+"test_refs": [
+"04430601.AM/12-04-2017"
+],
+"page": 78
+},
+{
+"sheet": 88,
+"supplier": "Souriau",
+"mfr_designation": "8DAB05A",
+"mfr_lines": [
+"8DAB05A - 9 F S 02",
+"thru W 03",
+"25"
+],
+"gov_lines": [
+"M85049/88 - 9 N 02",
+"thru W 03",
+"25"
+],
+"test_refs": [
+"04435006.AB/12-04-2017"
+],
+"page": 79
+},
+{
+"sheet": 88,
+"supplier": "TE Connectivity",
+"mfr_designation": "R85049/88",
+"mfr_lines": [
+"R85049/88 - 9 N 02",
+"thru P 03",
+"25 W",
+"Z"
+],
+"gov_lines": [
+"M85049/88 - 9 N 02",
+"thru P 03",
+"25 W",
+"Z"
+],
+"test_refs": [
+"04420210.AB/12-04-2017"
+],
+"page": 79
+},
+{
+"sheet": 89,
+"supplier": "Amphenol India",
+"mfr_designation": "A85049/89",
+"mfr_lines": [
+"A85049/89 - 9 N 02",
+"N thru P 03",
+"25 W",
+"Z",
+"ZP"
+],
+"gov_lines": [
+"M85049/89 - 9 N 02",
+"N thru P 03",
+"25 W",
+"Z",
+"ZP"
+],
+"test_refs": [
+"04440907.AD/4-25-2017"
+],
+"page": 80
+},
+{
+"sheet": 89,
+"supplier": "Electro-Adapter",
+"mfr_designation": "100-85049/89",
+"mfr_lines": [
+"100-85049/89 - 9 N 02",
+"thru P 03",
+"25 W"
+],
+"gov_lines": [
+"M85049/89 - 9 N 02",
+"thru P 03",
+"25 W"
+],
+"test_refs": [
+"04408001.AJ/12-04-2017"
+],
+"page": 80
+},
+{
+"sheet": 89,
+"supplier": "Glenair, Inc.",
+"mfr_designation": "GS85049/89",
+"mfr_lines": [
+"GS85049/89 - 9 M 02",
+"N thru NFP 03",
+"25 NF",
+"XW",
+"XX",
+"XM",
+"MT",
+"ZR",
+"ALP",
+"ZS",
+"XMT",
+"XZR",
+"XAP",
+"XZS"
+],
+"gov_lines": [
+"M85049/89 - 9 N 02",
+"N thru P 03",
+"25 W",
+"J",
+"L",
+"M",
+"X",
+"Z",
+"YP",
+"ZP",
+"XC",
+"ZC",
+"YL",
+"ZL"
+],
+"test_refs": [
+"04410202.AB/12-04-2017"
+],
+"page": 80
+},
+{
+"sheet": 89,
+"supplier": "Joslyn Sunbank Corporation",
+"mfr_designation": "S85049/89",
+"mfr_lines": [
+"S85049/89 - 9 N 02",
+"N thru P 03",
+"25 W",
+"M",
+"J"
+],
+"gov_lines": [
+"M85049/89 - 9 N 02",
+"N thru P 03",
+"25 W",
+"M",
+"J"
+],
+"test_refs": [
+"04430601.AM/12-04-2017"
+],
+"page": 80
+},
+{
+"sheet": 89,
+"supplier": "TE Connectivity",
+"mfr_designation": "R85049/89",
+"mfr_lines": [
+"R85049/89 - 9 N 02",
+"thru P 03",
+"25 W",
+"Z"
+],
+"gov_lines": [
+"M85049/89 - 9 N 02",
+"thru P 03",
+"25 W",
+"Z"
+],
+"test_refs": [
+"04420210.AB/12-04-2017"
+],
+"page": 81
+},
+{
+"sheet": 90,
+"supplier": "Amphenol India",
+"mfr_designation": "A85049/90",
+"mfr_lines": [
+"A85049/90 - 9 N 02",
+"N thru P 03",
+"25 W",
+"Z",
+"ZP"
+],
+"gov_lines": [
+"M85049/90 - 9 N 02",
+"N thru P 03",
+"25 W",
+"Z",
+"ZP"
+],
+"test_refs": [
+"04440907.AD/4-25-2017"
+],
+"page": 82
+},
+{
+"sheet": 90,
+"supplier": "Electro-Adapter",
+"mfr_designation": "100-85049/90",
+"mfr_lines": [
+"100-85049/90 - 9 N 02",
+"thru P 03",
+"25 W"
+],
+"gov_lines": [
+"M85049/90 - 9 N 02",
+"thru P 03",
+"25 W"
+],
+"test_refs": [
+"04408001.AJ/12-04-2017"
+],
+"page": 82
+},
+{
+"sheet": 90,
+"supplier": "Glenair, Inc.",
+"mfr_designation": "GS85049/90",
+"mfr_lines": [
+"GS85049/90 - 9 M 02",
+"N thru NFP 03",
+"25 NF",
+"XW",
+"XX",
+"XM",
+"MT",
+"ZR",
+"ALP",
+"ZS",
+"XMT",
+"XZR",
+"XAP",
+"XZS"
+],
+"gov_lines": [
+"M85049/90 - 9 N 02",
+"N thru P 03",
+"25 W",
+"J",
+"L",
+"M",
+"X",
+"Z",
+"YP",
+"ZP",
+"XC",
+"ZC",
+"YL",
+"ZL"
+],
+"test_refs": [
+"04410202.AB/12-04-2017"
+],
+"page": 82
+},
+{
+"sheet": 90,
+"supplier": "Joslyn Sunbank Corporation",
+"mfr_designation": "S85049/90",
+"mfr_lines": [
+"S85049/90 - 9 N 02",
+"N thru P 03",
+"25 W",
+"M",
+"J"
+],
+"gov_lines": [
+"M85049/90 - 9 N 02",
+"N thru P 03",
+"25 W",
+"M",
+"J"
+],
+"test_refs": [
+"04430601.AM/12-04-2017"
+],
+"page": 82
+},
+{
+"sheet": 90,
+"supplier": "TE Connectivity",
+"mfr_designation": "R85049/90",
+"mfr_lines": [
+"R85049/90 - 9 N 02",
+"thru P 03",
+"25 W",
+"Z"
+],
+"gov_lines": [
+"M85049/90 - 9 N 02",
+"thru P 03",
+"25 W",
+"Z"
+],
+"test_refs": [
+"04420210.AB/12-04-2017"
+],
+"page": 83
+},
+{
+"sheet": 91,
+"supplier": "Amphenol India",
+"mfr_designation": "A85049/91",
+"mfr_lines": [
+"A85049/91 - 09 T",
+"N 11",
+"13",
+"15",
+"17",
+"19",
+"21",
+"23",
+"25"
+],
+"gov_lines": [
+"M85049/91 - 09 T",
+"N 11",
+"13",
+"15",
+"17",
+"19",
+"21",
+"23",
+"25"
+],
+"test_refs": [
+"04440907.AI/07-09-2019"
+],
+"page": 84
+},
+{
+"sheet": 91,
+"supplier": "Glenair, Inc.",
+"mfr_designation": "GS85049/91",
+"mfr_lines": [
+"GS85049/91 - 09 XO",
+"N 11 XW",
+"13 XM",
+"15 XMT",
+"17 XAL",
+"19 XZR",
+"21",
+"23",
+"25"
+],
+"gov_lines": [
+"M85049/91 - 09 T",
+"N 11 J",
+"13 M",
+"15 XC",
+"17 YC",
+"19 ZC",
+"21",
+"23",
+"25"
+],
+"test_refs": [
+"04410202.AB/12-04-2017"
+],
+"page": 84
+},
+{
+"sheet": 91,
+"supplier": "Joslyn Sunbank Corporation",
+"mfr_designation": "S85049/91",
+"mfr_lines": [
+"S85049/91 - 09 T",
+"11 J",
+"13 M",
+"15",
+"17",
+"19",
+"21",
+"23",
+"25"
+],
+"gov_lines": [
+"M85049/91 - 09 T",
+"11 J",
+"13 M",
+"15",
+"17",
+"19",
+"21",
+"23",
+"25"
+],
+"test_refs": [
+"04430601.AM/12-04-2017"
+],
+"page": 84
+},
+{
+"sheet": 92,
+"supplier": "Amphenol India",
+"mfr_designation": "A85049/92",
+"mfr_lines": [
+"A85049/92 - 09 T",
+"N 11",
+"13",
+"15",
+"17",
+"19",
+"21",
+"23",
+"25"
+],
+"gov_lines": [
+"M85049/92 - 09 T",
+"N 11",
+"13",
+"15",
+"17",
+"19",
+"21",
+"23",
+"25"
+],
+"test_refs": [
+"04440907.AI/07-09-2019"
+],
+"page": 85
+},
+{
+"sheet": 92,
+"supplier": "Glenair, Inc.",
+"mfr_designation": "GS85049/92",
+"mfr_lines": [
+"GS85049/92 - 09 XO",
+"N 11 XW",
+"13 XM",
+"15 XMT",
+"17 XAL",
+"19 XZR",
+"21",
+"23",
+"25"
+],
+"gov_lines": [
+"M85049/92 - 09 T",
+"N 11 J",
+"13 M",
+"15 XC",
+"17 YC",
+"19 ZC",
+"21",
+"23",
+"25"
+],
+"test_refs": [
+"04410202.AB/12-04-2017"
+],
+"page": 85
+},
+{
+"sheet": 92,
+"supplier": "Joslyn Sunbank Corporation",
+"mfr_designation": "S85049/92",
+"mfr_lines": [
+"S85049/92 - 09 T",
+"11 J",
+"13 M",
+"15",
+"17",
+"19",
+"21",
+"23",
+"25"
+],
+"gov_lines": [
+"M85049/92 - 09 T",
+"11 J",
+"13 M",
+"15",
+"17",
+"19",
+"21",
+"23",
+"25"
+],
+"test_refs": [
+"04430601.AM/12-04-2017"
+],
+"page": 85
+},
+{
+"sheet": 93,
+"supplier": "Amphenol India",
+"mfr_designation": "A85049/93-",
+"mfr_lines": [
+"A85049/93- 04",
+"thru",
+"28"
+],
+"gov_lines": [
+"M85049/93- 04",
+"thru",
+"28"
+],
+"test_refs": [
+"04440907.AI/07-09-2019"
+],
+"page": 86
+},
+{
+"sheet": 93,
+"supplier": "Glenair, Inc.",
+"mfr_designation": "GS85049/93-",
+"mfr_lines": [
+"GS85049/93- 04",
+"thru",
+"28"
+],
+"gov_lines": [
+"M85049/93- 04",
+"thru",
+"28"
+],
+"test_refs": [
+"04410202.AB/12-04-2017"
+],
+"page": 86
+},
+{
+"sheet": 93,
+"supplier": "Joslyn Sunbank Corporation",
+"mfr_designation": "S85049/93-",
+"mfr_lines": [
+"S85049/93- 04",
+"thru",
+"28"
+],
+"gov_lines": [
+"M85049/93- 04",
+"thru",
+"28"
+],
+"test_refs": [
+"04430601.AM/12-04-2017"
+],
+"page": 86
+},
+{
+"sheet": 93,
+"supplier": "TE Connectivity",
+"mfr_designation": "R85049/93-",
+"mfr_lines": [
+"R85049/93- 04",
+"thru",
+"18"
+],
+"gov_lines": [
+"M85049/93- 04",
+"thru",
+"18"
+],
+"test_refs": [
+"04420210.AD/04-04-2019"
+],
+"page": 86
+},
+{
+"sheet": 94,
+"supplier": "Abbotec Inc",
+"mfr_designation": "AT340-8",
+"mfr_lines": [
+"AT340-8",
+"AT340-8P",
+"AT340-10",
+"AT340-10P",
+"AT340-12",
+"AT340-12P",
+"AT340-14",
+"AT340-14P",
+"AT340-16",
+"AT340-16P",
+"AT340-18",
+"AT340-18P",
+"AT340-20",
+"AT340-20P",
+"AT340-22",
+"AT340-22P",
+"AT340-24",
+"AT340-24P"
+],
+"gov_lines": [
+"M85049/94- 8",
+"8-A",
+"10",
+"10-A",
+"12",
+"12-A",
+"14",
+"14-A",
+"16",
+"16-A",
+"18",
+"18-A",
+"20",
+"20-A",
+"22",
+"22-A",
+"24",
+"24-A"
+],
+"test_refs": [
+"04442503.AB/06-27-2016"
+],
+"page": 87
+},
+{
+"sheet": 94,
+"supplier": "Amphenol India",
+"mfr_designation": "A85049/94-",
+"mfr_lines": [
+"A85049/94- 8",
+"thru",
+"25"
+],
+"gov_lines": [
+"M85049/94- 8",
+"thru",
+"25"
+],
+"test_refs": [
+"04440907.AD/4-25-2017"
+],
+"page": 87
+},
+{
+"sheet": 94,
+"supplier": "Amphenol India",
+"mfr_designation": "A85049/94-",
+"mfr_lines": [
+"A85049/94- 8-A",
+"thru",
+"25-A"
+],
+"gov_lines": [
+"M85049/94- 8-A",
+"thru",
+"25-A"
+],
+"test_refs": [
+"04440907.AD/4-25-2017"
+],
+"page": 87
+},
+{
+"sheet": 94,
+"supplier": "Fastener Specialty",
+"mfr_designation": "FSC/MD-8A01PD",
+"mfr_lines": [
+"FSC/MD-8A01PD",
+"FSC/MD-8A0106PD",
+"FSC/MD-10A01PD",
+"FSC/MD-10A0106PD",
+"FSC/MD-12A01PD",
+"FSC/MD-12A0106PD",
+"FSC/MD-14A01PD",
+"FSC/MD-14A0106PD",
+"FSC/MD-16A01PD",
+"FSC/MD-16A0106PD",
+"FSC/MD-18A01PD",
+"FSC/MD-18A0106PD",
+"FSC/MD-20A01PD",
+"FSC/MD-20A0106PD",
+"FSC/MD-22A01PD",
+"FSC/MD-22A0106PD",
+"FSC/MD-24A01PD",
+"FSC/MD-24A0106PD",
+"FSC/MD-25A01PD",
+"FSC/MD-25A0106PD"
+],
+"gov_lines": [
+"M85049/94- 8",
+"8-A",
+"10",
+"10-A",
+"12",
+"12-A",
+"14",
+"14-A",
+"16",
+"16-A",
+"18",
+"18-A",
+"20",
+"20-A",
+"22",
+"22-A",
+"24",
+"24-A",
+"25",
+"25-A"
+],
+"test_refs": [
+"04409401.AE/06-27-2016"
+],
+"page": 88
+},
+{
+"sheet": 94,
+"supplier": "Glenair, Inc.",
+"mfr_designation": "A85049/94-",
+"mfr_lines": [
+"A85049/94- 8",
+"thru",
+"25"
+],
+"gov_lines": [
+"M85049/94- 8",
+"thru",
+"25"
+],
+"test_refs": [
+"04410202.AB/12-04-2017"
+],
+"page": 88
+},
+{
+"sheet": 94,
+"supplier": "Glenair, Inc.",
+"mfr_designation": "A85049/94-",
+"mfr_lines": [
+"A85049/94- 8-A",
+"thru",
+"25-A"
+],
+"gov_lines": [
+"M85049/94- 8-A",
+"thru",
+"25-A"
+],
+"test_refs": [
+"04410202.AB/12-04-2017"
+],
+"page": 88
+},
+{
+"sheet": 94,
+"supplier": "Stroco Manufacturing, Inc.",
+"mfr_designation": "S85049/94-",
+"mfr_lines": [
+"S85049/94- 8",
+"thru",
+"25"
+],
+"gov_lines": [
+"M85049/94- 8",
+"thru",
+"25"
+],
+"test_refs": [
+"04438301.AF/06-27-2016"
+],
+"page": 88
+},
+{
+"sheet": 94,
+"supplier": "Stroco Manufacturing, Inc.",
+"mfr_designation": "S85049/94-",
+"mfr_lines": [
+"S85049/94- 8-A",
+"thru",
+"25-A"
+],
+"gov_lines": [
+"M85049/94- 8-A",
+"thru",
+"25-A"
+],
+"test_refs": [
+"04438301.AF/06-27-2016"
+],
+"page": 88
+},
+{
+"sheet": 95,
+"supplier": "Abbotec Inc",
+"mfr_designation": "AT327-3",
+"mfr_lines": [
+"AT327-3",
+"AT327-3P",
+"AT327-7",
+"AT327-7P",
+"AT327-8",
+"AT327-8P",
+"AT327-10",
+"AT327-10P",
+"AT327-12",
+"AT327-12P",
+"AT327-14",
+"AT327-14P",
+"AT327-16",
+"AT327-16P",
+"AT327-18",
+"AT327-18P",
+"AT327-19",
+"AT327-19P",
+"AT327-20",
+"AT327-20P",
+"AT327-22",
+"AT327-22P",
+"AT327-24",
+"AT327-24P",
+"AT327-25",
+"AT327-25P",
+"AT327-27",
+"AT327-27P",
+"AT327-28",
+"AT327-28P",
+"AT327-32",
+"AT327-32P",
+"AT327-36",
+"AT327-36P",
+"AT327-37",
+"AT327-37P",
+"AT327-61",
+"AT327-61P"
+],
+"gov_lines": [
+"M85049/95- 3A",
+"3A-A",
+"7A",
+"7A-A",
+"8A",
+"8A-A",
+"10A",
+"10A-A",
+"12A",
+"12A-A",
+"14A",
+"14A-A",
+"16A",
+"16A-A",
+"18A",
+"18A-A",
+"19A",
+"19A-A",
+"20A",
+"20A-A",
+"22A",
+"22A-A",
+"24A",
+"24A-A",
+"25A",
+"25A-A",
+"27A",
+"27A-A",
+"28A",
+"28A-A",
+"32A",
+"32A-A",
+"36A",
+"36A-A",
+"37A",
+"37A-A",
+"61A",
+"61A-A"
+],
+"test_refs": [
+"04442503.AB/06-27-2016"
+],
+"page": 89
+},
+{
+"sheet": 95,
+"supplier": "Abbotec Inc",
+"mfr_designation": "AT302-10",
+"mfr_lines": [
+"AT302-10",
+"AT302-10P",
+"AT302-12",
+"AT302-12P",
+"AT302-14",
+"AT302-14P",
+"AT302-16",
+"AT302-16P",
+"AT302-18",
+"AT302-18P",
+"AT302-20",
+"AT302-20P",
+"AT302-22",
+"AT302-22P",
+"AT302-24",
+"AT302-24P"
+],
+"gov_lines": [
+"M85049/95- 10B",
+"10B-A",
+"12B",
+"12B-A",
+"14B",
+"14B-A",
+"16B",
+"16B-A",
+"18B",
+"18B-A",
+"20B",
+"20B-A",
+"22B",
+"22B-A",
+"24B",
+"24B-A"
+],
+"test_refs": [
+"04442503.AB/06-27-2016"
+],
+"page": 90
+},
+{
+"sheet": 95,
+"supplier": "Amphenol India",
+"mfr_designation": "A85049/95-",
+"mfr_lines": [
+"A85049/95- 3A",
+"thru",
+"61A"
+],
+"gov_lines": [
+"M85049/95- 3A",
+"thru",
+"61A"
+],
+"test_refs": [
+"04440907.AD/4-25-2017"
+],
+"page": 90
+},
+{
+"sheet": 95,
+"supplier": "Amphenol India",
+"mfr_designation": "A85049/95-",
+"mfr_lines": [
+"A85049/95- 3A-A",
+"thru",
+"61A-A"
+],
+"gov_lines": [
+"M85049/95- 3A-A",
+"thru",
+"61A-A"
+],
+"test_refs": [
+"04440907.AD/4-25-2017"
+],
+"page": 90
+},
+{
+"sheet": 95,
+"supplier": "Amphenol India",
+"mfr_designation": "A85049/95-",
+"mfr_lines": [
+"A85049/95- 10B",
+"thru",
+"24B"
+],
+"gov_lines": [
+"M85049/95- 10B",
+"thru",
+"24B"
+],
+"test_refs": [
+"04440907.AD/4-25-2017"
+],
+"page": 90
+},
+{
+"sheet": 95,
+"supplier": "Amphenol India",
+"mfr_designation": "A85049/95-",
+"mfr_lines": [
+"A85049/95- 10B-A",
+"thru",
+"24B-A"
+],
+"gov_lines": [
+"M85049/95- 10B-A",
+"thru",
+"24B-A"
+],
+"test_refs": [
+"04440907.AD/4-25-2017"
+],
+"page": 90
+},
+{
+"sheet": 95,
+"supplier": "Fastener Specialty",
+"mfr_designation": "FSU-301PD",
+"mfr_lines": [
+"FSU-301PD",
+"FSU-30106PD",
+"FSU-10/701PD",
+"FSU-10/70106PD",
+"FSU/MD-8A01PD",
+"FSU/MD-8A016PD",
+"FSS1-1001PD",
+"FSS1-10106PD",
+"FSS1-1201PD",
+"FSS1-120106PD",
+"FSS1-1401PD",
+"FSS1-140106PD",
+"FSS1-1601PD",
+"FSS1-160106PD",
+"FSS1-1801PD",
+"FSS1-180106PD",
+"FSS1-2001PD",
+"FSS1-200106PD",
+"FSS1-2201PD",
+"FSS1-220106PD",
+"FR-2401PD",
+"FR-240106PD",
+"FSU/MD-25A01PD",
+"FSU/MD-25A0106PD",
+"FSU-16/2701PD",
+"FSU-16/270106PD",
+"FSU-2801PD",
+"FSU-280106PD",
+"FSU-3201PD",
+"FSU-320106PD",
+"FSU-3601PD",
+"FSU-360106PD",
+"FSU-3701PD",
+"FSU-370106PD",
+"FSU-6101PD",
+"FSU-610106PD"
+],
+"gov_lines": [
+"M85049/95- 3A",
+"3A-A",
+"7A",
+"7A-A",
+"8A",
+"8A-A",
+"10A",
+"10A-A",
+"12A",
+"12A-A",
+"14A",
+"14A-A",
+"16A",
+"16A-A",
+"18A",
+"18A-A",
+"20A",
+"20A-A",
+"22A",
+"22A-A",
+"24A",
+"24A-A",
+"25A",
+"25A-A",
+"27A",
+"27A-A",
+"28A",
+"28A-A",
+"32A",
+"32A-A",
+"36A",
+"36A-A",
+"37A",
+"37A-A",
+"61A",
+"61A-A"
+],
+"test_refs": [
+"04409401.AE/06-27-2016"
+],
+"page": 91
+},
+{
+"sheet": 95,
+"supplier": "Fastener Specialty",
+"mfr_designation": "FR-1001PD",
+"mfr_lines": [
+"FR-1001PD",
+"FR-100106PD",
+"FR-1201PD",
+"FR-120106PD",
+"FR1401PD",
+"FR-140106PD",
+"FR-1601PD",
+"FR-160106PD",
+"FR-1801PD",
+"FR-180106PD",
+"FR-2001PD",
+"FR-200106PD",
+"FR-2201PD",
+"FR-220106PD",
+"FSS1-2401PD",
+"FSS1-240106PD"
+],
+"gov_lines": [
+"M85049/95- 10B",
+"10B-A",
+"12B",
+"12B-A",
+"14B",
+"14B-A",
+"16B",
+"16B-A",
+"18B",
+"18B-A",
+"20B",
+"20B-A",
+"22B",
+"22B-A",
+"24B",
+"24B-A"
+],
+"test_refs": [
+"04409401.AE/06-27-2016"
+],
+"page": 92
+},
+{
+"sheet": 95,
+"supplier": "Glenair, Inc.",
+"mfr_designation": "GS85049/95-",
+"mfr_lines": [
+"GS85049/95- 3A",
+"thru",
+"61A"
+],
+"gov_lines": [
+"M85049/95- 3A",
+"thru",
+"61A"
+],
+"test_refs": [
+"04410202.AB/12-04-2017"
+],
+"page": 92
+},
+{
+"sheet": 95,
+"supplier": "Glenair, Inc.",
+"mfr_designation": "GS85049/95-",
+"mfr_lines": [
+"GS85049/95- 3A-A",
+"thru",
+"61A-A"
+],
+"gov_lines": [
+"M85049/95- 3A-A",
+"thru",
+"61A-A"
+],
+"test_refs": [
+"04410202.AB/12-04-2017"
+],
+"page": 92
+},
+{
+"sheet": 95,
+"supplier": "Glenair, Inc.",
+"mfr_designation": "GS85049/95-",
+"mfr_lines": [
+"GS85049/95- 10B",
+"thru",
+"24B"
+],
+"gov_lines": [
+"M85049/95- 10B",
+"thru",
+"24B"
+],
+"test_refs": [
+"04410202.AB/12-04-2017"
+],
+"page": 92
+},
+{
+"sheet": 95,
+"supplier": "Glenair, Inc.",
+"mfr_designation": "GS85049/95-",
+"mfr_lines": [
+"GS85049/95- 10B-A",
+"thru",
+"24B-A"
+],
+"gov_lines": [
+"M85049/95- 10B-A",
+"thru",
+"24B-A"
+],
+"test_refs": [
+"04410202.AB/12-04-2017"
+],
+"page": 92
+},
+{
+"sheet": 95,
+"supplier": "Stroco Manufacturing, Inc.",
+"mfr_designation": "S85049/95-",
+"mfr_lines": [
+"S85049/95- 3A",
+"thru",
+"61A"
+],
+"gov_lines": [
+"M85049/95- 3A",
+"thru",
+"61A"
+],
+"test_refs": [
+"04438301.AF/06-27-2016"
+],
+"page": 93
+},
+{
+"sheet": 95,
+"supplier": "Stroco Manufacturing, Inc.",
+"mfr_designation": "S85049/95-",
+"mfr_lines": [
+"S85049/95- 3A-A",
+"thru",
+"61A-A"
+],
+"gov_lines": [
+"M85049/95- 3A-A",
+"thru",
+"61A-A"
+],
+"test_refs": [
+"04438301.AF/06-27-2016"
+],
+"page": 93
+},
+{
+"sheet": 95,
+"supplier": "Stroco Manufacturing, Inc.",
+"mfr_designation": "S85049/95-",
+"mfr_lines": [
+"S85049/95- 10B",
+"thru",
+"24B"
+],
+"gov_lines": [
+"M85049/95- 10B",
+"thru",
+"24B"
+],
+"test_refs": [
+"04438301.AF/06-27-2016"
+],
+"page": 93
+},
+{
+"sheet": 95,
+"supplier": "Stroco Manufacturing, Inc.",
+"mfr_designation": "S85049/95-",
+"mfr_lines": [
+"S85049/95- 10B-A",
+"thru",
+"24B-A"
+],
+"gov_lines": [
+"M85049/95- 10B-A",
+"thru",
+"24B-A"
+],
+"test_refs": [
+"04438301.AF/06-27-2016"
+],
+"page": 93
+},
+{
+"sheet": 96,
+"supplier": "Abbotec Inc",
+"mfr_designation": "AT314-3",
+"mfr_lines": [
+"AT314-3",
+"AT314-3P",
+"AT314-7",
+"AT314-7P",
+"AT314-8",
+"AT314-8P",
+"AT314-10",
+"AT314-10P",
+"AT314-12",
+"AT314-12P",
+"AT314-14",
+"AT314-14P",
+"AT314-16",
+"AT314-16P",
+"AT314-18",
+"AT314-18P",
+"AT314-19",
+"AT314-19P",
+"AT314-20",
+"AT314-20P",
+"AT314-22",
+"AT314-22P",
+"AT314-24",
+"AT314-24P",
+"AT314-25",
+"AT314-25P",
+"AT314-27",
+"AT314-27P",
+"AT314-28",
+"AT314-28P",
+"AT314-32",
+"AT314-32P",
+"AT314-36",
+"AT314-36P",
+"AT314-37",
+"AT314-37P",
+"AT314-61",
+"AT314-61P"
+],
+"gov_lines": [
+"M85049/96- 3",
+"3-A",
+"7",
+"7-A",
+"8",
+"8-A",
+"10",
+"10-A",
+"12",
+"12-A",
+"14",
+"14-A",
+"16",
+"16-A",
+"18",
+"18-A",
+"19",
+"19-A",
+"20",
+"20-A",
+"22",
+"22-A",
+"24",
+"24-A",
+"25",
+"25-A",
+"27",
+"27-A",
+"28",
+"28-A",
+"32",
+"32-A",
+"36",
+"36-A",
+"37",
+"37-A",
+"61",
+"61-A"
+],
+"test_refs": [
+"04442503.AB/06-27-2016"
+],
+"page": 94
+},
+{
+"sheet": 96,
+"supplier": "Amphenol India",
+"mfr_designation": "A85049/96-",
+"mfr_lines": [
+"A85049/96- 3",
+"thru",
+"61"
+],
+"gov_lines": [
+"M85049/96- 3",
+"thru",
+"61"
+],
+"test_refs": [
+"04440907.AD/4-25-2017"
+],
+"page": 95
+},
+{
+"sheet": 96,
+"supplier": "Amphenol India",
+"mfr_designation": "A85049/96-",
+"mfr_lines": [
+"A85049/96- 3-A",
+"thru",
+"61-A"
+],
+"gov_lines": [
+"M85049/96- 3-A",
+"thru",
+"61-A"
+],
+"test_refs": [
+"04440907.AD/4-25-2017"
+],
+"page": 95
+},
+{
+"sheet": 96,
+"supplier": "Fastener Specialty",
+"mfr_designation": "FSS4-301PD",
+"mfr_lines": [
+"FSS4-301PD",
+"FSS4-30106PD",
+"FSS4-1001PD",
+"FSS4-100106PD",
+"FSS4-801PD",
+"FSS4-80106PD",
+"FSS4-1001PD",
+"FSS4-100106PD",
+"FSS4-1201PD",
+"FSS4-120106PD",
+"FSS4-1401PD",
+"FSS4-140106PD",
+"FSS4-1601PD",
+"FSS4-160106PD",
+"FSS4-1801",
+"FSS4-180106PD",
+"FSS4-2001",
+"FSS4-200106PD",
+"FSS4-2201PD",
+"FSS4-220106PD",
+"FSS4-2401PD",
+"FSS4-240106PD",
+"FSS4-2501PD",
+"FSS4-250106PD",
+"FSS4-2701PD",
+"FSS4-270106PD",
+"FSS4-2801PD",
+"FSS4-280106PD",
+"FSS4-3201PD",
+"FSS4-320106PD",
+"FSS4-3601PD",
+"FSS4-360106PD",
+"FSS4-3701PD",
+"FSS4-370106PD",
+"FSS4-6101PD",
+"FSS4-610106PD"
+],
+"gov_lines": [
+"M85049/96- 3",
+"3-A",
+"7",
+"7-A",
+"8",
+"8-A",
+"10",
+"10-A",
+"12",
+"12-A",
+"14",
+"14-A",
+"16",
+"16-A",
+"18",
+"18-A",
+"20",
+"20-A",
+"22",
+"22-A",
+"24",
+"24-A",
+"25",
+"25-A",
+"27",
+"27-A",
+"28",
+"28-A",
+"32",
+"32-A",
+"36",
+"36-A",
+"37",
+"37-A",
+"61",
+"61-A"
+],
+"test_refs": [
+"04409401.AE/06-27-2016"
+],
+"page": 96
+},
+{
+"sheet": 96,
+"supplier": "Glenair, Inc.",
+"mfr_designation": "GS85049/96-",
+"mfr_lines": [
+"GS85049/96- 3",
+"thru",
+"61"
+],
+"gov_lines": [
+"M85049/96- 3",
+"thru",
+"61"
+],
+"test_refs": [
+"04410202.AB/12-04-2017"
+],
+"page": 97
+},
+{
+"sheet": 96,
+"supplier": "Glenair, Inc.",
+"mfr_designation": "GS85049/96-",
+"mfr_lines": [
+"GS85049/96- 3-A",
+"thru",
+"61-A"
+],
+"gov_lines": [
+"M85049/96- 3-A",
+"thru",
+"61-A"
+],
+"test_refs": [
+"04410202.AB/12-04-2017"
+],
+"page": 97
+},
+{
+"sheet": 96,
+"supplier": "Stroco Manufacturing, Inc.",
+"mfr_designation": "S85049/96-",
+"mfr_lines": [
+"S85049/96- 3",
+"thru",
+"61"
+],
+"gov_lines": [
+"M85049/96- 3",
+"thru",
+"61"
+],
+"test_refs": [
+"04438301.AF/06-27-2016"
+],
+"page": 97
+},
+{
+"sheet": 96,
+"supplier": "Stroco Manufacturing, Inc.",
+"mfr_designation": "S85049/96-",
+"mfr_lines": [
+"S85049/96- 3-A",
+"thru",
+"61-A"
+],
+"gov_lines": [
+"M85049/96- 3-A",
+"thru",
+"61-A"
+],
+"test_refs": [
+"04438301.AF/06-27-2016"
+],
+"page": 97
+},
+{
+"sheet": 103,
+"supplier": "Glenair, Inc.",
+"mfr_designation": "GS85049/103-",
+"mfr_lines": [
+"GS85049/103- 09 N",
+"thru",
+"25"
+],
+"gov_lines": [
+"M85049/103- 09 N",
+"thru",
+"25"
+],
+"test_refs": [
+"04410202.AB/12-04-2017"
+],
+"page": 98
+},
+{
+"sheet": 103,
+"supplier": "Joslyn Sunbank Corporation",
+"mfr_designation": "S85049/103-",
+"mfr_lines": [
+"S85049/103- 09",
+"thru",
+"25"
+],
+"gov_lines": [
+"M85049/103- 09",
+"thru",
+"25"
+],
+"test_refs": [
+"04430601.AM/12-04-2017"
+],
+"page": 98
+},
+{
+"sheet": 104,
+"supplier": "Glenair, Inc.",
+"mfr_designation": "GS85049/104-",
+"mfr_lines": [
+"GS85049/104- 09 N",
+"thru",
+"25"
+],
+"gov_lines": [
+"M85049/104- 09 N",
+"thru",
+"25"
+],
+"test_refs": [
+"04410202.AB/12-04-2017"
+],
+"page": 99
+},
+{
+"sheet": 104,
+"supplier": "Joslyn Sunbank Corporation",
+"mfr_designation": "S85049/104-",
+"mfr_lines": [
+"S85049/104- 09",
+"thru",
+"25"
+],
+"gov_lines": [
+"M85049/104- 09",
+"thru",
+"25"
+],
+"test_refs": [
+"04430601.AM/12-04-2017"
+],
+"page": 99
+},
+{
+"sheet": 105,
+"supplier": "Glenair, Inc.",
+"mfr_designation": "GS85049/105-",
+"mfr_lines": [
+"GS85049/105- 09 N",
+"thru",
+"25"
+],
+"gov_lines": [
+"M85049/105- 09 N",
+"thru",
+"25"
+],
+"test_refs": [
+"04410202.AB/12-04-2017"
+],
+"page": 100
+},
+{
+"sheet": 105,
+"supplier": "Joslyn Sunbank Corporation",
+"mfr_designation": "S85049/105-",
+"mfr_lines": [
+"S85049/105- 09",
+"thru",
+"25"
+],
+"gov_lines": [
+"M85049/105- 09",
+"thru",
+"25"
+],
+"test_refs": [
+"04430601.AM/12-04-2017"
+],
+"page": 100
+},
+{
+"sheet": 109,
+"supplier": "Amphenol India",
+"mfr_designation": "A85049/109",
+"mfr_lines": [
+"A85049/109 03 K N 01 -6 D",
+"S thru T W thru thru (omit for none)",
+"N 61 Z 25 -18"
+],
+"gov_lines": [
+"M85049/109 - 03 K N 01 -6 D",
+"S thru T W thru thru (omit for none)",
+"N 61 Z 25 -18"
+],
+"test_refs": [
+"04440907.AC/12-04-2017"
+],
+"page": 101
+},
+{
+"sheet": 109,
+"supplier": "Glenair, Inc.",
+"mfr_designation": "GS85049/109",
+"mfr_lines": [
+"GS85049/109 03 K M 01 -6 D",
+"S thru T NF thru thru (omit for none)",
+"N 61 MT 25 -18",
+"ZR"
+],
+"gov_lines": [
+"M85049/109 - 03 K N 01 -6 D",
+"S thru T W thru thru (omit for none)",
+"N 61 X 25 -18",
+"Z"
+],
+"test_refs": [
+"04410202.AB/12-04-2017"
+],
+"page": 101
+},
+{
+"sheet": 111,
+"supplier": "Amphenol India",
+"mfr_designation": "A85049/111",
+"mfr_lines": [
+"A85049/111 03 K N 01 -6 D",
+"S thru T W thru thru (omit for none)",
+"N 61 Z 25 -18"
+],
+"gov_lines": [
+"M85049/111 - 03 K N 01 -6 D",
+"S thru T W thru thru (omit for none)",
+"N 61 Z 25 -18"
+],
+"test_refs": [
+"04440907.AC/12-04-2017"
+],
+"page": 102
+},
+{
+"sheet": 111,
+"supplier": "Glenair, Inc.",
+"mfr_designation": "GS85049/111",
+"mfr_lines": [
+"GS85049/111 03 K M 01 -6 D",
+"S thru T NF thru thru (omit for none)",
+"N 61 MT 25 -18",
+"ZR"
+],
+"gov_lines": [
+"M85049/111 - 03 K N 01 -6 D",
+"S thru T W thru thru (omit for none)",
+"N 61 X 25 -18",
+"Z"
+],
+"test_refs": [
+"04410202.AB/12-04-2017"
+],
+"page": 102
+},
+{
+"sheet": 112,
+"supplier": "Amphenol India",
+"mfr_designation": "A85049/112",
+"mfr_lines": [
+"A85049/112 08 K N 01 -6 D",
+"S thru T W thru thru (omit for none)",
+"N 24 Z 14 -18"
+],
+"gov_lines": [
+"M85049/112 - 08 K N 01 -6 D",
+"S thru T W thru thru (omit for none)",
+"N 24 Z 14 -18"
+],
+"test_refs": [
+"04440907.AC/12-04-2017"
+],
+"page": 103
+},
+{
+"sheet": 112,
+"supplier": "Glenair, Inc.",
+"mfr_designation": "GS85049/112",
+"mfr_lines": [
+"GS85049/112 08 K M 01 -6 D",
+"S thru T NF thru thru (omit for none)",
+"N 24 MT 14 -18",
+"ZR"
+],
+"gov_lines": [
+"M85049/112 - 08 K N 01 -6 D",
+"S thru T W thru thru (omit for none)",
+"N 24 X 14 -18",
+"Z"
+],
+"test_refs": [
+"04410202.AB/12-04-2017"
+],
+"page": 103
+},
+{
+"sheet": 114,
+"supplier": "Amphenol India",
+"mfr_designation": "A85049/114",
+"mfr_lines": [
+"A85049/114 08 K N 01 -6 D",
+"S thru T W thru thru (omit for none)",
+"N 24 Z 14 -18"
+],
+"gov_lines": [
+"M85049/114 - 08 K N 01 -6 D",
+"S thru T W thru thru (omit for none)",
+"N 24 Z 14 -18"
+],
+"test_refs": [
+"04440907.AC/12-04-2017"
+],
+"page": 104
+},
+{
+"sheet": 114,
+"supplier": "Glenair, Inc.",
+"mfr_designation": "GS85049/114",
+"mfr_lines": [
+"GS85049/114 08 K M 01 -6 D",
+"S thru T NF thru thru (omit for none)",
+"N 24 MT 14 -18",
+"ZR"
+],
+"gov_lines": [
+"M85049/114 - 08 K N 01 -6 D",
+"S thru T W thru thru (omit for none)",
+"N 24 X 14 -18",
+"Z"
+],
+"test_refs": [
+"04410202.AB/12-04-2017"
+],
+"page": 104
+},
+{
+"sheet": 115,
+"supplier": "Amphenol India",
+"mfr_designation": "A85049/115",
+"mfr_lines": [
+"A85049/115 09 K N 01 -6 D",
+"S thru T W thru thru (omit for none)",
+"N 25 Z 14 -18"
+],
+"gov_lines": [
+"M85049/115 - 09 K N 01 -6 D",
+"S thru T W thru thru (omit for none)",
+"N 25 Z 14 -18"
+],
+"test_refs": [
+"04440907.AC/12-04-2017"
+],
+"page": 105
+},
+{
+"sheet": 115,
+"supplier": "Glenair, Inc.",
+"mfr_designation": "GS85049/115",
+"mfr_lines": [
+"GS85049/115 09 K M 01 -6 D",
+"S thru T NF thru thru (omit for none)",
+"N 25 MT 14 -18",
+"ZR"
+],
+"gov_lines": [
+"M85049/115 - 09 K N 01 -6 D",
+"S thru T W thru thru (omit for none)",
+"N 25 X 14 -18",
+"Z"
+],
+"test_refs": [
+"04410202.AB/12-04-2017"
+],
+"page": 105
+},
+{
+"sheet": 117,
+"supplier": "Amphenol India",
+"mfr_designation": "A85049/117",
+"mfr_lines": [
+"A85049/117 09 K N 01 -6 D",
+"S thru T W thru thru (omit for none)",
+"N 25 Z 14 -18"
+],
+"gov_lines": [
+"M85049/117 - 09 K N 01 -6 D",
+"S thru T W thru thru (omit for none)",
+"N 25 Z 14 -18"
+],
+"test_refs": [
+"04440907.AC/12-04-2017"
+],
+"page": 106
+},
+{
+"sheet": 117,
+"supplier": "Glenair, Inc.",
+"mfr_designation": "GS85049/117",
+"mfr_lines": [
+"GS85049/117 09 K M 01 -6 D",
+"S thru T NF thru thru (omit for none)",
+"N 25 MT 14 -18",
+"ZR"
+],
+"gov_lines": [
+"M85049/117 - 09 K N 01 -6 D",
+"S thru T W thru thru (omit for none)",
+"N 25 X 14 -18",
+"Z"
+],
+"test_refs": [
+"04410202.AB/12-04-2017"
+],
+"page": 106
+},
+{
+"sheet": 118,
+"supplier": "Amphenol India",
+"mfr_designation": "A85049/118",
+"mfr_lines": [
+"A85049/118 - 03 A H",
+"N thru N",
+"S 61 W",
+"Z"
+],
+"gov_lines": [
+"M85049/118 - 03 A H",
+"N thru N",
+"S 61 W",
+"Z"
+],
+"test_refs": [
+"04440907.AD/4-25-2017"
+],
+"page": 107
+},
+{
+"sheet": 118,
+"supplier": "Glenair, Inc.",
+"mfr_designation": "GS85049/118",
+"mfr_lines": [
+"GS85049/118 - 03 C H",
+"N thru M",
+"S 61 NF",
+"Z1",
+"MT",
+"AL",
+"ZR"
+],
+"gov_lines": [
+"M85049/118 - 03 A H",
+"N thru N",
+"S 61 W",
+"S",
+"X",
+"Y",
+"Z"
+],
+"test_refs": [
+"04410202.AB/12-04-2017"
+],
+"page": 107
+},
+{
+"sheet": 120,
+"supplier": "Amphenol India",
+"mfr_designation": "A85049/120",
+"mfr_lines": [
+"A85049/120 - 03 A H",
+"N thru N",
+"S 61 W",
+"Z"
+],
+"gov_lines": [
+"M85049/120 - 03 A H",
+"N thru N",
+"S 61 W",
+"Z"
+],
+"test_refs": [
+"04440907.AD/4-25-2017"
+],
+"page": 108
+},
+{
+"sheet": 120,
+"supplier": "Glenair, Inc.",
+"mfr_designation": "GS85049/120",
+"mfr_lines": [
+"GS85049/120 - 03 C H",
+"N thru M",
+"S 61 NF",
+"Z1",
+"MT",
+"AL",
+"ZR"
+],
+"gov_lines": [
+"M85049/120 - 03 A H",
+"N thru N",
+"S 61 W",
+"S",
+"X",
+"Y",
+"Z"
+],
+"test_refs": [
+"04410202.AB/12-04-2017"
+],
+"page": 108
+},
+{
+"sheet": 121,
+"supplier": "Amphenol India",
+"mfr_designation": "A85049/121",
+"mfr_lines": [
+"A85049/121 - 08 A",
+"N thru N",
+"S 24 W",
+"Z"
+],
+"gov_lines": [
+"M85049/121 - 08 A",
+"N thru N",
+"S 24 W",
+"Z"
+],
+"test_refs": [
+"04440907.AD/4-25-2017"
+],
+"page": 109
+},
+{
+"sheet": 121,
+"supplier": "Glenair, Inc.",
+"mfr_designation": "GS85049/121",
+"mfr_lines": [
+"GS85049/121 - 08 C",
+"N thru M",
+"S 24 NF",
+"Z1",
+"MT",
+"AL",
+"ZR"
+],
+"gov_lines": [
+"M85049/121 - 08 A",
+"N thru N",
+"S 24 W",
+"S",
+"X",
+"Y",
+"Z"
+],
+"test_refs": [
+"04410202.AB/12-04-2017"
+],
+"page": 109
+},
+{
+"sheet": 123,
+"supplier": "Amphenol India",
+"mfr_designation": "A85049/123",
+"mfr_lines": [
+"A85049/123 - 08 A H",
+"N thru N",
+"S 24 W",
+"Z"
+],
+"gov_lines": [
+"M85049/123 - 08 A H",
+"N thru N",
+"S 24 W",
+"Z"
+],
+"test_refs": [
+"04440907.AD/4-25-2017"
+],
+"page": 110
+},
+{
+"sheet": 123,
+"supplier": "Glenair, Inc.",
+"mfr_designation": "GS85049/123",
+"mfr_lines": [
+"GS85049/123 - 08 C H",
+"N thru M",
+"S 24 NF",
+"Z1",
+"MT",
+"AL",
+"ZR"
+],
+"gov_lines": [
+"M85049/123 - 08 A H",
+"N thru N",
+"S 24 W",
+"S",
+"X",
+"Y",
+"Z"
+],
+"test_refs": [
+"04410202.AB/12-04-2017"
+],
+"page": 110
+},
+{
+"sheet": 124,
+"supplier": "Amphenol India",
+"mfr_designation": "A85049/124",
+"mfr_lines": [
+"A85049/124 - 09 A H",
+"N thru N",
+"S 25 W",
+"Z"
+],
+"gov_lines": [
+"M85049/124 - 09 A H",
+"N thru N",
+"S 25 W",
+"Z"
+],
+"test_refs": [
+"04440907.AC/12-04-2017"
+],
+"page": 111
+},
+{
+"sheet": 124,
+"supplier": "Glenair, Inc.",
+"mfr_designation": "GS85049/124",
+"mfr_lines": [
+"GS85049/124 - 09 C H",
+"N thru M",
+"S 25 NF",
+"Z1",
+"MT",
+"AL",
+"ZR"
+],
+"gov_lines": [
+"M85049/124 - 09 A H",
+"N thru N",
+"S 25 W",
+"S",
+"X",
+"Y",
+"Z"
+],
+"test_refs": [
+"04410202.AB/12-04-2017"
+],
+"page": 111
+},
+{
+"sheet": 126,
+"supplier": "Amphenol India",
+"mfr_designation": "A85049/126",
+"mfr_lines": [
+"A85049/126 - 09 A H",
+"N thru N",
+"S 25 W",
+"Z"
+],
+"gov_lines": [
+"M85049/126 - 09 A H",
+"N thru N",
+"S 25 W",
+"Z"
+],
+"test_refs": [
+"04440907.AC/12-04-2017"
+],
+"page": 112
+},
+{
+"sheet": 126,
+"supplier": "Glenair, Inc.",
+"mfr_designation": "GS85049/126",
+"mfr_lines": [
+"GS85049/126 - 09 C H",
+"N thru M",
+"S 25 NF",
+"Z1",
+"MT",
+"AL",
+"ZR"
+],
+"gov_lines": [
+"M85049/126 - 09 A H",
+"N thru N",
+"S 25 W",
+"S",
+"X",
+"Y",
+"Z"
+],
+"test_refs": [
+"04410202.AB/12-04-2017"
+],
+"page": 112
+},
+{
+"sheet": 127,
+"supplier": "Amphenol India",
+"mfr_designation": "A85049/127",
+"mfr_lines": [
+"A85049/127 -01",
+"-02",
+"-03"
+],
+"gov_lines": [
+"M85049/127 -01",
+"-02",
+"-03"
+],
+"test_refs": [
+"04440907.AC/12-04-2017"
+],
+"page": 113
+},
+{
+"sheet": 127,
+"supplier": "Glenair, Inc.",
+"mfr_designation": "GS85049/127",
+"mfr_lines": [
+"GS85049/127 -01",
+"-02",
+"-03"
+],
+"gov_lines": [
+"M85049/127 -01",
+"-02",
+"-03"
+],
+"test_refs": [
+"04410202.AB/12-04-2017"
+],
+"page": 113
+},
+{
+"sheet": 127,
+"supplier": "Joslyn Sunbank Corporation",
+"mfr_designation": "S85049/127",
+"mfr_lines": [
+"S85049/127 -01",
+"-02",
+"-03"
+],
+"gov_lines": [
+"M85049/127 -01",
+"-02",
+"-03"
+],
+"test_refs": [
+"04430601.AM/12-04-2017"
+],
+"page": 113
+},
+{
+"sheet": 128,
+"supplier": "Amphenol India",
+"mfr_designation": "A85049/128",
+"mfr_lines": [
+"A85049/128 -1",
+"-2",
+"-3",
+"-4",
+"-5",
+"-6",
+"-7",
+"-8"
+],
+"gov_lines": [
+"M85049/128 -1",
+"-2",
+"-3",
+"-4",
+"-5",
+"-6",
+"-7",
+"-8"
+],
+"test_refs": [
+"04440907.AD/04-25-2017"
+],
+"page": 114
+},
+{
+"sheet": 128,
+"supplier": "Bergen Cable Technology, LLC",
+"mfr_designation": "WA5001",
+"mfr_lines": [
+"WA5001",
+"WA5002"
+],
+"gov_lines": [
+"M85049/128 -3",
+"-4"
+],
+"test_refs": [
+"04444602.AA/12-18-2015"
+],
+"page": 114
+},
+{
+"sheet": 128,
+"supplier": "Compaero, Inc.",
+"mfr_designation": "CP85049/128",
+"mfr_lines": [
+"CP85049/128 -1",
+"-2",
+"-3",
+"-4",
+"-5",
+"-6",
+"-7",
+"-8"
+],
+"gov_lines": [
+"M85049/128 -1",
+"-2",
+"-3",
+"-4",
+"-5",
+"-6",
+"-7",
+"-8"
+],
+"test_refs": [
+"04443919.AA/11-27-2013"
+],
+"page": 114
+},
+{
+"sheet": 128,
+"supplier": "Electro-Adapter",
+"mfr_designation": "214LF008",
+"mfr_lines": [
+"214LF008",
+"214L0008",
+"214LF006",
+"214L0006",
+"214LF005",
+"214L0005"
+],
+"gov_lines": [
+"M85049/128 -1",
+"-2",
+"-3",
+"-4",
+"-7",
+"-8"
+],
+"test_refs": [
+"04408001.AJ/12-04-2017"
+],
+"page": 114
+},
+{
+"sheet": 128,
+"supplier": "Glenair, Inc.",
+"mfr_designation": "GS85049/128",
+"mfr_lines": [
+"GS85049/128 -3",
+"-4",
+"-7",
+"-8"
+],
+"gov_lines": [
+"M85049/128 -3",
+"-4",
+"-7",
+"-8"
+],
+"test_refs": [
+"04410202.AB/12-04-2017"
+],
+"page": 114
+},
+{
+"sheet": 128,
+"supplier": "Joslyn Sunbank Corporation",
+"mfr_designation": "S85049/128",
+"mfr_lines": [
+"S85049/128 -1",
+"-2",
+"-3",
+"-4"
+],
+"gov_lines": [
+"M85049/128 -1",
+"-2",
+"-3",
+"-4"
+],
+"test_refs": [
+"04430601.AM/12-04-2017"
+],
+"page": 115
+},
+{
+"sheet": 128,
+"supplier": "Spacecraft Components Corp.",
+"mfr_designation": "SCPSE-02F",
+"mfr_lines": [
+"SCPSE-02F",
+"SCPSE-02C",
+"SCPBE-02F",
+"SCPBE-02C",
+"SCPSE-04F",
+"SCPSE-04C",
+"SCPBE-04F",
+"SCPBE-04C"
+],
+"gov_lines": [
+"M85049/128 -1",
+"-2",
+"-3",
+"-4",
+"-5",
+"-6",
+"-7",
+"-8"
+],
+"test_refs": [
+"04440304.AE/12-04-2017"
+],
+"page": 115
+},
+{
+"sheet": 128,
+"supplier": "TE Connectivity",
+"mfr_designation": "R85049/128",
+"mfr_lines": [
+"R85049/128 -1",
+"-2",
+"-3",
+"-4",
+"-7",
+"-8"
+],
+"gov_lines": [
+"M85049/128 -1",
+"-2",
+"-3",
+"-4",
+"-7",
+"-8"
+],
+"test_refs": [
+"04420210.AB/12-04-2017"
+],
+"page": 115
+},
+{
+"sheet": 128,
+"supplier": "Tyco Electronics UK LTD",
+"mfr_designation": "R85049/128",
+"mfr_lines": [
+"R85049/128 -5",
+"-6"
+],
+"gov_lines": [
+"M85049/128 -5",
+"-6"
+],
+"test_refs": [
+"04420210.AB/12-04-2017"
+],
+"page": 115
+},
+{
+"sheet": 130,
+"supplier": "Amphenol India",
+"mfr_designation": "A85049/130-",
+"mfr_lines": [
+"A85049/130- 01 F",
+"thru N",
+"49 S",
+"V",
+"05A",
+"13A",
+"16A",
+"20A",
+"24A",
+"28A",
+"32A",
+"36A",
+"40A",
+"42A"
+],
+"gov_lines": [
+"M85049/130- 01 F",
+"thru N",
+"49 S",
+"V",
+"05A",
+"13A",
+"16A",
+"20A",
+"24A",
+"28A",
+"32A",
+"36A",
+"40A",
+"42A"
+],
+"test_refs": [
+"04440907.AD/04-25-2017"
+],
+"page": 116
+},
+{
+"sheet": 130,
+"supplier": "Glenair, Inc.",
+"mfr_designation": "GS85049/130-",
+"mfr_lines": [
+"GS85049/130- 01 M",
+"thru F",
+"49 C",
+"N",
+"S",
+"V"
+],
+"gov_lines": [
+"M85049/130- 01 M",
+"thru F",
+"49 C",
+"N",
+"S",
+"V"
+],
+"test_refs": [
+"04410202.AB/12-04-2017"
+],
+"page": 116
+},
+{
+"sheet": 130,
+"supplier": "Spacecraft Components Corp.",
+"mfr_designation": "930-0892",
+"mfr_lines": [
+"930-0892 01 643",
+"930-0892 thru 651",
+"930-0892 49 844",
+"930-0892 000",
+"930-0892 242",
+"930-0892 032"
+],
+"gov_lines": [
+"M85049/130- 01 M",
+"thru F",
+"49 C",
+"N",
+"S",
+"V"
+],
+"test_refs": [
+"04440304.AE/12-04-2017"
+],
+"page": 116
+},
+{
+"sheet": 134,
+"supplier": "Glenair, Inc.",
+"mfr_designation": "GS85049/134-04",
+"mfr_lines": [
+"GS85049/134-04"
+],
+"gov_lines": [
+"M85049/134-04"
+],
+"test_refs": [],
+"page": 117
+},
+{
+"sheet": 139,
+"supplier": "Amphenol India",
+"mfr_designation": "A85049/139-",
+"mfr_lines": [
+"A85049/139- 03 A",
+"thru C",
+"40 D",
+"K",
+"L"
+],
+"gov_lines": [
+"M85049/139- 03 A",
+"thru C",
+"40 D",
+"K",
+"L"
+],
+"test_refs": [
+"04410202.AB/12-04-2017",
+"04440907.AD/04-25-2017"
+],
+"page": 117
+},
+{
+"sheet": 139,
+"supplier": "Glenair, Inc.",
+"mfr_designation": "GS85049/139-",
+"mfr_lines": [
+"GS85049/139- 3",
+"4 A",
+"6 C",
+"8 D",
+"10 K",
+"12 L",
+"16",
+"18",
+"20",
+"24",
+"28",
+"32",
+"40"
+],
+"gov_lines": [
+"M85049/139- 3 omit",
+"4 A",
+"6 C",
+"8 D",
+"10 K",
+"12 L",
+"16",
+"18",
+"20",
+"24",
+"28",
+"32",
+"40"
+],
+"test_refs": [
+"04410202.AG/01-06-2022"
+],
+"page": 117
+},
+{
+"sheet": 140,
+"supplier": "HellermannTyton",
+"mfr_designation": "P",
+"mfr_lines": [
+"P H85049/140- 01 A C D P",
+"thru B U",
+"28 D",
+"G",
+"H"
+],
+"gov_lines": [
+"M85049/140- 01 A C D",
+"thru B U",
+"28 D",
+"G",
+"H"
+],
+"test_refs": [
+"04411402.AA/8-20-2015"
+],
+"page": 118
+},
+{
+"sheet": 140,
+"supplier": "Glenair, Inc.",
+"mfr_designation": "P",
+"mfr_lines": [
+"P GS85049/140- 01 A C D P",
+"thru B U",
+"28 D",
+"G",
+"H"
+],
+"gov_lines": [
+"M85049/140- 01 A C D",
+"thru B U",
+"28 D",
+"G",
+"H"
+],
+"test_refs": [
+"04410202.AB/12-04-2017"
+],
+"page": 118
+},
+{
+"sheet": 140,
+"supplier": "TE Connectivity",
+"mfr_designation": "P",
+"mfr_lines": [
+"P R85049/140- 01 A C D P",
+"thru B U",
+"28 C",
+"D",
+"G",
+"H"
+],
+"gov_lines": [
+"M85049/140- 01 A C D",
+"thru B U",
+"28 C",
+"D",
+"G",
+"H"
+],
+"test_refs": [
+"04420210.AB/12-04-2017"
+],
+"page": 118
+},
+{
+"sheet": 141,
+"supplier": "HellermannTyton",
+"mfr_designation": "P",
+"mfr_lines": [
+"P H85049/141- 01 A C D P",
+"thru B U",
+"22 D",
+"G",
+"H"
+],
+"gov_lines": [
+"M85049/141- 01 A C D",
+"thru B U",
+"22 D",
+"G",
+"H"
+],
+"test_refs": [
+"04411402.AA/8-20-2015"
+],
+"page": 119
+},
+{
+"sheet": 141,
+"supplier": "Glenair, Inc.",
+"mfr_designation": "P",
+"mfr_lines": [
+"P GS85049/141- 01 A C D P",
+"thru B U",
+"22 D",
+"G",
+"H"
+],
+"gov_lines": [
+"M85049/141- 01 A C D",
+"thru B U",
+"22 D",
+"G",
+"H"
+],
+"test_refs": [
+"04410202.AB/12-04-2017"
+],
+"page": 119
+},
+{
+"sheet": 141,
+"supplier": "TE Connectivity",
+"mfr_designation": "P",
+"mfr_lines": [
+"P R85049/141- 01 A C D P",
+"thru B U",
+"22 C",
+"D",
+"G",
+"H"
+],
+"gov_lines": [
+"M85049/141- 01 A C D",
+"thru B U",
+"22 C",
+"D",
+"G",
+"H"
+],
+"test_refs": [
+"04420210.AB/12-04-2017"
+],
+"page": 119
+},
+{
+"sheet": 142,
+"supplier": "HellermannTyton",
+"mfr_designation": "P",
+"mfr_lines": [
+"P H85049/142- 01 A C D P",
+"thru B U",
+"13 D",
+"G",
+"H"
+],
+"gov_lines": [
+"M85049/142- 01 A C D",
+"thru B U",
+"13 D",
+"G",
+"H"
+],
+"test_refs": [
+"04411402.AA/8-20-2015"
+],
+"page": 120
+},
+{
+"sheet": 142,
+"supplier": "Glenair, Inc.",
+"mfr_designation": "P",
+"mfr_lines": [
+"P GS85049/142- 01 A C D P",
+"thru B U",
+"13 D",
+"G",
+"H"
+],
+"gov_lines": [
+"M85049/142- 01 A C D",
+"thru B U",
+"13 D",
+"G",
+"H"
+],
+"test_refs": [
+"04410202.AB/12-04-2017"
+],
+"page": 120
+},
+{
+"sheet": 142,
+"supplier": "TE Connectivity",
+"mfr_designation": "P",
+"mfr_lines": [
+"P R85049/142- 01 A C D P",
+"thru B U",
+"13 C",
+"D",
+"G",
+"H"
+],
+"gov_lines": [
+"M85049/142- 01 A C D",
+"thru B U",
+"13 C",
+"D",
+"G",
+"H"
+],
+"test_refs": [
+"04420210.AB/12-04-2017"
+],
+"page": 120
+},
+{
+"sheet": 144,
+"supplier": "Glenair, Inc.",
+"mfr_designation": "GS85049/144",
+"mfr_lines": [
+"GS85049/144 - 03 M 03 -2",
+"S 08 NF 03 -3",
+"N 10 MT 03,04 -4",
+"12 AL 03-06 -5",
+"14 ZR 03-08 -6",
+"16 ZU 03-10",
+"18 Z1 03-12",
+"20 ZMT 03-12",
+"22 ZAL 03-16",
+"24 ZZR 03-16",
+"28 03-24",
+"32 03-28",
+"36 03-28",
+"40 03-32",
+"44 03-32",
+"48 03-40",
+"61 03-16"
+],
+"gov_lines": [
+"M85049/144 - 03 N 03 -2",
+"S 08 W 03 -3",
+"N 10 X 03,04 -4",
+"12 Y 03-06 -5",
+"14 Z 03-08 -6",
+"16 B 03-10",
+"18 S 03-12",
+"20 XS 03-12",
+"22 YS 03-16",
+"24 ZS 03-16",
+"28 03-24",
+"32 03-28",
+"36 03-28",
+"40 03-32",
+"44 03-32",
+"48 03-40",
+"61 03-16"
+],
+"test_refs": [
+"04410202.AC/6-28-2018"
+],
+"page": 121
+},
+{
+"sheet": 145,
+"supplier": "Glenair, Inc.",
+"mfr_designation": "GS85049/145",
+"mfr_lines": [
+"GS85049/145 - 03 M 03",
+"S 08 NF 03",
+"N 10 MT 03,04",
+"12 AL 03-06",
+"14 ZR 03-08",
+"16 ZU 03-10",
+"18 Z1 03-12",
+"20 ZMT 03-12",
+"22 ZAL 03-16",
+"24 ZZR 03-16",
+"28 03-24",
+"32 03-28",
+"36 03-28",
+"40 03-32",
+"44 03-32",
+"48 03-40",
+"61 03-16"
+],
+"gov_lines": [
+"M85049/145 - 03 N 03",
+"S 08 W 03",
+"N 10 X 03,04",
+"12 Y 03-06",
+"14 Z 03-08",
+"16 B 03-10",
+"18 S 03-12",
+"20 XS 03-12",
+"22 YS 03-16",
+"24 ZS 03-16",
+"28 03-24",
+"32 03-28",
+"36 03-28",
+"40 03-32",
+"44 03-32",
+"48 03-40",
+"61 03-16"
+],
+"test_refs": [
+"04410202.AC/6-28-2018"
+],
+"page": 122
+},
+{
+"sheet": 146,
+"supplier": "Glenair, Inc.",
+"mfr_designation": "GS85049/146",
+"mfr_lines": [
+"GS85049/146 - 03 M 03",
+"S 08 NF 03",
+"N 10 MT 03,04",
+"12 AL 03-06",
+"14 ZR 03-08",
+"16 ZU 03-10",
+"18 Z1 03-12",
+"20 ZMT 03-12",
+"22 ZAL 03-16",
+"24 ZZR 03-16",
+"28 03-24",
+"32 03-28",
+"36 03-28",
+"40 03-32",
+"44 03-32",
+"48 03-40",
+"61 03-16"
+],
+"gov_lines": [
+"M85049/146 - 03 N 03",
+"S 08 W 03",
+"N 10 X 03,04",
+"12 Y 03-06",
+"14 Z 03-08",
+"16 B 03-10",
+"18 S 03-12",
+"20 XS 03-12",
+"22 YS 03-16",
+"24 ZS 03-16",
+"28 03-24",
+"32 03-28",
+"36 03-28",
+"40 03-32",
+"44 03-32",
+"48 03-40",
+"61 03-16"
+],
+"test_refs": [
+"04410202.AC/6-28-2018"
+],
+"page": 123
+},
+{
+"sheet": 147,
+"supplier": "Amphenol India",
+"mfr_designation": "A85049/147",
+"mfr_lines": [
+"A85049/147 S 09 A",
+"N thru N",
+"25 W",
+"Z"
+],
+"gov_lines": [
+"M85049/147 S 09 A",
+"N thru N",
+"25 W",
+"Z"
+],
+"test_refs": [
+"04440907.AD/4-25-2017"
+],
+"page": 124
+},
+{
+"sheet": 147,
+"supplier": "Glenair, Inc.",
+"mfr_designation": "GS85049/147",
+"mfr_lines": [
+"GS85049/147 S 09 C",
+"N 11 M",
+"13 NF",
+"15 MT",
+"17 AL",
+"19 ZR",
+"21 XW",
+"23 XN",
+"25 XMT",
+"XAL",
+"XZR",
+"XB"
+],
+"gov_lines": [
+"M85049/147 S 09 A",
+"N 11 N",
+"13 W",
+"15 X",
+"17 Y",
+"19 Z",
+"21 J",
+"23 M",
+"25 XC",
+"YC",
+"ZC",
+"T"
+],
+"test_refs": [
+"04410202.AC/6-28-2018"
+],
+"page": 124
+},
+{
+"sheet": 148,
+"supplier": "Glenair, Inc.",
+"mfr_designation": "GS85049/148-",
+"mfr_lines": [
+"GS85049/148- 2",
+"3",
+"4",
+"5",
+"6",
+"7",
+"8",
+"9",
+"10",
+"11"
+],
+"gov_lines": [
+"M85049/148- 2",
+"3",
+"4",
+"5",
+"6",
+"7",
+"8",
+"9",
+"10",
+"11"
+],
+"test_refs": [
+"04410202.AC/6-28-2018"
+],
+"page": 125
+},
+{
+"sheet": 149,
+"supplier": "Glenair, Inc.",
+"mfr_designation": "GS85049/149-",
+"mfr_lines": [
+"GS85049/149- 11 M",
+"13 NF",
+"15 MT",
+"17 AL",
+"19 ZR",
+"21 ZU",
+"23 Z1",
+"25 ZMT",
+"ZAL",
+"ZZR"
+],
+"gov_lines": [
+"M85049/149- 11 N",
+"13 W",
+"15 X",
+"17 Y",
+"19 Z",
+"21 B",
+"23 S",
+"25 XS",
+"YS",
+"ZS"
+],
+"test_refs": [
+"04410202.AC/6-28-2018"
+],
+"page": 126
+},
+{
+"sheet": 150,
+"supplier": "Glenair, Inc.",
+"mfr_designation": "GS85049/150",
+"mfr_lines": [
+"GS85049/150 1 M",
+"thru NF",
+"46 MT",
+"ZR"
+],
+"gov_lines": [
+"M85049/150 - 1 N",
+"thru W",
+"46 X",
+"Z"
+],
+"test_refs": [
+"04410202.AD/03-13-2020"
+],
+"page": 127
+}
+]

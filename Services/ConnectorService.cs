@@ -545,6 +545,17 @@ public class ConnectorService
         catch { return new(); }
     }
 
+    public List<dynamic> GetQpl85049(int? sheet = null)
+    {
+        try
+        {
+            using var db = Open();
+            return sheet == null ? db.Query("SELECT * FROM qpl_85049 ORDER BY sheet, supplier").ToList()
+                                 : db.Query("SELECT * FROM qpl_85049 WHERE sheet = @sheet ORDER BY supplier", new { sheet }).ToList();
+        }
+        catch { return new(); }
+    }
+
     public string? GetM85049Format(int slash)
     {
         try { using var db = Open(); return db.QueryFirstOrDefault<string>("SELECT spec_json FROM m85049_formats WHERE slash = @slash", new { slash }); } catch { return null; }

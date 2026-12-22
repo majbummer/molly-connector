@@ -39,6 +39,7 @@ def asizes(note):
     return {d: dict(ref=f"Accessory thread size {d} ({note})", thread=A_THR[d], cable=A_CAB[d]) for d in A_THR}
 SZ = "Shell size"; DASH = "Dash no. (shell size)"
 F = []
+QPLFIN = {"X":"X (meaning per the AS85049 slash sheet; on other AS85049 sheets X = nickel fluorocarbon polymer)","Y":"Y (on other AS85049 sheets Y = pure dense electrodeposited aluminum)","Z":"Z (on other AS85049 sheets Z = zinc-nickel)","":"No finish letter given - QPL-85049-35 lists X, Y or Z for this sheet"}
 for n, pg, nd, angle in [(38,"B-62","AS85049/124","Straight"),(39,"B-63","AS85049/126","90°")]:
     F.append(dict(slash=n, page=pg, example=f"M85049/{n}S11W", new_design=nd,
         pattern=rf"^M85049/{n}(?<lock>[SN-])(?<size>9|11|13|15|17|19|21|23|25)(?<finish>[ANSW])$",
@@ -74,9 +75,10 @@ F.append(dict(slash=20, page="B-41", example="M85049/20-11W",
     fields=[["size",SZ,None],["finish","Finish",{"N":"Electroless nickel","W":"Cadmium olive drab over electroless nickel (1,000 hr)","X":"Aluminum, nickel fluorocarbon polymer","Z":"Aluminum, zinc-nickel, black"}]],
     sizes={s: dict(v, crimp_ring=f"M85049/26-2-{int(s)-1}") for s, v in s3sizes(cable=False).items()}))
 F.append(dict(slash=1, page="B-2", example="M85049/1-12B", superseded="MS3057-xxB",
-    pattern=r"^M85049/1-(?<size>3|4|6|8|10|12|16|20|24|28|32|40)B$", fields=[["size",DASH,None]], sizes=msv(list(MSV))))
+    pattern=r"^M85049/1-(?<size>3|4|6|8|10|12|16|20|24|28|32|40)B(?<finish>[XYZ]?)$", fields=[["size",DASH,None],["finish","Finish",QPLFIN]], sizes=msv(list(MSV)),
+    note="The finish letter (X, Y or Z) is from QPL-85049-35; the Glenair page shows the number without it."))
 F.append(dict(slash=2, page="B-3", example="M85049/2-12C", superseded="MS3057-xxC",
-    pattern=r"^M85049/2-(?<size>3|4|6|8|10|12|16|20|24|28|32)C$", fields=[["size",DASH,None]],
+    pattern=r"^M85049/2-(?<size>3|4|6|8|10|12|16|20|24|28|32)C(?<finish>[XYZ]?)$", fields=[["size",DASH,None],["finish","Finish",QPLFIN]], note="The finish letter (X, Y or Z) is from QPL-85049-35; the Glenair page shows the number without it.",
     sizes=msv([d for d in MSV if d!="40"], {"3":"max 0.219 (5.6)","4":"max 0.312 (7.9)","6":"max 0.438 (11.1)","8":"max 0.531 (13.5)","10":"max 0.625 (15.9)","12":"max 0.750 (19.1)",
         "16":"max 0.938 (23.8)","20":"max 1.250 (31.8)","24":"max 1.375 (34.9)","28":"max 1.625 (41.3)","32":"max 1.875 (47.6)"})))
 F.append(dict(slash=41, page="B-64", example="M85049/41-3A", superseded="MS3057-xxA",

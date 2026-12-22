@@ -1311,6 +1311,7 @@ public static class PartNumberDecoder
     public static Func<int, dynamic?>? BackshellLookup { get; set; }
     public static Func<int, string?>? BackshellFormatLookup { get; set; }
     public static Func<int, List<dynamic>>? BackshellMakerLookup { get; set; }
+    public static Func<int, List<dynamic>>? BackshellQplLookup { get; set; }
     private const string M85049Title = "AS85049 (M85049) Backshell / Accessory";
 
     private static DecodeResult DecodeM85049(string pn)
@@ -1352,6 +1353,12 @@ public static class PartNumberDecoder
         f.Add(new($"M85049/{n}", "Slash Sheet", (string)s.description, $"{s.as_number}" + (string.IsNullOrEmpty((string?)s.superseded) ? "" : $"; replaces {s.superseded}")));
         f.Add(new((string)s.interface_code is { Length: > 0 } c ? c : "-", "Fits", (string)s.fits));
         if (!string.IsNullOrEmpty((string?)s.glenair)) f.Add(new((string)s.glenair, "Glenair Equivalent", "Glenair series for this sheet", $"Glenair catalog {s.glenair_page}"));
+        var qpl = BackshellQplLookup?.Invoke(n) ?? new();
+        if (qpl.Count > 0)
+            f.Add(new(string.Join(", ", qpl.Select(q => (string)q.supplier).Distinct()), "Qualified Sources", $"{qpl.Select(q => (string)q.supplier).Distinct().Count()} qualified manufacturer(s) for AS85049/{n}",
+                      string.Join("; ", qpl.GroupBy(q => (string)q.supplier).Select(g => g.Key + ": " + string.Join(", ", g.Select(q => (string)q.mfr_designation).Where(x => x != "").Distinct()))) +
+                      ". Source: QPL-85049-35 (27 Jan 2023)" + (qpl.Any(q => ((string)q.supplier).StartsWith("SPI")) ? " and the NAVAIR SPI-Connects letter of 20 Sep 2023" : "")));
+        else f.Add(new("-", "Qualified Sources", $"No manufacturer listed for AS85049/{n} on QPL-85049-35 (27 Jan 2023)"));
         foreach (var a in BackshellMakerLookup?.Invoke(n) ?? new())
             f.Add(new((string)a.maker_series, "Amphenol PCD Equivalent", $"{a.family}, {a.material}, {a.angle}".Replace(", ,", ","), $"Finishes offered: {a.finishes}; Amphenol catalog {a.catalog_page}" + (string.IsNullOrEmpty((string?)a.note) ? "" : $". Note: {a.note}")));
     }

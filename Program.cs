@@ -43,6 +43,7 @@ PartNumberDecoder.ContactLookup = pn => lookupSvc.FindContactByMakerPn(pn);
 PartNumberDecoder.BackshellLookup = n => lookupSvc.GetM85049Sheet(n);
 PartNumberDecoder.BackshellFormatLookup = n => lookupSvc.GetM85049Format(n);
 PartNumberDecoder.BackshellMakerLookup = n => lookupSvc.GetM85049Makers(n);
+PartNumberDecoder.BackshellQplLookup = n => lookupSvc.GetQpl85049(n);
 PartNumberDecoder.ToolLookup = pn => lookupSvc.GetM22520Tool(pn);
 
 app.UseResponseCompression();

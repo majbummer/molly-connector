@@ -12,9 +12,12 @@ public class BackshellsModel : PageModel
     public int Order(string fits) { for (int i = 0; i < Ord.Length; i++) if (fits.StartsWith(Ord[i])) return i; return 99; }
     private ILookup<long, dynamic> _makers = Enumerable.Empty<dynamic>().ToLookup(x => 0L);
     public IEnumerable<dynamic> Makers(int slash) => _makers[slash];
+    private ILookup<long, string> _qpl = Enumerable.Empty<string>().ToLookup(x => 0L);
+    public IEnumerable<string> Qpl(int slash) => _qpl[slash].Distinct();
     public void OnGet()
     {
         Sheets = _svc.GetM85049Sheets();
         _makers = _svc.GetM85049Makers().ToLookup(m => (long)m.slash);
+        _qpl = _svc.GetQpl85049().ToLookup(q => (long)q.sheet, q => (string)q.supplier);
     }
 }

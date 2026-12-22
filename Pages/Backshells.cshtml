@@ -20,20 +20,22 @@
     <section class="g38-sec bs-group">
       <h2>@g.Key</h2>
       <div class="g38-scroll"><table class="ref-table bs-table">
-        <thead><tr><th>Slash sheet</th><th>Item</th><th>Angle</th><th>Superseded</th><th>Glenair</th><th>Amphenol PCD</th></tr></thead>
+        <thead><tr><th>Slash sheet</th><th>Item</th><th>Angle</th><th>Superseded</th><th>Glenair</th><th>Amphenol PCD</th><th>Qualified sources</th></tr></thead>
         <tbody>
         @foreach (var s in g)
         {
           <tr id="@Anchor((int)(long)s.slash)"><td class="amber"><b>@s.sheet</b><br><small>@s.as_number</small></td><td>@s.description</td><td>@s.angle</td>
               <td>@s.superseded</td><td>@s.glenair<br><small>@(string.IsNullOrEmpty((string?)s.glenair_page) ? "" : "catalog p. " + s.glenair_page)</small></td>
-              <td>@foreach (var a in Model.Makers((int)(long)s.slash)) { <div>@a.maker_series <small>(@a.finishes)</small></div> }</td></tr>
+              <td>@foreach (var a in Model.Makers((int)(long)s.slash)) { <div>@a.maker_series <small>(@a.finishes)</small></div> }</td>
+              <td><small>@string.Join(", ", Model.Qpl((int)(long)s.slash))</small></td></tr>
         }
         </tbody>
       </table></div>
     </section>
   }
   <p class="g38-note">Sources: Glenair "Mil-Spec Backshells and Connector Accessories" catalog, Section B AS85049 index; Amphenol PCD
-     "QPL Connector Accessories" catalog (Rev. 1, 6-24) overview table for the Amphenol series and the finishes Amphenol offers. Sheets
+     "QPL Connector Accessories" catalog (Rev. 1, 6-24) overview table for the Amphenol series and the finishes Amphenol offers. Qualified sources: QPL-85049-35
+     (27 Jan 2023) plus SPI-Connects from its NAVAIR qualification letter (20 Sep 2023). Sheets
      not in the Glenair index (/117, /128, /144-/149) come from the Amphenol table. The "fits" grouping
      follows Glenair's connector designator (A, C, D, F, H). Confirm dimensions, finish and dash numbers on the AS85049 slash sheet.</p>
 </div>
