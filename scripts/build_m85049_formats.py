@@ -127,6 +127,33 @@ F.append(dict(slash=128, page="B-139", example="M85049/128-3",
     fields=[["size","Band type",None]],
     sizes={"3": dict(ref="Standard clamping band, flat", thread=""), "4": dict(ref="Standard clamping band, precoiled", thread="")},
     note="300 series stainless steel, passivated; 14.256 (362.1) long. Double-wrapped bands fit diameters up to about 1.8 in (45.7). Installed with the Glenair 600-058 hand banding tool."))
+
+# Series I/II EMI and non-environmental backshells (/17, /29, /36) and Series III/IV non-environmental EMI (/19)
+CLR12 = dict(zip(S12, [CLR[s] for s in S3]))
+S12Z = {("0"+s if len(s)==1 else s): v for s, v in s12sizes(cable=False).items()}
+FIN4 = {"N":"Electroless nickel","W":"Cadmium olive drab over electroless nickel (1,000 hr)","X":"Aluminum, nickel fluorocarbon polymer","Z":"Aluminum, zinc-nickel, black"}
+LEN_RULES = [dict(when={"len": ["B"], "size": ["08","10","12"]}, msg="Length B is offered for shell 14-24 only."),
+             dict(when={"len": ["C"], "size": ["08","10","12","14","16","18"]}, msg="Length C is offered for shell 20-24 only.")]
+F.append(dict(slash=17, page="B-37", example="M85049/1710N03A", superseded="MIL-C-38999/5",
+    pattern=r"^M85049/17-?(?<size>08|10|12|14|16|18|20|22|24)(?<finish>[NWXZ])(?<clamp>0[1-9]|10)(?<len>[ABC]?)$",
+    fields=[["size",DASH,None],["finish","Finish",FIN4],["clamp","Clamp size (cable range, in (mm))",CL18],["len","Length",LEN]],
+    sizes=S12Z, clamp_range={("0"+k if len(k)==1 else k): list(v) for k,v in CLR12.items()}, rules=LEN_RULES))
+F.append(dict(slash=36, page="B-60", example="M85049/3610N03A", superseded="MIL-DTL-38999/7",
+    pattern=r"^M85049/36-?(?<size>08|10|12|14|16|18|20|22|24)(?<finish>[NWXZ])(?<clamp>0[1-9]|10)(?<len>[ABC]?)$",
+    fields=[["size",DASH,None],["finish","Finish",FIN4],["clamp","Clamp size (cable range, in (mm))",CL21],["len","Length",LEN]],
+    sizes=S12Z, clamp_range={("0"+k if len(k)==1 else k): list(v) for k,v in CLR12.items()}, rules=LEN_RULES))
+F.append(dict(slash=29, page="B-55", example="M85049/2910N03A", superseded="MIL-DTL-38999/6",
+    pattern=r"^M85049/29-?(?<size>08|10|12|14|16|18|20|22|24)(?<finish>[ANWXYZ])(?<clamp>0[1-9]|10)(?<len>[ABC]?)$",
+    fields=[["size",DASH,None],["finish","Finish",{k:F7[k] for k in "ANWXYZ"}],["clamp","Clamp size (cable range, in (mm))",CL21],
+            ["len","Length",{"":"Standard length 1.00 (25.4)","A":"Length 2.00 (50.8)","B":"Length 3.00 (76.2)","C":"Length 4.00 (101.6)"}]],
+    sizes=S12Z, clamp_range={("0"+k if len(k)==1 else k): list(v) for k,v in CLR12.items()},
+    note="Lengths on /29 are 1, 2, 3 and 4 inches, not the 1.5-inch steps used on /17, /18, /21 and /36."))
+F.append(dict(slash=19, page="B-39", example="M85049/1911W03A",
+    pattern=r"^M85049/19-?0?(?<size>9|11|13|15|17|19|21|23|25)(?<finish>[NWXZ])(?<clamp>0[1-9]|10)(?<len>[ABC]?)$",
+    fields=[["size",SZ,None],["finish","Finish",{"N":"Electroless nickel","W":"Cadmium olive drab","X":"Nickel fluorocarbon polymer","Z":"Zinc-nickel"}],
+            ["clamp","Clamp size (cable range, in (mm))",CL21],["len","Length",LEN]],
+    sizes=s3sizes(cable=False), clamp_range={k: list(v) for k,v in CLR.items()}))
+
 # Size / option combinations the Glenair pages say are not offered
 RULES = {43: [dict(when={"lock": ["S","N"], "size": ["3","61"]}, msg="Dash 3 and 61 are non-self-locking only.")],
          52: [dict(when={"lock": ["S","N"], "size": ["3","61"]}, msg="Dash 3 and 61 are not available self-locking.")]}
