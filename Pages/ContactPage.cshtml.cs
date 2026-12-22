@@ -47,4 +47,28 @@ public class ContactPageModel : PageModel
         }
         return Page();
     }
+
+    private Dictionary<string, dynamic>? _byDmc;
+    private static string Enc(string s) => System.Net.WebUtility.HtmlEncode(s);
+    private static string ToolUrl(string mil) => "/crimp-tools#" + mil.Replace("/", "-");
+    /// <summary>DMC positioner text ("TH1A", "K13-1 / K40") with the M22520 number added under each known DMC part.</summary>
+    public string ToolCell(string? v)
+    {
+        if (string.IsNullOrWhiteSpace(v)) return "";
+        _byDmc ??= _svc.M22520ByDmc();
+        var by = _byDmc;
+        var mils = System.Text.RegularExpressions.Regex.Matches(v, @"[A-Z0-9][A-Z0-9-]*").Select(m => m.Value)
+                   .Where(t => by.ContainsKey(t)).Select(t => (string)by[t].mil_pn).Distinct().ToList();
+        return Enc(v) + (mils.Count == 0 ? "" : "<br><small>" + string.Join(", ", mils.Select(m => $"<a href=\"{ToolUrl(m)}\">{Enc(m)}</a>")) + "</small>");
+    }
+    /// <summary>M22520 number with its DMC part number added.</summary>
+    public string MilToolCell(string? v)
+    {
+        if (string.IsNullOrWhiteSpace(v)) return "-";
+        return System.Text.RegularExpressions.Regex.Replace(Enc(v), @"M22520/\d+-\d+", m =>
+        {
+            var t = _svc.GetM22520Tool(m.Value);
+            return t == null ? m.Value : $"<a href=\"{ToolUrl(m.Value)}\">{m.Value}</a> (DMC {Enc((string)t.dmc_pn)})";
+        });
+    }
 }

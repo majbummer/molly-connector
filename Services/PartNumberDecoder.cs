@@ -38,6 +38,7 @@ public static class PartNumberDecoder
                    || CrossReference.IttKJ.IsMatch(pn.Replace(" ", "")) => DecodeItt(pn.Replace(" ", "")),
             _ when System.Text.RegularExpressions.Regex.IsMatch(pn, @"^(AS|M)85049/\d") => DecodeM85049(pn),
             _ when pn.StartsWith("MS3057-") => DecodeMS3057(pn),
+            _ when System.Text.RegularExpressions.Regex.IsMatch(pn, @"^(M|AS)22520/\d") => DecodeM22520(pn),
             _ when System.Text.RegularExpressions.Regex.IsMatch(pn, @"^MS(3188|3189|3437)[ABC]") => DecodeMS318x(pn),
             _ when pn.StartsWith("MS2426") => DecodeMS26500(pn),
             _ when CrossReference.AmphenolJT.IsMatch(pn.Replace(" ", "")) => DecodeAmphenolJt(pn.Replace(" ", "")),
@@ -1407,6 +1408,22 @@ public static class PartNumberDecoder
         if (spec.TryGetProperty("note", out var note)) warnings.Add(note.GetString()!);
         warnings.Add($"Decoded from the Glenair catalog AS85049/{n} page ({spec.GetProperty("page").GetString()}); confirm on the AS85049 slash sheet.");
         return new DecodeResult(pn, "AS85049", M85049Title, f, string.Join(" ", warnings));
+    }
+
+    public static Func<string, dynamic?>? ToolLookup { get; set; }
+    private static DecodeResult DecodeM22520(string pn)
+    {
+        var norm = System.Text.RegularExpressions.Regex.Replace(pn, @"^AS22520/", "M22520/");
+        var m = System.Text.RegularExpressions.Regex.Match(norm, @"^M22520/(\d+)-(\d+)$");
+        if (!m.Success) return Unknown(pn, "M22520");
+        string mil = $"M22520/{int.Parse(m.Groups[1].Value)}-{m.Groups[2].Value.PadLeft(2, '0')}";
+        var t = ToolLookup?.Invoke(mil);
+        var f = new List<DecodedField> { new($"M22520/{m.Groups[1].Value}", "Specification Sheet", "AS22520 (formerly MIL-DTL-22520) crimping tool sheet") };
+        if (t == null) return new DecodeResult(pn, "M22520", "M22520 Crimp Tooling", f, $"{mil} is not in the DMC cross reference on file.");
+        f.Add(new(mil, "Item", (string)t.description, string.IsNullOrEmpty((string?)t.nsn) ? null : $"NSN {t.nsn}"));
+        f.Add(new((string)t.dmc_pn, "Daniels (DMC) Part Number", (string)t.kind));
+        if (!string.IsNullOrEmpty((string?)t.gage_go)) f.Add(new($"{t.gage_go} / {t.gage_nogo}", "Gage GO / NO-GO", "Inches"));
+        return new DecodeResult(pn, "M22520", "M22520 Crimp Tooling", f, (string?)t.note ?? "From the DMC AS22520 to DMC Cross Reference.");
     }
 
     private static readonly Dictionary<string, int> MsBackshellToAs85049 = new()

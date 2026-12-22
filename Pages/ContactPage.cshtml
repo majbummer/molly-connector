@@ -104,15 +104,15 @@ else
               var other = new[] { r.p1716 != null ? $"1716P-1: {r.p1716}" : null, r.p39000 != null ? $"39-000: {r.p39000}" : null,
                                   r.wa23_locator != null ? $"WA23: {r.wa23_locator}" + (r.wa23_die != null ? $" / die {r.wa23_die}" : "") : null }.Where(x => x != null);
               <tr><td>@r.connector</td><td>@r.superseded</td><td>@r.mating_end / @r.wire_barrel</td><td>@r.wire_range</td>
-                  <td>@r.af8</td><td>@r.afm8</td><td>@r.mh860</td><td>@Html.Raw(string.Join("<br>", other.Select(x => System.Net.WebUtility.HtmlEncode(x))))</td>
+                  <td>@Html.Raw(Model.ToolCell((string?)r.af8))</td><td>@Html.Raw(Model.ToolCell((string?)r.afm8))</td><td>@Html.Raw(Model.ToolCell((string?)r.mh860))</td><td>@Html.Raw(string.Join("<br>", other.Select(x => System.Net.WebUtility.HtmlEncode(x))))</td>
                   <td>@r.insertion</td><td>@r.removal</td></tr>
             }
             </tbody></table></div>
-            <div class="cd-row"><span class="cd-label" style="font-size:11px">Columns AF8 / AFM8 / MH860 are the Daniels positioner for that crimp tool (AF8 = M22520/1-01, AFM8 = M22520/2-01, MH860 = M22520/7-01). Source: @dmc[0].source.</span></div>
+            <div class="cd-row"><span class="cd-label" style="font-size:11px">Columns AF8 / AFM8 / MH860 are the Daniels positioner for that crimp tool (AF8 = M22520/1-01, AFM8 = M22520/2-01, MH860 = M22520/7-01). The M22520 number under each positioner is from the DMC AS22520 cross reference - see <a href="/crimp-tools">all M22520 tools</a>. Source: @dmc[0].source.</span></div>
           }
           @foreach (var r in te)
           {
-            <div class="cd-row"><span class="cd-label">TE DEUTSCH @r.maker_pn</span><span class="cd-value">Crimp @(r.m22520_crimp ?? "-") / positioner @(r.m22520_positioner ?? "-"); insertion @(r.m81969_insertion ?? "-"), withdraw @(r.m81969_withdraw ?? "-")</span></div>
+            <div class="cd-row"><span class="cd-label">TE DEUTSCH @r.maker_pn</span><span class="cd-value">Crimp @Html.Raw(Model.MilToolCell((string?)r.m22520_crimp)) / positioner @Html.Raw(Model.MilToolCell((string?)r.m22520_positioner)); insertion @(r.m81969_insertion ?? "-"), withdraw @(r.m81969_withdraw ?? "-")</span></div>
           }
           @if (te.Count > 0) { <div class="cd-row"><span class="cd-label" style="font-size:11px">Source: @te[0].source</span></div> }
         </div>

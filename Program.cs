@@ -43,6 +43,7 @@ PartNumberDecoder.ContactLookup = pn => lookupSvc.FindContactByMakerPn(pn);
 PartNumberDecoder.BackshellLookup = n => lookupSvc.GetM85049Sheet(n);
 PartNumberDecoder.BackshellFormatLookup = n => lookupSvc.GetM85049Format(n);
 PartNumberDecoder.BackshellMakerLookup = n => lookupSvc.GetM85049Makers(n);
+PartNumberDecoder.ToolLookup = pn => lookupSvc.GetM22520Tool(pn);
 
 app.UseResponseCompression();
 app.UseStaticFiles();
@@ -162,8 +163,8 @@ app.MapMethods("/sitemap.xml", getHead, (ConnectorService svc) => Xml("index", (
 
 app.MapMethods("/sitemap-pages.xml", getHead, () => Xml("pages", () =>
 {
-    string[] paths = { "/", "/decode", "/guides", "/d38999", "/dsub", "/samtec-minimate", "/molex", "/builder", "/fai", "/contacts", "/reference", "/backshells", "/donate" };
-    string[] priorities = { "1.0", "0.9", "0.8", "0.9", "0.9", "0.8", "0.8", "0.9", "0.9", "0.8", "0.8", "0.8", "0.5" };
+    string[] paths = { "/", "/decode", "/guides", "/d38999", "/dsub", "/samtec-minimate", "/molex", "/builder", "/fai", "/contacts", "/reference", "/backshells", "/crimp-tools", "/donate" };
+    string[] priorities = { "1.0", "0.9", "0.8", "0.9", "0.9", "0.8", "0.8", "0.9", "0.9", "0.8", "0.8", "0.8", "0.8", "0.5" };
     var sb = new System.Text.StringBuilder(Head).Append($"<urlset {Ns}>");
     for (int i = 0; i < paths.Length; i++)
         sb.Append($"<url><loc>{SiteUrl}{paths[i]}</loc><lastmod>{sitemapDate}</lastmod><priority>{priorities[i]}</priority></url>");

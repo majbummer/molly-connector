@@ -440,6 +440,24 @@ public class ConnectorService
         catch { return new(); }
     }
 
+    private static Dictionary<string, dynamic>? _m22520ByDmc;
+    public List<dynamic> GetM22520Tools()
+    {
+        try { using var db = Open(); return db.Query("SELECT * FROM m22520_tools").ToList(); } catch { return new(); }
+    }
+    public dynamic? GetM22520Tool(string milPn)
+    {
+        try { using var db = Open(); return db.QueryFirstOrDefault("SELECT * FROM m22520_tools WHERE mil_pn = @milPn", new { milPn }); } catch { return null; }
+    }
+    /// <summary>DMC part number (TH1A, K13-1 ...) -> M22520 row, cached.</summary>
+    public Dictionary<string, dynamic> M22520ByDmc()
+    {
+        if (_m22520ByDmc != null) return _m22520ByDmc;
+        var d = new Dictionary<string, dynamic>(StringComparer.OrdinalIgnoreCase);
+        foreach (var t in GetM22520Tools()) d.TryAdd((string)t.dmc_pn, t);
+        return _m22520ByDmc = d;
+    }
+
     public List<dynamic> GetM85049Makers(int? slash = null)
     {
         try

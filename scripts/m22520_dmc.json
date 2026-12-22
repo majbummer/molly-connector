@@ -1,0 +1,2126 @@
+[
+{
+"mil": "M22520/1-01",
+"dmc": "AF8",
+"desc": "Standard Adjustable Crimp Tool M22520/1-01",
+"nsn": "5120-01-335-8571",
+"kind": "Crimp tool",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/1-02",
+"dmc": "TH1A",
+"desc": "Turret Head - M22520/1-02",
+"nsn": "5120-01-335-8834",
+"kind": "Turret Head",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/1-03",
+"dmc": "TH4",
+"desc": "Turret Head - M22520/1-03",
+"nsn": "5120-01-335-8835",
+"kind": "Turret Head",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/1-04",
+"dmc": "TH163",
+"desc": "Turret Head - M22520/1-04",
+"nsn": "5120-01-335-8836",
+"kind": "Turret Head",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/1-05",
+"dmc": "UH2-5",
+"desc": "Universal Positioner Head - M22520/1-05",
+"nsn": "5120-01-335-8583",
+"kind": "Universal Positioner Head",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/1-06",
+"dmc": "TP45",
+"desc": "Single Position Head - M22520/1-06",
+"nsn": "5120-01-335-8584",
+"kind": "Single Position Head",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/1-07",
+"dmc": "TP85",
+"desc": "Single Position Head - M22520/1-07",
+"nsn": "5120-01-335-8585",
+"kind": "Single Position Head",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/1-08",
+"dmc": "TH199S",
+"desc": "Turret Head - M22520/1-08",
+"nsn": "5120-01-335-8837",
+"kind": "Turret Head",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/1-09",
+"dmc": "TP360",
+"desc": "Single Position Head - M22520/1-09",
+"nsn": "5120-01-335-8586",
+"kind": "Single Position Head",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/1-10",
+"dmc": "TP365",
+"desc": "Single Position Head - M22520/1-10",
+"nsn": "5120-01-335-8587",
+"kind": "Single Position Head",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/1-11",
+"dmc": "TP465",
+"desc": "Single Position Head - M22520/1-11",
+"nsn": "5120-01-335-8588",
+"kind": "Single Position Head",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/1-12",
+"dmc": "TH270",
+"desc": "Turret Head - M22520/1-12",
+"nsn": "5120-01-335-8838",
+"kind": "Turret Head",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/1-13",
+"dmc": "TH285",
+"desc": "Turret Head - M22520/1-13",
+"nsn": "5120-01-335-8839",
+"kind": "Turret Head",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/1-14",
+"dmc": "TH286",
+"desc": "Turret Head - M22520/1-14",
+"nsn": "5120-01-335-8840",
+"kind": "Turret Head",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/1-15",
+"dmc": "TP485",
+"desc": "Single Position Head - M22520/1-15",
+"nsn": "5120-01-335-8589",
+"kind": "Single Position Head",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/1-16",
+"dmc": "TP513",
+"desc": "Single Position Head - M22520/1-16",
+"nsn": "5120-01-335-8590",
+"kind": "Single Position Head",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/1-17",
+"dmc": "TP651",
+"desc": "Single Position Head - M22520/1-17",
+"nsn": "5120-01-335-8591",
+"kind": "Single Position Head",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/2-01",
+"dmc": "AFM8",
+"desc": "Miniature Adjustable Crimp Tool M22520/2-01",
+"nsn": "5120-01-335-8572",
+"kind": "Crimp tool",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/2-02",
+"dmc": "K1S",
+"desc": "Positioner - M22520/2-02",
+"nsn": "5120-01-335-8592",
+"kind": "Positioner",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/2-03",
+"dmc": "K60S",
+"desc": "Positioner - M22520/2-03",
+"nsn": "5120-01-335-8593",
+"kind": "Positioner",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/2-04",
+"dmc": "K151",
+"desc": "Positioner - M22520/2-04",
+"nsn": "5120-01-335-8594",
+"kind": "Positioner",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/2-05",
+"dmc": "K3",
+"desc": "Positioner - M22520/2-05",
+"nsn": "5120-01-335-8595",
+"kind": "Positioner",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/2-06",
+"dmc": "K41",
+"desc": "Positioner - M22520/2-06",
+"nsn": "5120-01-335-8624",
+"kind": "Positioner",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/2-07",
+"dmc": "K40",
+"desc": "Positioner - M22520/2-07",
+"nsn": "5120-01-335-8625",
+"kind": "Positioner",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/2-08",
+"dmc": "K13-1",
+"desc": "Positioner - M22520/2-08",
+"nsn": "5120-01-335-8626",
+"kind": "Positioner",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/2-09",
+"dmc": "K42",
+"desc": "Positioner - M22520/2-09",
+"nsn": "5120-01-335-8627",
+"kind": "Positioner",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/2-10",
+"dmc": "K43",
+"desc": "Positioner - M22520/2-10",
+"nsn": "5120-01-335-8628",
+"kind": "Positioner",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/2-11",
+"dmc": "K287",
+"desc": "Positioner - M22520/2-11",
+"nsn": "5120-01-335-8629",
+"kind": "Positioner",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/2-12",
+"dmc": "K286",
+"desc": "Positioner - M22520/2-12",
+"nsn": "5120-01-335-8630",
+"kind": "Positioner",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/2-13",
+"dmc": "K338",
+"desc": "Positioner - M22520/2-13",
+"nsn": "5120-01-335-8631",
+"kind": "Positioner",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/2-14",
+"dmc": "K340",
+"desc": "Positioner - M22520/2-14",
+"nsn": "5120-01-335-8632",
+"kind": "Positioner",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/2-15",
+"dmc": "K341",
+"desc": "Positioner - M22520/2-15",
+"nsn": "5120-01-335-8633",
+"kind": "Positioner",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/2-16",
+"dmc": "K339",
+"desc": "Positioner - M22520/2-16",
+"nsn": "5120-01-335-8634",
+"kind": "Positioner",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/2-17",
+"dmc": "K342",
+"desc": "Positioner - M22520/2-17",
+"nsn": "5120-01-335-8635",
+"kind": "Positioner",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/2-18",
+"dmc": "K343",
+"desc": "Positioner - M22520/2-18",
+"nsn": "5120-01-335-8636",
+"kind": "Positioner",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/2-19",
+"dmc": "K330-2",
+"desc": "Positioner - M22520/2-19",
+"nsn": "5120-01-335-8637",
+"kind": "Positioner",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/2-20",
+"dmc": "K331-2",
+"desc": "Positioner - M22520/2-20",
+"nsn": "5120-01-335-8638",
+"kind": "Positioner",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/2-21",
+"dmc": "K332-2",
+"desc": "Positioner - M22520/2-21",
+"nsn": "5120-01-335-8609",
+"kind": "Positioner",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/2-22",
+"dmc": "K212",
+"desc": "Positioner - M22520/2-22",
+"nsn": "5120-01-335-8610",
+"kind": "Positioner",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/2-23",
+"dmc": "K267-1",
+"desc": "Positioner - M22520/2-23",
+"nsn": "5120-01-335-8611",
+"kind": "Positioner",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/2-24",
+"dmc": "K75S-1",
+"desc": "Positioner - M22520/2-24",
+"nsn": "5120-01-335-8612",
+"kind": "Positioner",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/2-25",
+"dmc": "K261-1",
+"desc": "Positioner - M22520/2-25",
+"nsn": "5120-01-335-8613",
+"kind": "Positioner",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/2-26",
+"dmc": "K262-1",
+"desc": "Positioner - M22520/2-26",
+"nsn": "5120-01-335-8614",
+"kind": "Positioner",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/2-27",
+"dmc": "K269-1",
+"desc": "Positioner - M22520/2-27",
+"nsn": "5120-01-335-8615",
+"kind": "Positioner",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/2-28",
+"dmc": "K373-1",
+"desc": "Positioner - M22520/2-28",
+"nsn": "5120-01-335-8616",
+"kind": "Positioner",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/2-29",
+"dmc": "K372-1",
+"desc": "Positioner - M22520/2-29",
+"nsn": "5120-01-335-8617",
+"kind": "Positioner",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/2-30",
+"dmc": "K404",
+"desc": "Positioner - M22520/2-30",
+"nsn": "5120-01-335-8618",
+"kind": "Positioner",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/2-31",
+"dmc": "K406",
+"desc": "Positioner - M22520/2-31",
+"nsn": "5120-01-335-8619",
+"kind": "Positioner",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/2-32",
+"dmc": "K496",
+"desc": "Positioner - M22520/2-32",
+"nsn": "5120-01-335-8620",
+"kind": "Positioner",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/2-33",
+"dmc": "K74S",
+"desc": "Positioner - M22520/2-33",
+"nsn": "5120-01-335-8621",
+"kind": "Positioner",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/2-34",
+"dmc": "K323",
+"desc": "Positioner - M22520/2-34",
+"nsn": "5120-01-335-8622",
+"kind": "Positioner",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/2-35",
+"dmc": "K532-1",
+"desc": "Positioner - M22520/2-35",
+"nsn": "5120-01-335-8623",
+"kind": "Positioner",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/2-36",
+"dmc": "K473",
+"desc": "Positioner - M22520/2-36",
+"nsn": "5120-01-335-8596",
+"kind": "Positioner",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/2-37",
+"dmc": "K709",
+"desc": "Positioner - M22520/2-37",
+"nsn": "5120-01-361-9666",
+"kind": "Positioner",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/3-01",
+"dmc": "G125",
+"desc": "Gage - GO .0390 - NO-GO .0440 - M22520/30-1",
+"nsn": "5220-01-329-6002",
+"kind": "Gage",
+"go": ".0390",
+"nogo": ".0440"
+},
+{
+"mil": "M22520/3-02",
+"dmc": "G120",
+"desc": "Gage - GO .0960 - NO-GO .1000 - M22520/3-02",
+"nsn": "5220-00-116-1911",
+"kind": "Gage",
+"go": ".0960",
+"nogo": ".1000"
+},
+{
+"mil": "M22520/3-03",
+"dmc": "G145",
+"desc": "Gage - GO .0410 - NO-GO .0460 - M22520/3-03",
+"nsn": "5120-00-338-0378",
+"kind": "Gage",
+"go": ".0410",
+"nogo": ".0460"
+},
+{
+"mil": "M22520/3-04",
+"dmc": "G256",
+"desc": "Gage - GO .0640 - NO-GO .0670 - M22520/3-04",
+"nsn": "5220-01-016-6002",
+"kind": "Gage",
+"go": ".0640",
+"nogo": ".0670"
+},
+{
+"mil": "M22520/3-05",
+"dmc": "G257",
+"desc": "Gage - GO .0890 - NO-GO .0920 - M22520/3-05",
+"nsn": "5220-00-116-1911",
+"kind": "Gage",
+"go": ".0890",
+"nogo": ".0920"
+},
+{
+"mil": "M22520/3-06",
+"dmc": "G258",
+"desc": "Gage - GO .0740 - NO-GO .0770 - M22520/3-06",
+"nsn": "5220-00-338-0378",
+"kind": "Gage",
+"go": ".0740",
+"nogo": ".0770"
+},
+{
+"mil": "M22520/3-07",
+"dmc": "G259",
+"desc": "Gage - GO .1480 - NO-GO .1510 - M22520/3-07",
+"nsn": "",
+"kind": "Gage",
+"go": ".1480",
+"nogo": ".1510"
+},
+{
+"mil": "M22520/3-08",
+"dmc": "G260",
+"desc": "Gage - GO .1210 - NO-GO .1240 - M22520/3-08",
+"nsn": "",
+"kind": "Gage",
+"go": ".1210",
+"nogo": ".1240"
+},
+{
+"mil": "M22520/3-09",
+"dmc": "G261",
+"desc": "Gage - GO .1320 - NO-GO .1400 - M22520/3-09",
+"nsn": "",
+"kind": "Gage",
+"go": ".1320",
+"nogo": ".1400"
+},
+{
+"mil": "M22520/3-10",
+"dmc": "G262",
+"desc": "Gage - GO .0960 - NO-GO .1040 - M22520/3-10",
+"nsn": "",
+"kind": "Gage",
+"go": ".0960",
+"nogo": ".1040"
+},
+{
+"mil": "M22520/3-11",
+"dmc": "G263",
+"desc": "Gage - GO .0660 - NO-GO .0740 - M22520/3-11",
+"nsn": "",
+"kind": "Gage",
+"go": ".0660",
+"nogo": ".0740"
+},
+{
+"mil": "M22520/3-12",
+"dmc": "G264",
+"desc": "Gage - GO .0640 - NO-GO .0720 - M22520/3-12",
+"nsn": "5220-01-109-3919",
+"kind": "Gage",
+"go": ".0640",
+"nogo": ".0720"
+},
+{
+"mil": "M22520/3-13",
+"dmc": "G265",
+"desc": "Gage - GO .0430 - NO-GO .0510 - M22520/3-13",
+"nsn": "5220-01-448-1358",
+"kind": "Gage",
+"go": ".0430",
+"nogo": ".0510"
+},
+{
+"mil": "M22520/3-14",
+"dmc": "G266",
+"desc": "Gage - GO .0250 - NO-GO .0330 - M22520/3-14",
+"nsn": "",
+"kind": "Gage",
+"go": ".0250",
+"nogo": ".0330"
+},
+{
+"mil": "M22520/3-15",
+"dmc": "G443",
+"desc": "Gage - GO .1420 - NO-GO .1460 - M22520/3-15",
+"nsn": "5220-01-518-3433",
+"kind": "Gage",
+"go": ".1420",
+"nogo": ".1460"
+},
+{
+"mil": "M22520/4-01",
+"dmc": "GS100-1",
+"desc": "Crimp Tool - M22520/4-01",
+"nsn": "5120-01-335-8576",
+"kind": "Crimp tool",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/4-02",
+"dmc": "GP295",
+"desc": "Single Position Head - M22520/4-02",
+"nsn": "5120-01-335-8640",
+"kind": "Single Position Head",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/5-01",
+"dmc": "HX4",
+"desc": "Crimp Tool - M22520/5-01",
+"nsn": "5120-01-335-8575",
+"kind": "Crimp tool",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/5-02",
+"dmc": "Y200P",
+"desc": "Die Set - M22520/5-02",
+"nsn": "5120-01-335-8244",
+"kind": "Die Set",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/5-03",
+"dmc": "Y196",
+"desc": "Die Set - M22520/5-03",
+"nsn": "5120-01-335-8245",
+"kind": "Die Set",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/5-04",
+"dmc": "Y152",
+"desc": "Die Set - M22520/5-04",
+"nsn": "5120-01-335-8246",
+"kind": "Die Set",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/5-05",
+"dmc": "Y197",
+"desc": "Die Set - M22520/5-05",
+"nsn": "5120-01-335-8247",
+"kind": "Die Set",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/5-06",
+"dmc": "Y203",
+"desc": "Die Set - M22520/5-06",
+"nsn": "5120-01-335-8248",
+"kind": "Die Set",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/5-07",
+"dmc": "Y195",
+"desc": "Die Set - M22520/5-07",
+"nsn": "5120-01-335-8249",
+"kind": "Die Set",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/5-08",
+"dmc": "Y215",
+"desc": "Die Set - M22520/5-08",
+"nsn": "5120-01-335-8250",
+"kind": "Die Set",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/5-09",
+"dmc": "Y204P",
+"desc": "Die Set - M22520/5-09",
+"nsn": "5120-01-335-8251",
+"kind": "Die Set",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/5-10",
+"dmc": "Y189",
+"desc": "Die Set - M22520/5-10",
+"nsn": "5120-01-335-8252",
+"kind": "Die Set",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/5-11",
+"dmc": "Y205P",
+"desc": "Die Set - M22520/5-11",
+"nsn": "5120-01-335-8253",
+"kind": "Die Set",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/5-13",
+"dmc": "Y206P",
+"desc": "Die Set - M22520/5-13",
+"nsn": "5120-01-335-8254",
+"kind": "Die Set",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/5-15",
+"dmc": "Y207P",
+"desc": "Die Set - M22520/5-15",
+"nsn": "5120-01-335-8255",
+"kind": "Die Set",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/5-17",
+"dmc": "Y193",
+"desc": "Die Set - M22520/5-17",
+"nsn": "5120-01-335-8256",
+"kind": "Die Set",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/5-19",
+"dmc": "Y142",
+"desc": "Die Set - M22520/5-19",
+"nsn": "5120-01-335-8257",
+"kind": "Die Set",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/5-21",
+"dmc": "Y149",
+"desc": "Die Set - M22520/5-21",
+"nsn": "5120-01-335-8258",
+"kind": "Die Set",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/5-23",
+"dmc": "Y145",
+"desc": "Die Set - M22520/5-23",
+"nsn": "5120-01-335-8259",
+"kind": "Die Set",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/5-25",
+"dmc": "Y110P",
+"desc": "Die Set - M22520/5-25",
+"nsn": "5120-01-335-8260",
+"kind": "Die Set",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/5-27",
+"dmc": "Y151",
+"desc": "Die Set - M22520/5-27",
+"nsn": "5120-01-335-8261",
+"kind": "Die Set",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/5-29",
+"dmc": "Y109P",
+"desc": "Die Set - M22520/5-29",
+"nsn": "5120-01-335-8262",
+"kind": "Die Set",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/5-31",
+"dmc": "Y150",
+"desc": "Die Set - M22520/5-31",
+"nsn": "5120-01-335-8263",
+"kind": "Die Set",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/5-33",
+"dmc": "Y136",
+"desc": "Die Set - M22520/5-33",
+"nsn": "5120-01-335-8264",
+"kind": "Die Set",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/5-35",
+"dmc": "Y137",
+"desc": "Die Set - M22520/5-35",
+"nsn": "5120-01-335-8265",
+"kind": "Die Set",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/5-37",
+"dmc": "Y138",
+"desc": "Die Set - M22520/5-37",
+"nsn": "5120-01-335-8266",
+"kind": "Die Set",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/5-39",
+"dmc": "Y139",
+"desc": "Die Set - M22520/5-39",
+"nsn": "5120-01-335-8267",
+"kind": "Die Set",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/5-41",
+"dmc": "Y140",
+"desc": "Die Set - M22520/5-41",
+"nsn": "5120-01-335-8268",
+"kind": "Die Set",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/5-43",
+"dmc": "Y141",
+"desc": "Die Set - M22520/5-43",
+"nsn": "5120-01-335-8269",
+"kind": "Die Set",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/5-45",
+"dmc": "Y143",
+"desc": "Die Set - M22520/5-45",
+"nsn": "5120-01-335-8270",
+"kind": "Die Set",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/5-47",
+"dmc": "Y144",
+"desc": "Die Set - M22520/5-47",
+"nsn": "5120-01-335-8271",
+"kind": "Die Set",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/5-49",
+"dmc": "Y146",
+"desc": "Die Set - M22520/5-49",
+"nsn": "5120-01-335-8292",
+"kind": "Die Set",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/5-51",
+"dmc": "Y147",
+"desc": "Die Set - M22520/5-51",
+"nsn": "5120-01-335-8293",
+"kind": "Die Set",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/5-53",
+"dmc": "Y148",
+"desc": "Die Set - M22520/5-53",
+"nsn": "5120-01-335-8294",
+"kind": "Die Set",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/5-55",
+"dmc": "Y102",
+"desc": "Die Set - M22520/5-55",
+"nsn": "5120-01-335-8295",
+"kind": "Die Set",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/5-57",
+"dmc": "Y209P",
+"desc": "Die Set - M22520/5-57",
+"nsn": "5120-01-335-8296",
+"kind": "Die Set",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/5-59",
+"dmc": "Y208P",
+"desc": "Die Set - M22520/5-59",
+"nsn": "5120-01-335-8297",
+"kind": "Die Set",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/5-61",
+"dmc": "Y178",
+"desc": "Die Set - M22520/5-61",
+"nsn": "5120-01-335-8298",
+"kind": "Die Set",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/5-63",
+"dmc": "Y314P",
+"desc": "Die Set - M22520/5-63",
+"nsn": "5120-01-335-8299",
+"kind": "Die Set",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/5-100",
+"dmc": "Y501",
+"desc": "Die Set - M22520/5-100",
+"nsn": "5120-01-335-8300",
+"kind": "Die Set",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/5-101",
+"dmc": "Y527",
+"desc": "Die Set - M22520/5-101",
+"nsn": "5120-01-335-8301",
+"kind": "Die Set",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/5-102",
+"dmc": "Y539",
+"desc": "Die Set - M22520/5-102",
+"nsn": "5120-01-335-8302",
+"kind": "Die Set",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/5-103",
+"dmc": "Y540",
+"desc": "Die Set - M22520/5-103",
+"nsn": "5120-01-335-8303",
+"kind": "Die Set",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/5-104",
+"dmc": "Y692",
+"desc": "Die Set - M22520/5-104",
+"nsn": "5120-01-454-3310",
+"kind": "Die Set",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/5-105",
+"dmc": "Y631",
+"desc": "Die Set - M22520/5-105 - Use G668 & G190 Gage",
+"nsn": "5120-01-361-9554",
+"kind": "Die Set",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/6-001",
+"dmc": "G150",
+"desc": "Gage - GO .1015 - NO-GO .1085 - M22520/6-001",
+"nsn": "5220-01-380-6257",
+"kind": "Gage",
+"go": ".1015",
+"nogo": ".1085"
+},
+{
+"mil": "M22520/6-002",
+"dmc": "G186",
+"desc": "Gage - GO .1145 - NO-GO .1215 - M22520/6-002",
+"nsn": "",
+"kind": "Gage",
+"go": ".1145",
+"nogo": ".1215"
+},
+{
+"mil": "M22520/6-003",
+"dmc": "G155",
+"desc": "Gage - GO .1245 - NO-GO .1315 - M22520/6-003",
+"nsn": "5220-01-143-9089",
+"kind": "Gage",
+"go": ".1245",
+"nogo": ".1315"
+},
+{
+"mil": "M22520/6-004",
+"dmc": "G187",
+"desc": "Gage - GO .1475 - NO-GO .1545 - M22520/6-004",
+"nsn": "5220-01-458-8046",
+"kind": "Gage",
+"go": ".1475",
+"nogo": ".1545"
+},
+{
+"mil": "M22520/6-005",
+"dmc": "G188",
+"desc": "Gage - GO .1565 - NO-GO .1635 - M22520/6-005",
+"nsn": "5120-01-038-0840",
+"kind": "Gage",
+"go": ".1565",
+"nogo": ".1635"
+},
+{
+"mil": "M22520/6-006",
+"dmc": "G185",
+"desc": "Gage - GO .1745 - NO-GO .1815 - M22520/6-006",
+"nsn": "5220-01-143-9091",
+"kind": "Gage",
+"go": ".1745",
+"nogo": ".1815"
+},
+{
+"mil": "M22520/6-007",
+"dmc": "G189",
+"desc": "Gage - GO .1935 - NO-GO .2005 - M22520/6-007",
+"nsn": "5220-01-417-9612",
+"kind": "Gage",
+"go": ".1935",
+"nogo": ".2005"
+},
+{
+"mil": "M22520/6-008",
+"dmc": "G180",
+"desc": "Gage - GO .2095 - NO-GO .2165 - M22520/6-008",
+"nsn": "5220-01-143-9093",
+"kind": "Gage",
+"go": ".2095",
+"nogo": ".2165"
+},
+{
+"mil": "M22520/6-009",
+"dmc": "G190",
+"desc": "Gage - GO .2145 - NO-GO .2215 - M22520/6-009",
+"nsn": "5220-01-496-1285",
+"kind": "Gage",
+"go": ".2145",
+"nogo": ".2215"
+},
+{
+"mil": "M22520/6-010",
+"dmc": "G191",
+"desc": "Gage - GO .2275 - NO-GO .2345 - M22520/6-010",
+"nsn": "",
+"kind": "Gage",
+"go": ".2275",
+"nogo": ".2345"
+},
+{
+"mil": "M22520/6-011",
+"dmc": "G170",
+"desc": "Gage - GO .2515 - NO-GO .2585 - M22520/6-011",
+"nsn": "5220-01-399-5223",
+"kind": "Gage",
+"go": ".2515",
+"nogo": ".2585"
+},
+{
+"mil": "M22520/6-012",
+"dmc": "G192",
+"desc": "Gage - GO .2595 - NO-GO .2665 - M22520/6-012",
+"nsn": "",
+"kind": "Gage",
+"go": ".2595",
+"nogo": ".2665"
+},
+{
+"mil": "M22520/6-013",
+"dmc": "G193",
+"desc": "Gage - GO .2645 - NO-GO .2715 - M22520/6-013",
+"nsn": "",
+"kind": "Gage",
+"go": ".2645",
+"nogo": ".2715"
+},
+{
+"mil": "M22520/6-014",
+"dmc": "G194",
+"desc": "Gage - GO .2865 - NO-GO .2935 - M22520/6-014",
+"nsn": "5220-01-394-0683",
+"kind": "Gage",
+"go": ".2865",
+"nogo": ".2935"
+},
+{
+"mil": "M22520/6-015",
+"dmc": "G195",
+"desc": "Gage - GO .3055 - NO-GO .3125 - M22520/6-015",
+"nsn": "",
+"kind": "Gage",
+"go": ".3055",
+"nogo": ".3125"
+},
+{
+"mil": "M22520/6-016",
+"dmc": "G196",
+"desc": "Gage - GO .3105 - NO-GO .3175 - M22520/6-016",
+"nsn": "5220-01-458-5301",
+"kind": "Gage",
+"go": ".3105",
+"nogo": ".3175"
+},
+{
+"mil": "M22520/6-017",
+"dmc": "G197",
+"desc": "Gage - GO .3205 - NO-GO .3275 - M22520/6-017",
+"nsn": "5220-01-143-9090",
+"kind": "Gage",
+"go": ".3205",
+"nogo": ".3275"
+},
+{
+"mil": "M22520/6-018",
+"dmc": "G175",
+"desc": "Gage - GO .3395 - NO GO .3465 - M22520/6-018",
+"nsn": "",
+"kind": "Gage",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/6-019",
+"dmc": "G198",
+"desc": "Gage - GO .3555 - NO-GO .3625 - M22520/6-019",
+"nsn": "",
+"kind": "Gage",
+"go": ".3555",
+"nogo": ".3625"
+},
+{
+"mil": "M22520/6-020",
+"dmc": "G199",
+"desc": "Gage - GO .3805 - NO-GO .3875 - M22520/6-020",
+"nsn": "",
+"kind": "Gage",
+"go": ".3805",
+"nogo": ".3875"
+},
+{
+"mil": "M22520/6-021",
+"dmc": "G200",
+"desc": "Gage - GO .3975 - NO-GO .4045 - M22520/6-021",
+"nsn": "",
+"kind": "Gage",
+"go": ".3975",
+"nogo": ".4045"
+},
+{
+"mil": "M22520/6-022",
+"dmc": "G165",
+"desc": "Gage - GO .4255 - NO-GO .4325 - M22520/6-022",
+"nsn": "5220-01-143-9087",
+"kind": "Gage",
+"go": ".4255",
+"nogo": ".4325"
+},
+{
+"mil": "M22520/6-023",
+"dmc": "G201",
+"desc": "Gage - GO .4275 - NO-GO .4345 - M22520/6-023",
+"nsn": "",
+"kind": "Gage",
+"go": ".4275",
+"nogo": ".4345"
+},
+{
+"mil": "M22520/6-024",
+"dmc": "G202",
+"desc": "Gage - GO .4505 - NO-GO .4575 - M22520/6-024",
+"nsn": "",
+"kind": "Gage",
+"go": ".4505",
+"nogo": ".4575"
+},
+{
+"mil": "M22520/6-025",
+"dmc": "G203",
+"desc": "Gage - GO .4715 - NO-GO .4785 - M22520/6-025",
+"nsn": "",
+"kind": "Gage",
+"go": ".4715",
+"nogo": ".4785"
+},
+{
+"mil": "M22520/6-026",
+"dmc": "G204",
+"desc": "Gage - GO .4975 - NO-GO .5045 - M22520/6-026",
+"nsn": "",
+"kind": "Gage",
+"go": ".4975",
+"nogo": ".5045"
+},
+{
+"mil": "M22520/6-027",
+"dmc": "G205",
+"desc": "Gage - GO .5285 - NO-GO .5355 - M22520/6-027",
+"nsn": "",
+"kind": "Gage",
+"go": ".5285",
+"nogo": ".5355"
+},
+{
+"mil": "M22520/6-028",
+"dmc": "G206",
+"desc": "Gage - GO .1345 - NO-GO .1415 - M22520/6-028",
+"nsn": "",
+"kind": "Gage",
+"go": ".1345",
+"nogo": ".1415"
+},
+{
+"mil": "M22520/6-029",
+"dmc": "G160",
+"desc": "Gage - GO .0645 - NO-GO .0715 - M22520/6-029",
+"nsn": "5220-01-143-9092",
+"kind": "Gage",
+"go": ".0645",
+"nogo": ".0715"
+},
+{
+"mil": "M22520/6-030",
+"dmc": "G207",
+"desc": "Gage - GO .0875 - NO-GO .0945 - M22520/6-030",
+"nsn": "",
+"kind": "Gage",
+"go": ".0875",
+"nogo": ".0945"
+},
+{
+"mil": "M22520/6-031",
+"dmc": "G208",
+"desc": "Gage - GO .0965 - NO-GO .1035 - M22520/6-031",
+"nsn": "5220-01-143-9088",
+"kind": "Gage",
+"go": ".0965",
+"nogo": ".1035"
+},
+{
+"mil": "M22520/7-01",
+"dmc": "MH860",
+"desc": "Miniature Adjustable Crimp Tool M22520/7-01",
+"nsn": "5120-01-335-8573",
+"kind": "Crimp tool",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/7-02",
+"dmc": "86-1S",
+"desc": "Positioner - M22520/7-02",
+"nsn": "5120-01-335-8597",
+"kind": "Positioner",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/7-03",
+"dmc": "86-2",
+"desc": "Positioner - M22520/7-03",
+"nsn": "5120-01-335-8598",
+"kind": "Positioner",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/7-04",
+"dmc": "86-3",
+"desc": "Positioner - M22520/7-04",
+"nsn": "5120-01-335-8599",
+"kind": "Positioner",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/7-05",
+"dmc": "86-4",
+"desc": "Positioner - M22520/7-05",
+"nsn": "5120-01-335-8600",
+"kind": "Positioner",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/7-06",
+"dmc": "86-5",
+"desc": "Positioner - M22520/7-06",
+"nsn": "5120-01-335-8601",
+"kind": "Positioner",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/7-07",
+"dmc": "86-6",
+"desc": "Positioner - M22520/7-07",
+"nsn": "5120-01-335-8602",
+"kind": "Positioner",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/7-08",
+"dmc": "86-7",
+"desc": "Positioner - M22520/7-08",
+"nsn": "5120-01-335-8603",
+"kind": "Positioner",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/7-09",
+"dmc": "86-11S",
+"desc": "Positioner - M22520/7-09",
+"nsn": "5120-01-335-8604",
+"kind": "Positioner",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/7-10",
+"dmc": "86-12S",
+"desc": "Positioner - M22520/7-10",
+"nsn": "5120-01-335-8605",
+"kind": "Positioner",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/7-11",
+"dmc": "86-19",
+"desc": "Positioner - M22520/7-11",
+"nsn": "5120-01-335-8606",
+"kind": "Positioner",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/7-12",
+"dmc": "86-20",
+"desc": "Positioner - M22520/7-12",
+"nsn": "5120-01-335-8607",
+"kind": "Positioner",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/7-13",
+"dmc": "86-21",
+"desc": "Positioner - M22520/7-13",
+"nsn": "5120-01-335-8608",
+"kind": "Positioner",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/10-01",
+"dmc": "HX3",
+"desc": "Crimp Tool - M22520/10-01",
+"nsn": "5120-01-335-8582",
+"kind": "Crimp tool",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/10-02",
+"dmc": "X115S",
+"desc": "Die Set - M22520/10-02",
+"nsn": "5120-01-335-8304",
+"kind": "Die Set",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/10-03",
+"dmc": "X103",
+"desc": "Die Set - M22520/10-03",
+"nsn": "5120-01-335-8305",
+"kind": "Die Set",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/10-04",
+"dmc": "X123",
+"desc": "Die Set - M22520/10-04",
+"nsn": "5120-01-335-8277",
+"kind": "Die Set",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/10-05",
+"dmc": "X101",
+"desc": "Die Set - M22520/10-05",
+"nsn": "5120-01-335-8278",
+"kind": "Die Set",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/10-06",
+"dmc": "X125",
+"desc": "Die Set - M22520/10-06",
+"nsn": "5120-01-335-8279",
+"kind": "Die Set",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/10-07",
+"dmc": "X102",
+"desc": "Die Set - M22520/10-07",
+"nsn": "5120-01-335-8280",
+"kind": "Die Set",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/10-08",
+"dmc": "X140",
+"desc": "Die Set - M22520/10-08",
+"nsn": "5120-01-335-8281",
+"kind": "Die Set",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/10-09",
+"dmc": "X129",
+"desc": "Die Set - M22520/10-09",
+"nsn": "5120-01-335-8282",
+"kind": "Die Set",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/10-10",
+"dmc": "X136",
+"desc": "Die Set - M22520/10-10",
+"nsn": "5120-01-335-8283",
+"kind": "Die Set",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/10-11",
+"dmc": "X225",
+"desc": "Die Set - M22520/10-11",
+"nsn": "5120-01-335-8284",
+"kind": "Die Set",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/10-13",
+"dmc": "X118",
+"desc": "Die Set - M22520/10-13",
+"nsn": "5120-01-335-8285",
+"kind": "Die Set",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/10-15",
+"dmc": "X226",
+"desc": "Die Set - M22520/10-15",
+"nsn": "5120-01-335-8286",
+"kind": "Die Set",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/10-17",
+"dmc": "X149",
+"desc": "Die Set - M22520/10-17",
+"nsn": "5120-01-335-8287",
+"kind": "Die Set",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/10-19",
+"dmc": "X147",
+"desc": "Die Set - M22520/10-19",
+"nsn": "5120-01-335-8288",
+"kind": "Die Set",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/10-21",
+"dmc": "X144",
+"desc": "Die Set - M22520/10-21",
+"nsn": "5120-01-335-8289",
+"kind": "Die Set",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/10-23",
+"dmc": "X155",
+"desc": "Die Set - M22520/10-23",
+"nsn": "5120-01-335-8290",
+"kind": "Die Set",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/10-25",
+"dmc": "X156",
+"desc": "Die Set - M22520/10-25",
+"nsn": "",
+"kind": "Die Set",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/10-27",
+"dmc": "X187",
+"desc": "Die Set - M22520/10-27",
+"nsn": "5120-01-335-8291",
+"kind": "Die Set",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/10-100",
+"dmc": "X515",
+"desc": "Die Set - M22520/10-100",
+"nsn": "5120-01-335-8272",
+"kind": "Die Set",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/10-101",
+"dmc": "X511",
+"desc": "Die Set - M22520/10-101",
+"nsn": "5120-01-335-8273",
+"kind": "Die Set",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/10-102",
+"dmc": "X525",
+"desc": "Die Set - M22520/10-102",
+"nsn": "5120-01-335-8274",
+"kind": "Die Set",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/10-103",
+"dmc": "X527",
+"desc": "Die Set - M22520/10-103",
+"nsn": "5120-01-335-8275",
+"kind": "Die Set",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/10-104",
+"dmc": "X528",
+"desc": "Die Set - M22520/10-104",
+"nsn": "5120-01-335-8276",
+"kind": "Die Set",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/10-201",
+"dmc": "X263",
+"desc": "Die Set - M22520/10-201",
+"nsn": "",
+"kind": "Die Set",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/10-202",
+"dmc": "X264",
+"desc": "Die Set - M22520/10-202",
+"nsn": "",
+"kind": "Die Set",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/17-01",
+"dmc": "06-7801-01",
+"desc": "Crimp Tool - M22520/17-01",
+"nsn": "",
+"kind": "Crimp tool",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/17-02",
+"dmc": "06-7811-01",
+"desc": "Crimp Tool - M22520/17-02",
+"nsn": "",
+"kind": "Crimp tool",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/18-01",
+"dmc": "G787",
+"desc": "Gage - M22520/18-01",
+"nsn": "",
+"kind": "Gage",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/18-02",
+"dmc": "G798",
+"desc": "Gage - M22520/18-02",
+"nsn": "",
+"kind": "Gage",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/23-01",
+"dmc": "WA23",
+"desc": "Pneumatic Indent Crimp Tool M22520/23-01",
+"nsn": "5120-00-932-1518",
+"kind": "Crimp tool",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/23-02",
+"dmc": "WA23-2",
+"desc": "Die Assembly #8 - M22520/23-02",
+"nsn": "5130-01-117-3889",
+"kind": "Die Assembly #8",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/23-03",
+"dmc": "WA23-3",
+"desc": "Die Assembly #6 - M22520/23-03",
+"nsn": "",
+"kind": "Die Assembly #6",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/23-04",
+"dmc": "WA23-4",
+"desc": "Die Assembly #4 - M22520/23-04",
+"nsn": "",
+"kind": "Die Assembly #4",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/23-05",
+"dmc": "WA23-5",
+"desc": "Die Assembly #1/0 - M22520/23-05",
+"nsn": "",
+"kind": "Die Assembly #1/0",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/23-06",
+"dmc": "WA23-6",
+"desc": "Die Assembly #2/0 - M22520/23-06",
+"nsn": "",
+"kind": "Die Assembly #2/0",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/23-07",
+"dmc": "WA23-7",
+"desc": "Die Assembly #4/0 - M22520/23-07",
+"nsn": "",
+"kind": "Die Assembly #4/0",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/23-08",
+"dmc": "WA23-8",
+"desc": "Die Assembly #1 - M22520/23-08",
+"nsn": "5130-01-459-6544",
+"kind": "Die Assembly #1",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/23-09",
+"dmc": "WA23-9",
+"desc": "Locator #8 - M22520/23-09",
+"nsn": "5120-01-117-3890",
+"kind": "Locator #8",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/23-10",
+"dmc": "WA23-10",
+"desc": "Locator #6 - M22520/23-10",
+"nsn": "",
+"kind": "Locator #6",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/23-11",
+"dmc": "WA23-11",
+"desc": "Locator #4 - M22520/23-11",
+"nsn": "",
+"kind": "Locator #4",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/23-12",
+"dmc": "WA23-12",
+"desc": "Locator #4 - M22520/23-12",
+"nsn": "",
+"kind": "Locator #4",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/23-13",
+"dmc": "WA23-13",
+"desc": "Locator #1/0 - M22520/23-13",
+"nsn": "",
+"kind": "Locator #1/0",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/23-14",
+"dmc": "WA23-14",
+"desc": "Locator #1/0 & 1/0N - M22520/23-14",
+"nsn": "",
+"kind": "Locator #1/0 & 1/0N",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/23-15",
+"dmc": "WA23-15",
+"desc": "Locator #2/0 & 2/0N - M22520/23-15",
+"nsn": "",
+"kind": "Locator #2/0 & 2/0N",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/23-16",
+"dmc": "WA23-16",
+"desc": "Locator #4/0 & 4/0N - M22520/23-16",
+"nsn": "",
+"kind": "Locator #4/0 & 4/0N",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/24-01",
+"dmc": "WT110M",
+"desc": "Plier Type Crimping Tool w/ Cutter for A, B & C non Insulated Terminals & Splices",
+"nsn": "",
+"kind": "Plier Type Crimping Tool w/ Cutter for A, B & C non Insulated Terminals & Splices",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/31-01",
+"dmc": "GS200-1",
+"desc": "Crimp Tool - M22520/31-01",
+"nsn": "5120-01-335-8577",
+"kind": "Crimp tool",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/31-02",
+"dmc": "G2P330",
+"desc": "Single Position Head - M22520/31-02",
+"nsn": "5120-01-416-4799",
+"kind": "Single Position Head",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/34-01",
+"dmc": "39-000",
+"desc": "Miniature Adjustable Crimp Tool M22520/34-01 for MIL-DTL-28840 Tooling",
+"nsn": "5120-01-242-3516",
+"kind": "Crimp tool",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/34-02",
+"dmc": "39-102",
+"desc": "Positioner - M22520/34-02",
+"nsn": "5120-01-242-1041",
+"kind": "Positioner",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/35-01",
+"dmc": "G345",
+"desc": "Gage - M22520/35-01",
+"nsn": "5220-01-392-1065",
+"kind": "Gage",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/36-01",
+"dmc": "59980-1",
+"desc": "SMA Hand Tool w/o Dies and Locators - M22520/36-01",
+"nsn": "",
+"kind": "SMA Hand Tool w/o Dies and Locators",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/36-02",
+"dmc": "312253-2",
+"desc": "Die Inserts - M22520/36-02",
+"nsn": "",
+"kind": "Die Inserts",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/36-03",
+"dmc": "312253-1",
+"desc": "Die Inserts - M22520/36-03",
+"nsn": "",
+"kind": "Die Inserts",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/36-04",
+"dmc": "220221-2",
+"desc": "Plug Locator - M22520/36-04",
+"nsn": "",
+"kind": "Plug Locator",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/36-05",
+"dmc": "220222-2",
+"desc": "Jack Locator - M22520/36-05",
+"nsn": "",
+"kind": "Jack Locator",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/36-06",
+"dmc": "220220-2",
+"desc": "Plug Locator - M22520/36-06",
+"nsn": "",
+"kind": "Plug Locator",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/36-07",
+"dmc": "SMA1-18",
+"desc": "Cable Dress Fixture - M22520/36-07",
+"nsn": "",
+"kind": "Cable Dress Fixture",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/36-08",
+"dmc": "SMA1-19",
+"desc": "Trimmer Tool - M22520/36-08",
+"nsn": "",
+"kind": "Trimmer Tool",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/36-09",
+"dmc": "SMA1-20",
+"desc": "Cut Off Fixture - M22520/36-09",
+"nsn": "",
+"kind": "Cut Off Fixture",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/36-10",
+"dmc": "SMA1-21",
+"desc": "Bending Fixture - M22520/36-10",
+"nsn": "",
+"kind": "Bending Fixture",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/36-11",
+"dmc": "SMA1-21-1",
+"desc": "90 Degree Bend Segment - M22520/36-11",
+"nsn": "",
+"kind": "90 Degree Bend Segment",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/36-12",
+"dmc": "SMA1-21-2",
+"desc": "91 Degree Bend Segment - M22520/36-12",
+"nsn": "",
+"kind": "91 Degree Bend Segment",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/36-13",
+"dmc": "SMA1-21-3",
+"desc": "92 Degree Bend Segment - M22520/36-13",
+"nsn": "",
+"kind": "92 Degree Bend Segment",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/36-14",
+"dmc": "G466",
+"desc": "Gage GO .6270 - NO-GO .6330 - M22520/36-14",
+"nsn": "",
+"kind": "Gage GO .6270",
+"go": ".6270",
+"nogo": ".6330"
+},
+{
+"mil": "M22520/37-01",
+"dmc": "GMT232",
+"desc": "Commercial Crimp Tool - M22520/37-01 Raychem Splice",
+"nsn": "5120-01-361-9615",
+"kind": "Crimp tool",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/38-01",
+"dmc": "GMT277",
+"desc": "Commercial Crimp Tool - M22520/38-01",
+"nsn": "",
+"kind": "Crimp tool",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/39-01",
+"dmc": "G411",
+"desc": "Gage 3 Step GO/NO-GO - M22520/39-01",
+"nsn": "",
+"kind": "Gage 3 Step GO/NO-GO",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/39-02",
+"dmc": "G713",
+"desc": "Gage 4 Step GO-NO-GO - M22520/39-02",
+"nsn": "",
+"kind": "Gage 4 Step GO-NO-GO",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/39-03",
+"dmc": "G1122",
+"desc": "Gage 3 Step GO/NO-GO - M22520/39-03",
+"nsn": "",
+"kind": "Gage 3 Step GO/NO-GO",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/40-01",
+"dmc": "AMT4001",
+"desc": "Crimp Tool - M22520/40-01",
+"nsn": "",
+"kind": "Crimp tool",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/41-01",
+"dmc": "59239-4",
+"desc": "Heavy Head Hand Tool Pre Insulated Diamond Grip 12-10",
+"nsn": "",
+"kind": "Heavy Head Hand Tool Pre Insulated Diamond Grip 12-10",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/43-01",
+"dmc": "AMTG4301",
+"desc": "Gage - M22520/43-01",
+"nsn": "",
+"kind": "Gage",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/43-02",
+"dmc": "AMTG4302",
+"desc": "Gage - M22520/43-02",
+"nsn": "",
+"kind": "Gage",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/43-03",
+"dmc": "AMTG4303",
+"desc": "Gage - M22520/43-03",
+"nsn": "",
+"kind": "Gage",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/43-04",
+"dmc": "AMTG4304",
+"desc": "Gage - M22520/43-04",
+"nsn": "",
+"kind": "Gage",
+"go": "",
+"nogo": ""
+},
+{
+"mil": "M22520/44-01",
+"dmc": "GMT1090",
+"desc": "Commercial Crimp Tool - M22520/44-01 for M81824/12-xx Cold Applied Splices",
+"nsn": "5120-01-597-4088",
+"kind": "Crimp tool",
+"go": "",
+"nogo": ""
+}
+]
