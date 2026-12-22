@@ -121,7 +121,7 @@ else
                     <span class="compat-spec-name"><b>@q.Supplier</b>@(q.Note != null ? $" · {q.Note}" : "")</span>
                 </div>
             }
-            <div class="compat-spec-row"><span class="compat-spec-name" style="font-size:11px">Manufacturer designations as printed by DLA (( ) = rest of the manufacturer's number). Source: @Model.Qpl!.Value.Source.@(Model.Qpl!.Value.Name.StartsWith("QPL-50151") ? " Per the QPL, each listed base number is qualified for all contact styles (P/S) and alternate insert positions (W, X, Y, Z)." : "") Qualification can change - confirm current status in the QPD (qpldocs.dla.mil).</span></div>
+            <div class="compat-spec-row"><span class="compat-spec-name" style="font-size:11px">Manufacturer designations as printed by DLA (( ) = rest of the manufacturer's number). Source: @Model.Qpl!.Value.Source.@(Model.Qpl!.Value.Name.StartsWith("QPL-50151") ? " Per the QPL, each listed base number is qualified for all contact styles (P/S) and alternate insert positions (W, X, Y, Z)." : Model.Qpl!.Value.Name is "QPL-26482" or "QPL-83723" ? " Per the QPL, qualification covers the normal and all alternate insert positions." : "") Qualification can change - confirm current status in the QPD (qpldocs.dla.mil).</span></div>
         </div>
     }
 

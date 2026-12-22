@@ -1,0 +1,2699 @@
+[
+{
+"supplier": "Amphenol Aerospace",
+"page": 1,
+"shells": {
+"8": "2, 3, 4, 33",
+"10": "6, 98",
+"12": "3, 8, 10",
+"14": "5, 12, 15, 18, 19",
+"16": "8, 23, 26, 99",
+"18": "11, 30, 32",
+"20": "16, 24, 27, 39, 41",
+"22": "21, 32, 41, 55",
+"24": "61"
+},
+"extra": [],
+"Government Designation": "MS3110",
+"Manufacturer Designation": "PT00 ( )",
+"Class": "E, F, J, P",
+"Finish": "W",
+"Contact Style": "P, S",
+"Test or Qualification Reference": "26482-1323-83 Columbus) - VQ for Electronic QPL-26482 t Resisting), Receptacles and Plugs e - VQP under military requirements. Manufacturers may be contacted for rized assembly plants are listed on the last page of this listing. ors are qualified to any combination of class and style shown. The nnector. lternate Insert Position W Contact Alternate Style Insert Position P W NGS"
+},
+{
+"supplier": "Cinch Connectivity Solutions, Inc.",
+"page": 1,
+"shells": {
+"8": "2, 3, 4, 33, 98",
+"10": "6, 98",
+"12": "3, 8, 10",
+"14": "5, 12, 15, 18, 19",
+"16": "8, 23, 26, 99",
+"18": "11, 30, 32",
+"20": "16, 24, 27, 39, 41",
+"22": "21, 32, 34, 41, 55",
+"24": "31, 61"
+},
+"extra": [],
+"Government Designation": "MS3110",
+"Manufacturer Designation": "PW00 ( )",
+"Class": "E, F, J, P",
+"Finish": "W",
+"Contact Style": "P, S",
+"Test or Qualification Reference": "26482-454-91 1- or Electronic QPL-26482"
+},
+{
+"supplier": "ITT Cannon, LLC",
+"page": 2,
+"shells": {
+"8": "2, 3, 4, 33",
+"10": "6, 98",
+"12": "3, 8, 10",
+"14": "5, 12, 15, 18, 19",
+"16": "8, 23, 26, 99",
+"18": "11, 30, 32",
+"20": "16, 24, 39, 41",
+"22": "21, 32, 34, 41, 55",
+"24": "61"
+},
+"extra": [],
+"Government Designation": "MS3110",
+"Manufacturer Designation": "KPT00 ( )",
+"Class": "E, F, J, P",
+"Finish": "W",
+"Contact Style": "P, S",
+"Test or Qualification Reference": "26482-5502-19"
+},
+{
+"supplier": "Souriau",
+"page": 2,
+"shells": {
+"8": "2, 3, 4, 33, 98",
+"10": "6, 98",
+"12": "3, 8, 10",
+"14": "5, 12, 15, 18, 19",
+"16": "8, 23, 26",
+"18": "11, 30, 32",
+"20": "16, 24, 27, 39, 41",
+"22": "21, 32, 34, 55",
+"24": "61"
+},
+"extra": [],
+"Government Designation": "MS3110",
+"Manufacturer Designation": "851-00( )",
+"Class": "E, F, J, P",
+"Finish": "K, W",
+"Contact Style": "P, S",
+"Test or Qualification Reference": "26492-1159-83"
+},
+{
+"supplier": "Cinch Connectivity Solutions, Inc.",
+"page": 2,
+"shells": {
+"8": "2, 3, 4, 33, 98",
+"10": "6, 98",
+"12": "3, 8, 10",
+"14": "5, 12, 15, 18, 19",
+"16": "8, 23, 26, 99",
+"18": "11, 30, 32",
+"20": "16, 24, 27, 39, 41",
+"22": "21, 32, 34, 41, 55",
+"24": "31, 61"
+},
+"extra": [],
+"Government Designation": "MS3111",
+"Manufacturer Designation": "PW01 ( )",
+"Class": "E, F, J, P",
+"Finish": "W",
+"Contact Style": "P, S",
+"Test or Qualification Reference": "26482-454-91"
+},
+{
+"supplier": "SPI Connects",
+"page": 2,
+"shells": {
+"8": "2, 3, 4, 33, 98",
+"10": "6, 98",
+"12": "3, 8, 10",
+"14": "5, 12, 15, 18, 19",
+"16": "8, 23, 26, 99",
+"18": "11, 30, 32",
+"20": "16, 24, 27, 39, 41",
+"22": "21, 32, 34, 41, 55",
+"24": "31, 61"
+},
+"extra": [],
+"Government Designation": "MS3111",
+"Manufacturer Designation": "MS3111 ( )",
+"Class": "E, F, J, P",
+"Finish": "W",
+"Contact Style": "P, S",
+"Test or Qualification Reference": "26482-3536-12"
+},
+{
+"supplier": "SPI Connects",
+"page": 2,
+"shells": {
+"8": "2, 3, 4, 33, 98",
+"10": "6, 98",
+"12": "3, 8, 10",
+"14": "5, 12, 15, 18, 19",
+"16": "8, 23, 26, 99",
+"18": "11, 30, 32",
+"20": "16, 24, 27, 39, 41",
+"22": "21, 32, 34, 41, 55",
+"24": "31, 61"
+},
+"extra": [],
+"Government Designation": "MS3110",
+"Manufacturer Designation": "MS3110 ( )",
+"Class": "E, F, J, P",
+"Finish": "W",
+"Contact Style": "P, S",
+"Test or Qualification Reference": "26482-3536-12"
+},
+{
+"supplier": "Amphenol Aerospace",
+"page": 2,
+"shells": {
+"8": "2, 3, 4, 33",
+"10": "6, 98",
+"12": "3, 8, 10",
+"14": "5, 12, 15, 18, 19",
+"16": "8, 23, 26, 99",
+"18": "11, 30, 32",
+"20": "16, 24, 27, 39, 41",
+"22": "21, 32, 41, 55",
+"24": "61"
+},
+"extra": [],
+"Government Designation": "MS3111",
+"Manufacturer Designation": "PT01 ( )",
+"Class": "E, F, J, P",
+"Finish": "W",
+"Contact Style": "P, S",
+"Test or Qualification Reference": "26482-1323-83"
+},
+{
+"supplier": "ITT Cannon, LLC",
+"page": 2,
+"shells": {
+"8": "2, 3, 4, 33",
+"10": "6, 98",
+"12": "3, 8, 10",
+"14": "5, 12, 15, 18, 19",
+"16": "8, 23, 26, 99",
+"18": "11, 30, 32",
+"20": "16, 24, 39, 41",
+"22": "21, 32, 34, 41, 55",
+"24": "61"
+},
+"extra": [],
+"Government Designation": "MS3111",
+"Manufacturer Designation": "KPT01 ( )",
+"Class": "E, F, J, P",
+"Finish": "W",
+"Contact Style": "P, S",
+"Test or Qualification Reference": "26482-5502-19"
+},
+{
+"supplier": "Souriau",
+"page": 2,
+"shells": {
+"8": "2, 3, 4, 33, 98",
+"10": "6, 98",
+"12": "3, 8, 10",
+"14": "5, 12, 15, 18, 19",
+"16": "8, 23, 26",
+"18": "11, 30, 32",
+"20": "16, 24, 27, 39, 41",
+"22": "21, 32, 34, 55",
+"24": "61"
+},
+"extra": [],
+"Government Designation": "MS3111",
+"Manufacturer Designation": "851-01 ( )",
+"Class": "E, F, J, P",
+"Finish": "K, W",
+"Contact Style": "P, S",
+"Test or Qualification Reference": "26482-1159-83; 26482-361-84 Class Code JC is used for the military class J. 2- or Electronic QPL-26482"
+},
+{
+"supplier": "Amphenol Aerospace",
+"page": 3,
+"shells": {
+"8": "2, 3, 4, 33",
+"10": "6, 98",
+"12": "3, 8, 10",
+"14": "5, 12, 15, 18, 19",
+"16": "8, 23, 26, 99",
+"18": "11, 30, 32",
+"20": "16, 24, 27, 39, 41",
+"22": "21, 32, 41, 55",
+"24": "61"
+},
+"extra": [],
+"Government Designation": "MS3112",
+"Manufacturer Designation": "PT02 ( )",
+"Class": "E",
+"Finish": "W",
+"Contact Style": "P, S",
+"Test or Qualification Reference": "26482-1323-83"
+},
+{
+"supplier": "ITT Cannon, LLC",
+"page": 3,
+"shells": {
+"8": "2, 3, 4, 33",
+"10": "6, 98",
+"12": "3, 8, 10",
+"14": "5, 12, 15, 18, 19",
+"16": "8, 23, 26, 99",
+"18": "11, 30, 32",
+"20": "16, 24, 39, 41",
+"22": "21, 32, 34, 41, 55",
+"24": "61"
+},
+"extra": [],
+"Government Designation": "MS3112",
+"Manufacturer Designation": "KPT02 ( )",
+"Class": "E",
+"Finish": "W",
+"Contact Style": "P, S",
+"Test or Qualification Reference": "26482-5502-19"
+},
+{
+"supplier": "Souriau",
+"page": 3,
+"shells": {
+"8": "2, 3, 4, 33, 98",
+"10": "6, 98",
+"12": "3, 8, 10",
+"14": "5, 12, 15, 18, 19",
+"16": "8, 23, 26",
+"18": "11, 30, 32",
+"20": "16, 24, 27, 39, 41",
+"22": "21, 32, 34, 55",
+"24": "61"
+},
+"extra": [],
+"Government Designation": "MS3112",
+"Manufacturer Designation": "851-02 ( )",
+"Class": "E",
+"Finish": "K, W",
+"Contact Style": "P, S",
+"Test or Qualification Reference": "26482-1159-83; 26482-361-84"
+},
+{
+"supplier": "Hermetic Seal Corp",
+"page": 3,
+"shells": {
+"8": "2, 3, 4, 33, 98",
+"10": "6, 98",
+"12": "3, 8, 10",
+"14": "4, 5, 9, 12, 15, 18, 19, 22",
+"16": "8, 14, 23, 26, 95, 99",
+"18": "8, 11, 30, 32, 85, 88",
+"20": "16, 24, 27, 39, 41",
+"22": "12, 19, 21, 32, 34, 41, 55, 95, 96",
+"22D": "12, 19, 21, 32, 34, 55, 95, 96",
+"24": "19, 27, 31, 61",
+"24D": "19, 27, 31, 61"
+},
+"extra": [],
+"Government Designation": "MS3113",
+"Manufacturer Designation": "HR-SS7002 ( )",
+"Class": "H Terminal Type: A, B, C, Y",
+"Contact Style": "P",
+"Test or Qualification Reference": "26482-356-84"
+},
+{
+"supplier": "Cinch Connectivity Solutions, Inc.",
+"page": 3,
+"shells": {
+"8": "2, 3, 4, 33, 98",
+"10": "6, 98",
+"12": "3, 8, 10",
+"14": "5, 12, 15, 18, 19",
+"16": "8, 23, 26, 99",
+"18": "11, 30, 32",
+"20": "16, 24, 27, 39, 41",
+"22": "21, 32, 34, 41, 55",
+"24": "31, 61"
+},
+"extra": [],
+"Government Designation": "MS3112",
+"Manufacturer Designation": "PW02 ( )",
+"Class": "E",
+"Finish": "W",
+"Contact Style": "P, S",
+"Test or Qualification Reference": "26482-454-91"
+},
+{
+"supplier": "SPI Connects",
+"page": 3,
+"shells": {
+"8": "2, 3, 4, 33, 98",
+"10": "6, 98",
+"12": "3, 8, 10",
+"14": "5, 12, 15, 18, 19",
+"16": "8, 23, 26, 99",
+"18": "11, 30, 32",
+"20": "16, 24, 27, 39, 41",
+"22": "21, 32, 34, 41, 55",
+"24": "31, 61"
+},
+"extra": [],
+"Government Designation": "MS3112",
+"Manufacturer Designation": "MS3112 ( )",
+"Class": "E",
+"Finish": "W",
+"Contact Style": "P, S",
+"Test or Qualification Reference": "26482-3536-12"
+},
+{
+"supplier": "Amphenol Aerospace",
+"page": 3,
+"shells": {
+"8": "2, 3, 4, 33",
+"10": "6",
+"12": "3, 10",
+"14": "5, 12, 15, 19",
+"16": "8, 26",
+"18": "11, 32",
+"20": "16, 39, 41",
+"22": "21, 41, 55",
+"24": "61"
+},
+"extra": [],
+"Government Designation": "MS3113",
+"Manufacturer Designation": "PT1H ( )",
+"Class": "H Terminal Type: A, B, C, Y",
+"Contact Style": "P",
+"Test or Qualification Reference": "26482-1323-83"
+},
+{
+"supplier": "Sealtron, Inc.",
+"page": 3,
+"shells": {
+"8": "2, 3, 4, 33, 98",
+"10": "6, 98",
+"12": "3, 8, 10",
+"14": "4, 5, 9, 12, 15, 18, 19, 22",
+"16": "8, 14, 23, 26, 95, 99",
+"18": "8, 11, 30, 32, 85, 88",
+"20": "16, 24, 27, 39, 41",
+"22": "12, 19, 21, 32, 34, 41, 55, 95, 96",
+"24": "19, 27, 31, 61"
+},
+"extra": [],
+"Government Designation": "MS3113",
+"Manufacturer Designation": "8312 ( )",
+"Class": "H Terminal Type: A, B, C, Y",
+"Contact Style": "P",
+"Test or Qualification Reference": "26482-652-84 Term Types A and B added due to proof of tooling. 3- or Electronic QPL-26482"
+},
+{
+"supplier": "TE Connectivity Corporation (Deutsch)",
+"page": 4,
+"shells": {
+"8": "3, 4",
+"10": "6",
+"12": "3, 10",
+"14": "5, 12, 15, 19",
+"16": "8, 26",
+"18": "11, 32",
+"20": "16, 39, 41",
+"22": "21, 55",
+"24": "61"
+},
+"extra": [],
+"Government Designation": "MS3113",
+"Manufacturer Designation": "22628 ( )",
+"Class": "H Terminal Type: A, C, Y",
+"Contact Style": "P",
+"Test or Qualification Reference": "26482-626-84"
+},
+{
+"supplier": "Amphenol Aerospace",
+"page": 4,
+"shells": {
+"8": "2, 3, 4, 33",
+"10": "6, 98",
+"12": "3, 8, 10",
+"14": "5, 12, 15, 18, 19",
+"16": "8, 23, 26, 99",
+"18": "11, 30, 32",
+"20": "16, 24, 27, 39, 41",
+"22": "21, 32, 41, 55",
+"24": "61"
+},
+"extra": [],
+"Government Designation": "MS3114",
+"Manufacturer Designation": "PT07 ( )",
+"Class": "E, F, J, P",
+"Finish": "W",
+"Contact Style": "P, S",
+"Test or Qualification Reference": "26482-1323-83"
+},
+{
+"supplier": "Hermetic Seal Corp",
+"page": 4,
+"shells": {
+"8": "2, 3, 4, 33, 98",
+"10": "6, 98",
+"12": "3, 8, 10",
+"14": "4, 5, 9, 12, 15, 18, 19, 22",
+"16": "8, 11, 30, 32, 85, 88",
+"18": "8, 11, 30, 32, 85, 88",
+"20": "16, 24, 27, 39, 41",
+"22": "12, 19, 21, 32, 34, 41, 55, 95, 96",
+"22D": "12, 19, 21, 32, 34, 55, 95, 96",
+"24": "19, 27, 31, 61",
+"24D": "19, 27, 31, 61"
+},
+"extra": [],
+"Government Designation": "MS3114",
+"Manufacturer Designation": "HR-SS7202 ( )",
+"Class": "H Terminal Type: A, B, C, Y",
+"Contact Style": "P",
+"Test or Qualification Reference": "26482-356-84"
+},
+{
+"supplier": "SPI Connects",
+"page": 4,
+"shells": {
+"8": "2, 3, 4, 33, 98",
+"10": "6, 98",
+"12": "3, 8, 10",
+"14": "5, 12, 15, 18, 19",
+"16": "8, 23, 26, 99",
+"18": "11, 30, 32",
+"20": "16, 24, 27, 39, 41",
+"22": "21, 32, 34, 41, 55",
+"24": "31, 61"
+},
+"extra": [],
+"Government Designation": "MS3114",
+"Manufacturer Designation": "MS3114 ( )",
+"Class": "E, F, P",
+"Finish": "W",
+"Contact Style": "P, S",
+"Test or Qualification Reference": "26482-3536-12; 26482-6638-23"
+},
+{
+"supplier": "Amphenol Aerospace",
+"page": 4,
+"shells": {
+"8": "2, 3, 4, 33",
+"10": "6",
+"12": "3, 10",
+"14": "5, 12, 15, 19",
+"16": "8, 26",
+"18": "11, 32",
+"20": "16, 39, 41",
+"22": "21, 41, 55",
+"24": "61"
+},
+"extra": [],
+"Government Designation": "MS3114",
+"Manufacturer Designation": "PT07H ( )",
+"Class": "H Terminal Type: A, B, C, Y",
+"Contact Style": "P",
+"Test or Qualification Reference": "26482-1323-83"
+},
+{
+"supplier": "Cinch Connectivity Solutions, Inc.",
+"page": 4,
+"shells": {
+"8": "2, 3, 4, 33, 98",
+"10": "6, 98",
+"12": "3, 8, 10",
+"14": "5, 12, 15, 18, 19",
+"16": "8, 23, 26, 99",
+"18": "11, 30, 32",
+"20": "16, 24, 27, 39, 41",
+"22": "21, 32, 34, 41, 55",
+"24": "31, 61"
+},
+"extra": [],
+"Government Designation": "MS3114",
+"Manufacturer Designation": "PW07 ( )",
+"Class": "E, F, P",
+"Finish": "W",
+"Contact Style": "P, S",
+"Test or Qualification Reference": "26482-454-91"
+},
+{
+"supplier": "ITT Cannon, LLC",
+"page": 4,
+"shells": {
+"8": "2, 3, 4, 33",
+"10": "6, 98",
+"12": "3, 8, 10",
+"14": "5, 12, 15, 18, 19",
+"16": "8, 23, 26, 99",
+"18": "11, 30, 32",
+"20": "16, 24, 39, 41",
+"22": "21, 32, 34, 41, 55",
+"24": "61"
+},
+"extra": [],
+"Government Designation": "MS3114",
+"Manufacturer Designation": "KPT07 ( )",
+"Class": "E, F, P",
+"Finish": "W",
+"Contact Style": "P, S",
+"Test or Qualification Reference": "26482-5502-19"
+},
+{
+"supplier": "Sealtron, Inc.",
+"page": 4,
+"shells": {
+"8": "2, 3, 4, 33, 98",
+"10": "6, 98",
+"12": "3, 8, 10",
+"14": "4, 5, 9, 12, 15, 18, 19, 22",
+"16": "8, 14, 23, 26, 95, 99",
+"18": "8, 11, 30, 32, 85, 88",
+"20": "16, 24, 27, 39, 41",
+"22": "12, 19, 21, 32, 34, 41, 55, 95, 96",
+"24": "19, 27, 31, 61"
+},
+"extra": [],
+"Government Designation": "MS3114",
+"Manufacturer Designation": "8315 ( )",
+"Class": "H Terminal Type: A, B, C, Y",
+"Contact Style": "P",
+"Test or Qualification Reference": "26482-652-84 Term Types A and B added due to proof of tooling. 4- or Electronic QPL-26482"
+},
+{
+"supplier": "Souriau",
+"page": 5,
+"shells": {
+"8": "2, 3, 4, 33, 98",
+"10": "6, 98",
+"12": "3, 8, 10",
+"14": "5, 12, 15, 18, 19",
+"16": "8, 23, 26",
+"18": "11, 30, 32",
+"20": "16, 24, 27, 39, 41",
+"22": "21, 32, 34, 55",
+"24": "61"
+},
+"extra": [],
+"Government Designation": "MS3114",
+"Manufacturer Designation": "851-07 ( )",
+"Class": "E, F, P",
+"Finish": "K, W",
+"Contact Style": "P, S",
+"Test or Qualification Reference": "26482-1159-83; 26483-361-84"
+},
+{
+"supplier": "Amphenol Aerospace",
+"page": 5,
+"shells": {},
+"extra": [
+"Shell: 8, 10, 12, 14, 16, 18, 20, 22, 24"
+],
+"Government Designation": "MS3115",
+"Manufacturer Designation": "PTRDS ( )",
+"Finish": "A, L, W",
+"Test or Qualification Reference": "26482-1548-85"
+},
+{
+"supplier": "Cinch Connectivity Solutions, Inc.",
+"page": 5,
+"shells": {},
+"extra": [
+"Shell: 8, 10, 12, 14, 16, 18, 20, 22, 24"
+],
+"Government Designation": "MS3115",
+"Manufacturer Designation": "PW15 ( )",
+"Finish": "A, L, W",
+"Test or Qualification Reference": "26482-012-98"
+},
+{
+"supplier": "Spacecraft Components Corp.",
+"page": 5,
+"shells": {},
+"extra": [
+"Shell: 8, 10, 12, 14, 16, 18, 20, 22, 24"
+],
+"Government Designation": "MS3115",
+"Manufacturer Designation": "SCP3115 ( )",
+"Finish": "A, K, L, W",
+"Test or Qualification Reference": "26482-3105-11"
+},
+{
+"supplier": "Cinch Connectivity Solutions, Inc.",
+"page": 5,
+"shells": {
+"8": "2, 3, 4, 33, 98",
+"10": "6, 98",
+"12": "3, 8, 10",
+"14": "5, 12, 15, 18, 19",
+"16": "8, 23, 26, 99",
+"18": "11, 30, 32",
+"20": "16, 24, 27, 39, 41",
+"22": "21, 32, 34, 41, 55",
+"24": "31, 61"
+},
+"extra": [],
+"Government Designation": "MS3116",
+"Manufacturer Designation": "PW06 ( )",
+"Class": "E, F, J, P",
+"Finish": "W",
+"Contact Style": "P, S",
+"Test or Qualification Reference": "26482-454-91"
+},
+{
+"supplier": "TE Connectivity Corporation (Deutsch)",
+"page": 5,
+"shells": {
+"8": "3, 4, 33",
+"10": "6",
+"12": "3, 10",
+"14": "5, 12, 15, 19",
+"16": "8, 26",
+"18": "11, 32",
+"20": "16, 39, 41",
+"22": "21, 55",
+"24": "61"
+},
+"extra": [],
+"Government Designation": "MS3114",
+"Manufacturer Designation": "22630 ( )",
+"Class": "H Terminal Type: C, Y",
+"Contact Style": "P",
+"Test or Qualification Reference": "26482-626-84"
+},
+{
+"supplier": "Amphenol Interconnect India Pvt. Ltd.",
+"page": 5,
+"shells": {},
+"extra": [
+"Shell: 8, 10, 12, 14, 16, 18, 20, 22, 24"
+],
+"Government Designation": "MS3115",
+"Manufacturer Designation": "IMB3115( )",
+"Finish": "A, K, L, W",
+"Test or Qualification Reference": "26482-3713-13"
+},
+{
+"supplier": "Glenair, Inc.",
+"page": 5,
+"shells": {},
+"extra": [
+"Shell: 8, 10, 12, 14, 16, 18, 20, 22, 24"
+],
+"Government Designation": "MS3115",
+"Manufacturer Designation": "650D001 ( )",
+"Finish": "A, L, W",
+"Test or Qualification Reference": "26482-227-83"
+},
+{
+"supplier": "Amphenol Aerospace",
+"page": 5,
+"shells": {
+"8": "2, 3, 4, 33",
+"10": "6, 98",
+"12": "3, 8, 10",
+"14": "5, 12, 15, 18, 19",
+"16": "8, 23, 26, 99",
+"18": "11, 30, 32",
+"20": "16, 24, 27, 39, 41",
+"22": "21, 32, 41, 55",
+"24": "61"
+},
+"extra": [],
+"Government Designation": "MS3116",
+"Manufacturer Designation": "PT06 ( )",
+"Class": "E, F, J, P",
+"Finish": "W",
+"Contact Style": "P, S",
+"Test or Qualification Reference": "26482-1323-83"
+},
+{
+"supplier": "ITT Cannon, LLC",
+"page": 5,
+"shells": {
+"8": "2, 3, 4, 33",
+"10": "6, 98",
+"12": "3, 8, 10",
+"14": "5, 12, 15, 18, 19",
+"16": "8, 23, 26, 99",
+"18": "11, 30, 32",
+"20": "16, 24, 39, 41",
+"22": "21, 32, 34, 41, 55",
+"24": "61"
+},
+"extra": [],
+"Government Designation": "MS3116",
+"Manufacturer Designation": "KPT06 ( )",
+"Class": "E, F, J, P",
+"Finish": "W",
+"Contact Style": "P, S",
+"Test or Qualification Reference": "26482-5502-19 5- or Electronic QPL-26482"
+},
+{
+"supplier": "SPI Connects",
+"page": 6,
+"shells": {
+"8": "2, 3, 4, 33, 98",
+"10": "6, 98",
+"12": "3, 8, 10",
+"14": "5, 12, 15, 18, 19",
+"16": "8, 23, 26, 99",
+"18": "11, 30, 32",
+"20": "16, 24, 27, 39, 41",
+"22": "21, 32, 34, 41, 55",
+"24": "31, 61"
+},
+"extra": [],
+"Government Designation": "MS3116",
+"Manufacturer Designation": "MS3116 ( )",
+"Class": "E, F, J, P",
+"Finish": "W",
+"Contact Style": "P, S",
+"Test or Qualification Reference": "26482-3536-12"
+},
+{
+"supplier": "Cinch Connectivity Solutions, Inc.",
+"page": 6,
+"shells": {
+"8": "3, 4, 33",
+"10": "6, 98",
+"12": "3, 8, 10",
+"14": "5, 12, 15, 18, 19",
+"16": "8, 23, 26",
+"18": "11, 32",
+"20": "16, 24, 39, 41",
+"22": "21, 41, 55",
+"24": "61"
+},
+"extra": [],
+"Government Designation": "MS3119",
+"Manufacturer Designation": "PWB ( )",
+"Class": "E",
+"Finish": "W",
+"Test or Qualification Reference": "26482-117-98"
+},
+{
+"supplier": "Cinch Connectivity Solutions, Inc.",
+"page": 6,
+"shells": {
+"8": "33, 98",
+"10": "6",
+"12": "3, 8, 10",
+"14": "5, 12, 15, 18, 19",
+"16": "8, 23, 26",
+"18": "11, 32",
+"20": "16, 39, 41",
+"22": "21, 41, 55",
+"24": "61"
+},
+"extra": [],
+"Government Designation": "MS3120",
+"Manufacturer Designation": "PWF00 ( )",
+"Class": "E, F, P",
+"Finish": "W",
+"Contact Style": "P, S",
+"Test or Qualification Reference": "26482-013-98"
+},
+{
+"supplier": "Amphenol Aerospace",
+"page": 6,
+"shells": {
+"8": "33",
+"10": "6",
+"12": "3, 8, 10",
+"14": "5, 12, 15, 18, 19",
+"16": "8, 23, 26, 99",
+"18": "11, 30, 32",
+"20": "16, 39, 41",
+"22": "21, 32, 41, 55",
+"24": "61"
+},
+"extra": [],
+"Government Designation": "MS3121",
+"Manufacturer Designation": "PT01SE ( )",
+"Class": "E, F, P",
+"Finish": "W",
+"Contact Style": "P, S",
+"Test or Qualification Reference": "26482-1323-83"
+},
+{
+"supplier": "Souriau",
+"page": 6,
+"shells": {
+"8": "2, 3, 4, 33, 98",
+"10": "6, 98",
+"12": "3, 8, 10",
+"14": "5, 12, 15, 18, 19",
+"16": "8, 23, 26",
+"18": "11, 30, 32",
+"20": "16, 24, 27, 39, 41",
+"22": "21, 32, 34, 55",
+"24": "61"
+},
+"extra": [],
+"Government Designation": "MS3116",
+"Manufacturer Designation": "851-06 ( )",
+"Class": "E, F, J, P",
+"Finish": "K, W",
+"Contact Style": "P, S",
+"Test or Qualification Reference": "26482-1159-83; 26482-361-84 Class Code JC, is used for the military class J."
+},
+{
+"supplier": "Amphenol Aerospace",
+"page": 6,
+"shells": {
+"8": "33",
+"10": "6",
+"12": "3, 8, 10",
+"14": "5, 12, 15, 18, 19",
+"16": "8, 23, 26, 99",
+"18": "11, 30, 32",
+"20": "16, 39, 41",
+"22": "21, 32, 41, 55",
+"24": "61"
+},
+"extra": [],
+"Government Designation": "MS3120",
+"Manufacturer Designation": "PT00SE ( )",
+"Class": "E, F, P",
+"Finish": "W",
+"Contact Style": "P, S",
+"Test or Qualification Reference": "26482-1323-83"
+},
+{
+"supplier": "ITT Cannon, LLC",
+"page": 6,
+"shells": {
+"8": "33",
+"10": "6",
+"12": "10",
+"14": "19",
+"16": "26",
+"18": "32",
+"20": "41",
+"22": "55",
+"24": "61"
+},
+"extra": [],
+"Government Designation": "MS3120",
+"Manufacturer Designation": "KSPE00 ( )",
+"Class": "E, F, P",
+"Finish": "W",
+"Contact Style": "P, S",
+"Test or Qualification Reference": "26482-6191-21"
+},
+{
+"supplier": "Cinch Connectivity Solutions, Inc.",
+"page": 6,
+"shells": {
+"8": "33, 98",
+"10": "6",
+"12": "3, 8, 10",
+"14": "5, 12, 15, 18, 19",
+"16": "8, 23, 26",
+"18": "11, 32",
+"20": "16, 39, 41",
+"22": "21, 41, 55",
+"24": "61"
+},
+"extra": [],
+"Government Designation": "MS3121",
+"Manufacturer Designation": "PWF01 ( )",
+"Class": "E, F, P",
+"Finish": "W",
+"Contact Style": "P, S",
+"Test or Qualification Reference": "26482-013-98 6- or Electronic QPL-26482"
+},
+{
+"supplier": "ITT Cannon, LLC",
+"page": 7,
+"shells": {
+"8": "33",
+"10": "6",
+"12": "10",
+"14": "19",
+"16": "26",
+"18": "32",
+"20": "41",
+"22": "55",
+"24": "61"
+},
+"extra": [],
+"Government Designation": "MS3121",
+"Manufacturer Designation": "KSPE01 ( )",
+"Class": "E, F, P",
+"Finish": "W",
+"Contact Style": "P, S",
+"Test or Qualification Reference": "26482-6191-21"
+},
+{
+"supplier": "Cinch Connectivity Solutions, Inc.",
+"page": 7,
+"shells": {
+"8": "33, 98",
+"10": "6",
+"12": "3, 8, 10",
+"14": "5, 12, 15, 18, 19",
+"16": "8, 23, 26",
+"18": "11, 32",
+"20": "16, 39, 41",
+"22": "21, 41, 55",
+"24": "61"
+},
+"extra": [],
+"Government Designation": "MS3122",
+"Manufacturer Designation": "PWF02 ( )",
+"Class": "E",
+"Finish": "W",
+"Contact Style": "P, S",
+"Test or Qualification Reference": "26482-013-98"
+},
+{
+"supplier": "Amphenol Aerospace",
+"page": 7,
+"shells": {
+"8": "33",
+"10": "6",
+"12": "3, 8, 10",
+"14": "5, 12, 15, 18, 19",
+"16": "8, 23, 26, 99",
+"18": "11, 30, 32",
+"20": "16, 39, 41",
+"22": "21, 32, 41, 55",
+"24": "61"
+},
+"extra": [],
+"Government Designation": "MS3124",
+"Manufacturer Designation": "PT07SE ( )",
+"Class": "E, F, P",
+"Finish": "W",
+"Contact Style": "P, S",
+"Test or Qualification Reference": "26482-1323-83"
+},
+{
+"supplier": "ITT Cannon, LLC",
+"page": 7,
+"shells": {
+"8": "33",
+"10": "6",
+"12": "10",
+"14": "19",
+"16": "26",
+"18": "32",
+"20": "41",
+"22": "55",
+"24": "61"
+},
+"extra": [],
+"Government Designation": "MS3124",
+"Manufacturer Designation": "KSPE07 ( )",
+"Class": "E, F, P",
+"Finish": "W",
+"Contact Style": "P, S",
+"Test or Qualification Reference": "26482-6191-21"
+},
+{
+"supplier": "Amphenol Aerospace",
+"page": 7,
+"shells": {
+"8": "33",
+"10": "6",
+"12": "3, 8, 10",
+"14": "5, 12, 15, 18, 19",
+"16": "8, 23, 26, 99",
+"18": "11, 30, 32",
+"20": "16, 39, 41",
+"22": "21, 32, 41, 55",
+"24": "61"
+},
+"extra": [],
+"Government Designation": "MS3122",
+"Manufacturer Designation": "PT02SE ( )",
+"Class": "E",
+"Finish": "W",
+"Contact Style": "P, S",
+"Test or Qualification Reference": "26482-1323-83"
+},
+{
+"supplier": "ITT Cannon, LLC",
+"page": 7,
+"shells": {
+"8": "33",
+"10": "6",
+"12": "10",
+"14": "19",
+"16": "26",
+"18": "32",
+"20": "41",
+"22": "55",
+"24": "61"
+},
+"extra": [],
+"Government Designation": "MS3122",
+"Manufacturer Designation": "KSPE02 ( )",
+"Class": "E",
+"Finish": "W",
+"Contact Style": "P, S",
+"Test or Qualification Reference": "26482-6191-21"
+},
+{
+"supplier": "Cinch Connectivity Solutions, Inc.",
+"page": 7,
+"shells": {
+"8": "33, 98",
+"10": "6",
+"12": "3, 8, 10",
+"14": "5, 12, 15, 18, 19",
+"16": "8, 23, 26",
+"18": "11, 32",
+"20": "16, 39, 41",
+"22": "21, 41, 55",
+"24": "61"
+},
+"extra": [],
+"Government Designation": "MS3124",
+"Manufacturer Designation": "PWF07 ( )",
+"Class": "E, F, P",
+"Finish": "W",
+"Contact Style": "P, S",
+"Test or Qualification Reference": "26482-013-98"
+},
+{
+"supplier": "Amphenol Aerospace",
+"page": 7,
+"shells": {
+"8": "33",
+"10": "6",
+"12": "3, 8, 10",
+"14": "5, 12, 15, 18, 19",
+"16": "8, 23, 26, 99",
+"18": "11, 30, 32",
+"20": "16, 39, 41",
+"22": "21, 32, 41, 55",
+"24": "61"
+},
+"extra": [],
+"Government Designation": "MS3126",
+"Manufacturer Designation": "PT06SE ( )",
+"Class": "E, F, P",
+"Finish": "W",
+"Contact Style": "P, S",
+"Test or Qualification Reference": "26482-1323-83 7- or Electronic QPL-26482"
+},
+{
+"supplier": "Cinch Connectivity Solutions, Inc.",
+"page": 8,
+"shells": {
+"8": "33, 98",
+"10": "6",
+"12": "3, 8, 10",
+"14": "5, 12, 15, 18, 19",
+"16": "8, 23, 26",
+"18": "11, 32",
+"20": "16, 39, 41",
+"22": "21, 41, 55",
+"24": "61"
+},
+"extra": [],
+"Government Designation": "MS3126",
+"Manufacturer Designation": "PWF06 ( )",
+"Class": "E, F, P",
+"Finish": "W",
+"Contact Style": "P, S",
+"Test or Qualification Reference": "26482-013-98"
+},
+{
+"supplier": "Amphenol Aerospace",
+"page": 8,
+"shells": {
+"10": "6",
+"12": "3, 8, 10",
+"14": "5, 12, 15, 18, 19",
+"16": "8, 23, 26, 99",
+"18": "11, 30, 32",
+"20": "16, 39, 41",
+"22": "21, 32, 41, 55",
+"24": "61"
+},
+"extra": [],
+"Government Designation": "MS3127",
+"Manufacturer Designation": "MF02SE ( )",
+"Class": "E",
+"Finish": "W",
+"Contact Style": "P, S",
+"Test or Qualification Reference": "26482-1323-83"
+},
+{
+"supplier": "Aero Electric Connector, Inc.",
+"page": 8,
+"shells": {},
+"extra": [
+"Dash Number: 8C, 8R, 10C, 10R, 12C, 12R, 14C, 14R, 16C, 16R, 18C,",
+"18R, 20C, 20R, 22C, 22R, 24C, 24R"
+],
+"Government Designation": "MS3180",
+"Manufacturer Designation": "AE1580 ( )",
+"Finish": "A Length: L, STD",
+"Test or Qualification Reference": "26482-3126-11"
+},
+{
+"supplier": "Amphenol Interconnect India Pvt. Ltd.",
+"page": 8,
+"shells": {},
+"extra": [
+"Dash Number: 8C, 8R, 10C, 10R, 12C, 12R, 14C, 14R, 16C, 16R, 18C,",
+"18R, 20C, 20R, 22C, 22R, 24C, 24R"
+],
+"Government Designation": "MS3180",
+"Manufacturer Designation": "IMB3180( )",
+"Finish": "A, K, L, W Length: L, STD",
+"Test or Qualification Reference": "26482-2992-10; 26482-3713-13"
+},
+{
+"supplier": "Glenair, Inc.",
+"page": 8,
+"shells": {},
+"extra": [
+"Dash Number: 8C, 8R, 10C, 10R, 12C, 12R, 14C, 14R, 16C, 16R, 18C,",
+"18R, 20C, 20R, 22C, 22R, 24C, 24R"
+],
+"Government Designation": "MS3180",
+"Manufacturer Designation": "660-008G ( )",
+"Finish": "A Length: L, STD",
+"Test or Qualification Reference": "26482-1169-83"
+},
+{
+"supplier": "Spacecraft Components Corp.",
+"page": 8,
+"shells": {},
+"extra": [
+"Dash Number: 8C, 8R, 10C, 10R, 12C, 12R, 14C, 14R, 16C, 16R, 18C,",
+"18R, 20C, 20R, 22C, 22R, 24C, 24R"
+],
+"Government Designation": "MS3180",
+"Manufacturer Designation": "SCP3180 ( )",
+"Finish": "A, K, L, W Length: L, STD",
+"Test or Qualification Reference": "26482-3105-11"
+},
+{
+"supplier": "ITT Cannon, LLC",
+"page": 8,
+"shells": {
+"8": "33",
+"10": "6",
+"12": "10",
+"14": "19",
+"16": "26",
+"18": "32",
+"20": "41",
+"22": "55",
+"24": "61"
+},
+"extra": [],
+"Government Designation": "MS3126",
+"Manufacturer Designation": "KSPE06 ( )",
+"Class": "E, F, P",
+"Finish": "W",
+"Contact Style": "P, S",
+"Test or Qualification Reference": "26482-6191-21"
+},
+{
+"supplier": "Amphenol Aerospace",
+"page": 8,
+"shells": {
+"10": "6",
+"12": "3, 8, 10",
+"14": "5, 12, 15, 18, 19",
+"16": "8, 23, 26, 99",
+"18": "11, 30, 32",
+"20": "16, 39, 41",
+"22": "21, 32, 41, 55",
+"24": "61"
+},
+"extra": [],
+"Government Designation": "MS3128",
+"Manufacturer Designation": "MF00SE ( )",
+"Class": "E, F, P",
+"Finish": "W",
+"Contact Style": "P, S",
+"Test or Qualification Reference": "26482-1323-83"
+},
+{
+"supplier": "Amphenol Aerospace/Amphenol Connectors",
+"page": 8,
+"shells": {},
+"extra": [
+"Dash Number: 8C, 8N, 8R, 10C, 10N, 10R, 12C, 12N, 12R, 14C, 14N,",
+"14R, 16C, 16N, 16R, 18C, 18N, 18R, 20C, 20N, 20R, 22C, 22N, 22R, 24C,",
+"24N, 24R"
+],
+"Government Designation": "MS3180",
+"Manufacturer Designation": "PTPPC ( )",
+"Finish": "A Length: L, STD",
+"Test or Qualification Reference": "26482-1548-85"
+},
+{
+"supplier": "Cinch Connectivity Solutions, Inc.",
+"page": 8,
+"shells": {},
+"extra": [
+"Dash Number: 8C, 10C, 12C, 14C, 16C, 18C, 20C, 22C, 24C"
+],
+"Government Designation": "MS3180",
+"Manufacturer Designation": "PW80 ( )",
+"Finish": "A Length: L, STD",
+"Test or Qualification Reference": "26482-011-98"
+},
+{
+"supplier": "SPI Connects",
+"page": 8,
+"shells": {},
+"extra": [
+"Dash Number: 8C, 8R, 10C, 10R, 12C, 12R, 14C, 14R, 16C, 16R, 18C,",
+"18R, 20C, 20R, 22C, 22R, 24C, 24R"
+],
+"Government Designation": "MS3180",
+"Manufacturer Designation": "MS3180 ( )",
+"Finish": "A, K, L, W Length: L, STD",
+"Test or Qualification Reference": "26482-3536-12; 26482-6038-21"
+},
+{
+"supplier": "Sunbank Electronics, Inc.",
+"page": 8,
+"shells": {},
+"extra": [
+"Dash Number: 8C, 8R, 10C, 10R, 12C, 12R, 14C, 14R, 16C, 16R, 18C,",
+"18R, 20C, 20R, 22C, 22R, 24C, 24R"
+],
+"Government Designation": "MS3180",
+"Manufacturer Designation": "SE91E ( )",
+"Finish": "A Length: L, STD",
+"Test or Qualification Reference": "26482-852-83 8- or Electronic QPL-26482"
+},
+{
+"supplier": "Yeonhab Precision Co. LTD",
+"page": 9,
+"shells": {},
+"extra": [
+"Dash Number: 8C, 8R, 10C, 10R, 12C, 12R, 14C, 14R, 16C, 16R, 18C,",
+"18R, 20C, 20R, 22C, 22R, 24C, 24R"
+],
+"Government Designation": "MS3180",
+"Manufacturer Designation": "YH3180 ( )",
+"Finish": "L, W Length: L, STD",
+"Test or Qualification Reference": "26482-5665-20"
+},
+{
+"supplier": "Amphenol Aerospace",
+"page": 9,
+"shells": {},
+"extra": [
+"Dash Number: 8C, 8N, 8R, 10C, 10N, 10R, 12C, 12N, 12R, 14C, 14N,",
+"14R, 16C, 16N, 16R, 18C, 18N, 18R, 20C, 20N, 20R, 22C, 22N, 22R, 24C,",
+"24N, 24R"
+],
+"Government Designation": "MS3181",
+"Manufacturer Designation": "PTRPC ( )",
+"Finish": "A Length: L, STD",
+"Test or Qualification Reference": "26482-1548-85; NAC 03.02/04-14-81"
+},
+{
+"supplier": "Cinch Connectivity Solutions, Inc.",
+"page": 9,
+"shells": {},
+"extra": [
+"Dash Number: 8C, 8N, 10C, 10N, 12C, 12N, 14C, 14N, 16C, 16N, 18C,",
+"18N, 20C, 20N, 22C, 22N, 24C, 24N"
+],
+"Government Designation": "MS3181",
+"Manufacturer Designation": "PW81 ( )",
+"Finish": "A Length: L, STD",
+"Test or Qualification Reference": "26482-011-98"
+},
+{
+"supplier": "SPI Connects",
+"page": 9,
+"shells": {},
+"extra": [
+"Dash Number: 8C, 8N, 8R, 10C, 10N, 10R, 12C, 12N, 12R, 14C, 14N,",
+"14R, 16C, 16N, 16R, 18C, 18N, 18R, 20C, 20N, 20R, 22C, 22N, 22R, 24C,",
+"24N, 24R"
+],
+"Government Designation": "MS3181",
+"Manufacturer Designation": "MS3181 ( )",
+"Finish": "A, K, L, W Length: L, STD",
+"Test or Qualification Reference": "26482-3536-12; 26482-6038-21"
+},
+{
+"supplier": "Sunbank Electronics, Inc.",
+"page": 9,
+"shells": {},
+"extra": [
+"Dash Number: 8C, 8N, 8R, 10C, 10N, 12C, 12N, 12R, 14C, 14N, 14R,",
+"16C, 16N, 16R, 18C, 18N, 18R, 20C, 20N, 20R, 22C, 22N, 22R, 24C, 24N,",
+"24R"
+],
+"Government Designation": "MS3181",
+"Manufacturer Designation": "SE91E ( )",
+"Finish": "A Length: L, STD",
+"Test or Qualification Reference": "26482-852-83"
+},
+{
+"supplier": "American Micro Products, Inc.",
+"page": 9,
+"shells": {},
+"extra": [
+"Dash Number: 102, 104, 105, 106, 107, 108, 109, 110, 111, 112, 113, 115,",
+"116, 117, 119, 120, 121, 122, 123"
+],
+"Government Designation": "MS3186",
+"Manufacturer Designation": "50 ()-()",
+"Finish": "E, E-C, P, P-C, T, T-C Material: C, S",
+"Test or Qualification Reference": "83723-353-89"
+},
+{
+"supplier": "Amphenol/Socapex",
+"page": 9,
+"shells": {},
+"extra": [
+"Dash Number: 106, 108, 111, 113, 116, 117, 120, 121, 122"
+],
+"Government Designation": "MS3186",
+"Manufacturer Designation": "171- ( ) or 173 \u00bf ( )",
+"Finish": "N, W Material: A",
+"Test or Qualification Reference": "38999-5175-18"
+},
+{
+"supplier": "Aero Electric Connector, Inc.",
+"page": 9,
+"shells": {},
+"extra": [
+"Dash Number: 8C, 8N, 8R, 8R, 10C, 10C, 10N, 10R, 10R, 12C, 12C, 12N,",
+"12R, 14C, 14N, 14R, 16C, 16N, 16R, 18C, 18N, 18R, 20C, 20N, 20R, 22C,",
+"22N, 22R, 24C, 24N, 24R"
+],
+"Government Designation": "MS3181",
+"Manufacturer Designation": "AE1581 ( )",
+"Finish": "A Length: L, STD",
+"Test or Qualification Reference": "26482-3126-11"
+},
+{
+"supplier": "Amphenol Interconnect India Pvt. Ltd.",
+"page": 9,
+"shells": {},
+"extra": [
+"Dash Number: 8C, 8N, 8R, 10C, 10N, 10R, 12C, 12N, 12R, 14C, 14N,",
+"14R, 16C, 16N, 16R, 18C, 18N, 18R, 20C, 20N, 20R, 22C, 22N, 22R, 24C,",
+"24N, 24R"
+],
+"Government Designation": "MS3181",
+"Manufacturer Designation": "IMB3181( )",
+"Finish": "A, K, L, W Length: L, STD",
+"Test or Qualification Reference": "26482-2992-10; 26482-3713-13"
+},
+{
+"supplier": "Glenair, Inc.",
+"page": 9,
+"shells": {},
+"extra": [
+"Dash Number: 8C, 8N, 8R, 10C, 10N, 10R, 12C, 12N, 12R, 14C, 14N,",
+"14R, 16C, 16N, 16R, 18C, 18N, 18R, 20C, 20N, 20R, 22C, 22N, 22R, 24C,",
+"24N, 24R"
+],
+"Government Designation": "MS3181",
+"Manufacturer Designation": "660-009G",
+"Finish": "A Length: L, STD",
+"Test or Qualification Reference": "26482-1170-83"
+},
+{
+"supplier": "Spacecraft Components Corp.",
+"page": 9,
+"shells": {},
+"extra": [
+"Dash Number: 8C, 8N, 8R, 10C, 10N, 10R, 12C, 12N, 12R, 14C, 14N,",
+"14R, 16C, 16N, 16R, 18C, 18N, 18R, 20C, 20N, 20R, 22C, 22N, 22R, 24C,",
+"24N, 24R"
+],
+"Government Designation": "MS3181",
+"Manufacturer Designation": "SCP3181 ( )",
+"Finish": "A, K, L, W Length: L, STD",
+"Test or Qualification Reference": "26482-3105-11"
+},
+{
+"supplier": "Yeonhab Precision Co. LTD",
+"page": 9,
+"shells": {},
+"extra": [
+"Dash Number: 8C, 8N, 8R, 10C, 10N, 10R, 12C, 12N, 12R, 14C, 14N,",
+"14R, 16C, 16N, 16R, 18C, 18N, 18R, 20C, 20N, 20R, 22C, 22N, 22R, 24C,",
+"24N, 24R"
+],
+"Government Designation": "MS3181",
+"Manufacturer Designation": "YH3181 ( )",
+"Finish": "L, W Length: L, STD",
+"Test or Qualification Reference": "26482-5665-20"
+},
+{
+"supplier": "Amphenol Interconnect India Pvt. Ltd.",
+"page": 9,
+"shells": {},
+"extra": [
+"Dash Number: 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112,",
+"113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127,",
+"128, 129, 130"
+],
+"Government Designation": "MS3186",
+"Manufacturer Designation": "IMB3186 - ( )",
+"Finish": "A, E, N, P, T, W, Z Material: A, C, S",
+"Test or Qualification Reference": "26482-3474-12; 26482-6342-22; 26482- 6516-22"
+},
+{
+"supplier": "Glenair, Inc.",
+"page": 9,
+"shells": {},
+"extra": [
+"Dash Number: 101, 102, 103, 104, 105, 106, 107, 108, 109, 110, 111, 112,",
+"113, 114, 115, 116, 117, 118, 119, 120, 121, 122, 123, 124, 125, 126, 127,",
+"128, 129, 130"
+],
+"Government Designation": "MS3186",
+"Manufacturer Designation": "GS3186 ( )",
+"Finish": "A, B, C, E, N, P, T, W Material: A, C, S",
+"Test or Qualification Reference": "38999-138-98 9- or Electronic QPL-26482"
+},
+{
+"supplier": "Hermetic Seal Corp",
+"page": 10,
+"shells": {
+"8": "2, 3, 4, 33, 98",
+"10": "6, 98",
+"12": "3, 8, 10",
+"14": "4, 5, 9, 12, 15, 18, 19, 22",
+"16": "8, 14, 23, 26, 95, 99",
+"18": "8, 11, 30, 32, 85, 88",
+"20": "16, 24, 27, 39, 41",
+"22": "12, 19, 21, 32, 34, 41, 55, 95, 96",
+"22D": "12, 19, 21, 32, 34, 55, 95, 96",
+"24": "19, 27, 31, 61",
+"24D": "19, 27, 31, 61"
+},
+"extra": [],
+"Government Designation": "MS3440",
+"Manufacturer Designation": "HR-SS9A ( )",
+"Class": "H Terminal Type: A, B, C",
+"Contact Style": "P",
+"Test or Qualification Reference": "26482-356-84"
+},
+{
+"supplier": "Souriau",
+"page": 10,
+"shells": {
+"8": "33",
+"10": "6",
+"12": "3, 10",
+"14": "5, 12, 15, 19",
+"16": "8, 26",
+"18": "32",
+"20": "16, 41",
+"22": "21, 41, 55",
+"24": "61"
+},
+"extra": [],
+"Government Designation": "MS3440",
+"Manufacturer Designation": "8526-2 ( )",
+"Class": "H Terminal Type: C",
+"Contact Style": "P",
+"Test or Qualification Reference": "26482-115-87"
+},
+{
+"supplier": "Hermetic Seal Corp",
+"page": 10,
+"shells": {
+"8": "2, 3, 4, 33, 98",
+"10": "6, 98",
+"12": "3, 8, 10",
+"14": "4, 5, 9, 12, 15, 18, 19, 22",
+"16": "8, 14, 23, 26, 95, 99",
+"18": "8, 11, 30, 32, 85, 88",
+"20": "16, 24, 27, 39, 41",
+"22": "12, 19, 21, 32, 34, 41, 55, 95, 96",
+"22D": "12, 19, 21, 32, 34, 55, 95, 96",
+"24": "19, 27, 31, 61",
+"24D": "19, 27, 31, 61"
+},
+"extra": [],
+"Government Designation": "MS3442",
+"Manufacturer Designation": "HR-SS10A-( )",
+"Class": "H Terminal Type: A, B, C",
+"Contact Style": "P",
+"Test or Qualification Reference": "26482-356-84"
+},
+{
+"supplier": "TE Connectivity Corporation (Deutsch)",
+"page": 10,
+"shells": {
+"8C": "33, 98",
+"10C": "6",
+"12C": "3, 8, 10",
+"14C": "4, 5, 12, 15, 18, 19",
+"16C": "8, 23, 26",
+"18C": "8, 11, 32",
+"20C": "16, 39, 41",
+"22C": "12, 21, 41, 55",
+"24C": "31, 61"
+},
+"extra": [],
+"Government Designation": "MS3442",
+"Manufacturer Designation": "DBC58 ( )",
+"Class": "H Terminal Type: C",
+"Contact Style": "P",
+"Test or Qualification Reference": "26482-626-84"
+},
+{
+"supplier": "Sealtron, Inc.",
+"page": 10,
+"shells": {
+"8": "2, 3, 4, 33, 98",
+"10": "6, 98",
+"12": "3, 8, 10",
+"14": "4, 5, 9, 10, 12, 15, 18, 19, 22",
+"16": "8, 14, 23, 26, 95, 99",
+"18": "8, 11, 30, 32, 85, 88",
+"20": "16, 24, 27, 39, 41",
+"22": "12, 19, 21, 32, 34, 41, 55, 95, 96",
+"24": "19, 27, 31, 61"
+},
+"extra": [],
+"Government Designation": "MS3440",
+"Manufacturer Designation": "6313-( ), SP-M13 ( )",
+"Class": "H Terminal Type: A, B, C",
+"Contact Style": "P",
+"Test or Qualification Reference": "26482-589-84"
+},
+{
+"supplier": "TE Connectivity Corporation (Deutsch)",
+"page": 10,
+"shells": {
+"8C": "33, 98",
+"10C": "6",
+"12C": "3, 8, 10",
+"14C": "4, 5, 12, 15, 18, 19",
+"16C": "8, 23, 26",
+"18C": "8, 11, 32",
+"20C": "16, 39, 41",
+"22C": "12, 21, 41, 55",
+"24C": "31, 61"
+},
+"extra": [],
+"Government Designation": "MS3440",
+"Manufacturer Designation": "DBC50 ( ), P-5122",
+"Class": "H Terminal Type: C",
+"Contact Style": "P",
+"Test or Qualification Reference": "26482-626-84"
+},
+{
+"supplier": "Sealtron, Inc.",
+"page": 10,
+"shells": {
+"8": "2, 3, 4, 33, 98",
+"10": "6, 98",
+"12": "3, 8, 10",
+"14": "4, 5, 9, 10, 12, 15, 18, 19, 22",
+"16": "8, 14, 23, 26, 95, 99",
+"18": "8, 11, 30, 32, 85, 88",
+"20": "16, 24, 27, 39, 41",
+"22": "12, 19, 21, 32, 34, 41, 55, 95, 96",
+"24": "19, 27, 31, 61"
+},
+"extra": [],
+"Government Designation": "MS3442",
+"Manufacturer Designation": "6323( )",
+"Class": "H Terminal Type: A, B, C",
+"Contact Style": "P",
+"Test or Qualification Reference": "26482-589-84"
+},
+{
+"supplier": "Hermetic Seal Corp",
+"page": 10,
+"shells": {
+"8": "2, 3, 4, 33, 98",
+"10": "6, 98",
+"12": "3, 8, 10",
+"14": "4, 5, 9, 12, 15, 18, 19, 22",
+"16": "8, 14, 23, 26, 95, 99",
+"18": "8, 11, 30, 32, 85, 88",
+"20": "16, 24, 27, 39, 41",
+"22": "12, 19, 21, 32, 34, 41, 55, 95, 96",
+"22D": "12, 19, 21, 32, 34, 55, 95, 96",
+"24": "19, 27, 31, 61",
+"24D": "19, 27, 31, 61"
+},
+"extra": [],
+"Government Designation": "MS3443",
+"Manufacturer Designation": "HR-SS11A-( )",
+"Class": "H Terminal Type: A, B, C",
+"Contact Style": "P",
+"Test or Qualification Reference": "26482-356-84 0- or Electronic QPL-26482"
+},
+{
+"supplier": "Sealtron, Inc.",
+"page": 11,
+"shells": {
+"8": "2, 3, 4, 33, 98",
+"10": "6, 98",
+"12": "3, 8, 10",
+"14": "4, 5, 9, 10, 12, 15, 18, 19, 22",
+"16": "8, 14, 23, 26, 95, 99",
+"18": "8, 11, 30, 32, 85, 88",
+"20": "16, 24, 27, 39, 41",
+"22": "12, 19, 21, 32, 34, 41, 55, 95, 96",
+"24": "19, 27, 31, 61"
+},
+"extra": [],
+"Government Designation": "MS3443",
+"Manufacturer Designation": "6312-( ), SP-M13 ( )",
+"Class": "H Terminal Type: A, B, C",
+"Contact Style": "P",
+"Test or Qualification Reference": "26482-589-84"
+},
+{
+"supplier": "TE Connectivity Corporation (Deutsch)",
+"page": 11,
+"shells": {
+"8C": "4, 33, 98",
+"10C": "6",
+"10B": "6",
+"12C": "3, 8, 10",
+"14C": "4, 5, 12, 15, 18, 19",
+"16C": "8, 23, 26",
+"18C": "8, 11, 32",
+"20C": "16, 39, 41",
+"22C": "12, 21, 41, 55",
+"24C": "31, 61"
+},
+"extra": [],
+"Government Designation": "MS3443",
+"Manufacturer Designation": "DBC53 ( )",
+"Class": "H Terminal Type: C",
+"Contact Style": "P",
+"Test or Qualification Reference": "26482-626-84"
+},
+{
+"supplier": "Sealtron, Inc.",
+"page": 11,
+"shells": {
+"8": "2, 3, 4, 33, 98",
+"10": "6, 98",
+"12": "3, 8, 10",
+"14": "4, 5, 9, 10, 12, 15, 18, 19, 22",
+"16": "8, 14, 23, 26, 95, 99",
+"18": "8, 11, 30, 32, 85, 88",
+"20": "16, 24, 27, 39, 41",
+"22": "12, 19, 21, 32, 34, 41, 55, 95, 96",
+"24": "19, 27, 31, 61"
+},
+"extra": [],
+"Government Designation": "MS3449",
+"Manufacturer Designation": "6315-( ), SP-M134",
+"Class": "H Terminal Type: A, B, C",
+"Contact Style": "P",
+"Test or Qualification Reference": "26482-599-84"
+},
+{
+"supplier": "TE Connectivity Corporation (Deutsch)",
+"page": 11,
+"shells": {
+"8C": "33, 98",
+"10C": "6",
+"12C": "3, 8, 10",
+"14C": "4, 5, 12, 15, 18, 19",
+"16C": "8, 23, 26",
+"18C": "8, 11, 32",
+"20C": "16, 39, 41",
+"22C": "12, 21, 41, 55",
+"24C": "31, 61"
+},
+"extra": [],
+"Government Designation": "MS3449",
+"Manufacturer Designation": "DBC54 ( )",
+"Class": "H Terminal Type: C",
+"Contact Style": "P",
+"Test or Qualification Reference": "26486-626-84"
+},
+{
+"supplier": "Souriau",
+"page": 11,
+"shells": {
+"8": "33",
+"10": "6",
+"12": "3, 10",
+"14": "5, 12, 15, 19",
+"16": "8, 26",
+"18": "32",
+"20": "16, 41",
+"22": "21, 41, 55",
+"24": "61"
+},
+"extra": [],
+"Government Designation": "MS3443",
+"Manufacturer Designation": "8526-1 ( )",
+"Class": "H Terminal Type: C",
+"Contact Style": "P",
+"Test or Qualification Reference": "26482-115-87"
+},
+{
+"supplier": "Hermetic Seal Corp",
+"page": 11,
+"shells": {
+"8": "2, 3, 4, 33, 98",
+"10": "6, 98",
+"12": "3, 8, 10",
+"14": "4, 5, 9, 12, 15, 18, 19, 22",
+"16": "8, 14, 23, 26, 95, 99",
+"18": "8, 11, 30, 32, 85, 88",
+"20": "16, 24, 27, 39, 41",
+"22": "12, 19, 21, 32, 34, 41, 55, 95, 96",
+"22D": "12, 19, 21, 32, 34, 55, 95, 96",
+"24": "19, 27, 31, 61",
+"24D": "19, 27, 31, 61"
+},
+"extra": [],
+"Government Designation": "MS3449",
+"Manufacturer Designation": "HR-SS12A-( )",
+"Class": "H Terminal Type: A, B, C",
+"Contact Style": "P",
+"Test or Qualification Reference": "26482-356-84"
+},
+{
+"supplier": "Souriau",
+"page": 11,
+"shells": {
+"8": "33",
+"10": "6",
+"12": "3, 10",
+"14": "5, 12, 15, 19",
+"16": "8, 26",
+"18": "32",
+"20": "16, 41",
+"22": "21, 41, 55",
+"24": "61"
+},
+"extra": [],
+"Government Designation": "MS3449",
+"Manufacturer Designation": "8526-7 ( )",
+"Class": "H Terminal Type: C",
+"Contact Style": "P",
+"Test or Qualification Reference": "26482-115-87"
+},
+{
+"supplier": "Aero Electric Connector, Inc.",
+"page": 11,
+"shells": {
+"8": "33, 98",
+"10": "6",
+"12": "3, 8, 10",
+"14": "4, 5, 9, 12, 15, 18, 19",
+"16": "8, 14, 23, 26",
+"18": "8, 11, 30, 32",
+"20": "16, 24, 39, 41",
+"22": "12, 21, 41, 55, 95",
+"24": "19, 31, 61"
+},
+"extra": [],
+"Government Designation": "MS3470",
+"Manufacturer Designation": "AE770 ( )",
+"Class": "A, L, W",
+"Contact Style": "P, S",
+"Test or Qualification Reference": "26482-658-83 1- or Electronic QPL-26482"
+},
+{
+"supplier": "Amphenol Aerospace",
+"page": 12,
+"shells": {
+"8": "33, 98",
+"10": "6",
+"12": "3, 8, 10",
+"14": "4, 5, 9, 12, 15, 18, 19",
+"16": "8, 23, 26",
+"18": "8, 11, 30, 32",
+"20": "16, 39, 41",
+"22": "12, 21, 41, 55, 95",
+"24": "31, 61"
+},
+"extra": [],
+"Government Designation": "MS3470",
+"Manufacturer Designation": "PTS00DRL ( )",
+"Class": "A, L, W",
+"Contact Style": "P, S",
+"Test or Qualification Reference": "26482-1323-83"
+},
+{
+"supplier": "Amphenol Interconnect India Pvt. Ltd.",
+"page": 12,
+"shells": {
+"8": "33, 98",
+"10": "6",
+"12": "3, 8, 10",
+"14": "4, 5, 9, 12, 15, 18, 19",
+"16": "8, 23, 26",
+"18": "8, 11, 30, 32",
+"20": "16, 24, 39, 41",
+"22": "12, 19, 21, 32, 41, 55, 95",
+"24": "19, 31, 61"
+},
+"extra": [],
+"Government Designation": "MS3470",
+"Manufacturer Designation": "IMB1-0 ( )",
+"Class": "A, L, W",
+"Contact Style": "P, S",
+"Test or Qualification Reference": "26482-3474-12"
+},
+{
+"supplier": "Souriau",
+"page": 12,
+"shells": {
+"8": "33, 98",
+"10": "6",
+"12": "3, 8, 10",
+"14": "4, 5, 12, 15, 19",
+"16": "8, 26",
+"18": "8, 11, 32",
+"20": "16, 39, 41",
+"22": "12, 21, 41, 55",
+"24": "19, 31, 61"
+},
+"extra": [],
+"Government Designation": "MS3470",
+"Manufacturer Designation": "8526-0 ( )",
+"Class": "L, W",
+"Contact Style": "P, S",
+"Test or Qualification Reference": "26482-1165-83"
+},
+{
+"supplier": "Aero Electric Connector, Inc.",
+"page": 12,
+"shells": {
+"8": "33, 98",
+"10": "6",
+"12": "3, 8, 10",
+"14": "4, 5, 9, 12, 15, 18, 19",
+"16": "8, 14, 23, 26",
+"18": "8, 11, 30, 32",
+"20": "16, 24, 39, 41",
+"22": "12, 21, 41, 55, 95",
+"24": "19, 31, 61"
+},
+"extra": [],
+"Government Designation": "MS3471",
+"Manufacturer Designation": "AE771 ( )",
+"Class": "A, L, W",
+"Contact Style": "P, S",
+"Test or Qualification Reference": "26482-658-83"
+},
+{
+"supplier": "Amphenol Aerospace/Matrix Connectors",
+"page": 12,
+"shells": {
+"8": "33, 98",
+"10": "6",
+"12": "3, 8, 10",
+"14": "4, 5, 9, 12, 15, 18, 19",
+"16": "8, 23, 26",
+"18": "8, 11, 30, 32",
+"20": "16, 24, 39, 41",
+"22": "12, 19, 21, 32, 41, 55, 95",
+"24": "19, 31, 61"
+},
+"extra": [],
+"Government Designation": "MS3470",
+"Manufacturer Designation": "MB10 ( )",
+"Class": "A, L, W",
+"Contact Style": "P, S",
+"Test or Qualification Reference": "26482-102-98 Style S Only: 16-23,20-24,22-19,22-32,24-19,24-31"
+},
+{
+"supplier": "Corsair Electrical Connectors, Inc.",
+"page": 12,
+"shells": {
+"8": "33, 98",
+"10": "6",
+"12": "3, 8, 10",
+"14": "2, 4, 5, 9, 12, 15, 18, 19",
+"16": "8, 14, 23, 26",
+"18": "8, 11, 30, 32",
+"20": "16, 24, 39, 41",
+"22": "12, 21, 32, 41, 55, 95",
+"24": "19, 31, 61"
+},
+"extra": [],
+"Government Designation": "MS3470",
+"Manufacturer Designation": "CJ0970 ( )",
+"Class": "A, L, W",
+"Contact Style": "P, S",
+"Test or Qualification Reference": "26482-1072-04"
+},
+{
+"supplier": "Yeonhab Precision Co. LTD",
+"page": 12,
+"shells": {
+"8": "2, 3, 4, 33, 98",
+"10": "6",
+"12": "3, 8, 10",
+"14": "4, 5, 12, 15, 18, 19",
+"16": "8, 14, 23, 26, 99",
+"18": "8, 11, 32",
+"20": "16, 39, 41",
+"22": "12, 21, 41, 55",
+"24": "19, 31, 61"
+},
+"extra": [],
+"Government Designation": "MS3470",
+"Manufacturer Designation": "YH3470 ( )",
+"Class": "L, W",
+"Contact Style": "P, S",
+"Test or Qualification Reference": "26482-5665-20"
+},
+{
+"supplier": "Amphenol Aerospace",
+"page": 12,
+"shells": {
+"8": "33, 98",
+"10": "6",
+"12": "3, 8, 10",
+"14": "4, 5, 9, 12, 15, 18, 19",
+"16": "8, 23, 26",
+"18": "8, 11, 30, 32",
+"20": "16, 39, 41",
+"22": "12, 21, 41, 55, 95",
+"24": "31, 61"
+},
+"extra": [],
+"Government Designation": "MS3471",
+"Manufacturer Designation": "PTS01DRL ( )",
+"Class": "A, L, W",
+"Contact Style": "P, S",
+"Test or Qualification Reference": "26482-1323-83 2- or Electronic QPL-26482"
+},
+{
+"supplier": "Amphenol Aerospace/Matrix Connectors",
+"page": 13,
+"shells": {
+"8": "33, 98",
+"10": "6",
+"12": "3, 8, 10",
+"14": "4, 5, 9, 12, 15, 18, 19",
+"16": "8, 23, 26",
+"18": "8, 11, 30, 32",
+"20": "16, 24, 39, 41",
+"22": "12, 19, 21, 32, 41, 55, 95",
+"24": "19, 31, 61"
+},
+"extra": [],
+"Government Designation": "MS3471",
+"Manufacturer Designation": "MB13 ( )",
+"Class": "A, L, W",
+"Contact Style": "P, S",
+"Test or Qualification Reference": "26482-102-98 Style S Only: 16-23,20-24,22-19,22-32,24-19,24-31"
+},
+{
+"supplier": "Corsair Electrical Connectors, Inc.",
+"page": 13,
+"shells": {
+"8": "33, 98",
+"10": "6",
+"12": "3, 8, 10",
+"14": "2, 4, 5, 9, 12, 15, 18, 19",
+"16": "8, 14, 23, 26",
+"18": "8, 11, 30, 32",
+"20": "16, 24, 39, 41",
+"22": "12, 21, 32, 41, 55, 95",
+"24": "19, 31, 61"
+},
+"extra": [],
+"Government Designation": "MS3471",
+"Manufacturer Designation": "CJ0971 ( )",
+"Class": "A, L, W",
+"Contact Style": "P, S",
+"Test or Qualification Reference": "26482-1072-04"
+},
+{
+"supplier": "Aero Electric Connector, Inc.",
+"page": 13,
+"shells": {
+"8": "33, 98",
+"10": "6",
+"12": "3, 8, 10",
+"14": "4, 5, 9, 12, 15, 18, 19",
+"16": "8, 14, 23, 26",
+"18": "8, 11, 30, 32",
+"20": "16, 24, 39, 41",
+"22": "12, 21, 41, 55, 95",
+"24": "19, 31, 61"
+},
+"extra": [],
+"Government Designation": "MS3472",
+"Manufacturer Designation": "AE772 ( )",
+"Class": "A, L, W",
+"Contact Style": "P, S",
+"Test or Qualification Reference": "26482-658-83"
+},
+{
+"supplier": "Amphenol Aerospace/Matrix Connectors",
+"page": 13,
+"shells": {
+"8": "33, 98",
+"10": "6",
+"12": "3, 8, 10",
+"14": "4, 5, 9, 12, 15, 18, 19",
+"16": "8, 23, 26",
+"18": "8, 11, 30, 32",
+"20": "16, 24, 39, 41",
+"22": "12, 19, 21, 32, 41, 55, 95",
+"24": "19, 31, 61"
+},
+"extra": [],
+"Government Designation": "MS3472",
+"Manufacturer Designation": "MB11 ( )",
+"Class": "A, L, W",
+"Contact Style": "P, S",
+"Test or Qualification Reference": "26482-102-98 Style S Only: 16-23,20-24,22-19,22-32,24-19,24-31"
+},
+{
+"supplier": "Amphenol Interconnect India Pvt. Ltd.",
+"page": 13,
+"shells": {
+"8": "33, 98",
+"10": "6",
+"12": "3, 8, 10",
+"14": "4, 5, 9, 12, 15, 18, 19",
+"16": "8, 23, 26",
+"18": "8, 11, 30, 32",
+"20": "16, 24, 39, 41",
+"22": "12, 19, 21, 32, 41, 55, 95",
+"24": "19, 31, 61"
+},
+"extra": [],
+"Government Designation": "MS3471",
+"Manufacturer Designation": "IMB1-1 ( )",
+"Class": "A, L, W",
+"Contact Style": "P, S",
+"Test or Qualification Reference": "26482-3474-12"
+},
+{
+"supplier": "Yeonhab Precision Co. LTD",
+"page": 13,
+"shells": {
+"8": "2, 3, 4, 33, 98",
+"10": "6",
+"12": "3, 8, 10",
+"14": "4, 5, 12, 15, 18, 19",
+"16": "8, 14, 23, 26, 99",
+"18": "8, 11, 32",
+"20": "16, 39, 41",
+"22": "12, 21, 41, 55",
+"24": "19, 31, 61"
+},
+"extra": [],
+"Government Designation": "MS3471",
+"Manufacturer Designation": "YH3471 ( )",
+"Class": "L, W",
+"Contact Style": "P, S",
+"Test or Qualification Reference": "26482-5665-20"
+},
+{
+"supplier": "Amphenol Aerospace",
+"page": 13,
+"shells": {
+"8": "33, 98",
+"10": "6",
+"12": "3, 8, 10",
+"14": "4, 5, 9, 12, 15, 18, 19",
+"16": "8, 23, 26",
+"18": "8, 11, 30, 32",
+"20": "16, 39, 41",
+"22": "12, 21, 41, 55, 95",
+"24": "31, 61"
+},
+"extra": [],
+"Government Designation": "MS3472",
+"Manufacturer Designation": "PTPS00DRL ( )",
+"Class": "A, L, W",
+"Contact Style": "P, S",
+"Test or Qualification Reference": "26482-1323-83"
+},
+{
+"supplier": "Amphenol Interconnect India Pvt. Ltd.",
+"page": 13,
+"shells": {
+"8": "33, 98",
+"10": "6",
+"12": "3, 8, 10",
+"14": "4, 5, 9, 12, 15, 18, 19",
+"16": "8, 23, 26",
+"18": "8, 11, 30, 32",
+"20": "16, 24, 39, 41",
+"22": "12, 19, 21, 32, 41, 55, 95",
+"24": "19, 31, 61"
+},
+"extra": [],
+"Government Designation": "MS3472",
+"Manufacturer Designation": "IMB1-2 ( )",
+"Class": "A, L, W",
+"Contact Style": "P, S",
+"Test or Qualification Reference": "26482-3474-12 3- or Electronic QPL-26482"
+},
+{
+"supplier": "Corsair Electrical Connectors, Inc.",
+"page": 14,
+"shells": {
+"8": "33, 98",
+"10": "6",
+"12": "3, 8, 10",
+"14": "2, 4, 5, 9, 12, 15, 18, 19",
+"16": "8, 14, 23, 26",
+"18": "8, 11, 30, 32",
+"20": "16, 24, 39, 41",
+"22": "12, 21, 32, 41, 55, 95",
+"24": "19, 31, 61"
+},
+"extra": [],
+"Government Designation": "MS3472",
+"Manufacturer Designation": "CJ0972 ( )",
+"Class": "A, L, W",
+"Contact Style": "P, S",
+"Test or Qualification Reference": "26482-1072-04"
+},
+{
+"supplier": "Hermetic Seal Corp",
+"page": 14,
+"shells": {
+"8D": "2, 3, 4, 33, 98",
+"10D": "6, 98",
+"12D": "3, 8, 10",
+"14D": "4, 5, 9, 12, 15, 18, 19, 22",
+"16D": "8, 14, 23, 26, 95, 99",
+"18D": "8, 11, 30, 32, 85, 88",
+"20D": "16, 24, 27, 39, 41",
+"22D": "12, 19, 21, 32, 34, 55, 95, 96",
+"24D": "19, 27, 31, 61"
+},
+"extra": [],
+"Government Designation": "MS3473",
+"Manufacturer Designation": "HR-S15A-( )",
+"Class": "N Terminal Type: D",
+"Contact Style": "P",
+"Test or Qualification Reference": "26482-356-84"
+},
+{
+"supplier": "Amphenol Aerospace",
+"page": 14,
+"shells": {
+"8": "33, 98",
+"10": "6",
+"12": "3, 8, 10",
+"14": "4, 5, 9, 12, 15, 18, 19",
+"16": "8, 23, 26",
+"18": "8, 11, 30, 32",
+"20": "16, 39, 41",
+"22": "12, 21, 41, 55, 95",
+"24": "31, 61"
+},
+"extra": [],
+"Government Designation": "MS3474",
+"Manufacturer Designation": "PTS07DRL",
+"Class": "A, L, W",
+"Contact Style": "P, S",
+"Test or Qualification Reference": "26482-1323-83"
+},
+{
+"supplier": "Amphenol Interconnect India Pvt. Ltd.",
+"page": 14,
+"shells": {
+"8": "33, 98",
+"10": "6",
+"12": "3, 8, 10",
+"14": "4, 5, 9, 12, 15, 18, 19",
+"16": "8, 23, 26",
+"18": "8, 11, 30, 32",
+"20": "16, 24, 39, 41",
+"22": "12, 19, 21, 32, 41, 55, 95",
+"24": "19, 31, 61"
+},
+"extra": [],
+"Government Designation": "MS3474",
+"Manufacturer Designation": "IMB1-4 ( )",
+"Class": "A, L, W",
+"Contact Style": "P, S",
+"Test or Qualification Reference": "26482-3474-12"
+},
+{
+"supplier": "Yeonhab Precision Co. LTD",
+"page": 14,
+"shells": {
+"8": "2, 3, 4, 33, 98",
+"10": "6",
+"12": "3, 8, 10",
+"14": "4, 5, 12, 15, 18, 19",
+"16": "8, 14, 23, 26, 99",
+"18": "8, 11, 32",
+"20": "16, 39, 41",
+"22": "12, 21, 41, 55",
+"24": "19, 31, 61"
+},
+"extra": [],
+"Government Designation": "MS3472",
+"Manufacturer Designation": "YH3472 ( )",
+"Class": "L, W",
+"Contact Style": "P, S",
+"Test or Qualification Reference": "26482-5665-20"
+},
+{
+"supplier": "Aero Electric Connector, Inc.",
+"page": 14,
+"shells": {
+"8": "33, 98",
+"10": "6",
+"12": "3, 8, 10",
+"14": "4, 5, 9, 12, 15, 18, 19",
+"16": "8, 14, 23, 26",
+"18": "8, 11, 30, 32",
+"20": "16, 24, 39, 41",
+"22": "12, 21, 41, 55, 95",
+"24": "19, 31, 61"
+},
+"extra": [],
+"Government Designation": "MS3474",
+"Manufacturer Designation": "AE774 ( )",
+"Class": "A, L, W",
+"Contact Style": "P, S",
+"Test or Qualification Reference": "26482-658-83"
+},
+{
+"supplier": "Amphenol Aerospace/Matrix Connectors",
+"page": 14,
+"shells": {
+"8": "33, 98",
+"10": "6",
+"12": "3, 8, 10",
+"14": "4, 5, 9, 12, 15, 18, 19",
+"16": "8, 23, 26",
+"18": "8, 11, 30, 32",
+"20": "16, 24, 39, 41",
+"22": "12, 19, 21, 32, 41, 55, 95",
+"24": "19, 31, 61"
+},
+"extra": [],
+"Government Designation": "MS3474",
+"Manufacturer Designation": "MB14 ( )",
+"Class": "A, L, W",
+"Contact Style": "P, S",
+"Test or Qualification Reference": "26482-102-98 Style S Only: 16-23,20-24,22-19,22-32,24-19,24-34"
+},
+{
+"supplier": "Corsair Electrical Connectors, Inc.",
+"page": 14,
+"shells": {
+"8": "33, 98",
+"10": "6",
+"12": "3, 8, 10",
+"14": "2, 4, 5, 9, 12, 15, 18, 19",
+"16": "8, 14, 23, 26",
+"18": "8, 11, 30, 32",
+"20": "16, 24, 39, 41",
+"22": "12, 21, 32, 41, 55, 95",
+"24": "19, 31, 61"
+},
+"extra": [],
+"Government Designation": "MS3474",
+"Manufacturer Designation": "CJ0974 ( )",
+"Class": "A, L, W",
+"Contact Style": "P, S",
+"Test or Qualification Reference": "26482-1072-04 4- or Electronic QPL-26482"
+},
+{
+"supplier": "Souriau",
+"page": 15,
+"shells": {
+"8": "33, 98",
+"10": "6",
+"12": "3, 8, 10",
+"14": "4, 5, 12, 15, 19",
+"16": "8, 26",
+"18": "8, 11, 32",
+"20": "16, 39, 41",
+"22": "12, 21, 41, 55",
+"24": "19, 31, 61"
+},
+"extra": [],
+"Government Designation": "MS3474",
+"Manufacturer Designation": "8526-7 ( )",
+"Class": "L, W",
+"Contact Style": "P, S",
+"Test or Qualification Reference": "26482-1165-83"
+},
+{
+"supplier": "Aero Electric Connector, Inc.",
+"page": 15,
+"shells": {
+"8": "33, 98",
+"10": "6",
+"12": "3, 8, 10",
+"14": "4, 5, 9, 12, 15, 18, 19",
+"16": "8, 14, 23, 26",
+"18": "8, 11, 30, 32",
+"20": "16, 24, 39, 41",
+"22": "12, 21, 41, 55, 95",
+"24": "19, 31, 61"
+},
+"extra": [],
+"Government Designation": "MS3475",
+"Manufacturer Designation": "AE775 ( )",
+"Class": "L, W",
+"Contact Style": "P, S",
+"Test or Qualification Reference": "26482-658-83; 26482-958-83"
+},
+{
+"supplier": "Amphenol Aerospace/Matrix Connectors",
+"page": 15,
+"shells": {
+"8": "33, 98",
+"10": "6",
+"12": "3, 8, 10",
+"14": "4, 5, 9, 12, 15, 18, 19",
+"16": "8, 23, 26",
+"18": "8, 11, 30, 32",
+"20": "16, 24, 39, 41",
+"22": "12, 19, 21, 32, 41, 55, 95",
+"24": "19, 31, 61"
+},
+"extra": [],
+"Government Designation": "MS3475",
+"Manufacturer Designation": "MB18 ( )",
+"Class": "A, L, W",
+"Contact Style": "P, S",
+"Test or Qualification Reference": "26482-102-98 Style S Only: 16-23,20-24,22-19,22-32,24-19,24-31"
+},
+{
+"supplier": "Corsair Electrical Connectors, Inc.",
+"page": 15,
+"shells": {
+"8": "33, 98",
+"10": "6",
+"12": "3, 8, 10",
+"14": "2, 4, 5, 9, 12, 15, 18, 19",
+"16": "8, 14, 23, 26",
+"18": "8, 11, 30, 32",
+"20": "16, 24, 39, 41",
+"22": "12, 21, 32, 41, 55, 95",
+"24": "19, 31, 61"
+},
+"extra": [],
+"Government Designation": "MS3475",
+"Manufacturer Designation": "CJ0975 ( )",
+"Class": "A, L, W",
+"Contact Style": "P, S",
+"Test or Qualification Reference": "26482-975-04"
+},
+{
+"supplier": "Yeonhab Precision Co. LTD",
+"page": 15,
+"shells": {
+"8": "2, 3, 4, 33, 98",
+"10": "6",
+"12": "3, 8, 10",
+"14": "4, 5, 12, 15, 18, 19",
+"16": "8, 14, 23, 26, 99",
+"18": "8, 11, 32",
+"20": "16, 39, 41",
+"22": "12, 21, 41, 55",
+"24": "19, 31, 61"
+},
+"extra": [],
+"Government Designation": "MS3474",
+"Manufacturer Designation": "YH3474 ( )",
+"Class": "L, W",
+"Contact Style": "P, S",
+"Test or Qualification Reference": "26482-5665-20"
+},
+{
+"supplier": "Amphenol Aerospace",
+"page": 15,
+"shells": {
+"8": "33, 98",
+"10": "6",
+"12": "3, 8, 10",
+"14": "4, 5, 9, 12, 15, 18, 19",
+"16": "8, 26",
+"18": "8, 11, 30, 32",
+"20": "16, 39, 41",
+"22": "12, 21, 41, 55, 95",
+"24": "31, 61"
+},
+"extra": [],
+"Government Designation": "MS3475",
+"Manufacturer Designation": "118-28 ( )",
+"Class": "L, W",
+"Contact Style": "P, S",
+"Test or Qualification Reference": "26482-376-84"
+},
+{
+"supplier": "Amphenol Interconnect India Pvt. Ltd.",
+"page": 15,
+"shells": {
+"8": "33, 98",
+"10": "6",
+"12": "3, 8, 10",
+"14": "4, 5, 9, 12, 15, 18, 19",
+"16": "8, 23, 26",
+"18": "8, 11, 30, 32",
+"20": "16, 24, 39, 41",
+"22": "12, 19, 21, 32, 41, 55, 95",
+"24": "19, 31, 61"
+},
+"extra": [],
+"Government Designation": "MS3475",
+"Manufacturer Designation": "IMB1-5 ( )",
+"Class": "L, W",
+"Contact Style": "P, S",
+"Test or Qualification Reference": "26482-3474-12"
+},
+{
+"supplier": "Souriau",
+"page": 15,
+"shells": {
+"8": "33, 98",
+"10": "6",
+"12": "3, 8, 10",
+"14": "4, 5, 12, 15, 19",
+"16": "8, 26",
+"18": "8, 11, 32",
+"20": "16, 39, 41",
+"22": "12, 21, 41, 55",
+"24": "19, 31, 61"
+},
+"extra": [],
+"Government Designation": "MS3475",
+"Manufacturer Designation": "8526-5 ( )",
+"Class": "L, W",
+"Contact Style": "P, S",
+"Test or Qualification Reference": "26482-078-96; 26482-1165-83 5- or Electronic QPL-26482"
+},
+{
+"supplier": "Yeonhab Precision Co. LTD",
+"page": 16,
+"shells": {
+"8": "2, 3, 4, 33, 98",
+"10": "6",
+"12": "3, 8, 10",
+"14": "4, 5, 12, 15, 18, 19",
+"16": "8, 14, 23, 26, 99",
+"18": "8, 11, 32",
+"20": "16, 39, 41",
+"22": "12, 21, 41, 55",
+"24": "19, 31, 61"
+},
+"extra": [],
+"Government Designation": "MS3475",
+"Manufacturer Designation": "YH3475 ( )",
+"Class": "L, W",
+"Contact Style": "P, S",
+"Test or Qualification Reference": "26482-5665-20"
+},
+{
+"supplier": "Amphenol Aerospace",
+"page": 16,
+"shells": {
+"8": "33, 98",
+"10": "6",
+"12": "3, 8, 10",
+"14": "4, 5, 9, 12, 15, 18, 19",
+"16": "8, 23, 26",
+"18": "8, 11, 30, 32",
+"20": "16, 39, 41",
+"22": "12, 21, 41, 55, 95",
+"24": "31, 61"
+},
+"extra": [],
+"Government Designation": "MS3476",
+"Manufacturer Designation": "PTS06DRL ( )",
+"Class": "A, L, W",
+"Contact Style": "P, S",
+"Test or Qualification Reference": "26482-1323-83"
+},
+{
+"supplier": "Amphenol Interconnect India Pvt. Ltd.",
+"page": 16,
+"shells": {
+"8": "33, 98",
+"10": "6",
+"12": "3, 8, 10",
+"14": "4, 5, 9, 12, 15, 18, 19",
+"16": "8, 23, 26",
+"18": "8, 11, 30, 32",
+"20": "16, 24, 39, 41",
+"22": "12, 19, 21, 32, 41, 55, 95",
+"24": "19, 31, 61"
+},
+"extra": [],
+"Government Designation": "MS3476",
+"Manufacturer Designation": "IMB1-6 ( )",
+"Class": "A, L, W",
+"Contact Style": "P, S",
+"Test or Qualification Reference": "26482-3474-12"
+},
+{
+"supplier": "Souriau",
+"page": 16,
+"shells": {
+"8": "33, 98",
+"10": "6",
+"12": "3, 8, 10",
+"14": "4, 5, 12, 15, 19",
+"16": "8, 26",
+"18": "8, 11, 32",
+"20": "16, 39, 41",
+"22": "12, 21, 41, 55",
+"24": "19, 31, 61"
+},
+"extra": [],
+"Government Designation": "MS3476",
+"Manufacturer Designation": "8526-6 ( )",
+"Class": "L, W",
+"Contact Style": "P, S",
+"Test or Qualification Reference": "26482-1165-83"
+},
+{
+"supplier": "Aero Electric Connector, Inc.",
+"page": 16,
+"shells": {
+"8": "33, 98",
+"10": "6",
+"12": "3, 8, 10",
+"14": "4, 5, 9, 12, 15, 18, 19",
+"16": "8, 14, 23, 26",
+"18": "8, 11, 30, 32",
+"20": "16, 24, 39, 41",
+"22": "12, 21, 41, 55, 95",
+"24": "19, 31, 61"
+},
+"extra": [],
+"Government Designation": "MS3476",
+"Manufacturer Designation": "AE776 ( )",
+"Class": "A, L, W",
+"Contact Style": "P, S",
+"Test or Qualification Reference": "26482-658-83"
+},
+{
+"supplier": "Amphenol Aerospace/Matrix Connectors",
+"page": 16,
+"shells": {
+"8": "33, 98",
+"10": "6",
+"12": "3, 8, 10",
+"14": "4, 5, 9, 12, 15, 18, 19",
+"16": "8, 23, 26",
+"18": "8, 11, 30, 32",
+"20": "16, 24, 39, 41",
+"22": "12, 19, 21, 32, 41, 55, 95",
+"24": "19, 31, 61"
+},
+"extra": [],
+"Government Designation": "MS3476",
+"Manufacturer Designation": "MB16 ( )",
+"Class": "A, L, W",
+"Contact Style": "P, S",
+"Test or Qualification Reference": "26482-102-98"
+},
+{
+"supplier": "Corsair Electrical Connectors, Inc.",
+"page": 16,
+"shells": {
+"8": "33, 98",
+"10": "6",
+"12": "3, 8, 10",
+"14": "2, 4, 5, 9, 12, 15, 18, 19",
+"16": "8, 14, 23, 26",
+"18": "8, 11, 30, 32",
+"20": "16, 24, 39, 41",
+"22": "12, 21, 32, 41, 55, 95",
+"24": "19, 31, 61"
+},
+"extra": [],
+"Government Designation": "MS3476",
+"Manufacturer Designation": "CJ0976 ( )",
+"Class": "A, L, W",
+"Contact Style": "P, S",
+"Test or Qualification Reference": "26482-1072-04"
+},
+{
+"supplier": "Yeonhab Precision Co. LTD",
+"page": 16,
+"shells": {
+"8": "2, 3, 4, 33, 98",
+"10": "6",
+"12": "3, 8, 10",
+"14": "4, 5, 12, 15, 18, 19",
+"16": "8, 14, 23, 26, 99",
+"18": "8, 11, 32",
+"20": "16, 39, 41",
+"22": "12, 21, 41, 55",
+"24": "19, 31, 61"
+},
+"extra": [],
+"Government Designation": "MS3476",
+"Manufacturer Designation": "YH3476 ( )",
+"Class": "L, W",
+"Contact Style": "P, S",
+"Test or Qualification Reference": "26482-5665-20 6- or Electronic QPL-26482"
+},
+{
+"supplier": "Hermetic Seal Corp",
+"page": 17,
+"shells": {
+"8D": "2, 3, 4, 33, 98",
+"10D": "6, 98",
+"12D": "3, 8, 10",
+"14D": "4, 5, 9, 12, 15, 18, 19, 22",
+"16D": "8, 14, 23, 26, 95, 99",
+"18D": "8, 11, 30, 32, 85, 88",
+"20D": "16, 24, 27, 39, 41",
+"22D": "12, 19, 21, 32, 34, 55, 95, 96",
+"24D": "19, 27, 31, 61"
+},
+"extra": [],
+"Government Designation": "MS3477",
+"Manufacturer Designation": "HR-S16A-( )",
+"Class": "N Terminal Type: D",
+"Contact Style": "P",
+"Test or Qualification Reference": "26482-356-84"
+},
+{
+"supplier": "Hermetic Seal Corp",
+"page": 17,
+"shells": {
+"8D": "2, 3, 4, 33, 98",
+"10D": "6, 98",
+"12D": "3, 8, 10",
+"14D": "4, 5, 9, 12, 15, 18, 19, 22",
+"16D": "4, 5, 9, 12, 15, 18, 19, 22",
+"18D": "8, 11, 30, 32, 85, 88",
+"20D": "16, 24, 27, 39, 41",
+"22D": "12, 19, 21, 32, 34, 55, 95, 96",
+"24D": "19, 27, 31, 61"
+},
+"extra": [],
+"Government Designation": "MS3479",
+"Manufacturer Designation": "HR-S18A-( )",
+"Class": "N Terminal Type: D",
+"Contact Style": "P",
+"Test or Qualification Reference": "26482-356-84 7- or Electronic QPL-26482 Manufacturer and Supplier Location Information Manufacturer: Aero Electric Connector, Inc. (CAGE Code: 59976) Location: 2280 208th Street, Torrance, CA 90501, US"
+}
+]

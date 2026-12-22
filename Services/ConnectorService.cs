@@ -379,9 +379,39 @@ public class ConnectorService
     }
     public const string Qpl50151Source = "DLA QPL-50151-29 Supplemental Information Sheet, 6 Mar 2025";
     public static readonly System.Text.RegularExpressions.Regex Qpl50151Pn = new(@"^(MS310[0-8]|MS34[05]\d|MS3436|MS3507|MS25183)([A-Z]{1,3})?(\d{1,2}[A-Z]{0,2}-\d+)([PS])([WXYZ])?$");
+    public const string Qpl26482Source = "DLA QPL-26482 Supplemental Information Sheet, 29 Oct 2026";
+    public const string Qpl83723Source = "DLA QPL-83723 Supplemental Information Sheet, 13 Oct 2026";
+    // MS3110F12-3PW (26482 Series 1 / Series 2 MS347x, MS344x) and M83723/72W0808N (83723 Series III)
+    public static readonly System.Text.RegularExpressions.Regex Qpl26482Pn = new(@"^(MS31[12]\d|MS34[47]\d)([A-Z])(\d{1,2})-(\d{1,3})([PS])([WXYZ])?[A-Z]?$");
+    public static readonly System.Text.RegularExpressions.Regex Qpl83723Pn = new(@"^(M83723/\d{2})([A-Z])(\d{1,2})(\d{2})([A-Z0-9])$");
     public static (string Name, string Source)? QplFor(string pn) =>
         System.Text.RegularExpressions.Regex.IsMatch(pn, @"^(MS27\d{3}|D38999/)") ? ("QPL-38999", QplSource) :
-        Qpl50151Pn.IsMatch(pn) ? ("QPL-50151 (AS50151 / MIL-DTL-5015)", Qpl50151Source) : null;
+        Qpl50151Pn.IsMatch(pn) ? ("QPL-50151 (AS50151 / MIL-DTL-5015)", Qpl50151Source) :
+        Qpl26482Pn.IsMatch(pn) ? ("QPL-26482", Qpl26482Source) :
+        Qpl83723Pn.IsMatch(pn) ? ("QPL-83723", Qpl83723Source) : null;
+
+    private List<QualifiedSource> GetQualifiedSourcesSis(string sheet, string cls, string shell, string ins, string? style)
+    {
+        List<dynamic> rows;
+        try { using var db = Open(); rows = db.Query("SELECT * FROM qpl_sis WHERE gov_sheet = @sheet ORDER BY supplier", new { sheet }).ToList(); }
+        catch { return new(); }
+        var res = new List<QualifiedSource>();
+        foreach (var r in rows)
+        {
+            var classes = Tok((string?)r.classes); var styles = Tok((string?)r.styles);
+            if (classes.Count > 0 && !classes.Any(c => Bare(c) == cls)) continue;
+            if (style != null && styles.Count > 0 && !styles.Any(c => Bare(c) == style)) continue;
+            var shells = System.Text.Json.JsonSerializer.Deserialize<Dictionary<string, List<string>>>((string)r.shells_json) ?? new();
+            if (shells.Count > 0)
+            {
+                if (!shells.TryGetValue(shell.TrimStart('0'), out var list)) continue;
+                if (!list.Any(x => int.TryParse(Bare(x), out var v) && v == int.Parse(ins))) continue;
+            }
+            var note = (string?)r.note;
+            res.Add(new((string)r.supplier, (string)r.mfr_designation, (string)r.test_ref, string.IsNullOrEmpty(note) ? null : note));
+        }
+        return res;
+    }
 
     private List<QualifiedSource> GetQualifiedSources50151(string pn)
     {
@@ -421,6 +451,10 @@ public class ConnectorService
     public List<QualifiedSource> GetQualifiedSources(string pn)
     {
         if (Qpl50151Pn.IsMatch(pn)) return GetQualifiedSources50151(pn);
+        var mq = Qpl26482Pn.Match(pn);
+        if (mq.Success) return GetQualifiedSourcesSis(mq.Groups[1].Value, mq.Groups[2].Value, mq.Groups[3].Value, mq.Groups[4].Value, mq.Groups[5].Value);
+        mq = Qpl83723Pn.Match(pn);
+        if (mq.Success) return GetQualifiedSourcesSis(mq.Groups[1].Value, mq.Groups[2].Value, mq.Groups[3].Value, mq.Groups[4].Value, null);
         string sheet, cls, shellKey, ins, ct; string? fin = null;
         var m = System.Text.RegularExpressions.Regex.Match(pn, @"^(MS27\d{3})([A-Z])(\d{1,2})([A-Z])(\d{1,3})([A-Z])[A-D]?$");
         if (m.Success) { sheet = m.Groups[1].Value; cls = m.Groups[2].Value; shellKey = m.Groups[3].Value; fin = m.Groups[4].Value; ins = m.Groups[5].Value; ct = m.Groups[6].Value; }
