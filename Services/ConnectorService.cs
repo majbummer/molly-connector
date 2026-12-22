@@ -686,9 +686,39 @@ public class ConnectorService
             // TE DEUTSCH: a trailing L = localized gold; the same contact with full plating drops the L
             var r = db.QueryFirstOrDefault("SELECT mil_pn, maker, source FROM contact_equivalents WHERE UPPER(maker_pn) IN (@a, @b, @c) ORDER BY UPPER(maker_pn) = @a DESC",
                                            new { a = u, b = u + "L", c = u.EndsWith("L") ? u[..^1] : u });
-            return r == null ? null : ((string)r.mil_pn, (string)r.maker, (string)r.source);
+            if (r != null) return ((string)r.mil_pn, (string)r.maker, (string)r.source);
+            // QPL-39029 manufacturer part numbers (matched ignoring spaces, dashes and dots)
+            var key = System.Text.RegularExpressions.Regex.Replace(u, "[^A-Z0-9]", "");
+            if (key.Length < 5) return null;
+            var q = db.QueryFirstOrDefault(@"SELECT q.mil_pn, q.supplier FROM qpl_39029_pns q JOIN contacts c ON c.part_number = q.mil_pn
+                                             WHERE q.maker_key IN (@k, @kl, @kn) ORDER BY q.maker_key = @k DESC",
+                                           new { k = key, kl = key + "L", kn = key.EndsWith("L") ? key[..^1] : key });
+            return q == null ? null : ((string)q.mil_pn, (string)q.supplier, Qpl39029Source);
         }
         catch { return null; }
+    }
+
+    public const string Qpl39029Source = "QPL-39029-41 Supplemental Information Sheet, 15 May 2024";
+    public record ContactQplSource(string Supplier, List<string> PartNumbers, string TestRef, string? Note);
+    public List<ContactQplSource> GetContactQplSources(string milPn)
+    {
+        try
+        {
+            using var db = Open();
+            return db.Query("SELECT * FROM qpl_39029_pns WHERE mil_pn = @milPn ORDER BY supplier, id", new { milPn })
+                     .GroupBy(r => ((string)r.supplier, (string)r.test_ref))
+                     .Select(g => new ContactQplSource(g.Key.Item1, g.Select(r => (string)r.maker_pn).ToList(), g.Key.Item2,
+                                  string.Join(" ", g.Select(r => (string?)r.note).Where(n => !string.IsNullOrEmpty(n)).Distinct()) is { Length: > 0 } n ? n : null))
+                     .ToList();
+        }
+        catch { return new(); }
+    }
+    public bool IsQpl39029NoSource(string milPn)
+    {
+        var m = System.Text.RegularExpressions.Regex.Match(milPn, @"^M39029/(\d+)-");
+        if (!m.Success) return false;
+        try { using var db = Open(); return db.ExecuteScalar<int>("SELECT COUNT(*) FROM qpl_39029_noqs WHERE sheet = @s", new { s = int.Parse(m.Groups[1].Value) }) > 0; }
+        catch { return false; }
     }
 
     public List<dynamic> GetContactEquivalents(string milPn)

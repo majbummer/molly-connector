@@ -15,6 +15,8 @@ public class ContactPageModel : PageModel
     public List<dynamic> Equivalents { get; private set; } = new();
     public List<dynamic> ToolingRefs { get; private set; } = new();
     public int ConnectorTotal { get; private set; }
+    public List<ConnectorService.ContactQplSource> QplSources { get; private set; } = new();
+    public bool QplNoSource { get; private set; }
     public string RequestedPN { get; private set; } = "";
     public string FromPN { get; private set; } = "";
     public string? FromMaker { get; private set; }
@@ -37,6 +39,8 @@ public class ContactPageModel : PageModel
         Connectors  = ((IEnumerable<dynamic>)r.connectors).ToList();
         Equivalents = r.equivalents;
         ToolingRefs = r.toolingRefs;
+        QplSources = _svc.GetContactQplSources(mil);
+        QplNoSource = QplSources.Count == 0 && _svc.IsQpl39029NoSource(mil);
         ConnectorTotal = _svc.CountConnectorsForContact((string)Contact.contact_size, (string)Contact.contact_type);
         FromPN = Request.Query["from"].ToString();
         if (FromPN != "")

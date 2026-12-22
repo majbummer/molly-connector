@@ -91,6 +91,19 @@ else
         </div>
       </div>
 
+      <div class="cd-section" style="margin:12px 0">
+        <h2 class="cd-section-title">Qualified Sources (QPL-39029)</h2>
+        @if (Model.QplSources.Count == 0)
+        {
+          <div class="cd-row"><span class="cd-value">@(Model.QplNoSource ? "QPL-39029 lists NO QUALIFIED SOURCE for this slash sheet." : "No manufacturer is listed for this dash number on QPL-39029-41.")</span></div>
+        }
+        @foreach (var q in Model.QplSources)
+        {
+          <div class="cd-row"><span class="cd-label">@q.Supplier</span><span class="cd-value">@string.Join(" or ", q.PartNumbers)@(q.Note != null ? $" ({q.Note})" : "")</span></div>
+        }
+        <div class="cd-row"><span class="cd-label" style="font-size:11px">Source: @ConnectorDB.Services.ConnectorService.Qpl39029Source. Manufacturer numbers as printed by NAVAIR; each also looks up to this page. Confirm current status in the QPD.</span></div>
+      </div>
+
       @if (dmc.Count > 0 || te.Count > 0)
       {
         <div class="cd-section" style="margin:12px 0">
