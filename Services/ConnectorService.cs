@@ -732,17 +732,46 @@ public class ConnectorService
     }
 
     public const string Qpl39029Source = "QPL-39029-41 Supplemental Information Sheet, 15 May 2024";
+    public const string QpdSource = "DLA QPD report \"QPL to Manufacturer Designation\", pulled 22 Dec 2026";
+    /// <summary>Rows from the QPD 'QPL to Manufacturer Designation' report (QPL-AS22520, QPL-AS81969, QPL-AS39029).</summary>
+    public List<dynamic> GetQpdListings(string qpl, string? gov = null)
+    {
+        try
+        {
+            using var db = Open();
+            return gov == null ? db.Query("SELECT * FROM qpd_listings WHERE qpl = @qpl ORDER BY gov_pn, supplier, mfr_pn", new { qpl }).ToList()
+                               : db.Query("SELECT * FROM qpd_listings WHERE qpl = @qpl AND gov_pn = @gov ORDER BY supplier, mfr_pn", new { qpl, gov }).ToList();
+        }
+        catch { return new(); }
+    }
+    public static string QpdMaker(dynamic r) => string.IsNullOrEmpty((string?)r.supplier) ? $"CAGE {r.cage}" : $"{r.supplier}";
+    /// <summary>Maker part number key: letters and digits only, leading zeros dropped from each segment (21-033651-011 = 21-33651-11).</summary>
+    public static string PnKey(string? s) => string.Concat(System.Text.RegularExpressions.Regex.Split((s ?? "").ToUpperInvariant(), "[^A-Z0-9]+").Select(t => t.TrimStart('0')));
     public record ContactQplSource(string Supplier, List<string> PartNumbers, string TestRef, string? Note);
     public List<ContactQplSource> GetContactQplSources(string milPn)
     {
         try
         {
             using var db = Open();
-            return db.Query("SELECT * FROM qpl_39029_pns WHERE mil_pn = @milPn ORDER BY supplier, id", new { milPn })
+            var pdf = db.Query("SELECT * FROM qpl_39029_pns WHERE mil_pn = @milPn ORDER BY supplier, id", new { milPn })
                      .GroupBy(r => ((string)r.supplier, (string)r.test_ref))
                      .Select(g => new ContactQplSource(g.Key.Item1, g.Select(r => (string)r.maker_pn).ToList(), g.Key.Item2,
                                   string.Join(" ", g.Select(r => (string?)r.note).Where(n => !string.IsNullOrEmpty(n)).Distinct()) is { Length: > 0 } n ? n : null))
                      .ToList();
+            // Cross-check against the current QPD listing (complete for all QPL-AS39029 makers as of 22 Dec 2026)
+            bool haveQpd;
+            try { haveQpd = db.ExecuteScalar<int>("SELECT COUNT(*) FROM qpd_listings WHERE qpl = 'QPL-AS39029'") > 0; } catch { haveQpd = false; }
+            if (!haveQpd) return pdf;
+            var qpd = GetQpdListings("QPL-AS39029", milPn);
+            var qkeys = qpd.Select(r => PnKey((string)r.mfr_pn)).ToHashSet();
+            var pkeys = pdf.SelectMany(p => p.PartNumbers).Select(PnKey).ToHashSet();
+            var res = pdf.Select(p => p.PartNumbers.Any(x => qkeys.Contains(PnKey(x))) ? p
+                         : p with { Note = (p.Note == null ? "" : p.Note + " ") + "Not in the current QPD listing (22 Dec 2026)." }).ToList();
+            res.AddRange(qpd.Where(r => !pkeys.Contains(PnKey((string)r.mfr_pn)))
+                            .GroupBy(r => (string)QpdMaker(r))
+                            .Select(g => new ContactQplSource(g.Key, g.Select(r => (string)r.mfr_pn).ToList(), "QPD",
+                                         "In the QPD (22 Dec 2026); not on QPL-39029-41 (May 2024).")));
+            return res;
         }
         catch { return new(); }
     }

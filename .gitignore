@@ -24,3 +24,5 @@ appsettings.*.json
 
 ## Runtime corrections DB (lives on the Railway volume in production)
 Data/corrections.db
+# slimmed gzipped database built for upload by scripts/make_deploy_db.py
+Data/deploy/

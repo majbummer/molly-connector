@@ -871,12 +871,22 @@
   "page": "B-2",
   "example": "M85049/1-12B",
   "superseded": "MS3057-xxB",
-  "pattern": "^M85049/1-(?<size>3|4|6|8|10|12|16|20|24|28|32|40)B$",
+  "pattern": "^M85049/1-(?<size>3|4|6|8|10|12|16|20|24|28|32|40)B(?<finish>[XYZ]?)$",
   "fields": [
    [
     "size",
     "Dash no. (shell size)",
     null
+   ],
+   [
+    "finish",
+    "Finish",
+    {
+     "X": "X (meaning per the AS85049 slash sheet; on other AS85049 sheets X = nickel fluorocarbon polymer)",
+     "Y": "Y (on other AS85049 sheets Y = pure dense electrodeposited aluminum)",
+     "Z": "Z (on other AS85049 sheets Z = zinc-nickel)",
+     "": "No finish letter given - QPL-85049-35 lists X, Y or Z for this sheet"
+    }
    ]
   ],
   "sizes": {
@@ -928,21 +938,33 @@
     "ref": "MIL-DTL-5015 shell 48",
     "thread": "3-16 UN"
    }
-  }
+  },
+  "note": "The finish letter (X, Y or Z) is from QPL-85049-35; the Glenair page shows the number without it."
  },
  {
   "slash": 2,
   "page": "B-3",
   "example": "M85049/2-12C",
   "superseded": "MS3057-xxC",
-  "pattern": "^M85049/2-(?<size>3|4|6|8|10|12|16|20|24|28|32)C$",
+  "pattern": "^M85049/2-(?<size>3|4|6|8|10|12|16|20|24|28|32)C(?<finish>[XYZ]?)$",
   "fields": [
    [
     "size",
     "Dash no. (shell size)",
     null
+   ],
+   [
+    "finish",
+    "Finish",
+    {
+     "X": "X (meaning per the AS85049 slash sheet; on other AS85049 sheets X = nickel fluorocarbon polymer)",
+     "Y": "Y (on other AS85049 sheets Y = pure dense electrodeposited aluminum)",
+     "Z": "Z (on other AS85049 sheets Z = zinc-nickel)",
+     "": "No finish letter given - QPL-85049-35 lists X, Y or Z for this sheet"
+    }
    ]
   ],
+  "note": "The finish letter (X, Y or Z) is from QPL-85049-35; the Glenair page shows the number without it.",
   "sizes": {
    "3": {
     "ref": "MIL-DTL-5015 shell 8S, 10S",

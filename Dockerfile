@@ -15,13 +15,15 @@ WORKDIR /app
 # Copy published app
 COPY --from=build /app/publish .
 
-# Download the real database from GitHub Releases at build time
-# (bypasses Git LFS pointer issue). The build fails - and Railway keeps the last good
-# deploy running - if the download fails or the file is not a SQLite database.
+# Download the database from GitHub Releases at build time. It is a slimmed, gzipped copy
+# (scripts/make_deploy_db.py: hidden *_unverified and *_bak tables removed) - about 47 MB instead of 677 MB.
+# The build fails - and Railway keeps the last good deploy running - if the download fails,
+# the file will not unzip, or the result is not a SQLite database.
 RUN mkdir -p /app/Data && \
     apt-get update && apt-get install -y curl && \
-    curl -fL --retry 3 -o /app/Data/connectors.db \
-    "https://github.com/majbummer/molly-connector/releases/download/v1.0/connectors.db?v=40" && \
+    curl -fL --retry 3 -o /app/Data/connectors.db.gz \
+    "https://github.com/majbummer/molly-connector/releases/download/v1.0/connectors.db.gz?v=41" && \
+    gunzip -f /app/Data/connectors.db.gz && \
     head -c 15 /app/Data/connectors.db | grep -q "SQLite format 3" && \
     apt-get remove -y curl && apt-get autoremove -y && \
     rm -rf /var/lib/apt/lists/*

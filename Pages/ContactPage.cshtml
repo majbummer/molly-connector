@@ -101,7 +101,7 @@ else
         {
           <div class="cd-row"><span class="cd-label">@q.Supplier</span><span class="cd-value">@string.Join(" or ", q.PartNumbers)@(q.Note != null ? $" ({q.Note})" : "")</span></div>
         }
-        <div class="cd-row"><span class="cd-label" style="font-size:11px">Source: @ConnectorDB.Services.ConnectorService.Qpl39029Source. Manufacturer numbers as printed by NAVAIR; each also looks up to this page. Confirm current status in the QPD.</span></div>
+        <div class="cd-row"><span class="cd-label" style="font-size:11px">Source: @ConnectorDB.Services.ConnectorService.Qpl39029Source, cross-checked against the @ConnectorDB.Services.ConnectorService.QpdSource (QPL-AS39029). Manufacturer numbers as printed; each also looks up to this page. Confirm current status in the QPD.</span></div>
       </div>
 
       @if (dmc.Count > 0 || te.Count > 0)

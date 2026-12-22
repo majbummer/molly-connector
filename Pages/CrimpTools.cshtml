@@ -17,13 +17,16 @@
     <section class="g38-sec bs-group">
       <h2>@g.Key <small style="font-weight:normal;opacity:.7">@Model.SheetName(g.Key)</small></h2>
       <div class="g38-scroll"><table class="ref-table bs-table">
-        <thead><tr><th>Military P/N</th><th>DMC P/N</th><th>Item</th><th>GO / NO-GO</th><th>NSN</th></tr></thead>
+        <thead><tr><th>Military P/N</th><th>DMC P/N</th><th>Item</th><th>GO / NO-GO</th><th>NSN</th><th>Qualified sources (QPL-AS22520)</th></tr></thead>
         <tbody>
         @foreach (var t in g)
         {
           <tr id="@(((string)t.mil_pn).Replace("/", "-"))"><td class="amber"><b>@t.mil_pn</b></td><td><b>@t.dmc_pn</b></td><td>@t.kind
               @if (!string.IsNullOrEmpty((string?)t.note)) { <br><small>Note: @t.note</small> }</td>
-              <td>@(string.IsNullOrEmpty((string?)t.gage_go) ? "" : $"{t.gage_go} / {t.gage_nogo}")</td><td>@t.nsn</td></tr>
+              <td>@(string.IsNullOrEmpty((string?)t.gage_go) ? "" : $"{t.gage_go} / {t.gage_nogo}")</td><td>@t.nsn</td>
+              <td>@{ var qs = Model.Q22520[(string)t.mil_pn].ToList(); }
+                @if (qs.Count == 0) { <small>Not listed in the QPD (22 Dec 2026)</small> }
+                @foreach (var q in qs) { <div><b>@q.mfr_pn</b> <small>@ConnectorDB.Services.ConnectorService.QpdMaker(q)</small></div> }</td></tr>
         }
         </tbody>
       </table></div>
@@ -34,14 +37,30 @@
     <div class="g38-scroll"><table class="ref-table bs-table">
       <thead><tr><th>Military P/N</th><th>Maker P/N</th><th>Maker</th><th>Type</th></tr></thead>
       <tbody>
-      @foreach (var t in Model.Insertion)
+      @if (Model.InsertionQpd.Count > 0)
       {
-        <tr id="@(((string)t.mil_pn).Replace("/", "-"))"><td class="amber"><b>@t.mil_pn</b></td><td><b>@t.maker_pn</b></td><td>@t.supplier</td><td>@t.tool_type</td></tr>
+        string? last = null;
+        foreach (var t in Model.InsertionQpd)
+        {
+          var first = t.mil_pn != last; last = t.mil_pn;
+          <tr id="@(first ? t.mil_pn.Replace("/", "-") : null)"><td class="amber"><b>@t.mil_pn</b></td><td><b>@t.maker_pn</b></td><td>@t.supplier@if (t.note != null) { <br><small>@t.note</small> }</td><td>@t.tool_type</td></tr>
+        }
+      }
+      else
+      {
+        foreach (var t in Model.Insertion)
+        {
+          <tr id="@(((string)t.mil_pn).Replace("/", "-"))"><td class="amber"><b>@t.mil_pn</b></td><td><b>@t.maker_pn</b></td><td>@t.supplier</td><td>@t.tool_type</td></tr>
+        }
       }
       </tbody>
     </table></div>
   </section>
-  <p class="g38-note">M81969 tools: QPL-81969-16 Supplemental Information Sheet (2 June 2026). M22520 tools: Daniels Manufacturing "AS22520 to DMC Cross Reference". Gage sizes are inches. Conflicting NSNs between DMC documents are noted on the row.</p>
+  @if (Model.Qpd22520NotListed.Count > 0)
+  {
+    <p class="g38-note">Also on QPL-AS22520 but not in the DMC cross reference above: @string.Join(", ", Model.Qpd22520NotListed).</p>
+  }
+  <p class="g38-note">Qualified sources: @ConnectorDB.Services.ConnectorService.QpdSource (QPL-AS22520 and QPL-AS81969). The QPD gives CAGE codes only; supplier names are taken from the QPL supplemental information sheets for the same part numbers, and a CAGE code with no match is shown as the code. M81969 tool types: QPL-81969-16 Supplemental Information Sheet (2 June 2026). M22520 tools: Daniels Manufacturing "AS22520 to DMC Cross Reference". Gage sizes are inches. Conflicting NSNs between DMC documents are noted on the row.</p>
 </div>
 @section Scripts {
 <script>
