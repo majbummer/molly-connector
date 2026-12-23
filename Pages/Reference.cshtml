@@ -19,6 +19,10 @@
       <button class="ref-tab" onclick="showTab('wire-colors')">Wire Colors</button>
       <button class="ref-tab" onclick="showTab('heat-shrink')">Heat Shrink</button>
       <button class="ref-tab" onclick="showTab('torque')">Torque Specs</button>
+<button class="ref-tab" onclick="showTab('crimp-inspect')">Crimp Inspection</button>
+<button class="ref-tab" onclick="showTab('solder')">Solder Standards</button>
+<button class="ref-tab" onclick="showTab('esd')">ESD</button>
+<button class="ref-tab" onclick="showTab('harness')">Harness Standards</button>
     </div>
   </div>
 
@@ -33,6 +37,10 @@
   <div id="tab-wire-colors"  class="ref-tab-content" style="display:none"></div>
   <div id="tab-heat-shrink"  class="ref-tab-content" style="display:none"></div>
   <div id="tab-torque"       class="ref-tab-content" style="display:none"></div>
+<div id="tab-crimp-inspect" class="ref-tab-content" style="display:none"></div>
+<div id="tab-solder" class="ref-tab-content" style="display:none"></div>
+<div id="tab-esd" class="ref-tab-content" style="display:none"></div>
+<div id="tab-harness" class="ref-tab-content" style="display:none"></div>
 </div>
 
 @section Scripts {
@@ -222,13 +230,32 @@ async function loadTorque() {
     </div>`).join('');
 }
 
+function loadStd(tab, url, intro) {
+  return async () => {
+    const data = await fetchJson(url);
+    const cats = {};
+    (data||[]).forEach(r => { (cats[r.category] = cats[r.category] || []).push(r); });
+    document.getElementById('tab-'+tab).innerHTML =
+      `<div class="ref-section-intro">${intro} Each row is a short summary in our words with the clause to read. It is not a substitute for the standard: check the clause, the revision your contract calls out, and any customer requirements that override it.</div>` +
+      Object.entries(cats).map(([cat, rows]) => `
+      <div class="torque-group"><div class="torque-group-title">${cat}</div>
+      ${refTable(['Item','Requirement','Classes','Clause'], rows, r => tda(r.item)+td(r.requirement)+tdm(r.classes)+tdm(r.clause))}
+      </div>`).join('') + (data && data.length ? `<div class="milspec-source">Source: ${data[0].source}</div>` : '');
+  };
+}
+const loadCrimpInspect = loadStd('crimp-inspect', '/api/reference/crimp-inspection', 'Crimp and contact criteria from IPC/WHMA-A-620E, focused on machined contacts such as M39029.');
+const loadSolder = loadStd('solder', '/api/reference/solder', 'Soldering requirements from J-STD-001H that apply to wire, solder cups and through-hole joints.');
+const loadEsd = loadStd('esd', '/api/reference/esd', 'ESD control program limits from ANSI/ESD S20.20-2014.');
+const loadHarness = loadStd('harness', '/api/reference/harness', 'Harness securing, routing and marking criteria from IPC/WHMA-A-620E.');
+
 const LOADERS = {
   glossary: loadGlossary, milspecs: loadMilSpecs,
   'wire-contact': loadWireContact, finishes: loadFinishes,
   tools: loadTools, insertex: loadInsertEx, backshells: loadBackshells,
   wire: loadWire, 'wire-colors': loadWireColors, 'heat-shrink': loadHeatShrink,
-  torque: loadTorque
-};
+  torque: loadTorque, 'crimp-inspect': loadCrimpInspect,
+    solder: loadSolder, esd: loadEsd, harness: loadHarness
+  };
 
 document.addEventListener('DOMContentLoaded', () => {
   loaded.add('glossary');

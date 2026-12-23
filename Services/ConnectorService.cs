@@ -323,25 +323,25 @@ public class ConnectorService
     public IEnumerable<dynamic> GetCrimpInspection()
     {
         using var db = Open();
-        return db.Query("SELECT category AS category, criterion AS criterion, accept AS accept, reject AS reject, reference AS reference, notes AS notes FROM crimp_inspection ORDER BY category, criterion");
+        return db.Query("SELECT category AS category, item AS item, requirement AS requirement, classes AS classes, clause AS clause, source AS source FROM crimp_inspection ORDER BY id");
     }
 
     public IEnumerable<dynamic> GetSolderStandards()
     {
         using var db = Open();
-        return db.Query("SELECT category AS category, standard AS standard, class AS class, requirement AS requirement, accept AS accept, reject AS reject, notes AS notes FROM solder_standards ORDER BY category, standard");
+        return db.Query("SELECT category AS category, item AS item, requirement AS requirement, classes AS classes, clause AS clause, source AS source FROM solder_standards ORDER BY id");
     }
 
     public IEnumerable<dynamic> GetEsdReference()
     {
         using var db = Open();
-        return db.Query("SELECT category AS category, item AS item, requirement AS requirement, class AS class, notes AS notes FROM esd_reference ORDER BY category, item");
+        return db.Query("SELECT category AS category, item AS item, requirement AS requirement, classes AS classes, clause AS clause, source AS source FROM esd_reference ORDER BY id");
     }
 
     public IEnumerable<dynamic> GetHarnessStandards()
     {
         using var db = Open();
-        return db.Query("SELECT category AS category, topic AS topic, requirement AS requirement, reference AS reference, notes AS notes FROM harness_standards ORDER BY category, topic");
+        return db.Query("SELECT category AS category, item AS item, requirement AS requirement, classes AS classes, clause AS clause, source AS source FROM harness_standards ORDER BY id");
     }
 
     // ── Sitemap helpers ───────────────────────────────────────────────────────────
