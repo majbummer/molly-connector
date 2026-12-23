@@ -388,7 +388,7 @@ public class ConnectorService
         System.Text.RegularExpressions.Regex.IsMatch(pn, @"^(MS27\d{3}|D38999/)") ? ("QPL-38999", QplSource) :
         Qpl50151Pn.IsMatch(pn) ? ("QPL-50151 (AS50151 / MIL-DTL-5015)", Qpl50151Source) :
         Qpl26482Pn.IsMatch(pn) ? ("QPL-26482", Qpl26482Source) :
-        Qpl83723Pn.IsMatch(pn) ? ("QPL-83723", Qpl83723Source) :
+        Qpl83723Pn.IsMatch(pn) && int.Parse(pn.Substring(7, 2)) >= 65 ? ("QPL-83723", Qpl83723Source) :
         pn.StartsWith("M24308/") ? ("QPL-24308", Qpl24308Source) : null;
     public const string Qpl24308Source = "DLA QPD, QPL-24308 (published 17 Oct 2026, MIL-DTL-24308K(1)), report pulled 22 Dec 2026";
 

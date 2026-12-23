@@ -894,8 +894,53 @@ public static class PartNumberDecoder
     // ── MIL-DTL-83723 (M83723/71...) ─────────────────────────────────────────
     // Pattern: M83723/71  W  10  3  P  N
     //          prefix    class shell insert type keying
+    // MIL-DTL-83723 Series II threaded sheets on file: /21B, /23D, /24C (all w/Amendments, 26 Jan 2024). Inserts per MIL-STD-1651.
+    private static readonly Dictionary<string, (string desc, string rev, string classes)> M83723Series2 = new()
+    {
+        ["21"] = ("Receptacle, box mount, threaded coupling, crimp socket contacts", "MIL-DTL-83723/21B w/Amendment 4", "A, G, R"),
+        ["23"] = ("Plug, threaded coupling, crimp socket contacts", "MIL-DTL-83723/23D w/Amendment 3", "A, G, K, R"),
+        ["24"] = ("Plug, threaded coupling, crimp pin contacts", "MIL-DTL-83723/24C w/Amendment 4", "A, G, K, R"),
+    };
+    private static readonly Dictionary<string, string> M83723S2Shell = new()
+    {
+        ["08"] = "8S", ["10"] = "10S", ["11"] = "10SL", ["12"] = "12", ["13"] = "12S", ["14"] = "14", ["15"] = "14S", ["16"] = "16", ["17"] = "16S",
+        ["18"] = "18", ["20"] = "20", ["22"] = "22", ["24"] = "24", ["28"] = "28", ["32"] = "32", ["36"] = "36", ["40"] = "40"
+    };
+    private static DecodeResult DecodeM83723Series2(string pn, string sheet)
+    {
+        var info = M83723Series2[sheet];
+        var f = new List<DecodedField>(); var warn = new List<string>();
+        var m = System.Text.RegularExpressions.Regex.Match(pn, @"^M83723/(\d{2})([A-Z])(\d{2})(\d{2})([NWXYZ])$");
+        if (!m.Success)
+            return new DecodeResult(pn, "MIL-DTL-83723", "MIL-DTL-83723 Series II", f, $"Does not follow M83723/{sheet}<class><shell 2 digits><insert 2 digits><N|W|X|Y|Z>, e.g. M83723/{sheet}R0801N.");
+        string cls = m.Groups[2].Value, shell = m.Groups[3].Value, ins = m.Groups[4].Value, pos = m.Groups[5].Value;
+        f.Add(new($"M83723/{sheet}", "Slash Sheet", $"Series II - {info.desc}", $"{info.rev}; inactive for new design after 13 July 1976"));
+        f.Add(new(cls, "Class", cls switch
+        {
+            "A" => "A - aluminum, anodize (nonconductive)", "G" => "G - stainless steel, passivated",
+            "K" => "K - stainless steel, passivated, firewall", "R" => "R - aluminum, electroless nickel", _ => $"Class {cls}"
+        }, $"Classes on this sheet: {info.classes}"));
+        if (!info.classes.Contains(cls)) warn.Add($"class {cls} is not on MIL-DTL-83723/{sheet} (classes {info.classes})");
+        var asShell = M83723S2Shell.GetValueOrDefault(shell);
+        f.Add(new(shell, "Shell Size", asShell == null ? $"Shell {shell} - not a Series II shell code" : $"Shell code {shell} = SAE-AS50151 shell {asShell}"));
+        if (asShell == null || (sheet == "21" && shell == "22")) warn.Add($"shell {shell} is not in the MIL-DTL-83723/{sheet} figure 1 table");
+        var c = ConnectorLookup?.Invoke(pn);
+        if (c != null)
+            f.Add(new(ins, "Insert Arrangement", $"{c.InsertArrangement}: {c.ContactCount} contacts, size {c.ContactSize}", "MIL-STD-1651B"));
+        else
+        {
+            f.Add(new(ins, "Insert Arrangement", $"Arrangement {shell}-{int.Parse(ins)}", "MIL-STD-1651"));
+            if (warn.Count == 0) warn.Add($"arrangement {shell}-{int.Parse(ins)} with position {pos} is not an active or inactive MIL-STD-1651B arrangement for this shell (it may be cancelled)");
+        }
+        f.Add(new(pos, "Polarizing Position", pos == "N" ? "Normal" : $"Alternate position {pos} (MIL-STD-1651)"));
+        warn.Add($"Decoded from {info.rev} and MIL-STD-1651B w/Change 2. Qualification is not required for this sheet; first article inspection when specified in the contract.");
+        return new DecodeResult(pn, "MIL-DTL-83723", "MIL-DTL-83723 Series II", f, string.Join(". ", warn.Select(w => char.ToUpper(w[0]) + w[1..])));
+    }
+
     private static DecodeResult DecodeM83723(string pn)
     {
+        var s2 = System.Text.RegularExpressions.Regex.Match(pn, @"^M83723/(\d{2})");
+        if (s2.Success && M83723Series2.ContainsKey(s2.Groups[1].Value)) return DecodeM83723Series2(pn, s2.Groups[1].Value);
         // MIL-DTL-83723G 3.7.1: M83723/<sheet><class><shell><insert 2 digits><position>   e.g. M83723/72W808N
         var fields = new List<DecodedField>();
         var m = System.Text.RegularExpressions.Regex.Match(pn, @"^M83723/(\d{2})([A-Z])(\d{1,2})(\d{2})([N1-9Y])$");
