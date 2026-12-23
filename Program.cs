@@ -144,10 +144,6 @@ app.MapGet("/api/reference/finish-codes",     (ConnectorService svc) => svc.GetF
 app.MapGet("/api/reference/backshells",       (ConnectorService svc) => svc.GetBackshells());
 app.MapGet("/api/reference/wire-colors",      (ConnectorService svc) => svc.GetWireColors());
 app.MapGet("/api/reference/heat-shrink",      (ConnectorService svc) => svc.GetHeatShrink());
-app.MapGet("/api/reference/crimp-inspection", (ConnectorService svc) => svc.GetCrimpInspection());
-app.MapGet("/api/reference/solder",          (ConnectorService svc) => svc.GetSolderStandards());
-app.MapGet("/api/reference/esd",             (ConnectorService svc) => svc.GetEsdReference());
-app.MapGet("/api/reference/harness",         (ConnectorService svc) => svc.GetHarnessStandards());
 
 // ── Sitemaps ──────────────────────────────────────────────────────────────────
 // Built once per deploy and cached in memory (the data is read-only), answer GET and HEAD,

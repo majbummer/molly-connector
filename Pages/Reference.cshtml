@@ -19,10 +19,6 @@
       <button class="ref-tab" onclick="showTab('wire-colors')">Wire Colors</button>
       <button class="ref-tab" onclick="showTab('heat-shrink')">Heat Shrink</button>
       <button class="ref-tab" onclick="showTab('torque')">Torque Specs</button>
-      <button class="ref-tab" onclick="showTab('crimp-inspect')">Crimp Inspection</button>
-      <button class="ref-tab" onclick="showTab('solder')">Solder Standards</button>
-      <button class="ref-tab" onclick="showTab('esd')">ESD</button>
-      <button class="ref-tab" onclick="showTab('harness')">Harness Standards</button>
     </div>
   </div>
 
@@ -37,10 +33,6 @@
   <div id="tab-wire-colors"  class="ref-tab-content" style="display:none"></div>
   <div id="tab-heat-shrink"  class="ref-tab-content" style="display:none"></div>
   <div id="tab-torque"       class="ref-tab-content" style="display:none"></div>
-  <div id="tab-crimp-inspect"class="ref-tab-content" style="display:none"></div>
-  <div id="tab-solder"       class="ref-tab-content" style="display:none"></div>
-  <div id="tab-esd"          class="ref-tab-content" style="display:none"></div>
-  <div id="tab-harness"      class="ref-tab-content" style="display:none"></div>
 </div>
 
 @section Scripts {
@@ -122,12 +114,15 @@ async function loadWireContact() {
 async function loadFinishes() {
   const data = await fetchJson('/api/reference/finish-codes');
   const specs = {};
-  (data||[]).forEach(f => { if (!specs[f.spec]) specs[f.spec]=[]; specs[f.spec].push(f); });
-  document.getElementById('tab-finishes').innerHTML = Object.entries(specs).map(([spec, rows]) => `
+  (data||[]).forEach(f => { (specs[f.spec] = specs[f.spec] || []).push(f); });
+  document.getElementById('tab-finishes').innerHTML =
+    '<div class="ref-section-intro">Finish and class letters from each connector specification. The same letter means different things in different specs (W is olive drab cadmium in 38999, 26482 and 83723, but a construction class in 5015), so always read it against the spec in the part number.</div>' +
+    Object.entries(specs).map(([spec, rows]) => `
     <div class="torque-group">
       <div class="torque-group-title">${spec}</div>
-      ${refTable(['Code','Material','Finish','Temp Rating','Environment','Notes'], rows,
-        r => tda(r.code)+td(r.material)+td(r.finish)+tdm(r.tempRating)+td(r.environment)+td(r.notes))}
+      ${refTable(['Code','Applies to','Shell material','Finish','Temperature','Features','Notes'], rows,
+        r => tda(r.code)+td(r.appliesTo)+td(r.material)+td(r.finish)+tdm(r.tempRating)+td(r.environment)+td(r.notes))}
+      <div class="milspec-source">Source: ${rows[0].source}</div>
     </div>`).join('');
 }
 
@@ -182,19 +177,34 @@ async function loadWire() {
 // ── WIRE COLORS ──────────────────────────────────────────────────────────────
 async function loadWireColors() {
   const data = await fetchJson('/api/reference/wire-colors');
+  const groups = {};
+  (data||[]).forEach(r => { (groups[r.category] = groups[r.category] || []).push(r); });
+  const sw = h => { if (!h) return '<td></td>'; const c = h.split(','); const bg = c.length === 1 ? c[0] :
+      `linear-gradient(90deg, ${c[0]} 0 40%, ${c.slice(1).map((x,i)=>`${x} ${40+i*60/(c.length-1)}% ${40+(i+1)*60/(c.length-1)}%`).join(', ')})`;
+    return `<td><div class="color-swatch" style="background:${bg};border:1px solid var(--border)"></div></td>`; };
   document.getElementById('tab-wire-colors').innerHTML =
-    '<div class="ref-section-intro">MIL-STD-681 wire color codes for electrical harnesses.</div>' +
-    refTable(['Color','Code','Swatch','Standard','Typical Use','Notes'], data,
-      r => td(r.color)+tdm(r.colorCode)+`<td><div class="color-swatch" style="background:${r.hexDisplay}"></div></td>`+tdm(r.milStd)+td(r.typicalUse)+td(r.notes));
+    '<div class="ref-section-intro">MIL-STD-681 identification numbers: each digit is a color (0 black, 1 brown, 2 red, 3 orange, 4 yellow, 5 green, 6 blue, 7 violet, 8 gray, 9 white). The first digit is the base color and the rest are stripes or bands in order. Uses come from tables II and III; the standard applies them to chassis and interconnecting wiring and they do not override your drawing. Swatches are approximate; MIL-STD-104 sets the actual color limits.</div>' +
+    Object.entries(groups).map(([g, rows]) => `
+    <div class="torque-group"><div class="torque-group-title">${g}</div>
+    ${refTable(g.startsWith('Table I ') ? ['Number','Colors','Swatch','Functional use'] : ['Service','Colors','Notes'], rows,
+      r => g.startsWith('Table I ') ? tda(r.colorCode)+td(r.color)+sw(r.hexDisplay)+td(r.typicalUse||'') : tda(r.color)+td(r.typicalUse)+td(r.notes))}
+    <div class="milspec-source">Source: ${rows[0].source}</div>
+    </div>`).join('');
 }
 
 // ── HEAT SHRINK ──────────────────────────────────────────────────────────────
 async function loadHeatShrink() {
   const data = await fetchJson('/api/reference/heat-shrink');
+  const groups = {};
+  (data||[]).forEach(r => { (groups[r.sleevingClass] = groups[r.sleevingClass] || []).push(r); });
   document.getElementById('tab-heat-shrink').innerHTML =
-    '<div class="ref-section-intro">Recommended heat shrink tubing sizes by wire gauge. All dimensions in inches unless noted. Use 2:1 shrink ratio as standard.</div>' +
-    refTable(['AWG Range','Wire OD Range (in)','Size','Supplied ID (in)','Recovered ID (in)','Ratio','Notes'], data,
-      r => tda(`${r.awgMax}–${r.awgMin} AWG`)+tdm(`${r.wireOdMin}"–${r.wireOdMax}"`)+tda(r.shrinkSize)+tdm(r.suppliedId+'"')+tdm(r.recoveredId+'"')+tdm(r.shrinkRatio)+td(r.notes));
+    '<div class="ref-section-intro">M23053/5 polyolefin heat shrink sleeving, the common 2:1 general purpose sleeving (overexpanded sizes shrink further). Pick the size whose supplied ID fits over the object and whose recovered ID is smaller than the object; the spec leaves the object size to the user. Replace * with the color code. Classes 1 and 2: -55 to 135 °C; class 3: -25 to 125 °C. Dimensions in inches.</div>' +
+    Object.entries(groups).map(([g, rows]) => `
+    <div class="torque-group"><div class="torque-group-title">Class ${g}</div>
+    ${refTable(['Part number','Supplied ID min','Recovered ID max','Recovered wall'], rows,
+      r => tda(r.partNumber)+tdm(r.suppliedMin.toFixed(3))+tdm(r.recoveredMax.toFixed(3))+tdm(r.wall.toFixed(3)+' +/- '+r.wallTol.toFixed(3)))}
+    <div class="milspec-source">Source: ${rows[0].source}</div>
+    </div>`).join('');
 }
 
 // ── TORQUE SPECS ─────────────────────────────────────────────────────────────
@@ -212,69 +222,12 @@ async function loadTorque() {
     </div>`).join('');
 }
 
-// ── CRIMP INSPECTION ─────────────────────────────────────────────────────────
-async function loadCrimpInspect() {
-  const data = await fetchJson('/api/reference/crimp-inspection');
-  const cats = {};
-  (data||[]).forEach(r => { if (!cats[r.category]) cats[r.category]=[]; cats[r.category].push(r); });
-  document.getElementById('tab-crimp-inspect').innerHTML =
-    '<div class="ref-section-intro">Crimp and contact inspection criteria per IPC-A-620 and J-STD-001. Class 3 requirements shown.</div>' +
-    Object.entries(cats).map(([cat, rows]) => `
-    <div class="torque-group"><div class="torque-group-title">${cat}</div>
-    ${refTable(['Criterion','Accept','Reject','Reference','Notes'], rows,
-      r => tda(r.criterion)+`<td class="accept-cell">✓ ${r.accept}</td>`+`<td class="reject-cell">✗ ${r.reject}</td>`+tdm(r.reference)+td(r.notes))}
-    </div>`).join('');
-}
-
-// ── SOLDER STANDARDS ─────────────────────────────────────────────────────────
-async function loadSolder() {
-  const data = await fetchJson('/api/reference/solder');
-  const cats = {};
-  (data||[]).forEach(r => { if (!cats[r.category]) cats[r.category]=[]; cats[r.category].push(r); });
-  document.getElementById('tab-solder').innerHTML =
-    '<div class="ref-section-intro">J-STD-001 and IPC-A-610 solder requirements — Class 3 (aerospace/military) shown.</div>' +
-    Object.entries(cats).map(([cat, rows]) => `
-    <div class="torque-group"><div class="torque-group-title">${cat}</div>
-    ${refTable(['Standard','Requirement','Accept','Reject','Notes'], rows,
-      r => tdm(r.standard)+td(r.requirement)+`<td class="accept-cell">✓ ${r.accept}</td>`+`<td class="reject-cell">✗ ${r.reject}</td>`+td(r.notes))}
-    </div>`).join('');
-}
-
-// ── ESD ──────────────────────────────────────────────────────────────────────
-async function loadEsd() {
-  const data = await fetchJson('/api/reference/esd');
-  const cats = {};
-  (data||[]).forEach(r => { if (!cats[r.category]) cats[r.category]=[]; cats[r.category].push(r); });
-  document.getElementById('tab-esd').innerHTML =
-    '<div class="ref-section-intro">ESD control requirements per ANSI/ESD S20.20 for electronics manufacturing environments.</div>' +
-    Object.entries(cats).map(([cat, rows]) => `
-    <div class="torque-group"><div class="torque-group-title">${cat}</div>
-    ${refTable(['Item','Requirement','Class/Spec','Notes'], rows,
-      r => tda(r.item)+td(r.requirement)+tdm(r.class||'—')+td(r.notes))}
-    </div>`).join('');
-}
-
-// ── HARNESS STANDARDS ────────────────────────────────────────────────────────
-async function loadHarness() {
-  const data = await fetchJson('/api/reference/harness');
-  const cats = {};
-  (data||[]).forEach(r => { if (!cats[r.category]) cats[r.category]=[]; cats[r.category].push(r); });
-  document.getElementById('tab-harness').innerHTML =
-    '<div class="ref-section-intro">Wire harness construction and inspection requirements per IPC-A-620 and MIL standards.</div>' +
-    Object.entries(cats).map(([cat, rows]) => `
-    <div class="torque-group"><div class="torque-group-title">${cat}</div>
-    ${refTable(['Topic','Requirement','Reference','Notes'], rows,
-      r => tda(r.topic)+td(r.requirement)+tdm(r.reference||'—')+td(r.notes))}
-    </div>`).join('');
-}
-
 const LOADERS = {
   glossary: loadGlossary, milspecs: loadMilSpecs,
   'wire-contact': loadWireContact, finishes: loadFinishes,
   tools: loadTools, insertex: loadInsertEx, backshells: loadBackshells,
   wire: loadWire, 'wire-colors': loadWireColors, 'heat-shrink': loadHeatShrink,
-  torque: loadTorque, 'crimp-inspect': loadCrimpInspect,
-  solder: loadSolder, esd: loadEsd, harness: loadHarness
+  torque: loadTorque
 };
 
 document.addEventListener('DOMContentLoaded', () => {

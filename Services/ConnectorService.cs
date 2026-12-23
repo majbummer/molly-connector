@@ -299,7 +299,7 @@ public class ConnectorService
     public IEnumerable<dynamic> GetFinishCodes()
     {
         using var db = Open();
-        return db.Query("SELECT spec AS spec, code AS code, material AS material, finish AS finish, temp_rating AS tempRating, environment AS environment, notes AS notes FROM finish_codes ORDER BY spec, code");
+        return db.Query("SELECT spec AS spec, code AS code, applies_to AS appliesTo, material AS material, finish AS finish, temp_rating AS tempRating, environment AS environment, notes AS notes, source AS source FROM finish_codes ORDER BY spec, id");
     }
 
     public IEnumerable<dynamic> GetBackshells()
@@ -311,13 +311,13 @@ public class ConnectorService
     public IEnumerable<dynamic> GetWireColors()
     {
         using var db = Open();
-        return db.Query("SELECT color AS color, color_code AS colorCode, mil_std AS milStd, hex_display AS hexDisplay, typical_use AS typicalUse, notes AS notes FROM wire_colors ORDER BY color_code");
+        return db.Query("SELECT category AS category, color AS color, color_code AS colorCode, hex_display AS hexDisplay, typical_use AS typicalUse, notes AS notes, source AS source FROM wire_colors ORDER BY sort");
     }
 
     public IEnumerable<dynamic> GetHeatShrink()
     {
         using var db = Open();
-        return db.Query("SELECT awg_min AS awgMin, awg_max AS awgMax, wire_od_min AS wireOdMin, wire_od_max AS wireOdMax, shrink_size AS shrinkSize, recovered_id AS recoveredId, supplied_id AS suppliedId, shrink_ratio AS shrinkRatio, notes AS notes FROM heat_shrink ORDER BY awg_max DESC");
+        return db.Query("SELECT part_number AS partNumber, sleeving_class AS sleevingClass, supplied_id_min_in AS suppliedMin, recovered_id_max_in AS recoveredMax, wall_in AS wall, wall_tol_in AS wallTol, notes AS notes, source AS source FROM heat_shrink ORDER BY id");
     }
 
     public IEnumerable<dynamic> GetCrimpInspection()
