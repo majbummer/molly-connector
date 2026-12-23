@@ -274,27 +274,13 @@ public class ConnectorService
     public IEnumerable<dynamic> GetWireReference()
     {
         using var db = Open();
-        return db.Query(@"SELECT spec AS spec, spec_dash AS specDash, awg AS awg,
-            conductor_strands AS conductorStrands,
-            conductor_od_mm AS conductorOdMm, insulation_od_mm AS insulationOdMm,
-            max_voltage AS maxVoltage, temp_rating AS tempRating,
-            current_rating_a AS currentRatingA,
-            resistance_ohm_per_ft AS resistanceOhmPerFt,
-            weight_lb_per_ft AS weightLbPerFt,
-            insulation_material AS insulationMaterial,
-            color_available AS colorAvailable, notes AS notes
-            FROM wire_reference ORDER BY spec, spec_dash, awg");
+        return db.Query(@"SELECT spec AS spec, spec_dash AS specDash, awg AS awg, stranding AS stranding, cond_dia_min_in AS condMin, cond_dia_max_in AS condMax, resistance_ohm_per_kft AS resKft, finished_dia_in AS finDia, finished_dia_tol_in AS finTol, weight_lb_per_kft AS weightKft, temp_rating AS tempRating, insulation AS insulation, notes AS notes, source AS source FROM wire_reference ORDER BY spec_dash, awg DESC");
     }
 
     public IEnumerable<dynamic> GetTorqueSpecs()
     {
         using var db = Open();
-        return db.Query(@"SELECT spec AS spec, shell_size AS shellSize,
-            shell_class AS shellClass, coupling_type AS couplingType,
-            torque_min_inlb AS torqueMinInlb, torque_max_inlb AS torqueMaxInlb,
-            torque_min_nm AS torqueMinNm, torque_max_nm AS torqueMaxNm,
-            notes AS notes
-            FROM torque_specs ORDER BY spec, CAST(shell_size AS INTEGER)");
+        return db.Query(@"SELECT spec AS spec, shell_size AS shellSize, shell_class AS shellClass, coupling_type AS couplingType, torque_min_inlb AS torqueMinInlb, torque_max_inlb AS torqueMaxInlb, torque_min_nm AS torqueMinNm, torque_max_nm AS torqueMaxNm, notes AS notes, source AS source FROM torque_specs ORDER BY spec, id");
     }
 
     // ── Extended reference data ───────────────────────────────────────────────────

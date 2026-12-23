@@ -168,15 +168,14 @@ async function loadBackshells() {
 async function loadWire() {
   const data = await fetchJson('/api/reference/wire');
   const groups = {};
-  (data||[]).forEach(w => {
-    const g = w.spec+w.specDash;
-    if (!groups[g]) groups[g]={label:`${w.spec}${w.specDash}`,rows:[]};
-    groups[g].rows.push(w);
-  });
-  document.getElementById('tab-wire').innerHTML = Object.values(groups).map(g => `
-    <div class="wire-group"><div class="wire-group-title">${g.label}</div>
-    ${refTable(['AWG','Strands','Cond. OD (mm)','Ins. OD (mm)','Voltage','Temp (°C)','Current (A)','Ω/ft','Insulation','Notes'], g.rows,
-      w => tda(w.awg)+tdm(w.conductorStrands||'—')+tdm(w.conductorOdMm||'—')+tdm(w.insulationOdMm||'—')+tdm(w.maxVoltage+'V')+tdm(w.tempRating+'°C')+tdm(w.currentRatingA+'A')+tdm(w.resistanceOhmPerFt)+td(w.insulationMaterial||'—')+td(w.notes||'—'))}
+  (data||[]).forEach(w => { const g = w.spec + w.specDash; (groups[g] = groups[g] || {label: g, rows: []}).rows.push(w); });
+  document.getElementById('tab-wire').innerHTML =
+    '<div class="ref-section-intro">Construction details from the wire specification sheets. Current ratings are not part of these sheets; for wire current derating see SAE-AS50881.</div>' +
+    Object.values(groups).map(g => `
+    <div class="wire-group"><div class="wire-group-title">${g.label} - ${g.rows[0].insulation}, ${g.rows[0].notes}, ${g.rows[0].tempRating} C</div>
+    ${refTable(['AWG','Stranding','Conductor dia (in)','Finished dia (in)','Max resistance at 20 C (ohm/1000 ft)','Max weight (lb/1000 ft)'], g.rows,
+      w => tda(w.awg)+tdm(w.stranding)+tdm(w.condMin.toFixed(3)+' - '+w.condMax.toFixed(3))+tdm(w.finDia.toFixed(3)+' +/- '+w.finTol.toFixed(3))+tdm(w.resKft)+tdm(w.weightKft))}
+    <div class="milspec-source">Source: ${g.rows[0].source}</div>
     </div>`).join('');
 }
 
@@ -202,11 +201,14 @@ async function loadHeatShrink() {
 async function loadTorque() {
   const data = await fetchJson('/api/reference/torque');
   const groups = {};
-  (data||[]).forEach(t => { if (!groups[t.spec]) groups[t.spec]=[]; groups[t.spec].push(t); });
-  document.getElementById('tab-torque').innerHTML = Object.entries(groups).map(([spec, rows]) => `
-    <div class="torque-group"><div class="torque-group-title">${spec}</div>
-    ${refTable(['Shell Size','Coupling','Min (in-lb)','Max (in-lb)','Min (N·m)','Max (N·m)','Notes'], rows,
-      t => tda(t.shellSize)+td(t.couplingType)+tdm(t.torqueMinInlb)+tdm(t.torqueMaxInlb)+tdm(t.torqueMinNm?.toFixed(2))+tdm(t.torqueMaxNm?.toFixed(2))+td(t.notes||'—'))}
+  (data||[]).forEach(t => { const g = t.spec + ' - ' + t.shellClass; (groups[g] = groups[g] || []).push(t); });
+  document.getElementById('tab-torque').innerHTML =
+    '<div class="ref-section-intro"><b>Coupling torque test limits</b> from the connector specifications: the most torque a mated pair may need to couple or uncouple, and the least it must take to uncouple, when qualification tested. These are not tightening values for installation, and they are not backshell or accessory torques - use your drawing or work instruction for those.</div>' +
+    Object.entries(groups).map(([g, rows]) => `
+    <div class="torque-group"><div class="torque-group-title">${g}</div>
+    ${refTable(['Shell Size','Coupling','Min (lb-in)','Max (lb-in)','Min (N-m)','Max (N-m)','Notes'], rows,
+      t => tda(t.shellSize)+td(t.couplingType)+tdm(t.torqueMinInlb)+tdm(t.torqueMaxInlb)+tdm(t.torqueMinNm)+tdm(t.torqueMaxNm)+td(t.notes||''))}
+    <div class="milspec-source">Source: ${rows[0].source}</div>
     </div>`).join('');
 }
 
