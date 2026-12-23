@@ -7,7 +7,7 @@ here = os.path.dirname(os.path.abspath(__file__))
 d = json.load(open(os.path.join(here, "flis_pn_nsn_2026-11.json"), encoding="utf-8"))
 db = sqlite3.connect(os.path.join(here, "..", "Data", "connectors.db"))
 for t in ("flis_pn_nsn", "flis_contact_refs", "cage_names"): db.execute(f"drop table if exists {t}")
-db.execute("create table flis_pn_nsn (id integer primary key, pn text, nsn text, item_name text, family text, cage_status text)")
+db.execute("create table flis_pn_nsn (id integer primary key, pn text, nsn text, item_name text, family text, cage_status text, pn_key text)")
 db.execute("create table flis_contact_refs (id integer primary key, nsn text, ref text, cage text, cage_status text)")
 db.execute("create table cage_names (cage text primary key, name text)")
 # keep only electrical connector / contact / accessory classes (59xx): a reference number can coincide with an unrelated item
@@ -18,7 +18,10 @@ keep = [r for r in d["pn_nsn"] if ok(r)]
 dropped = [r for r in d["pn_nsn"] if not ok(r)]
 print("dropped (not class 59xx):", len(dropped), dropped[:8])
 d["pn_nsn"] = keep
-db.executemany("insert into flis_pn_nsn (pn, nsn, item_name, family, cage_status) values (?,?,?,?,?)", d["pn_nsn"])
+# pn_key: letters, digits and slashes only, so "MS3106A-14S-6P" in DLA's records matches our MS3106A14S-6P
+# Only for families where dashes are punctuation; in slash-dash numbers (M24308/2-1 vs M24308/21, M39029, M85049) the dash matters.
+pk = lambda r: re.sub(r"[^A-Z0-9/]", "", r[0].upper()) if r[3] in ("ms5015", "ms26482", "d38999", "m83723") else None
+db.executemany("insert into flis_pn_nsn (pn, nsn, item_name, family, cage_status, pn_key) values (?,?,?,?,?,?)", [r + [pk(r)] for r in d["pn_nsn"]])
 db.executemany("insert into flis_contact_refs (nsn, ref, cage, cage_status) values (?,?,?,?)",
                [(n, r, c, s) for n, refs in d["contact_refs"].items() for r, c, s in refs])
 names = {}
@@ -26,7 +29,7 @@ for c, s in db.execute("select cage, supplier from qpd_makers where supplier is 
 for c, s in db.execute("select distinct cage, supplier from qpl_24308"): names.setdefault(c, s)
 names.update({"11851": "Daniels Manufacturing", "58164": "Astro Tool Corp.", "81349": "DoD specification", "96906": "DoD MS standard", "0U583": "SAE (AS specification)"})
 db.executemany("insert into cage_names values (?,?)", names.items())
-db.execute("create index ix_flispn on flis_pn_nsn(pn)"); db.execute("create index ix_fliscref on flis_contact_refs(nsn)")
+db.execute("create index ix_flispn on flis_pn_nsn(pn)"); db.execute("create index ix_flispnkey on flis_pn_nsn(pn_key)"); db.execute("create index ix_fliscref on flis_contact_refs(nsn)")
 db.commit()
 print("flis_pn_nsn:", len(d["pn_nsn"]), " flis_contact_refs:", sum(len(v) for v in d["contact_refs"].values()), " cage names:", len(names))
 # coverage

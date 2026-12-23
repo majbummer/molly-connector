@@ -563,7 +563,7 @@ public class ConnectorService
         try
         {
             using var db = Open();
-            var a = db.Query<NsnRow>("SELECT nsn AS Nsn, CAST(MIN(item_name) AS TEXT) AS Item FROM flis_pn_nsn WHERE pn = @pn GROUP BY nsn ORDER BY MIN(id)", new { pn }).ToList();
+            var a = db.Query<NsnRow>("SELECT nsn AS Nsn, CAST(MIN(item_name) AS TEXT) AS Item FROM flis_pn_nsn WHERE pn = @pn OR pn_key = @key GROUP BY nsn ORDER BY MIN(id)", new { pn, key = System.Text.RegularExpressions.Regex.IsMatch(pn, @"^(MS\d|D38999/|M83723/)") ? System.Text.RegularExpressions.Regex.Replace(pn.ToUpperInvariant(), "[^A-Z0-9/]", "") : "~" }).ToList();
             if (a.Count == 0) a = db.Query<NsnRow>("SELECT nsn AS Nsn, CAST(MIN(item_name) AS TEXT) AS Item FROM flis_nsn WHERE mil_pn = @pn GROUP BY nsn ORDER BY MIN(id)", new { pn }).ToList();
             return a;
         }
