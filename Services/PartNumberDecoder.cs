@@ -972,7 +972,7 @@ public static class PartNumberDecoder
             return new DecodeResult(pn, "MIL-DTL-5015", "MIL-DTL-5015 Series II (front release crimp), class DJ assembly", fields, "Note: " + string.Join("; ", dw) + ".");
         }
         var m = System.Text.RegularExpressions.Regex.Match(pn[prefix.Length..],
-            @"^(DJ|[A-Z])([ST])?(\d{1,2}(?:SL|S)?)([-CY])(\d{1,3})([PSCDEAB])([WXYZ])?$");
+            @"^(DJ|[A-Z])([ST])?(\d{1,2}(?:SL|S)?)([-CY])(\d{1,3})([PSCDEAB])([WXYZ])?(\(C\)|C)?$");
         if (!m.Success)
             return new DecodeResult(pn, "MIL-DTL-5015", $"MIL-DTL-5015 Series {series}", fields,
                 "Does not follow the pattern MS<sheet> class [S/T] shell-insert contact [W/X/Y/Z], e.g. MS3400D18-10PW.");
@@ -1003,6 +1003,12 @@ public static class PartNumberDecoder
         }));
         var pos = m.Groups[7].Value;
         fields.Add(new(pos == "" ? "(none)" : pos, "Insert Position", pos == "" ? "Normal" : $"Alternate insert position {pos} (MIL-STD-1651)"));
+        if (m.Groups[8].Value != "")
+        {
+            fields.Add(new(m.Groups[8].Value, "Modification Letter", "C - AN/MS modification letter (marked on the part); not a class or finish", "MS3107C PIN example; MIL-DTL-5015H 6.11-6.13"));
+            if (!(prefix.StartsWith("MS310"))) warn.Add("a modification letter is only shown on series I (MS310x) sheets");
+            else warn.Add("MIL-DTL-5015H 6.12-6.13: the modification letter has no bearing on interchangeability of pin contact connectors; socket connectors marked AN without the letter need probe-damage certification to replace lettered parts");
+        }
         if (series.StartsWith("I ")) warn.Add("all series I (solder) classes are cancelled or inactive for new design (MIL-DTL-5015H 6.3k) - check the MS sheet");
         return new DecodeResult(pn, "MIL-DTL-5015", $"MIL-DTL-5015 Series {series}", fields,
             warn.Count > 0 ? "Check: " + string.Join("; ", warn) + "." : null);
