@@ -894,9 +894,14 @@ public static class PartNumberDecoder
     // ── MIL-DTL-83723 (M83723/71...) ─────────────────────────────────────────
     // Pattern: M83723/71  W  10  3  P  N
     //          prefix    class shell insert type keying
-    // MIL-DTL-83723 Series II threaded sheets on file: /21B, /23D, /24C (all w/Amendments, 26 Jan 2024). Inserts per MIL-STD-1651.
+    // MIL-DTL-83723 Series II threaded sheets on file: /17B-/24C (all w/Amendments, 26 Jan 2024). Inserts per MIL-STD-1651.
     private static readonly Dictionary<string, (string desc, string rev, string classes)> M83723Series2 = new()
     {
+        ["17"] = ("Receptacle, cable connecting, threaded coupling, crimp socket contacts", "MIL-DTL-83723/17B w/Amendment 4", "A, G, R"),
+        ["18"] = ("Receptacle, cable connecting, threaded coupling, crimp pin contacts", "MIL-DTL-83723/18B w/Amendment 4", "A, G, R"),
+        ["19"] = ("Receptacle, wall mount, threaded coupling, crimp socket contacts", "MIL-DTL-83723/19C w/Amendment 4", "A, G, K, R"),
+        ["20"] = ("Receptacle, wall mount, threaded coupling, crimp pin contacts", "MIL-DTL-83723/20C w/Amendment 4", "A, G, K, R"),
+        ["22"] = ("Receptacle, box mount, threaded coupling, crimp pin contacts", "MIL-DTL-83723/22B w/Amendment 4", "A, G, R"),
         ["21"] = ("Receptacle, box mount, threaded coupling, crimp socket contacts", "MIL-DTL-83723/21B w/Amendment 4", "A, G, R"),
         ["23"] = ("Plug, threaded coupling, crimp socket contacts", "MIL-DTL-83723/23D w/Amendment 3", "A, G, K, R"),
         ["24"] = ("Plug, threaded coupling, crimp pin contacts", "MIL-DTL-83723/24C w/Amendment 4", "A, G, K, R"),
