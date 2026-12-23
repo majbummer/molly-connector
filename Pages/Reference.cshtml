@@ -171,13 +171,14 @@ async function loadBackshells() {
 async function loadWire() {
   const data = await fetchJson('/api/reference/wire');
   const groups = {};
+  const sheetNote = w => (w.notes||'').split('; ')[0];
   (data||[]).forEach(w => { const g = w.spec + w.specDash; (groups[g] = groups[g] || {label: g, rows: []}).rows.push(w); });
   document.getElementById('tab-wire').innerHTML =
-    '<div class="ref-section-intro">Construction details from the wire specification sheets. Current ratings are not part of these sheets; for wire current derating see SAE-AS50881.</div>' +
+    '<div class="ref-section-intro">Construction details (table I) from the M22759 wire specification sheets. The MIL sheets were cancelled in 2004 and replaced by SAE-AS22759 sheets with the same slash numbers; the values here are from the last MIL revisions. The asterisk in a part number is the MIL-STD-681 color code (see Wire Colors). Current ratings are not part of these sheets; for wire current derating see SAE-AS50881.</div>' +
     Object.values(groups).map(g => `
-    <div class="wire-group"><div class="wire-group-title">${g.label} - ${g.rows[0].insulation}, ${g.rows[0].notes}, ${g.rows[0].tempRating} C</div>
-    ${refTable(['AWG','Stranding','Conductor dia (in)','Finished dia (in)','Max resistance at 20 C (ohm/1000 ft)','Max weight (lb/1000 ft)'], g.rows,
-      w => tda(w.awg)+tdm(w.stranding)+tdm(w.condMin.toFixed(3)+' - '+w.condMax.toFixed(3))+tdm(w.finDia.toFixed(3)+' +/- '+w.finTol.toFixed(3))+tdm(w.resKft)+tdm(w.weightKft))}
+    <div class="wire-group"><div class="wire-group-title">${g.label} - ${g.rows[0].insulation}, ${sheetNote(g.rows[0])}, ${g.rows[0].tempRating} C</div>
+    ${refTable(['Part number','AWG','Stranding','Conductor dia (in)','Finished dia (in)','Max resistance at 20 C (ohm/1000 ft)','Max weight (lb/1000 ft)','Note'], g.rows,
+      w => tdm(w.partNumber||'')+tda(w.awg)+tdm(w.stranding)+tdm(w.condMin+' - '+w.condMax)+tdm(w.finMin!=null ? w.finMin.toFixed(3)+' - '+w.finMax.toFixed(3) : w.finDia.toFixed(3)+' +/- '+w.finTol.toFixed(3))+tdm(w.resKft)+tdm(w.weightKft)+tdm((w.notes||'').split('; ').slice(1).join('; ')))}
     <div class="milspec-source">Source: ${g.rows[0].source}</div>
     </div>`).join('');
 }
