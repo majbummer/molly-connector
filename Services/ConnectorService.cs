@@ -537,6 +537,33 @@ public class ConnectorService
     public const string PrefixGuideSource = "Connector Microtooling Systems, \"Connector Reference Guide by Part Number Prefix\" (2004)";
     public record PrefixGuideRow(long id, string prefix, string spec, string series, string source, long page, string regex, long literal_len, string? note);
     private static List<(PrefixGuideRow Row, System.Text.RegularExpressions.Regex[] Rx)>? _prefixGuide;
+    public class SourceStats
+    {
+        public long Transcribed { get; set; } public long RuleBuilt { get; set; } public long CrossRef { get; set; } public long Commercial { get; set; }
+        public long Contacts { get; set; } public long Superseded { get; set; } public long MakerEquivalents { get; set; } public long NsnParts { get; set; } public long QplRows { get; set; }
+    }
+    private static SourceStats? _sourceStats;
+    /// <summary>Record counts by kind of evidence, for the /sources page. Cached: the database only changes on deploy.</summary>
+    public SourceStats GetSourceStats()
+    {
+        if (_sourceStats != null) return _sourceStats;
+        using var db = Open();
+        long Q(string sql) { try { return db.ExecuteScalar<long>(sql); } catch { return 0; } }
+        var st = new SourceStats
+        {
+            RuleBuilt = Q("SELECT COUNT(*) FROM connectors WHERE verified_source LIKE 'Rule-built%'"),
+            CrossRef = Q("SELECT COUNT(*) FROM connectors WHERE verified_source LIKE 'Airborn%'"),
+            Commercial = Q("SELECT COUNT(*) FROM connectors WHERE verified_source LIKE '%commercial%' AND verified_source NOT LIKE 'Rule-built%'"),
+            Contacts = Q("SELECT COUNT(*) FROM contacts"),
+            Superseded = Q("SELECT COUNT(*) FROM contact_equivalents WHERE maker = 'Superseded number'"),
+            MakerEquivalents = Q("SELECT COUNT(*) FROM contact_equivalents WHERE maker <> 'Superseded number'"),
+            NsnParts = Q("SELECT COUNT(DISTINCT pn) FROM flis_pn_nsn"),
+            QplRows = Q("SELECT (SELECT COUNT(*) FROM qpd_listings) + (SELECT COUNT(*) FROM qpl_sis) + (SELECT COUNT(*) FROM qpl_24308)"),
+        };
+        st.Transcribed = Q("SELECT COUNT(*) FROM connectors") - st.RuleBuilt - st.CrossRef - st.Commercial;
+        return _sourceStats = st;
+    }
+
     public List<PrefixGuideRow> GetPrefixGuide()
     {
         try { using var db = Open(); return db.Query<PrefixGuideRow>("SELECT * FROM prefix_guide ORDER BY id").ToList(); } catch { return new(); }

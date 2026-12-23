@@ -1,0 +1,161 @@
+@page "/sources"
+@model SourcesModel
+@{
+    ViewData["Title"] = "Sources - where Molly Connector's data comes from";
+    ViewData["Description"] = "The military specifications, slash sheets, QPLs, DLA data and manufacturer catalogs behind Molly Connector, how the data is checked, and the document errors found along the way.";
+    ViewData["BodyClass"] = "page-scroll";
+    var s = Model.Stats;
+    string N(long n) => n.ToString("N0");
+}
+<div class="g38">
+  <div class="g38-hero">
+    <h1>Where the data comes from</h1>
+    <p>Every part number, contact and tool on this site traces back to a document: a military specification or slash sheet, a qualified products list,
+       DLA's logistics data, or a manufacturer's catalog. This page lists them and explains how the data is checked.</p>
+    <div class="g38-toc">
+      <a href="#disclaimer">Reference only</a><a href="#method">How it's checked</a><a href="#tiers">What's in the database</a>
+      <a href="#specs">Specifications</a><a href="#qpl">QPLs and DLA data</a><a href="#catalogs">Catalogs and tooling guides</a>
+      <a href="#errors">Document errors found</a><a href="#report">Found a mistake?</a>
+    </div>
+  </div>
+
+  <section class="g38-sec src-warn" id="disclaimer">
+    <h2>REFERENCE ONLY</h2>
+    <p class="g38-intro"><b>Molly Connector is a reference tool, not a governing document.</b> Specifications are revised, amended and cancelled; QPLs change
+       monthly; catalogs go out of date. Before you accept, inspect, buy or design to a part, check it against the current revision of the governing
+       specification or slash sheet, the drawing, and the contract. Where this site and the governing document disagree, the governing document wins.</p>
+  </section>
+
+  <section class="g38-sec" id="method">
+    <h2>HOW THE DATA IS CHECKED</h2>
+    <ul class="src-list">
+      <li><b>From documents, never generated.</b> Data is transcribed or built from published specifications, slash sheets, QPLs, DLA data and maker catalogs.
+          Nothing is filled in by guesswork or AI.</li>
+      <li><b>Each record names its source.</b> Part and contact pages show the document, revision and date the data came from.</li>
+      <li><b>Unverified data is held back.</b> Rows that couldn't be checked against a document are kept out of the site rather than published.</li>
+      <li><b>Commercial parts are labeled.</b> Maker part numbers and catalog data are marked as commercial, with the maker and the catalog named.</li>
+      <li><b>Conflicts are shown, not hidden.</b> When two documents disagree, the page says so instead of quietly picking one.</li>
+      <li><b>Old documents are marked as old.</b> Cancelled and inactive sheets are shown with their status and, where the cancellation notice gives one, the replacement.
+          The MIL-C-39029 contact sheets are the last MIL revisions before the 2005 transfer to SAE AS39029.</li>
+      <li><b>Strip lengths</b> are not printed on most contact sheets. Where a strip length is shown its source is stated; otherwise use your approved work instruction.</li>
+    </ul>
+  </section>
+
+  <section class="g38-sec" id="tiers">
+    <h2>WHAT'S IN THE DATABASE</h2>
+    <p class="g38-intro">Not every record is the same kind of evidence, so they are counted separately:</p>
+    <table class="ref-table src-table">
+      <thead><tr><th>Kind of record</th><th class="num">Count</th><th>What it means</th></tr></thead>
+      <tbody>
+        <tr><td>Connectors read from a slash sheet or table</td><td class="num">@N(s.Transcribed)</td>
+            <td>Built from the part-number table or dash-number list printed on the sheet, with insert data from the arrangement standard.</td></tr>
+        <tr><td>Connectors built from the spec's part-number rules</td><td class="num">@N(s.RuleBuilt)</td>
+            <td>Every combination the specification's part-number format and the insert arrangement standard allow. The spec permits these numbers,
+                but that does not mean every one is made or qualified. Where a QPL is on file, the part page shows the qualified sources; these records say
+                "confirm on the slash sheet or QPL".</td></tr>
+        <tr><td>Connectors from maker cross-reference charts</td><td class="num">@N(s.CrossRef)</td><td>Airborn (Molex) military cross-reference charts for M55302, M83513 and M32139.</td></tr>
+        <tr><td>Commercial (non-mil-spec) connectors</td><td class="num">@N(s.Commercial)</td><td>From the maker's own catalog or drawing, labeled commercial.</td></tr>
+        <tr><td>Contacts</td><td class="num">@N(s.Contacts)</td><td>M39029 / AS39029 and other contacts, with tooling from the sheet or the tooling guide named on each page.</td></tr>
+        <tr><td>Superseded and old contact numbers</td><td class="num">@N(s.Superseded)</td><td>From the "supersedes" tables printed on the sheets, so an old number on a drawing leads to its replacement.</td></tr>
+        <tr><td>Maker contact equivalents</td><td class="num">@N(s.MakerEquivalents)</td><td>Maker part numbers from the maker's own cross-reference table.</td></tr>
+        <tr><td>Part numbers with DLA stock data</td><td class="num">@N(s.NsnParts)</td><td>NSNs and CAGE codes from DLA's FLIS data (PUB LOG, November 2026).</td></tr>
+        <tr><td>QPL / QPD listings</td><td class="num">@N(s.QplRows)</td><td>Qualified sources from DLA's Qualified Products Database and QPL supplemental information sheets.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="g38-sec" id="specs">
+    <h2>SPECIFICATIONS AND STANDARDS</h2>
+    <p class="g38-intro">From ASSIST, the Defense Department's specification library (<a href="https://quicksearch.dla.mil" rel="noopener" target="_blank">quicksearch.dla.mil</a>), unless noted.</p>
+    <table class="ref-table src-table">
+      <thead><tr><th>Document</th><th>Used for</th></tr></thead>
+      <tbody>
+        <tr><td>MIL-STD-1560C</td><td>MIL-DTL-38999 insert arrangements</td></tr>
+        <tr><td>MIL-STD-1651B w/Change 2</td><td>MIL-DTL-5015, SAE-AS50151 and MIL-DTL-83723 Series II insert arrangements, including inactive and cancelled ones</td></tr>
+        <tr><td>MIL-STD-1669A w/Change 2</td><td>MIL-DTL-26482 and MIL-C-83723 Series I insert arrangements</td></tr>
+        <tr><td>MIL-STD-1554A</td><td>MIL-DTL-83723 Series III and MIL-DTL-26500 insert arrangements</td></tr>
+        <tr><td>MIL-DTL-38999M; MIL-C-38999J; MS27472J, MS27473M</td><td>D38999 part numbering, classes and polarization; Series I and II</td></tr>
+        <tr><td>MIL-DTL-5015H; SAE-AS50151; AS95234</td><td>MS3100-series part numbering and classes</td></tr>
+        <tr><td>MIL-DTL-26482H (with Supplement 1); MIL-DTL-26500F; MIL-DTL-22992H</td><td>Part numbering and classes</td></tr>
+        <tr><td>MIL-DTL-83723G; slash sheets /17-/24 (Jan 2024), /37B (Feb 2024); cancelled sheets /1-/14, /36, /38-/43, /48, /49, /52, /53</td>
+            <td>MIL-DTL-83723 Series I, II and III. The cancelled sheets are 1970s scans read page by page; their cancellation notices give the MS replacements.</td></tr>
+        <tr><td>MIL-DTL-24308K w/Amendment 1 and slash sheets /1-/9, /23-/28</td><td>D-subminiature connectors and hardware</td></tr>
+        <tr><td>MIL-C-39029 slash sheets /4-/8, /13, /16, /17, /19-/26, /46, /47, /50, /51, /54-/58, /71-/74, /79, /80, /85, /86, /95-/100, /104, /105</td>
+            <td>Contacts, tools, color bands and superseded numbers. These are the last MIL revisions; the sheets were transferred to SAE AS39029 in April 2005, so check the SAE sheet for later changes.</td></tr>
+        <tr><td>SAE AS85049 slash sheets (via maker catalogs)</td><td>Backshells and accessories</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="g38-sec" id="qpl">
+    <h2>QPLS AND DLA DATA</h2>
+    <table class="ref-table src-table">
+      <thead><tr><th>Source</th><th>Used for</th></tr></thead>
+      <tbody>
+        <tr><td>DLA Qualified Products Database (<a href="https://qpldocs.dla.mil" rel="noopener" target="_blank">qpldocs.dla.mil</a>): QPL-24308, QPL-AS22520, QPL-AS81969, QPL-AS39029, QPL-AS50151, QPL-AS85049 (December 2026)</td>
+            <td>Qualified sources and manufacturer designations shown on part pages</td></tr>
+        <tr><td>QPL Supplemental Information Sheets: QPL-38999 (29 Oct 2026), QPL-26482 (29 Oct 2026), QPL-83723 (13 Oct 2026), QPL-85049/36</td><td>Qualified makers, classes and arrangements</td></tr>
+        <tr><td>DLA FOIA PUB LOG FLIS data (November 2026): part number, NSN and cancelled-NIIN files</td><td>NSNs, item names and DLA cross-checks of our part numbers</td></tr>
+        <tr><td>DLA CAGE file (November 2026)</td><td>Manufacturer names for CAGE codes</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="g38-sec" id="catalogs">
+    <h2>MANUFACTURER CATALOGS AND TOOLING GUIDES</h2>
+    <p class="g38-intro">Used for maker part numbers, commercial parts and tooling. Maker data is labeled with the maker's name on each page.</p>
+    <table class="ref-table src-table">
+      <thead><tr><th>Maker</th><th>Documents</th></tr></thead>
+      <tbody>
+        <tr><td>Amphenol</td><td>JT/LJT catalog 12-090; CIT "M39029 Contacts" selection guide; signal contacts data sheet AMPHS12790; PCD "QPL Connector Accessories" Rev 1 (6-24); 38999 Series II catalogs</td></tr>
+        <tr><td>TE Connectivity / DEUTSCH</td><td>DJT Series MIL-DTL-38999 Series I catalog; QPL Contacts Quick Reference Guide 1-1773735-3 (06/24); Filter Connectors catalog 1-1773870-7 (04/26)</td></tr>
+        <tr><td>Conesys</td><td>38999 Series I catalog; AE200 data sheet; AE101A 26500 insert table</td></tr>
+        <tr><td>Glenair</td><td>"AS39029 QPL and Commercial Contacts" catalog; "Mil-Spec Backshells and Connector Accessories" catalog</td></tr>
+        <tr><td>ITT Cannon; Socapex</td><td>38999-style Series I, II and III catalogs</td></tr>
+        <tr><td>Daniels Manufacturing (DMC)</td><td>Tooling Guide TG-BK Rev C.1; M39029 Tooling Guide for Power Contacts (2026)</td></tr>
+        <tr><td>Astro Tool Corp</td><td>2025 catalog and Mil-Spec to part number cross-reference</td></tr>
+        <tr><td>Airborn (Molex)</td><td>Military cross-reference charts 987652-9201, -9202, -9203</td></tr>
+        <tr><td>Milnec; Aiconics; Positronic</td><td>M39029 contact cross-reference; contact chart; strip length cross-reference</td></tr>
+        <tr><td>Pyle National</td><td>BACC63 catalog (Boeing standard connectors)</td></tr>
+        <tr><td>Samtec; Molex; Waytek</td><td>Commercial parts: Samtec F-226; Molex drawings SD-5557-003, 55590020-SD; Waytek catalog</td></tr>
+        <tr><td>Connector Microtooling Systems</td><td>2004 connector prefix guide (the <a href="/prefix-guide">prefix guide</a> page)</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="g38-sec" id="errors">
+    <h2>DOCUMENT ERRORS FOUND</h2>
+    <p class="g38-intro">Reading documents closely turns up mistakes in the documents themselves. These are some we've found; the site uses the value the rest
+       of the document supports and notes the conflict on the part page.</p>
+    <table class="ref-table src-table">
+      <thead><tr><th>Document</th><th>What it says</th><th>Why it looks wrong</th></tr></thead>
+      <tbody>
+        <tr><td>MIL-DTL-83723/24C</td><td>Shell 36, min A 1.847 in printed as (47.244) mm</td><td>That is the maximum's metric value; 1.847 in = 46.91 mm (/23D prints it correctly)</td></tr>
+        <tr><td>MIL-DTL-83723/19C, /20C</td><td>Figure 1 dimension table skips shells 16 and 18 (/19C) and shell 20 (/20C)</td><td>The Detail B table on the same sheets lists those shells</td></tr>
+        <tr><td>MIL-DTL-83723/17B, /19C, /20C</td><td>.677 in printed as (9.575) mm</td><td>.677 in = 17.196 mm; the same error appears on three sheets</td></tr>
+        <tr><td>MIL-DTL-83723/23D</td><td>Every row shows .400 in with (10.363) mm</td><td>10.363 mm is .408 in, so either the inch or the metric column is wrong</td></tr>
+        <tr><td>MIL-DTL-83723/37B (2024)</td><td>Rear hardware list includes MIL-DTL-83723/23; alternate positions listed as "W, Y, and Z"</td><td>/23 is a plug, not rear hardware; position X is missing</td></tr>
+        <tr><td>MIL-C-83723/9B, /11B</td><td>Marking example "M83723/09R----" and "/11R----"</td><td>Both sheets are class H only</td></tr>
+        <tr><td>MIL-C-83723/42A</td><td>Title says classes G and R</td><td>The material line allows aluminum only; class G is the stainless class</td></tr>
+        <tr><td>MIL-C-39029/46C, /47C</td><td>"Supersedes" row for 23-22 lists the B number twice</td><td>Every other row lists both the A and B versions (MS90460A/B, MS90461A/B)</td></tr>
+        <tr><td>MIL-C-39029/46C Amendment 1</td><td>Titled "pin"</td><td>/46 is the socket sheet; /47 is the pin</td></tr>
+        <tr><td>MIL-C-39029/4F</td><td>Removal tools printed "M89169/14-02", "M89169/14-03", "M89169/30-06"</td><td>Should be M81969</td></tr>
+        <tr><td>MIL-C-39029/7B</td><td>Unwired removal tool "MS3348-12" for contact 126</td><td>The other rows and the mating /8B say MS3448-12</td></tr>
+        <tr><td>MIL-C-39029/6A</td><td>Removal tool MS3342-16 for the size 12 pins</td><td>The mating /13A uses a size 12 tool for size 12 contacts</td></tr>
+        <tr><td>MIL-C-39029/20A vs /21A</td><td>Different crimp positioners and settings for the same socket design</td><td>/20A: M22520/20-03, /22-03, /19-04, /21-04; /21A: /20-02, /22-02, /19-03, /21-03</td></tr>
+        <tr><td>MIL-C-39029/79A vs /80A</td><td>Outer contact limit at 85°C: 24.0 mV (/79A) vs 12.0 mV (/80A) for the same cable row</td><td>Mating sheets disagree; /79A's test table also omits RG178</td></tr>
+        <tr><td>MIL-C-39029/86C vs /85C</td><td>Size 12 sockets accept 16 AWG; size 12 pins list only 14 and 12 AWG</td><td>Mating sheets disagree</td></tr>
+        <tr><td>MIL-C-39029/95, /97A</td><td>"MIL-C-39039/96", "MIL-C-39039/97"</td><td>Typo for 39029</td></tr>
+        <tr><td>MIL-C-39029/99A vs /100A</td><td>Pin lists RG-58 only; mating socket lists RG-58 and RG-223</td><td>Mating sheets disagree</td></tr>
+        <tr><td>ASSIST record for MIL-C-83723/52B</td><td>Dated 13 Jul 1976</td><td>That is /52A's date; the sheet and its cancellation notice date /52B to 1978</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="g38-sec" id="report">
+    <h2>FOUND A MISTAKE?</h2>
+    <p class="g38-intro">Please tell us. Use <b>Suggest Correction</b> on a part's detail panel in the <a href="/">search</a>, or open an issue on the project's
+       <a href="https://github.com/majbummer/molly-connector/issues" rel="noopener" target="_blank">GitHub page</a>. A correction is checked against the
+       document before it changes the site, and the more specific the reference (document, revision, page, table), the faster it gets fixed.</p>
+  </section>
+</div>

@@ -692,3 +692,12 @@ h1.connector-detail-pn,h1.contact-detail-pn{margin:0}
 
 .bs-filter{width:100%;max-width:520px;margin-top:12px;padding:8px 10px;background:var(--bg2,#11151b);border:1px solid var(--border,#2a2f37);color:inherit;border-radius:4px;font-family:var(--mono)}
 .bs-table td{vertical-align:top}
+
+/* /sources page */
+.src-warn{border-color:var(--amber)}
+.src-list{font-size:12.5px;line-height:1.7;color:var(--text);margin:0 0 14px 18px}
+.src-list li{margin-bottom:6px}
+.src-table{margin-bottom:14px;font-size:12px}
+.src-table td,.src-table th{vertical-align:top}
+.src-table .num{text-align:right;font-family:var(--mono);white-space:nowrap}
+.site-footer a{color:var(--blue);text-decoration:none}
