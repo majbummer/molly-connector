@@ -701,3 +701,5 @@ h1.connector-detail-pn,h1.contact-detail-pn{margin:0}
 .src-table td,.src-table th{vertical-align:top}
 .src-table .num{text-align:right;font-family:var(--mono);white-space:nowrap}
 .site-footer a{color:var(--blue);text-decoration:none}
+
+.milspec-source{font-size:11px;color:var(--text-dim);margin:8px 0 4px;line-height:1.5;font-style:italic}

@@ -236,7 +236,7 @@ public class ConnectorService
             supersedes AS supersedes, superseded_by AS supersededBy,
             description AS description, connector_types AS connectorTypes,
             contact_sizes AS contactSizes, shell_styles AS shellStyles,
-            environment AS environment, typical_use AS typicalUse, notes AS notes
+            environment AS environment, typical_use AS typicalUse, notes AS notes, source AS source
             FROM milspec_reference ORDER BY spec");
     }
 
