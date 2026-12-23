@@ -51,6 +51,7 @@ public static class PartNumberDecoder
             _ when MolexRx.IsMatch(pn) => DecodeMolex(pn),
             _ when SamtecRx.IsMatch(pn) => DecodeSamtec(pn),
             _ when pn.Length > 7 && MS38999Sheets.ContainsKey(pn[..7]) => DecodeMS274xx(pn, pn[..7]),
+            _ when System.Text.RegularExpressions.Regex.IsMatch(pn, @"^MS(2002[6-9]|2733[4-7])") => DecodeMS27599(pn),
             _ when pn.StartsWith("MS3110")  => DecodeMS26482(pn, "MS3110"),
             _ when pn.StartsWith("MS3111")  => DecodeMS26482(pn, "MS3111"),
             _ when pn.StartsWith("MS3112")  => DecodeMS26482(pn, "MS3112"),
@@ -799,6 +800,48 @@ public static class PartNumberDecoder
     }
 
     //          prefix class insert contact keying
+    // MIL-DTL-27599E w/Amd 1 1.1.1: MS<sheet><class P/T><shell><finish A/B/T/Z><insert><contact P/S>[position A-D]  e.g. MS20026T15A18PA
+    private static DecodeResult DecodeMS27599(string pn)
+    {
+        var sheets = new Dictionary<string, (string desc, string ser, string cls, string fin, string rev, string mates)>
+        {
+            ["MS20026"] = ("Wall mount receptacle", "I", "T", "ABTZ", "MS20026F", "MS20027, MS20028"),
+            ["MS20027"] = ("Line (in-line) plug", "I", "T", "ABTZ", "MS20027F", "MS20026, MS20029"),
+            ["MS20028"] = ("Straight plug", "I", "T", "ABFTZ", "MS20028G", "MS20026, MS20029"),
+            ["MS20029"] = ("Jam nut receptacle", "I", "P", "ABTZ", "MS20029G", "MS20027, MS20028"),
+            ["MS27334"] = ("Wall mount (flange) receptacle", "II", "PT", "ABTZ", "MS27334E", "MS27336"),
+            ["MS27335"] = ("Box mount (flange) receptacle", "II", "T", "ABTZ", "MS27335E", "MS27336"),
+            ["MS27336"] = ("Straight plug", "II", "PT", "ABTZ", "MS27336G", "MS27334, MS27335, MS27337"),
+            ["MS27337"] = ("Jam nut receptacle", "II", "PT", "ABTZ", "MS27337E", "MS27336"),
+        };
+        var ms = pn[..7]; var info = sheets[ms];
+        var f = new List<DecodedField> { new(ms, "MS Sheet / Shell Style", $"Series {info.ser} - {info.desc}; mates with {info.mates}", $"{info.rev} (31 Aug 2010)") };
+        var m = System.Text.RegularExpressions.Regex.Match(pn[7..], @"^([A-Z])(\d{1,2})([A-Z])(\d{1,3})([PS])([A-D])?$");
+        if (!m.Success)
+            return new DecodeResult(pn, "MIL-DTL-27599", $"MIL-DTL-27599 Series {info.ser}", f,
+                $"Does not follow the pattern {ms}<class P/T><shell><finish><insert><P/S>[A-D], e.g. {ms}{info.cls[^1]}{(info.ser == "I" ? "15" : "14")}A{(info.ser == "I" ? "18" : "15")}PA.");
+        var w = new List<string>();
+        string cls = m.Groups[1].Value, sh = m.Groups[2].Value, fin = m.Groups[3].Value, ins = m.Groups[4].Value, ct = m.Groups[5].Value, pos = m.Groups[6].Value;
+        f.Add(new(cls, "Class", cls switch { "P" => "P - for potting (includes potting form)", "T" => "T - general duty; pressurized (receptacles only)", _ => $"Class {cls} - not a MIL-DTL-27599 class" }, "MIL-DTL-27599E 1.3.1c"));
+        if (!info.cls.Contains(cls)) w.Add($"{info.rev} lists class {string.Join(" and ", info.cls.ToCharArray())} only");
+        int shn = int.Parse(sh);
+        f.Add(new(sh, "Shell Size", $"Shell size {sh}"));
+        if (info.ser == "I" ? (shn % 2 == 0 || shn < 9 || shn > 25) : (shn % 2 == 1 || shn < 8 || shn > 24)) w.Add($"series {info.ser} shell sizes are {(info.ser == "I" ? "9-25 (odd)" : "8-24 (even)")}");
+        f.Add(new(fin, "Finish", fin switch
+        {
+            "A" => "A - bright cadmium over nickel, -65 to +150 C", "B" => "B - olive drab cadmium, -65 to +175 C",
+            "T" => "T - nickel fluorocarbon polymer, -65 to +175 C", "Z" => "Z - zinc-nickel, -65 to +175 C",
+            "F" => "F - electroless nickel (listed on MS20028G only; not a MIL-DTL-27599E finish)", _ => $"Finish {fin} - not listed"
+        }, "MIL-DTL-27599E 1.3.1d"));
+        if (!info.fin.Contains(fin)) w.Add($"finish {fin} is not listed for {ms}");
+        f.Add(new(ins, "Insert Arrangement", $"Arrangement {sh}-{ins}", "MIL-STD-1560"));
+        f.Add(new(ct, "Contact Style", ct == "P" ? "Pin contacts, solder cups" : "Socket contacts, solder cups", "MIL-DTL-27599E 1.3.1e"));
+        f.Add(new(pos == "" ? "(none)" : pos, "Polarizing Position", pos == "" ? "Normal (no letter)" : $"Alternate position {pos} (figure 7)", "MIL-DTL-27599E figure 7"));
+        if ((shn == 8 || shn == 9) && pos is "B" or "C") w.Add($"shell {sh} has alternate positions A and D only (figure 7)");
+        w.Add($"MIL-DTL-27599 is inactive for new design (7 Dec 1998); intermateable with MIL-DTL-38999 series {info.ser}");
+        return new DecodeResult(pn, "MIL-DTL-27599", $"MIL-DTL-27599 Series {info.ser}", f, "Note: " + string.Join("; ", w) + ".");
+    }
+
     private static DecodeResult DecodeMS26482(string pn, string prefix)
     {
         // MIL-DTL-26482H 1.1.1: series 1  MS<sheet><class><shell>-<insert><contact>[position][finish]  e.g. MS3114E12-10PYT
