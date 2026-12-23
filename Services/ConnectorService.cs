@@ -149,33 +149,10 @@ public class ConnectorService
             FROM fixtures WHERE assembly_connector = @pn OR mating_connector = @pn",
             new { pn = partNumber }).ToList();
 
-        // Contact tooling: crimp connectors only; the connector's own contact first (e.g. M24308: M39029/63-368),
-        // then the size|type default - same rules as the server-rendered connector page
-        var isCrimp = (row.TerminationType ?? "").Contains("Crimp", StringComparison.OrdinalIgnoreCase);
-        if (isCrimp && (row.CompatibleContactSizes ?? "").StartsWith("M39029/"))
-            row.ContactTooling = db.QueryFirstOrDefault<ContactTooling>(@"
-                SELECT part_number AS ContactPartNumber, contact_size AS ContactSize, contact_type AS ContactType,
-                       wire_gauge_range AS WireGaugeRange, strip_length_min AS StripLengthMin,
-                       strip_length_max AS StripLengthMax, default_strip_length AS DefaultStripLength,
-                       crimper_tool AS CrimperTool, positioner AS Positioner, locator AS Locator,
-                       inserter_tool AS InserterTool, extractor_tool AS ExtractorTool, tool_family AS ToolFamily,
-                       notes AS Notes
-                FROM contacts WHERE part_number = @pn", new { pn = row.CompatibleContactSizes });
-        if (isCrimp && row.ContactTooling == null && !string.IsNullOrWhiteSpace(row.ContactSize) && !string.IsNullOrWhiteSpace(row.ContactType))
-        {
-            var key = $"{row.ContactSize}|{row.ContactType}";
-            row.ContactTooling = db.QueryFirstOrDefault<ContactTooling>(@"
-                SELECT mapping_key AS MappingKey, contact_part_number AS ContactPartNumber,
-                       contact_size AS ContactSize, contact_type AS ContactType,
-                       wire_gauge_range AS WireGaugeRange,
-                       strip_length_min AS StripLengthMin, strip_length_max AS StripLengthMax,
-                       default_strip_length AS DefaultStripLength,
-                       crimper_tool AS CrimperTool, positioner AS Positioner,
-                       locator AS Locator, inserter_tool AS InserterTool,
-                       extractor_tool AS ExtractorTool, tool_family AS ToolFamily,
-                       notes AS Notes
-                FROM contacts_tools WHERE mapping_key = @key", new { key });
-        }
+        // Contact tooling by family (see ContactOptionsFor)
+        row.ContactOptions = ContactOptionsFor(db, row.PartNumber, row.Spec, row.TerminationType, row.ContactSize, row.ContactType, row.CompatibleContactSizes);
+        row.ContactTooling = row.ContactOptions.FirstOrDefault();
+        row.ContactFamily = ContactFamilyFor(row.PartNumber, row.Spec)?.label;
 
         row.CommercialEquivalents = CrossReference.Equivalents(row.PartNumber)
             .Select(e => new CommercialEquivalent { PartNumber = e.Pn, Maker = e.Maker, Source = e.Source }).ToList();
@@ -734,31 +711,79 @@ public class ConnectorService
             mates = new List<dynamic>();
         }
 
-        // Contact tooling. Only for crimp connectors (solder, PCB and hermetic parts have fixed contacts).
-        // When the row names its exact contact (e.g. M24308 slash sheets: M39029/63-368), use that contact's tools;
-        // otherwise fall back to the size|type default.
-        dynamic? tooling = null;
-        string term = (string?)connector.terminationType ?? "";
-        if (term.Contains("Crimp", StringComparison.OrdinalIgnoreCase))
-        {
-            string exact = (string?)connector.compatibleContactSizes ?? "";
-            if (exact.StartsWith("M39029/"))
-                tooling = db.QueryFirstOrDefault(@"
-                    SELECT part_number AS contact_part_number, crimper_tool, positioner, locator,
-                           inserter_tool, extractor_tool, tool_family, notes
-                    FROM contacts WHERE part_number = @pn", new { pn = exact });
-            if (tooling == null && connector.contactSize != null && connector.contactType != null)
-                tooling = db.QueryFirstOrDefault(@"
-                    SELECT * FROM contacts_tools WHERE mapping_key = @key",
-                    new { key = $"{connector.contactSize}|{connector.contactType}" });
-        }
+        // Contact tooling by family (see ContactOptionsFor)
+        var toolingOptions = ContactOptionsFor(db, (string)connector.partNumber, (string?)connector.spec, (string?)connector.terminationType,
+            (string?)connector.contactSize, (string?)connector.contactType, (string?)connector.compatibleContactSizes);
+        dynamic? tooling = toolingOptions.FirstOrDefault();
+        var toolingFamily = ContactFamilyFor((string)connector.partNumber, (string?)connector.spec)?.label;
 
         var equivalents = CrossReference.Equivalents((string)connector.partNumber);
         var seriesEquivalents = GetSeriesEquivalents((string)connector.partNumber);
-        return new { connector, mates, tooling, equivalents, seriesEquivalents };
+        return new { connector, mates, tooling, toolingOptions, toolingFamily, equivalents, seriesEquivalents };
     }
 
     // ── Contacts ─────────────────────────────────────────────────────────────────
+    // Contacts and tooling by connector family. Each family takes the contacts its own specification names
+    // (e.g. MIL-DTL-5015H 3.4.1.2: front release AS39029/44 and /45, rear release /29 and /30); the size|type
+    // defaults in contacts_tools are MIL-DTL-38999 contacts and are used for 38999 only.
+    public static (string label, string[] sheets)? ContactFamilyFor(string pn, string? spec)
+    {
+        bool M(string rx) => System.Text.RegularExpressions.Regex.IsMatch(pn, rx);
+        if (M(@"^MS340\d")) return ("MIL-DTL-5015 series II front release: SAE-AS39029/44 pins, /45 sockets (MIL-DTL-5015H 3.4.1.2)", new[] { "/44", "/45" });
+        if (M(@"^MS345\d")) return ("MIL-DTL-5015 series III rear release: SAE-AS39029/29 pins, /30 sockets (MIL-DTL-5015H 3.4.1.2)", new[] { "/29", "/30" });
+        if (M(@"^MS347\d")) return ("MIL-DTL-26482 series 2: SAE-AS39029/4 pins, /5 sockets", new[] { "/4", "/5" });
+        if (M(@"^MS312\d")) return ("MIL-DTL-26482 series 1 crimp: SAE-AS39029/31 and /32", new[] { "/31", "/32" });
+        if (M(@"^M83723/(17|18|19|20|21|22|23|24|52|53)")) return ("MIL-DTL-83723 series II: SAE-AS39029/29 pins, /30 sockets (MIL-DTL-83723H 2.2.1)", new[] { "/29", "/30" });
+        if (M(@"^M83723/")) return ("MIL-DTL-83723 series III: SAE-AS39029/4 pins, /5 sockets (MIL-DTL-83723H 3.4.5)", new[] { "/4", "/5" });
+        if (spec == "AS95234") return ("SAE-AS95234: SAE-AS39029/123 and /124", new[] { "/123", "/124" });
+        if (spec == "MIL-DTL-22992") return ("MIL-DTL-22992: SAE-AS39029/48 and /49", new[] { "/48", "/49" });
+        if (spec == "MIL-DTL-26500") return ("MIL-DTL-26500: SAE-AS39029/31 and /32", new[] { "/31", "/32" });
+        if (spec == "MIL-DTL-38999") return ("MIL-DTL-38999: SAE-AS39029/56, /57, /58 (MIL-DTL-38999N 6.5)", Array.Empty<string>());
+        return null;
+    }
+
+    public static List<ContactTooling> ContactOptionsFor(SqliteConnection db, string pn, string? spec, string? termination,
+                                                       string? contactSize, string? contactType, string? compat)
+    {
+        var list = new List<ContactTooling>();
+        if (!(termination ?? "").Contains("Crimp", StringComparison.OrdinalIgnoreCase)) return list;
+        const string cols = @"part_number AS ContactPartNumber, contact_size AS ContactSize, gender AS ContactType,
+                   wire_gauge_range AS WireGaugeRange, strip_length_min AS StripLengthMin, strip_length_max AS StripLengthMax,
+                   default_strip_length AS DefaultStripLength, crimper_tool AS CrimperTool, positioner AS Positioner, locator AS Locator,
+                   inserter_tool AS InserterTool, extractor_tool AS ExtractorTool, tool_family AS ToolFamily, notes AS Notes";
+        if ((compat ?? "").StartsWith("M39029/"))
+        {
+            var one = db.QueryFirstOrDefault<ContactTooling>($"SELECT {cols} FROM contacts WHERE part_number = @pn", new { pn = compat });
+            if (one != null) { list.Add(one); return list; }
+        }
+        if (string.IsNullOrWhiteSpace(contactSize) || string.IsNullOrWhiteSpace(contactType)) return list;
+        var sizes = contactSize.Split(';', StringSplitOptions.TrimEntries | StringSplitOptions.RemoveEmptyEntries).ToList();
+        var gender = contactType == "P" ? "Pin" : contactType == "S" ? "Socket" : null;
+        var fam = ContactFamilyFor(pn, spec);
+        if (fam == null || gender == null) return list;
+        if (fam.Value.sheets.Length == 0)
+        {
+            foreach (var sz in sizes)
+            {
+                var t = db.QueryFirstOrDefault<ContactTooling>(@"SELECT mapping_key AS MappingKey, contact_part_number AS ContactPartNumber,
+                       contact_size AS ContactSize, contact_type AS ContactType, wire_gauge_range AS WireGaugeRange,
+                       strip_length_min AS StripLengthMin, strip_length_max AS StripLengthMax, default_strip_length AS DefaultStripLength,
+                       crimper_tool AS CrimperTool, positioner AS Positioner, locator AS Locator, inserter_tool AS InserterTool,
+                       extractor_tool AS ExtractorTool, tool_family AS ToolFamily, notes AS Notes
+                       FROM contacts_tools WHERE mapping_key = @key AND contact_part_number IS NOT NULL", new { key = $"{sz}|{contactType}" });
+                if (t != null) list.Add(t);
+            }
+            return list;
+        }
+        var rows = db.Query<ContactTooling>($@"SELECT {cols} FROM contacts WHERE gender = @g AND contact_size IN @sizes AND slash_sheet IN @sheets
+                   ORDER BY CASE contact_size WHEN '0' THEN 0 WHEN '4' THEN 1 WHEN '8' THEN 2 WHEN '10' THEN 3 WHEN '12' THEN 4 WHEN '16' THEN 5 WHEN '20' THEN 6 ELSE 7 END, part_number",
+                   new { g = gender, sizes, sheets = fam.Value.sheets }).ToList();
+        // one row per size / wire range / tool set; variant part numbers that share the tooling are listed together
+        list = rows.GroupBy(r => (r.ContactSize, r.WireGaugeRange, r.CrimperTool, r.Positioner, r.InserterTool, r.ExtractorTool))
+                   .Select(g => { var f = g.First(); f.ContactPartNumber = string.Join(", ", g.Select(x => x.ContactPartNumber)); return f; }).ToList();
+        return list;
+    }
+
     public IEnumerable<dynamic> GetAllContacts()
     {
         using var db = Open();

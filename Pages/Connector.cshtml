@@ -181,30 +181,35 @@ else
         </div>
     }
 
-    @if (Model.Tooling != null)
+    @if (Model.ToolingOptions.Count > 0)
     {
         <div class="cd-compat">
-            <div class="cd-compat-title">Contact Tooling</div>
-            <div class="compat-spec-row">
-                <span class="cd-label">Contact Part No.</span>
-                <span class="cd-value">@Html.Raw(ContactLinks((string?)Model.Tooling.contact_part_number) ?? "—")</span>
-            </div>
-            <div class="compat-spec-row">
-                <span class="cd-label">Crimper</span>
-                <span class="cd-value">@(Model.Tooling.crimper_tool ?? "—")</span>
-            </div>
-            <div class="compat-spec-row">
-                <span class="cd-label">Positioner</span>
-                <span class="cd-value">@(Model.Tooling.positioner ?? "—")</span>
-            </div>
-            @if (!string.IsNullOrEmpty((string?)Model.Tooling.extractor_tool))
-            {
-                <div class="compat-spec-row">
-                    <span class="cd-label">Extraction Tool</span>
-                    <span class="cd-value">@Model.Tooling.extractor_tool</span>
-                </div>
-            }
+            <div class="cd-compat-title">Contacts and Tooling</div>
+            @if (Model.ToolingFamily != null) { <div class="cd-tool-family">@Model.ToolingFamily</div> }
+            <table class="ref-table cd-tool-table">
+                <thead><tr><th>Contact</th><th>Size</th><th>Wire (AWG)</th><th>Crimper</th><th>Positioner</th><th>Insertion</th><th>Extraction</th><th>Strip length (in)</th></tr></thead>
+                <tbody>
+                @foreach (var t in Model.ToolingOptions)
+                {
+                    <tr>
+                        <td>@Html.Raw(ContactLinks(t.ContactPartNumber) ?? "-")</td>
+                        <td>@t.ContactSize</td>
+                        <td>@(t.WireGaugeRange ?? "-")</td>
+                        <td>@(t.CrimperTool ?? "-")</td>
+                        <td>@(t.Positioner ?? "-")</td>
+                        <td>@(t.InserterTool ?? "-")</td>
+                        <td>@(t.ExtractorTool ?? "-")</td>
+                        <td>@(t.StripLengthMin != null ? $"{t.StripLengthMin:0.000}-{t.StripLengthMax:0.000}" : "-")</td>
+                    </tr>
+                }
+                </tbody>
+            </table>
         </div>
+    }
+    else if ((((string?)c.terminationType) ?? "").Contains("Crimp"))
+    {
+        <div class="cd-compat"><div class="cd-compat-title">Contacts and Tooling</div>
+        <div class="cd-tool-family">No contact for this connector family is on file yet.</div></div>
     }
 
     @if (!string.IsNullOrEmpty((string?)c.notes))

@@ -13,6 +13,8 @@ public class ConnectorPageModel : PageModel
     public dynamic? Connector { get; private set; }
     public IEnumerable<dynamic>? Mates { get; private set; }
     public dynamic? Tooling { get; private set; }
+    public List<ConnectorDB.Models.ContactTooling> ToolingOptions { get; private set; } = new();
+    public string? ToolingFamily { get; private set; }
     public string RequestedPN { get; private set; } = "";
     public List<(string Pn, string Maker, string Source)> Equivalents { get; private set; } = new();
     public List<ConnectorDB.Models.SeriesEquivalent> SeriesEquivalents { get; private set; } = new();
@@ -46,6 +48,8 @@ public class ConnectorPageModel : PageModel
         Connector   = result.connector;
         Mates       = result.mates as IEnumerable<dynamic>;
         Tooling     = result.tooling;
+        ToolingOptions = result.toolingOptions;
+        ToolingFamily = result.toolingFamily;
         Equivalents = result.equivalents;
         SeriesEquivalents = result.seriesEquivalents;
         FromPN      = Request.Query["from"].ToString();

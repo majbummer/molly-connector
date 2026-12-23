@@ -264,31 +264,25 @@ async function renderDetail(d) {
     </div>`;
   }
 
-  // Tooling
+  // Tooling (one row per contact the connector's own specification names, for each contact size in the insert)
   let toolHtml = '';
-  if (d.contactTooling) {
-    const t = d.contactTooling;
+  const opts = d.contactOptions || [];
+  if (opts.length) {
+    const sl = t => t.stripLengthMin != null ? `${t.stripLengthMin.toFixed(3)}-${(t.stripLengthMax ?? t.stripLengthMin).toFixed(3)}` : '-';
     toolHtml = `<div class="section">
-      <div class="section-header">
-        <span class="section-title">Contact Tooling</span>
-        <span style="font-family:var(--mono);font-size:11px;color:var(--text-dim);margin-left:auto">${t.contactPartNumber ? 'Contact ' + contactLinks(t.contactPartNumber) : ''}</span>
-      </div>
-      <div class="tooling-grid">
-        <div class="tool-item"><div class="tool-label">Crimper</div><div class="tool-value bold">${t.crimperTool || '—'}</div></div>
-        <div class="tool-item"><div class="tool-label">Positioner</div><div class="tool-value bold">${t.positioner || '—'}</div></div>
-        <div class="tool-item"><div class="tool-label">Locator / Die</div><div class="tool-value">${t.locator || '—'}</div></div>
-        <div class="tool-item"><div class="tool-label">Tool Family</div><div class="tool-value">${t.toolFamily || '—'}</div></div>
-        <div class="tool-item"><div class="tool-label">Inserter</div><div class="tool-value">${t.inserterTool || '—'}</div></div>
-        <div class="tool-item"><div class="tool-label">Extractor</div><div class="tool-value">${t.extractorTool || '—'}</div></div>
-        <div class="tool-item"><div class="tool-label">Wire Gauge</div><div class="tool-value">${t.wireGaugeRange || '—'} AWG</div></div>
-        <div class="tool-item"><div class="tool-label">Strip Length</div><div class="tool-value">${t.stripLengthMin || '?'}"–${t.stripLengthMax || '?'}" (def ${t.defaultStripLength || '?'}")</div></div>
-      </div>
-      ${t.notes ? `<div class="notes-box">${t.notes}</div>` : ''}
+      <div class="section-header"><span class="section-title">Contacts and Tooling</span>
+        <span style="font-family:var(--mono);font-size:11px;color:var(--text-dim);margin-left:auto">${d.contactFamily || ''}</span></div>
+      <table class="mates-table"><thead><tr><th>Contact</th><th>Size</th><th>Wire</th><th>Crimper</th><th>Positioner</th><th>Insertion</th><th>Extraction</th><th>Strip (in)</th></tr></thead>
+      <tbody>${opts.map(t => `<tr><td>${contactLinks(t.contactPartNumber)}</td><td>${t.contactSize || ''}</td><td>${t.wireGaugeRange || '-'}</td>
+        <td>${t.crimperTool || '-'}</td><td>${t.positioner || '-'}</td><td>${t.inserterTool || '-'}</td><td>${t.extractorTool || '-'}</td><td>${sl(t)}</td></tr>`).join('')}</tbody></table>
       <div class="correction-bar">
-        <span class="correction-hint">⚠ Contact or tooling data incorrect for this connector?</span>
-        <button class="correction-btn" onclick="showCorrectionForm('${esc(d.partNumber)}', '${esc(t.contactPartNumber||'')}')">Suggest Correction</button>
+        <span class="correction-hint">Contact or tooling data incorrect for this connector?</span>
+        <button class="correction-btn" onclick="showCorrectionForm('${esc(d.partNumber)}', '${esc(opts[0].contactPartNumber||'')}')">Suggest Correction</button>
       </div>
     </div>`;
+  } else if ((d.terminationType || '').includes('Crimp')) {
+    toolHtml = `<div class="section"><div class="section-header"><span class="section-title">Contacts and Tooling</span></div>
+      <div class="notes-box">No contact for this connector family is on file yet.</div></div>`;
   }
 
   // Decode panel

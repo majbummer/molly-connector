@@ -35,6 +35,8 @@ public class Connector
     public List<Connector> MatingConnectorDetails { get; set; } = new();
     public List<InventoryItem> Fixtures { get; set; } = new();
     public ContactTooling? ContactTooling { get; set; }
+    public List<ContactTooling> ContactOptions { get; set; } = new();
+    public string? ContactFamily { get; set; }
     public List<CommercialEquivalent> CommercialEquivalents { get; set; } = new();
     public List<SeriesEquivalent> SeriesEquivalents { get; set; } = new();
     public InventoryItem? Inventory { get; set; }
