@@ -902,6 +902,8 @@ public static class PartNumberDecoder
         ["19"] = ("Receptacle, wall mount, threaded coupling, crimp socket contacts", "MIL-DTL-83723/19C w/Amendment 4", "A, G, K, R"),
         ["20"] = ("Receptacle, wall mount, threaded coupling, crimp pin contacts", "MIL-DTL-83723/20C w/Amendment 4", "A, G, K, R"),
         ["22"] = ("Receptacle, box mount, threaded coupling, crimp pin contacts", "MIL-DTL-83723/22B w/Amendment 4", "A, G, R"),
+        ["52"] = ("Plug, threaded coupling, self-locking, crimp pin contacts (CANCELLED 26 Apr 1989 - procure MS3459 of MIL-C-5015)", "MIL-C-83723/52B", "K"),
+        ["53"] = ("Plug, threaded coupling, self-locking, crimp socket contacts (CANCELLED 7 Sep 2001 - replaced by MS3459 of MIL-DTL-5015)", "MIL-C-83723/53B", "K"),
         ["21"] = ("Receptacle, box mount, threaded coupling, crimp socket contacts", "MIL-DTL-83723/21B w/Amendment 4", "A, G, R"),
         ["23"] = ("Plug, threaded coupling, crimp socket contacts", "MIL-DTL-83723/23D w/Amendment 3", "A, G, K, R"),
         ["24"] = ("Plug, threaded coupling, crimp pin contacts", "MIL-DTL-83723/24C w/Amendment 4", "A, G, K, R"),
@@ -919,7 +921,7 @@ public static class PartNumberDecoder
         if (!m.Success)
             return new DecodeResult(pn, "MIL-DTL-83723", "MIL-DTL-83723 Series II", f, $"Does not follow M83723/{sheet}<class><shell 2 digits><insert 2 digits><N|W|X|Y|Z>, e.g. M83723/{sheet}R0801N.");
         string cls = m.Groups[2].Value, shell = m.Groups[3].Value, ins = m.Groups[4].Value, pos = m.Groups[5].Value;
-        f.Add(new($"M83723/{sheet}", "Slash Sheet", $"Series II - {info.desc}", $"{info.rev}; inactive for new design after 13 July 1976"));
+        f.Add(new($"M83723/{sheet}", "Slash Sheet", $"Series II - {info.desc}", sheet is "52" or "53" ? info.rev : $"{info.rev}; inactive for new design after 13 July 1976"));
         f.Add(new(cls, "Class", cls switch
         {
             "A" => "A - aluminum, anodize (nonconductive)", "G" => "G - stainless steel, passivated",
@@ -938,7 +940,7 @@ public static class PartNumberDecoder
             if (warn.Count == 0) warn.Add($"arrangement {shell}-{int.Parse(ins)} with position {pos} is not an active or inactive MIL-STD-1651B arrangement for this shell (it may be cancelled)");
         }
         f.Add(new(pos, "Polarizing Position", pos == "N" ? "Normal" : $"Alternate position {pos} (MIL-STD-1651)"));
-        warn.Add($"Decoded from {info.rev} and MIL-STD-1651B w/Change 2. Qualification is not required for this sheet; first article inspection when specified in the contract.");
+        warn.Add(sheet is "52" or "53" ? $"Decoded from {info.rev} and MIL-STD-1651B w/Change 2" : $"Decoded from {info.rev} and MIL-STD-1651B w/Change 2. Qualification is not required for this sheet; first article inspection when specified in the contract.");
         return new DecodeResult(pn, "MIL-DTL-83723", "MIL-DTL-83723 Series II", f, string.Join(". ", warn.Select(w => char.ToUpper(w[0]) + w[1..])));
     }
 
@@ -959,6 +961,14 @@ public static class PartNumberDecoder
         ["12"] = ("Receptacle, single hole mount, solder pin contacts", "MIL-C-83723/12B", "H", "MS3449", 10),
         ["13"] = ("Plug, crimp socket contacts", "MIL-C-83723/13B", "A, G, R", "MS3476", 8),
         ["14"] = ("Plug, crimp pin contacts", "MIL-C-83723/14B", "A, G, R", "MS3476", 8),
+        ["36"] = ("Plug, prewired pin contacts (shell 8, inserts 8-2, 8-3, 8-4)", "MIL-C-83723/36A", "A, G, R", "no replacement", 8),
+        ["37"] = ("Plug, prewired socket contacts (shell 8, inserts 8-2, 8-3, 8-4)", "MIL-DTL-83723/37B w/Amendment 1", "A, G, R", "", 8),
+        ["38"] = ("Receptacle, narrow flange mount, prewired pin contacts", "MIL-C-83723/38A", "A, G, R", "no replacement", 8),
+        ["39"] = ("Receptacle, narrow flange mount, prewired socket contacts", "MIL-C-83723/39A", "A, G, R", "no replacement", 8),
+        ["40"] = ("Receptacle, wide flange mount, prewired pin contacts", "MIL-C-83723/40A", "A, G, R", "no replacement", 8),
+        ["41"] = ("Receptacle, wide flange mount, prewired socket contacts", "MIL-C-83723/41A", "A, G, R", "no replacement", 8),
+        ["48"] = ("Plug, RFI grounding, prewired pin contacts", "MIL-C-83723/48A", "A, G, R", "no replacement", 8),
+        ["49"] = ("Plug, RFI grounding, prewired socket contacts", "MIL-C-83723/49A", "A, G, R", "no replacement", 8),
         ["42"] = ("Plug, RFI grounding, crimp pin contacts", "MIL-C-83723/42A", "G, R", "MS3475", 8),
         ["43"] = ("Plug, RFI grounding, crimp socket contacts", "MIL-C-83723/43A", "G, R", "MS3475", 8),
     };
@@ -970,7 +980,7 @@ public static class PartNumberDecoder
         if (!m.Success)
             return new DecodeResult(pn, "MIL-DTL-83723", "MIL-C-83723 Series I", f, $"Does not follow M83723/{sheet}<class><shell 2 digits><insert 2 digits><N|W|X|Y|Z>, e.g. M83723/{sheet}R2255N.");
         string cls = m.Groups[2].Value, shell = m.Groups[3].Value, ins = m.Groups[4].Value, pos = m.Groups[5].Value;
-        f.Add(new($"M83723/{sheet}", "Slash Sheet", $"Series I (bayonet) - {info.desc}", $"{info.rev}; CANCELLED 26 Apr 1989 - procure as {info.ms} of MIL-C-26482"));
+        f.Add(new($"M83723/{sheet}", "Slash Sheet", $"Series I (bayonet) - {info.desc}", sheet == "37" ? $"{info.rev}; inactive for new design as of 25 May 1993" : info.ms == "no replacement" ? $"{info.rev}; CANCELLED 26 Apr 1989 without replacement" : $"{info.rev}; CANCELLED 26 Apr 1989 - procure as {info.ms} of MIL-C-26482"));
         f.Add(new(cls, "Class", cls switch
         {
             "A" => "A - aluminum alloy", "R" => "R - aluminum alloy", "G" => "G - corrosion resistant steel",
@@ -979,7 +989,7 @@ public static class PartNumberDecoder
         if (!info.classes.Contains(cls)) warn.Add($"class {cls} is not on {info.rev} (classes {info.classes}); it may come from an earlier revision");
         var sz = int.Parse(shell);
         f.Add(new(shell, "Shell Size", $"Shell size {sz}"));
-        if (sz < info.minShell || sz > 24 || sz % 2 == 1) warn.Add($"shell {sz} is not in the {info.rev} dimension table (shells {info.minShell}-24)");
+        if (sz < info.minShell || sz > (info.desc.Contains("prewired") ? 8 : 24) || sz % 2 == 1) warn.Add($"shell {sz} is not in the {info.rev} dimension table (shells {info.minShell}-24)");
         var c = ConnectorLookup?.Invoke(pn);
         if (c != null) f.Add(new(ins, "Insert Arrangement", $"{c.InsertArrangement}: {c.ContactCount} contacts, size {c.ContactSize}", "MIL-STD-1669A"));
         else

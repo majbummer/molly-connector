@@ -29,8 +29,10 @@ ARR = J["arrangements"]
 print("1669 table keys:", sorted({k for a in ARR for k in a}), "| flags:", collections.Counter((a.get("inactive"), a.get("cancelled"), a.get("status")) for a in ARR))
 S8, S10 = [8, 10, 12, 14, 16, 18, 20, 22, 24], [10, 12, 14, 16, 18, 20, 22, 24]
 PL = [2, 4, 6, 8, 9, 10, 11, 12]; SK = [1, 3, 5, 7]
-def D(rev, ctype, style, mount, g, cls, shells, mates, ms, extra=""):
-    return dict(rev=rev, ctype=ctype, style=style, mount=mount, gender=g, classes=cls, shells=shells, mates=mates, ms=ms, extra=extra)
+def D(rev, ctype, style, mount, g, cls, shells, mates, ms, extra="", cancel=None):
+    return dict(rev=rev, ctype=ctype, style=style, mount=mount, gender=g, classes=cls, shells=shells, mates=mates, ms=ms, extra=extra, cancel=cancel)
+PW = "Prewired: contacts and leads furnished assembled. Rear hardware per MIL-C-83723/15 or /16. Shell size 8 with inserts 8-2, 8-3 and 8-4 only. "
+PW47 = "Prewired: contacts and leads furnished assembled; RFI spring strip with at least six fingers per inch. Rear hardware per MIL-C-83723/47. Shell size 8 with inserts 8-2, 8-3 and 8-4 only. "
 RH = "Rear hardware per MIL-C-83723/15, /16 or Air Force drawing 7045704 must be used; the assembly must include a backshell for moisture sealing. "
 SHEETS = {
     1: D("/1B (1 Oct 1975)", "Receptacle", "Narrow flange mount receptacle", "Flange", "S", "AGR", S8, [14, 42], "MS3470", RH),
@@ -47,6 +49,16 @@ SHEETS = {
     12: D("/12B (1 Oct 1975)", "Receptacle", "Single hole mount receptacle, solder", "Jam nut", "P", "H", S10, [], "MS3449", "O-ring furnished with the connector. "),
     13: D("/13B (1 Oct 1975)", "Plug", "Straight plug", "Cable", "S", "AGR", S8, [2, 4, 6, 8], "MS3476", RH + "Also mates with the class H solder receptacles MIL-C-83723/9 to /12. "),
     14: D("/14B (1 Oct 1975)", "Plug", "Straight plug", "Cable", "P", "AGR", S8, [1, 3, 5, 7], "MS3476", RH),
+    36: D("/36A (1 Oct 1975)", "Plug", "Straight plug, prewired", "Cable", "P", "AGR", [8], [39, 41], "", PW, cancel="CANCELLED 26 April 1989 without replacement."),
+    37: D("/37B w/Amendment 1 (1 Feb 2024)", "Plug", "Straight plug, prewired", "Cable", "S", "AGR", [8], [38, 40], "",
+          "Contacts and leads furnished assembled; contacts nonremovable. Rear hardware per MIL-DTL-83723/16, /23 and SAE-AS85049/31, /51, /52, /60 (as printed). ",
+          cancel="Inactive for new design as of 25 May 1993 (not cancelled)."),
+    38: D("/38A (1 Oct 1975)", "Receptacle", "Narrow flange mount receptacle, prewired", "Flange", "P", "AGR", [8], [37, 49], "", PW, cancel="CANCELLED 26 April 1989 without replacement."),
+    39: D("/39A (1 Oct 1975)", "Receptacle", "Narrow flange mount receptacle, prewired", "Flange", "S", "AGR", [8], [36, 48], "", PW, cancel="CANCELLED 26 April 1989 without replacement."),
+    40: D("/40A (1 Oct 1975)", "Receptacle", "Wide flange mount receptacle, prewired", "Flange", "P", "AGR", [8], [37, 49], "", PW, cancel="CANCELLED 26 April 1989 without replacement."),
+    41: D("/41A (1 Oct 1975)", "Receptacle", "Wide flange mount receptacle, prewired", "Flange", "S", "AGR", [8], [36, 48], "", PW, cancel="CANCELLED 26 April 1989 without replacement."),
+    48: D("/48A (1 Oct 1975)", "Plug", "Straight plug, RFI grounding, prewired", "Cable", "P", "AGR", [8], [39, 41], "", PW47, cancel="CANCELLED 26 April 1989 without replacement."),
+    49: D("/49A (1 Oct 1975)", "Plug", "Straight plug, RFI grounding, prewired", "Cable", "S", "AGR", [8], [38, 40], "", PW47, cancel="CANCELLED 26 April 1989 without replacement."),
     42: D("/42A (1 Oct 1975)", "Plug", "Straight plug, RFI grounding", "Cable", "P", "GR", S8, [1, 3, 5, 7], "MS3475",
           "Rear hardware per MIL-C-83723/47 must be used; RFI spring strip with at least six fingers per inch. "),
     43: D("/43A (1 Oct 1975)", "Plug", "Straight plug, RFI grounding", "Cable", "S", "GR", S8, [2, 4, 6, 8], "MS3475",
@@ -60,6 +72,7 @@ rows = []; SKIP = collections.Counter()
 for sh, S in SHEETS.items():
     for a in ARR:
         if a["shell"] not in S["shells"]: continue
+        if S["shells"] == [8] and a["arrangement"] not in ("8-2", "8-3", "8-4"): continue
         if cancelled(a): SKIP["cancelled"] += 1; continue
         if not a.get("contacts"): SKIP["no contacts"] += 1; continue
         sizes = [c["size"] for c in a["contacts"]]
@@ -72,13 +85,13 @@ for sh, S in SHEETS.items():
                 rows.append(dict(part_number=pn, spec="MIL-DTL-83723", series="Series I", prefix=f"M83723/{sh:02d}", connector_type=S["ctype"],
                     shell_style=S["style"], mounting_type=S["mount"], insert_arrangement=a["arrangement"], contact_size=", ".join(dict.fromkeys(sizes)),
                     contact_type=S["gender"], contact_count=a["total"], shell_size_letter=str(a["shell"]), shell_size_numeric=f"{a['shell']:02d}", keying=pos,
-                    **{"class": cls}, shell_material=mat, shell_plating=None, termination_type="Solder" if cls == "H" else "Crimp",
+                    **{"class": cls}, shell_material=mat, shell_plating=None, termination_type="Solder" if cls == "H" else ("Prewired leads" if "prewired" in S["style"] else "Crimp"),
                     environment_type="Environment Resisting", shielding="RFI grounding spring" if sh in (42, 43) else None, mating_connectors=None,
                     compatible_contact_sizes=", ".join(dict.fromkeys(sizes)),
                     notes=(f"Series I, bayonet coupling (MIL-C-26482 style). {CLSDESC[cls]}. Arrangement {a['arrangement']}: {bd} (MIL-STD-1669A)"
                            + (", inactive for new design" if a.get("inactive") else "") + f". Insert position {pos}{' (normal)' if pos == 'N' else ''}. " + S["extra"]
-                           + f"CANCELLED 26 April 1989 (MIL-C-83723{S['rev'].split(' ')[0]} Notice 2): future procurement under {S['ms']} of MIL-C-26482."),
-                    verified_source=f"MIL-C-83723{S['rev']} (ASSIST scan) + MIL-STD-1669A w/Change 2 arrangements",
+                           + (S["cancel"] if S.get("cancel") else f"CANCELLED 26 April 1989 (MIL-C-83723{S['rev'].split(' ')[0]} Notice 2): future procurement under {S['ms']} of MIL-C-26482.")),
+                    verified_source=f"MIL-{'DTL' if sh == 37 else 'C'}-83723{S['rev']} ({'ASSIST' if sh == 37 else 'ASSIST scan'}) + MIL-STD-1669A w/Change 2 arrangements",
                     _sh=sh, _key=(cls, a["shell"], a["insert"], pos)))
 assert len({r["part_number"] for r in rows}) == len(rows)
 idx = {(r["_sh"], r["_key"]): r["part_number"] for r in rows}
@@ -90,8 +103,8 @@ print(f"{'APPLY' if APPLY else 'DRY RUN'}: built {len(rows)}:", dict(collections
 db = sqlite3.connect(os.path.join(here, "..", "Data", "connectors.db"))
 built = {r["part_number"] for r in rows}
 key = lambda s: re.sub(r"[^A-Z0-9/]", "", s.upper())
-fl = {key(p) for (p,) in db.execute("select distinct pn from flis_pn_nsn where pn like 'M83723/0%' or pn like 'M83723/1%' or pn like 'M83723/4%'")}
-good = {p for p in fl if re.fullmatch(r"M83723/(0[1-9]|1[0-4]|4[23])[A-Z]\d{4}[A-Z]", p)}
+fl = {key(p) for (p,) in db.execute("select distinct pn from flis_pn_nsn where pn like 'M83723/0%' or pn like 'M83723/1%' or pn like 'M83723/3%' or pn like 'M83723/4%'")}
+good = {p for p in fl if re.fullmatch(r"M83723/(0[1-9]|1[0-4]|3[6-9]|4[0-389])[A-Z]\d{4}[A-Z]", p)}
 print(f"DLA FLIS well-formed /01-/14,/42,/43: {len(good)}; built: {len(good & built)}")
 miss = sorted(good - built); print("  not built:", len(miss), collections.Counter(p[7:10] for p in miss).most_common(20)); print("  ", miss[:60])
 for pn in ("M83723/13R2255N", "M83723/02R2255N", "M83723/09H1098N", "M83723/42R1626N"):

@@ -8,6 +8,8 @@ Build MIL-DTL-83723 Series II threaded-coupling connectors from the slash sheets
                 (figure 1 table skips shell 20, Detail B skips 28 and 32; every shell is in one of the two, so all are built)
   /21B w/Amd 4  receptacle, box mount, crimp socket contacts, classes A, G, R (no shell 22 in any table - not built)
   /22B w/Amd 4  receptacle, box mount, crimp pin contacts, classes A, G, R
+  /52B (1978)   plug, threaded self-locking, crimp pin, class K   - CANCELLED 26 Apr 1989, procure MS3459 of MIL-C-5015
+  /53B (2 May 1978) plug, threaded self-locking, crimp socket, class K - CANCELLED 7 Sep 2001, replaced by MS3459 of MIL-DTL-5015
   /23D w/Amd 3 (26 Jan 2024)  plug, crimp socket contacts, classes A, G, K, R
   /24C w/Amd 4 (26 Jan 2024)  plug, crimp pin contacts, classes A, G, K, R
 All: "Inactive for new design after 13 July 1976". Insert arrangements per MIL-STD-1651 (sheet requirement),
@@ -29,19 +31,25 @@ SHELLS = {"08": ("8S", "8S"), "10": ("10S", "10S"), "11": ("10SL", "11"), "12": 
 ALL = list(SHELLS)
 SHEETS = {
     17: dict(rev="/17B w/Amendment 4 (26 Jan 2024)", ctype="Receptacle", style="Cable connecting receptacle", mount="Cable", gender="S", classes="AGR",
-             shells=ALL, mates=[24], extra="Rear hardware per MIL-DTL-83723/27, /35 or /50 must be used for correct wire sealing. ", newdesign="SAE-AS34511"),
+             shells=ALL, mates=[24, 52], extra="Rear hardware per MIL-DTL-83723/27, /35 or /50 must be used for correct wire sealing. ", newdesign="SAE-AS34511"),
     18: dict(rev="/18B w/Amendment 4 (26 Jan 2024)", ctype="Receptacle", style="Cable connecting receptacle", mount="Cable", gender="P", classes="AGR",
-             shells=ALL, mates=[23], extra="Rear hardware per MIL-DTL-83723/27, /35 or /50 must be used for correct wire sealing. ", newdesign="SAE-AS34511"),
+             shells=ALL, mates=[23, 53], extra="Rear hardware per MIL-DTL-83723/27, /35 or /50 must be used for correct wire sealing. ", newdesign="SAE-AS34511"),
     19: dict(rev="/19C w/Amendment 4 (26 Jan 2024)", ctype="Receptacle", style="Wall mount receptacle", mount="Wall mount", gender="S", classes="AGKR",
-             shells=ALL, mates=[24], extra="Rear hardware per MIL-DTL-83723/27, /35 or /50 must be used for correct wire sealing. ", newdesign="SAE-AS34501"),
+             shells=ALL, mates=[24, 52], extra="Rear hardware per MIL-DTL-83723/27, /35 or /50 must be used for correct wire sealing. ", newdesign="SAE-AS34501"),
     20: dict(rev="/20C w/Amendment 4 (26 Jan 2024)", ctype="Receptacle", style="Wall mount receptacle", mount="Wall mount", gender="P", classes="AGKR",
-             shells=ALL, mates=[23], extra="Rear hardware per MIL-DTL-83723/27, /35 or /50 must be used for correct wire sealing. ", newdesign="SAE-AS34501"),
+             shells=ALL, mates=[23, 53], extra="Rear hardware per MIL-DTL-83723/27, /35 or /50 must be used for correct wire sealing. ", newdesign="SAE-AS34501"),
     21: dict(rev="/21B w/Amendment 4 (26 Jan 2024)", ctype="Receptacle", style="Receptacle, box mount", mount="Box mount", gender="S", classes="AGR",
-             shells=[s for s in ALL if s != "22"], mates=[24], extra="", newdesign="SAE-AS34521"),
+             shells=[s for s in ALL if s != "22"], mates=[24, 52], extra="", newdesign="SAE-AS34521"),
     22: dict(rev="/22B w/Amendment 4 (26 Jan 2024)", ctype="Receptacle", style="Receptacle, box mount", mount="Box mount", gender="P", classes="AGR",
-             shells=ALL, mates=[23], extra="", newdesign="SAE-AS34521"),
+             shells=ALL, mates=[23, 53], extra="", newdesign="SAE-AS34521"),
     23: dict(rev="/23D w/Amendment 3 (26 Jan 2024)", ctype="Plug", style="Straight plug", mount="Cable", gender="S", classes="AGKR", shells=ALL, mates=[18, 20, 22],
              newdesign="SAE-AS34561", extra="Also mates with SAE-AS31421. Rear hardware per MIL-DTL-83723/27, /35 or /50 must be used for correct wire sealing. "),
+    52: dict(rev="/52B (1978)", ctype="Plug", style="Straight plug, self-locking", mount="Cable", gender="P", classes="K", shells=ALL, mates=[17, 19, 21],
+             newdesign="", cancel="CANCELLED 26 April 1989 (Notice 1): future procurement under MS3459 of MIL-C-5015. ",
+             extra="Threaded coupling, self-locking. Rear hardware per MIL-C-83723/27, /35 or /50 must be used for correct wire sealing. "),
+    53: dict(rev="/53B (2 May 1978)", ctype="Plug", style="Straight plug, self-locking", mount="Cable", gender="S", classes="K", shells=ALL, mates=[18, 20, 22],
+             newdesign="", cancel="CANCELLED 7 September 2001 (Notice 2): replaced by MS3459 of MIL-DTL-5015. ",
+             extra="Threaded coupling, self-locking. Also mates with MIL-C-83723/25 and /26 (per the sheet). Rear hardware per MIL-C-83723/27, /35 or /50 must be used for correct wire sealing. "),
     24: dict(rev="/24C w/Amendment 4 (26 Jan 2024)", ctype="Plug", style="Straight plug", mount="Cable", gender="P", classes="AGKR", shells=ALL, mates=[17, 19, 21],
              newdesign="SAE-AS34561", extra="Rear hardware per MIL-DTL-83723/27, /35 or /50 must be used for correct wire sealing. "),
 }
@@ -83,9 +91,9 @@ for sh, S in SHEETS.items():
                         shielding=None, mating_connectors=None, compatible_contact_sizes=", ".join(dict.fromkeys(sizes)),
                         notes=(f"Series II, threaded coupling. Shell code {code} = SAE-AS50151 shell {SHELLS[code][0]}. Arrangement {k}: {breakdown} (MIL-STD-1651B)"
                                + (f", {status}" if status != "active" else "") + f". Polarizing position {pos}{' (normal)' if pos == 'N' else ''}. "
-                               + S["extra"] + f"Inactive for new design after 13 July 1976 (use {S['newdesign']} and SAE-AS50151). "
-                               + "Qualification not required; first article inspection when specified in the contract."),
-                        verified_source=f"MIL-DTL-83723{S['rev']} + MIL-STD-1651B w/Change 2 arrangements",
+                               + S["extra"] + (S["cancel"] if S.get("cancel") else f"Inactive for new design after 13 July 1976 (use {S['newdesign']} and SAE-AS50151). ")
+                               + ("" if S.get("cancel") else "Qualification not required; first article inspection when specified in the contract.")),
+                        verified_source=f"MIL-{'C' if S.get('cancel') else 'DTL'}-83723{S['rev']} + MIL-STD-1651B w/Change 2 arrangements",
                         _sh=sh, _key=(cls, code, n, pos)))
 assert len({r["part_number"] for r in rows}) == len(rows)
 idx = {(r["_sh"], r["_key"]): r["part_number"] for r in rows}
@@ -99,8 +107,8 @@ db = sqlite3.connect(os.path.join(here, "..", "Data", "connectors.db"))
 built = {r["part_number"] for r in rows}
 try:
     key = lambda s: re.sub(r"[^A-Z0-9/]", "", s.upper())
-    fl = {key(p) for (p,) in db.execute("select distinct pn from flis_pn_nsn where family='m83723' and (pn like 'M83723/1%' or pn like 'M83723/2%')")}
-    good = {p for p in fl if re.fullmatch(r"M83723/(1[789]|2[0-4])[A-Z]\d{4}[A-Z0-9]", p)}
+    fl = {key(p) for (p,) in db.execute("select distinct pn from flis_pn_nsn where family='m83723' and (pn like 'M83723/1%' or pn like 'M83723/2%' or pn like 'M83723/5%')")}
+    good = {p for p in fl if re.fullmatch(r"M83723/(1[789]|2[0-4]|5[23])[A-Z]\d{4}[A-Z0-9]", p)}
     print(f"DLA FLIS part numbers on /17-/24: {len(fl)} (well-formed {len(good)}); built here: {len(good & built)}")
     miss = sorted(good - built)
     print("  well-formed FLIS numbers NOT built:", len(miss), miss[:40])
