@@ -111,21 +111,23 @@ public static class PartNumberDecoder
     {
         // MIL-DTL-38999M w/Amd 2, 1.3b: D38999/<sheet><class><shell letter><arrangement><contact><polarization>  e.g. D38999/20WJ30PN
         var fields = new List<DecodedField>();
-        var m = System.Text.RegularExpressions.Regex.Match(pn, @"^D38999/(\d{2})([A-Z])([A-Z])(\d{1,3})([A-Z])([A-Z])$");
+        // MIL-DTL-38999N w/Amd 2, 1.3b: double character classes (AA, AB) take a trailing hyphen, e.g. D38999/20AA-J35PN
+        var m = System.Text.RegularExpressions.Regex.Match(pn, @"^D38999/(\d{2})(AA-|AB-|[A-Z])([A-Z])(\d{1,3})([A-Z])([A-Z])$");
         if (!m.Success)
             return new DecodeResult(pn, "MIL-DTL-38999", "MIL-DTL-38999 Series III / IV", fields,
                 "Does not follow the pattern D38999/<sheet><class><shell letter><arrangement><contact><polarization>, e.g. D38999/20WJ30PN. "
                 + "The polarization letter is required, including N for normal.");
-        string sheet = m.Groups[1].Value, cls = m.Groups[2].Value, sl = m.Groups[3].Value, arr = m.Groups[4].Value, ct = m.Groups[5].Value, key = m.Groups[6].Value;
+        string sheet = m.Groups[1].Value, cls = m.Groups[2].Value.TrimEnd('-'), sl = m.Groups[3].Value, arr = m.Groups[4].Value, ct = m.Groups[5].Value, key = m.Groups[6].Value;
         bool s4 = sheet.StartsWith("4");
         var warn = new List<string>();
         fields.Add(new($"D38999/{sheet}", "Slash Sheet / Shell Style", D38999ShellStyle(sheet), s4 ? "Series IV (breech coupling)" : "Series III (threaded coupling)"));
-        fields.Add(new(cls, "Class", D38999Class(cls), "MIL-DTL-38999M table II"));
-        if (!"CFGHJKLMNRSTWYZ".Contains(cls)) warn.Add($"class {cls} is not a series III / IV class");
+        fields.Add(new(cls, "Class", D38999Class(cls), "MIL-DTL-38999N table II"));
+        if (cls.Length > 1 ? cls is not ("AA" or "AB") : !"CFGHJKLMNRSTVWYZ".Contains(cls)) warn.Add($"class {cls} is not a series III / IV class");
+        if (cls is "V" or "AA" or "AB") warn.Add($"class {cls} was added in MIL-DTL-38999N and is not approved for NAVAIR use (table II note 4)");
         if (sheet is "21" or "23" or "25" or "27" && !"HNY".Contains(cls)) warn.Add($"/{sheet} is a hermetic receptacle - class should be H, N or Y");
         if (sheet is not ("21" or "23" or "25" or "27") && "HNY".Contains(cls)) warn.Add($"class {cls} is a hermetic class, /{sheet} is not a hermetic sheet");
         var shell = D38999LetterToNumeric(sl);
-        fields.Add(new(sl, "Shell Size", shell == "?" ? "Not a shell size letter (A-H, J)" : $"Shell size {int.Parse(shell)}", "MIL-DTL-38999M table I"));
+        fields.Add(new(sl, "Shell Size", shell == "?" ? "Not a shell size letter (A-H, J)" : $"Shell size {int.Parse(shell)}", "MIL-DTL-38999N table I"));
         if (shell == "?") warn.Add($"shell letter {sl} is not A-H or J");
         fields.Add(new(arr, "Insert Arrangement", shell == "?" ? arr : $"Arrangement {int.Parse(shell)}-{arr}", "MIL-STD-1560"));
         fields.Add(new(ct, "Contact Style", ct switch
@@ -135,8 +137,8 @@ public static class PartNumberDecoder
             "Z" => "Socket with eyelet (hermetic only)", "C" => "Pin, feed-thru (hermetic only)", "D" => "Socket, feed-thru (hermetic only)",
             "R" => "Pin, rhodium plating", "M" => "Socket, rhodium plating", "G" => "Pin, heavy gold plating", "U" => "Socket, heavy gold plating",
             _ => "Not a MIL-DTL-38999 contact style"
-        }, "MIL-DTL-38999M 1.4.2"));
-        fields.Add(new(key, "Polarization", D38999Keying(key, s4), s4 ? "MIL-DTL-38999M figure 7" : "MIL-DTL-38999M figure 6"));
+        }, "MIL-DTL-38999N 1.4.2"));
+        fields.Add(new(key, "Polarization", D38999Keying(key, s4), s4 ? "MIL-DTL-38999N figure 7" : "MIL-DTL-38999N figure 6"));
         if (s4 ? !"NABCDKLMR".Contains(key) : !"NABCDE".Contains(key)) warn.Add($"polarization {key} is not a series {(s4 ? "IV" : "III")} position");
         return new DecodeResult(pn, "MIL-DTL-38999", $"MIL-DTL-38999 Series {(s4 ? "IV" : "III")}", fields,
             warn.Count > 0 ? "Check this part number: " + string.Join("; ", warn) + "." : null);
@@ -757,9 +759,10 @@ public static class PartNumberDecoder
             "T" => "Nickel fluorocarbon polymer, conductive, -65 to +175 C",
             "U" => "Bright cadmium, higher corrosion requirement, -65 to +150 C",
             "Z" => "Zinc nickel, conductive, -65 to +175 C",
+            "V" => "Tin-zinc, conductive, -65 to +175 C (added in MIL-DTL-38999N; not approved for NAVAIR)",
             _ => "Unknown finish"
         }));
-        if ("ABCDEFNLRTUZ".IndexOf(fin) < 0) warn.Add($"finish {fin} is not a Series I/II finish");
+        if ("ABCDEFNLRTUVZ".IndexOf(fin) < 0) warn.Add($"finish {fin} is not a Series I/II finish");
 
         fields.Add(new(ins, "Insert Arrangement", $"Arrangement {shell}-{ins}", "Contact layout per MIL-STD-1560"));
 
@@ -1778,7 +1781,7 @@ public static class PartNumberDecoder
 
     private static string D38999Class(string cls) => cls switch
     {
-        // MIL-DTL-38999M w/Amd 2, table II
+        // MIL-DTL-38999N w/Amd 2, table II (V, AA, AB added in revision N)
         "C" => "C - aluminum, anodic (nonconductive), -65 to +200 C",
         "F" => "F - aluminum, electroless nickel, -65 to +200 C",
         "G" => "G - aluminum, electroless nickel, space grade, -65 to +200 C",
@@ -1794,6 +1797,9 @@ public static class PartNumberDecoder
         "W" => "W - aluminum, olive drab cadmium, -65 to +175 C",
         "Y" => "Y - hermetic, corrosion resistant steel, passivated, -65 to +200 C",
         "Z" => "Z - aluminum, zinc-nickel, -65 to +175 C",
+        "V" => "V - aluminum, tin-zinc, conductive, -65 to +175 C (added in revision N; not approved for NAVAIR)",
+        "AA" => "AA - aluminum, tri-nickel alloy, conductive plating, -65 to +200 C (added in revision N; not approved for NAVAIR)",
+        "AB" => "AB - aluminum, tin-zinc, higher performance variant of class V, -65 to +175 C (added in revision N; not approved for NAVAIR)",
         _ => $"Class {cls} - not a series III / IV class"
     };
 
