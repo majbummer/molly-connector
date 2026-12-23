@@ -51,6 +51,7 @@ public static class PartNumberDecoder
             _ when MolexRx.IsMatch(pn) => DecodeMolex(pn),
             _ when SamtecRx.IsMatch(pn) => DecodeSamtec(pn),
             _ when pn.Length > 7 && MS38999Sheets.ContainsKey(pn[..7]) => DecodeMS274xx(pn, pn[..7]),
+            _ when pn.StartsWith("M27500") => DecodeM27500(pn),
             _ when System.Text.RegularExpressions.Regex.IsMatch(pn, @"^MS(2002[6-9]|2733[4-7])") => DecodeMS27599(pn),
             _ when pn.StartsWith("MS3110")  => DecodeMS26482(pn, "MS3110"),
             _ when pn.StartsWith("MS3111")  => DecodeMS26482(pn, "MS3111"),
@@ -840,6 +841,158 @@ public static class PartNumberDecoder
         if ((shn == 8 || shn == 9) && pos is "B" or "C") w.Add($"shell {sh} has alternate positions A and D only (figure 7)");
         w.Add($"MIL-DTL-27599 is inactive for new design (7 Dec 1998); intermateable with MIL-DTL-38999 series {info.ser}");
         return new DecodeResult(pn, "MIL-DTL-27599", $"MIL-DTL-27599 Series {info.ser}", f, "Note: " + string.Join("; ", w) + ".");
+    }
+
+
+    // MIL-DTL-27500H w/Amd 1, 6.3: M27500<ident/coverage><size><basic wire symbol><no. of wires><shield><jacket>  e.g. M27500-22SD3T23
+    private static readonly Dictionary<string, string> M27500Wire = new() { ["A"]="MIL-W-5086/1", ["AA"]="MIL-W-5086/5", ["AB"]="MIL-W-5086/6", ["AD"]="MIL-W-5086/7", ["B"]="MIL-W-5086/2", ["C"]="MIL-W-5086/3", ["CA"]="MIL-W-22759/13", ["CB"]="MIL-W-22759/14", ["CC"]="MIL-W-22759/15", ["E"]="MIL-W-22759/2", ["EA"]="MIL-W-22759/1", ["F"]="MIL-W-8777, MS27110", ["H"]="MIL-W-8777, MS25471", ["JA"]="MIL-W-25038/1", ["JB"]="MIL-W-22759/28", ["JC"]="MIL-W-22759/29", ["JD"]="MIL-W-22759/30", ["JE"]="MIL-W-22759/31", ["JF"]="MIL-W-25038/3", ["LE"]="MIL-W-22759/9", ["LH"]="MIL-W-22759/10", ["MD"]="MIL-W-81044/5", ["ME"]="MIL-W-81044/6", ["MF"]="MIL-W-81044/7", ["MG"]="MIL-W-81044/8", ["MH"]="MIL-W-81044/9", ["MJ"]="MIL-W-81044/10", ["MK"]="MIL-W-81044/11", ["ML"]="MIL-W-81044/12", ["MM"]="MIL-W-81044/13", ["MR"]="MIL-W-81381/7", ["MS"]="MIL-W-81381/8", ["MT"]="MIL-W-81381/9", ["MV"]="MIL-W-81381/10", ["MW"]="MIL-W-81381/11", ["MY"]="MIL-W-81381/12", ["NA"]="MIL-W-81381/13", ["NB"]="MIL-W-81381/14", ["NE"]="MIL-W-81381/17", ["NF"]="MIL-W-81381/18", ["NG"]="MIL-W-81381/19", ["NH"]="MIL-W-81381/20", ["NK"]="MIL-W-81381/21", ["NL"]="MIL-W-81381/22", ["P"]="MIL-W-5086/4", ["RA"]="MIL-W-22759/3", ["RB"]="MIL-W-22759/4", ["RC"]="MIL-W-22759/11", ["RE"]="MIL-W-22759/12", ["SA"]="MIL-W-22759/7", ["SB"]="MIL-W-22759/32", ["SC"]="MIL-W-22759/33", ["SD"]="MIL-W-22759/34", ["SE"]="MIL-W-22759/35", ["SM"]="MIL-W-22759/41", ["SN"]="MIL-W-22759/42", ["SP"]="MIL-W-22759/43", ["SR"]="MIL-W-22759/44", ["SS"]="MIL-W-22759/45", ["ST"]="MIL-W-22759/46", ["TA"]="MIL-W-22759/8", ["TE"]="MIL-W-22759/16", ["TF"]="MIL-W-22759/17", ["TG"]="MIL-W-22759/18", ["TH"]="MIL-W-22759/19", ["TK"]="MIL-W-22759/20", ["TL"]="MIL-W-22759/21", ["TM"]="MIL-W-22759/22", ["TN"]="MIL-W-22759/23", ["VA"]="MIL-W-22759/5", ["WA"]="MIL-W-22759/6", ["WB"]="MIL-W-22759/80", ["WC"]="MIL-W-22759/81", ["WE"]="MIL-W-22759/82", ["WF"]="MIL-W-22759/83", ["WG"]="MIL-W-22759/84", ["WH"]="MIL-W-22759/85", ["WJ"]="MIL-W-22759/86", ["WK"]="MIL-W-22759/87", ["WL"]="MIL-W-22759/88", ["WM"]="MIL-W-22759/89", ["WN"]="MIL-W-22759/90", ["WP"]="MIL-W-22759/91", ["WR"]="MIL-W-22759/92" };
+    // last MIL revision temperature ratings for the basic wires transcribed on the Reference page (wire tab), and their sizes
+    private static readonly Dictionary<string, (int temp, string sizes)> M27500WireRef = new()
+    {
+        ["RC"] = (200, "28-8"), ["RE"] = (260, "28-8"), ["TE"] = (150, "24-4"), ["SB"] = (150, "30-12"), ["SC"] = (200, "30-20"),
+        ["SD"] = (150, "24-1"), ["SM"] = (200, "26-1"), ["SN"] = (200, "26-20"), ["SP"] = (200, "26-1"), ["SR"] = (200, "28-12"),
+        ["SS"] = (200, "28-12"), ["ST"] = (200, "28-20"), ["WJ"] = (200, "26-1"), ["WK"] = (260, "26-1"), ["WL"] = (150, "26-1"),
+        ["WM"] = (200, "26-20"), ["WN"] = (260, "26-20"), ["WP"] = (200, "26-10"), ["WR"] = (260, "26-10"),
+    };
+    // table XI: symbols used in MIL-C-27500 before revision H and what replaced them
+    private static readonly Dictionary<string, string> M27500Former = new()
+    {
+        ["D"] = "EA (MIL-W-22759/1; was MIL-W-7139 class I)", ["V"] = "VA (MIL-W-22759/5; was MS17411)", ["W"] = "WA (MIL-W-22759/6; was MS17412)",
+        ["S"] = "SA (MIL-W-22759/7; was MS18000)", ["T"] = "TA (MIL-W-22759/8; was MS18001)", ["LC"] = "JB (MIL-W-22759/28; was MS18104)",
+        ["LD"] = "JC (MIL-W-22759/29; was MS18105)", ["LA"] = "LE (MIL-W-22759/9; was MS18113)", ["LB"] = "LH (MIL-W-22759/10; was MS18114)",
+        ["R"] = "RC (MIL-W-22759/11; was MS21985)", ["L"] = "RE (MIL-W-22759/12; was MS21986)", ["K"] = "RE (MIL-W-22759/12; was MS24284 or MIL-W-27300)",
+        ["J"] = "JA (MIL-W-25038/1; was MS27125)", ["M"] = "ME (MIL-W-81044/6; was MIL-W-81044/1)", ["MA"] = "ME (MIL-W-81044/6; was MIL-W-81044/2)",
+        ["MB"] = "ML (MIL-W-81044/12; was MIL-W-81044/3)", ["MC"] = "ML (MIL-W-81044/12; was MIL-W-81044/4)", ["MN"] = "MH (MIL-W-81044/9; was MIL-W-81044/14)",
+        ["MP"] = "MJ (MIL-W-81044/10; was MIL-W-81044/15)", ["BA"] = "MW (MIL-W-81381/11; was MIL-W-81044/16)", ["BB"] = "NA (MIL-W-81381/13; was MIL-W-81044/17)",
+        ["BC"] = "MR (MIL-W-81381/7; was MIL-W-81044/18)", ["BE"] = "MT (MIL-W-81381/9; was MIL-W-81044/19)", ["BF"] = "MW (MIL-W-81381/11) or ME (MIL-W-81044/6); was MIL-W-81044/20",
+        ["BG"] = "MW (MIL-W-81381/11; was MIL-W-81044/21)", ["BH"] = "NA (MIL-W-81381/13; was MIL-W-81044/22)", ["BJ"] = "RE (MIL-W-22759/12; was MIL-W-81044/23)",
+        ["BK"] = "TN (MIL-W-22759/23; was MIL-W-81044/24)", ["BL"] = "MR (MIL-W-81381/7) or ML (MIL-W-81044/12, per amendment 1); was MIL-W-81044/25",
+        ["BM"] = "ML (MIL-W-81044/12) or MR (MIL-W-81381/7); was MIL-W-81044/26", ["BN"] = "RC (MIL-W-22759/11) or MH (MIL-W-81044/9); was MIL-W-81044/27",
+        ["BP"] = "RE (MIL-W-22759/12; was MIL-W-81044/28)", ["BR"] = "TN (MIL-W-22759/23; was MIL-W-81044/29)",
+        ["Y"] = "MW (MIL-W-81381/11) or MR (MIL-W-81381/7); was MIL-W-81381/1", ["YA"] = "MY (MIL-W-81381/12; was MIL-W-81381/2)",
+        ["YB"] = "MS (MIL-W-81381/8; was MIL-W-81381/3)", ["YC"] = "MW (MIL-W-81381/11; was MIL-W-81381/4)", ["N"] = "MY (MIL-W-81381/12) or RB (MIL-W-22759/4); was MS90294",
+        ["TT"] = "no replacement (was MIL-W-22759/24)", ["TP"] = "no replacement (was MIL-W-22759/25)", ["TR"] = "no replacement (was MIL-W-22759/26)",
+        ["TS"] = "no replacement (was MIL-W-22759/27)", ["SF"] = "no replacement (was MIL-W-22759/36)", ["SG"] = "no replacement (was MIL-W-22759/37)",
+        ["SJ"] = "no replacement (was MIL-W-22759/38)", ["SK"] = "no replacement (was MIL-W-22759/39)", ["SL"] = "no replacement (was MIL-W-22759/40)",
+    };
+    private static DecodeResult DecodeM27500(string pn)
+    {
+        const string spec = "MIL-DTL-27500", fam = "MIL-DTL-27500 cable (now NEMA WC 27500)";
+        var f = new List<DecodedField> { new("M27500", "Specification", "MIL-DTL-27500 power and special purpose cable, shielded and unshielded", "MIL-DTL-27500H (10 Dec 1997) w/Amendment 1 (26 Nov 1999)") };
+        var m = System.Text.RegularExpressions.Regex.Match(pn[6..], @"^([-A-Z])(\d{1,2})([A-Z]{1,2}?)(\d{1,2})([A-Z*#])(\d{2})$");
+        if (!m.Success)
+            return new DecodeResult(pn, spec, fam, f, "Does not follow M27500<ident><size><wire symbol><number of wires><shield><jacket>, e.g. M27500-22SD3T23 (MIL-DTL-27500H 6.3).");
+        var w = new List<string>();
+        string id = m.Groups[1].Value, sz = m.Groups[2].Value, sym = m.Groups[3].Value, nw = m.Groups[4].Value, sh = m.Groups[5].Value, jk = m.Groups[6].Value;
+        int size = int.Parse(sz), n = int.Parse(nw), jn = int.Parse(jk);
+        bool c90 = "CHDJEMNRT".Contains(id);
+        string method = id switch
+        {
+            "-" or "C" => "preferred method, table III A (white with colored stripes)", "F" or "H" => "preferred method, table III B",
+            "A" or "D" => "optional method A, table III A (solid colors)", "G" or "J" => "optional method A, table III B (solid colors)",
+            "B" or "E" => "optional method B, table III C (all wires one color showing wire size, with bands)",
+            "K" or "M" => "optional method C (all wires one solid color, with bands)", "L" or "N" => "optional method D (white or natural, with bands)",
+            "P" or "R" => "optional method E (white with a size-color stripe and bands; added by amendment 1)",
+            "S" or "T" => "optional method F (white with bands; added by amendment 1)", _ => ""
+        };
+        f.Add(new(id, "Wire Identification / Shield Coverage", method == "" ? $"{id} - not a MIL-DTL-27500H identification letter"
+            : $"{method}; {(c90 ? "90 percent minimum shield coverage" : "unshielded, or 85 percent minimum shield coverage")}", "MIL-DTL-27500H 1.2.1.1, 3.4"));
+        if (method == "") w.Add($"identification letter {id} is not in MIL-DTL-27500H 1.2.1.1");
+        f.Add(new(sz, "Conductor Size", $"{size} AWG (all wires in the cable are the same size)", "MIL-DTL-27500H 1.2.1.2"));
+        int wireTemp = 0;
+        if (M27500Wire.TryGetValue(sym, out var ws))
+        {
+            string extra = sym switch
+            {
+                "A" or "AA" or "AB" or "AD" or "P" => "; not for aerospace use", "B" or "C" => "; not for aerospace use; inactive for new design",
+                "MD" or "MG" or "MK" => "; inactive for new design", _ => ""
+            };
+            if (sym.Length == 2 && (sym[0] == 'W' && sym != "WA" || sym.StartsWith("MR") || sym.StartsWith("MS") || sym.StartsWith("MT") || sym.StartsWith("MV") || sym.StartsWith("MW") || sym.StartsWith("MY") || sym[0] == 'N'))
+                extra += "; not for Naval Air Systems Command use";
+            if (M27500WireRef.TryGetValue(sym, out var wr))
+            {
+                wireTemp = wr.temp; extra += $"; {wr.temp} C wire, sizes {wr.sizes} (construction on the Reference page, Wire tab)";
+                var parts = wr.sizes.Split('-'); int big = int.Parse(parts[0]), small = int.Parse(parts[1]);
+                if (size > big || size < small) w.Add($"{ws} lists sizes {wr.sizes} only");
+            }
+            if (sym is "SA" or "SB" or "SC" or "SE") extra += $"; in an earlier MIL-C-27500 revision {sym} meant MIL-W-22759/{(sym == "SA" ? "28" : sym == "SB" ? "29" : sym == "SC" ? "30" : "31")} (now {(sym == "SA" ? "JB" : sym == "SB" ? "JC" : sym == "SC" ? "JD" : "JE")}) - check the drawing date";
+            if (sym is "MR" or "MT") extra += $"; {sym} was also used for MIL-W-81044/{(sym == "MR" ? "30" : "31")}, cancelled with no replacement";
+            f.Add(new(sym, "Basic Wire", ws + extra, "MIL-DTL-27500H table I, table XI"));
+            if (sym is "A" or "AA" or "AB" or "AD" or "B" or "C" or "P")
+                w.Add($"for manned aerospace use 6.6.1 suggests {(sym switch { "A" => "ME", "AA" or "AD" => "CA", "AB" => "MM", "B" => "AA", "C" => "AB", _ => "no replacement" })} instead of {sym}");
+        }
+        else if (M27500Former.TryGetValue(sym, out var fr))
+        {
+            f.Add(new(sym, "Basic Wire", $"{sym} - former symbol, not in MIL-DTL-27500H table I; replaced by {fr}", "MIL-DTL-27500H table XI"));
+            w.Add($"wire symbol {sym} is a superseded symbol (table XI) - replaced by {fr}");
+        }
+        else
+        {
+            f.Add(new(sym, "Basic Wire", $"{sym} - not in MIL-DTL-27500H table I (it may be a symbol added later in NEMA WC 27500, which is not on file)", "MIL-DTL-27500H table I"));
+            w.Add($"wire symbol {sym} is not in MIL-DTL-27500H table I");
+        }
+        f.Add(new(nw, "Number of Wires", n == 1 ? "1 wire (single shielded and/or jacketed)" : $"{n} wires, spirally laid", "MIL-DTL-27500H 1.2.1.4"));
+        if (n < 1 || n > 15) w.Add("cables have 1 to 15 wires");
+        if (n >= 10 && size < 12) w.Add("cables with 10 to 15 wires are limited to size 12 and smaller");
+        if (n > 1 && n <= 15)
+        {
+            string[] col = { "White", "Blue", "Orange", "Green", "Red", "Black", "Yellow", "Violet", "Gray", "Brown", "Blue/Blue", "Orange/Orange", "Green/Green", "Red/Red", "Black/Black" };
+            if (id is "-" or "C" or "A" or "D")
+                f.Add(new("", "Wire Colors", string.Join(", ", col.Take(n).Select((c, i) => $"{i + 1} {c}")) + (n > 10 ? " (double tracers above 10 wires)" : "")
+                    + (sym.Length > 0 && M27500Wire.TryGetValue(sym, out var sp) && sp.Contains("81381") ? "; on MIL-W-81381 wire, yellow is a brown stripe and brown is brown and white stripes" : ""), "MIL-DTL-27500H table III A"));
+        }
+        var shields = new Dictionary<char, (string mat, int t)>
+        {
+            ['T'] = ("Tin-coated copper, round", 150), ['S'] = ("Silver-coated copper, round", 200), ['N'] = ("Nickel-coated copper, round", 260),
+            ['F'] = ("Stainless steel, round", 400), ['C'] = ("Heavy nickel-coated copper, round", 400), ['M'] = ("Silver-coated high strength copper alloy, round", 200),
+            ['P'] = ("Nickel-coated high strength copper alloy, round", 260), ['G'] = ("Silver-coated copper, flat", 200), ['H'] = ("Silver-coated high strength copper alloy, flat", 200),
+            ['*'] = ("Nickel-coated copper, flat", 260), ['J'] = ("Tin-coated copper, flat", 150), ['E'] = ("Nickel-coated high strength copper alloy, flat", 260),
+            ['I'] = ("Nickel-chromium alloy, flat", 400),
+        };
+        var dbl = new Dictionary<char, char> { ['V'] = 'T', ['W'] = 'S', ['Y'] = 'N', ['Z'] = 'F', ['R'] = 'C', ['K'] = 'M', ['L'] = 'P', ['A'] = 'G', ['B'] = 'H', ['#'] = '*', ['D'] = 'J', ['X'] = 'E', ['Q'] = 'I' };
+        char sc = sh[0]; bool doubleSh = dbl.ContainsKey(sc); int shTemp = 999;
+        if (sc == 'U') f.Add(new(sh, "Shield", "U - no shield", "MIL-DTL-27500H table I A"));
+        else if (shields.TryGetValue(doubleSh ? dbl[sc] : sc, out var si))
+        {
+            shTemp = si.t;
+            f.Add(new(sh, "Shield", $"{(doubleSh ? "Two shields" : "One shield")}, {si.mat} ({si.t} C max for the shield material, information only)"
+                + (sc is 'I' or 'Q' ? "; intended for magnetic shielding" : "") + ("NFCYZREX".Contains(sc) ? "; corrosion resistant" : ""), "MIL-DTL-27500H table I A, 6.4"));
+        }
+        else { f.Add(new(sh, "Shield", $"{sh} - not in table I A")); w.Add($"shield letter {sh} is not in MIL-DTL-27500H table I A"); }
+        if (sc == 'U' && n < 2) w.Add("unshielded cables have 2 to 15 wires");
+        if (sc == 'U' && c90) w.Add($"identification letter {id} calls for 90 percent shield coverage on an unshielded cable");
+        var jackets = new Dictionary<int, (string mat, int t)>
+        {
+            [0] = ("No jacket", 999), [1] = ("Extruded white PVC", 90), [2] = ("Extruded clear polyamide (ASTM D4066)", 105), [3] = ("White polyamide braid with clear polyamide finisher over polyester tape", 105),
+            [4] = ("Polyester braid with high temperature finishers over polyester tape", 150), [5] = ("Extruded clear FEP", 200), [6] = ("Extruded or taped and heat sealed white PTFE", 260),
+            [7] = ("White PTFE-treated glass braid with PTFE finisher over presintered PTFE tape", 260), [8] = ("Crosslinked white extruded PVF2 (polyvinylidene fluoride)", 150),
+            [9] = ("Extruded white FEP", 200), [10] = ("Extruded clear PVF2", 125), [11] = ("Natural polyimide / clear FEP tape, heat sealed, FEP outer surface", 200),
+            [12] = ("Polyimide / FEP tape, heat sealed, polyimide outer surface", 200), [14] = ("Extruded white ETFE", 150), [15] = ("Extruded clear ETFE", 150),
+            [16] = ("Aromatic polyamide braid with high temperature finisher over presintered PTFE tape", 200), [17] = ("White extruded ECTFE", 150), [18] = ("Clear extruded ECTFE", 150),
+            [20] = ("Extruded white PFA", 260), [21] = ("Extruded clear PFA", 260), [22] = ("Polyimide / clear FEP tape, heat sealed, opaque polyimide outer surface", 200),
+            [23] = ("White crosslinked extruded modified ETFE (XLETFE)", 200), [24] = ("White PTFE tape over polyimide/FEP tape, heat sealed", 260),
+        };
+        bool dblJ = jn >= 51; int jb = dblJ ? jn - 50 : jn; int jTemp = 999;
+        if (jackets.TryGetValue(jb, out var ji) && (jn <= 24 || jn >= 51 && jn <= 74))
+        {
+            jTemp = ji.t;
+            string je = jb switch
+            {
+                1 => "; PVC is not for aerospace use", 2 => "; not for cables 0.251 in (6.38 mm) diameter or larger", 8 or 10 => "; not for cables 0.401 in (10.19 mm) diameter or larger",
+                11 or 12 => "; not for Naval Air Systems Command use", 17 or 18 => "; inactive for new design", _ => ""
+            };
+            if (jb == 24) je += "; table I B printed 200 C, amendment 1 changed it to 260 C";
+            f.Add(new(jk, "Jacket", jn == 0 ? "00 - no jacket" : $"{(dblJ ? "Two jackets (one between the shields, one outer)" : "One outer jacket")}, {ji.mat} ({ji.t} C max for the jacket material, information only){je}", "MIL-DTL-27500H table I B, amendment 1"));
+            if (jb is 17 or 18) w.Add($"jacket {jk} is inactive for new design");
+            if (jb == 1) w.Add("PVC jackets are not for aerospace use");
+        }
+        else { f.Add(new(jk, "Jacket", $"{jk} - not in table I B")); w.Add($"jacket code {jk} is not in MIL-DTL-27500H table I B"); }
+        if (dblJ && !doubleSh) w.Add($"double jacket {jk} goes with a double shield letter (1.2.1.6); {sh} is {(sc == 'U' ? "no shield" : "a single shield")}");
+        int cable = Math.Min(Math.Min(shTemp, jTemp), wireTemp == 0 ? 999 : wireTemp);
+        if (wireTemp > 0) f.Add(new("", "Cable Temperature Rating", $"{cable} C - the lowest of the basic wire, shield and jacket ratings", "MIL-DTL-27500H 3.8.12"));
+        else if (cable < 999) f.Add(new("", "Cable Temperature Rating", $"No higher than {cable} C (shield/jacket); the cable rating is the lowest of the basic wire, shield and jacket ratings", "MIL-DTL-27500H 3.8.12"));
+        w.Add("MIL-DTL-27500H was cancelled 16 Apr 2001; new purchases use NEMA WC 27500, which keeps the M27500 part numbers");
+        return new DecodeResult(pn, spec, fam, f, "Note: " + string.Join("; ", w) + ".");
     }
 
     private static DecodeResult DecodeMS26482(string pn, string prefix)
