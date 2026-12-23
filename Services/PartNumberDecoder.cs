@@ -942,10 +942,61 @@ public static class PartNumberDecoder
         return new DecodeResult(pn, "MIL-DTL-83723", "MIL-DTL-83723 Series II", f, string.Join(". ", warn.Select(w => char.ToUpper(w[0]) + w[1..])));
     }
 
+    // MIL-C-83723 Series I bayonet sheets (all cancelled 26 Apr 1989): last full revisions from ASSIST scans. Inserts per MIL-STD-1669.
+    private static readonly Dictionary<string, (string desc, string rev, string classes, string ms, int minShell)> M83723Series1 = new()
+    {
+        ["01"] = ("Receptacle, narrow flange mount, crimp socket contacts", "MIL-C-83723/1B", "A, G, R", "MS3470", 8),
+        ["02"] = ("Receptacle, narrow flange mount, crimp pin contacts", "MIL-C-83723/2B", "A, G, R", "MS3470", 8),
+        ["03"] = ("Receptacle, wide flange mount, crimp socket contacts", "MIL-C-83723/3B", "A, G, R", "MS3472", 10),
+        ["04"] = ("Receptacle, wide flange mount, crimp pin contacts", "MIL-C-83723/4B", "A, G, R", "MS3472", 10),
+        ["05"] = ("Receptacle, single hole mount, crimp socket contacts", "MIL-C-83723/5C", "A, G, R", "MS3474", 8),
+        ["06"] = ("Receptacle, single hole mount, crimp pin contacts", "MIL-C-83723/6C", "A, G, R", "MS3474", 8),
+        ["07"] = ("Receptacle, cable connecting, crimp socket contacts", "MIL-C-83723/7B", "A, G, R", "MS3471", 8),
+        ["08"] = ("Receptacle, cable connecting, crimp pin contacts", "MIL-C-83723/8B", "A, G, R", "MS3471", 8),
+        ["09"] = ("Receptacle, narrow flange mount, solder pin contacts", "MIL-C-83723/9B", "H", "MS3440", 10),
+        ["10"] = ("Receptacle, wide flange mount, solder pin contacts", "MIL-C-83723/10B", "H", "MS3442", 10),
+        ["11"] = ("Receptacle, solder flange mount, solder pin contacts", "MIL-C-83723/11B", "H", "MS3443", 10),
+        ["12"] = ("Receptacle, single hole mount, solder pin contacts", "MIL-C-83723/12B", "H", "MS3449", 10),
+        ["13"] = ("Plug, crimp socket contacts", "MIL-C-83723/13B", "A, G, R", "MS3476", 8),
+        ["14"] = ("Plug, crimp pin contacts", "MIL-C-83723/14B", "A, G, R", "MS3476", 8),
+        ["42"] = ("Plug, RFI grounding, crimp pin contacts", "MIL-C-83723/42A", "G, R", "MS3475", 8),
+        ["43"] = ("Plug, RFI grounding, crimp socket contacts", "MIL-C-83723/43A", "G, R", "MS3475", 8),
+    };
+    private static DecodeResult DecodeM83723Series1(string pn, string sheet)
+    {
+        var info = M83723Series1[sheet];
+        var f = new List<DecodedField>(); var warn = new List<string>();
+        var m = System.Text.RegularExpressions.Regex.Match(pn, @"^M83723/(\d{2})([A-Z])(\d{2})(\d{2})([NWXYZ])$");
+        if (!m.Success)
+            return new DecodeResult(pn, "MIL-DTL-83723", "MIL-C-83723 Series I", f, $"Does not follow M83723/{sheet}<class><shell 2 digits><insert 2 digits><N|W|X|Y|Z>, e.g. M83723/{sheet}R2255N.");
+        string cls = m.Groups[2].Value, shell = m.Groups[3].Value, ins = m.Groups[4].Value, pos = m.Groups[5].Value;
+        f.Add(new($"M83723/{sheet}", "Slash Sheet", $"Series I (bayonet) - {info.desc}", $"{info.rev}; CANCELLED 26 Apr 1989 - procure as {info.ms} of MIL-C-26482"));
+        f.Add(new(cls, "Class", cls switch
+        {
+            "A" => "A - aluminum alloy", "R" => "R - aluminum alloy", "G" => "G - corrosion resistant steel",
+            "H" => "H - cold rolled steel, solder contacts", _ => $"Class {cls}"
+        }, $"Classes on this sheet: {info.classes}"));
+        if (!info.classes.Contains(cls)) warn.Add($"class {cls} is not on {info.rev} (classes {info.classes}); it may come from an earlier revision");
+        var sz = int.Parse(shell);
+        f.Add(new(shell, "Shell Size", $"Shell size {sz}"));
+        if (sz < info.minShell || sz > 24 || sz % 2 == 1) warn.Add($"shell {sz} is not in the {info.rev} dimension table (shells {info.minShell}-24)");
+        var c = ConnectorLookup?.Invoke(pn);
+        if (c != null) f.Add(new(ins, "Insert Arrangement", $"{c.InsertArrangement}: {c.ContactCount} contacts, size {c.ContactSize}", "MIL-STD-1669A"));
+        else
+        {
+            f.Add(new(ins, "Insert Arrangement", $"Arrangement {sz}-{int.Parse(ins)}", "MIL-STD-1669"));
+            if (warn.Count == 0) warn.Add($"arrangement {sz}-{int.Parse(ins)} with position {pos} is not in MIL-STD-1669A");
+        }
+        f.Add(new(pos, "Insert Position", pos == "N" ? "Normal" : $"Alternate position {pos} (MIL-STD-1669)"));
+        warn.Add($"Decoded from {info.rev} and MIL-STD-1669A w/Change 2");
+        return new DecodeResult(pn, "MIL-DTL-83723", "MIL-C-83723 Series I", f, string.Join(". ", warn.Select(w => char.ToUpper(w[0]) + w[1..])));
+    }
+
     private static DecodeResult DecodeM83723(string pn)
     {
         var s2 = System.Text.RegularExpressions.Regex.Match(pn, @"^M83723/(\d{2})");
         if (s2.Success && M83723Series2.ContainsKey(s2.Groups[1].Value)) return DecodeM83723Series2(pn, s2.Groups[1].Value);
+        if (s2.Success && M83723Series1.ContainsKey(s2.Groups[1].Value)) return DecodeM83723Series1(pn, s2.Groups[1].Value);
         // MIL-DTL-83723G 3.7.1: M83723/<sheet><class><shell><insert 2 digits><position>   e.g. M83723/72W808N
         var fields = new List<DecodedField>();
         var m = System.Text.RegularExpressions.Regex.Match(pn, @"^M83723/(\d{2})([A-Z])(\d{1,2})(\d{2})([N1-9Y])$");
