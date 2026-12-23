@@ -989,7 +989,7 @@ public static class PartNumberDecoder
         if (!info.classes.Contains(cls)) warn.Add($"class {cls} is not on {info.rev} (classes {info.classes}); it may come from an earlier revision");
         var sz = int.Parse(shell);
         f.Add(new(shell, "Shell Size", $"Shell size {sz}"));
-        if (sz < info.minShell || sz > (info.desc.Contains("prewired") ? 8 : 24) || sz % 2 == 1) warn.Add($"shell {sz} is not in the {info.rev} dimension table (shells {info.minShell}-24)");
+        if (sz < info.minShell || sz > (info.desc.Contains("prewired") ? 8 : 24) || sz % 2 == 1) warn.Add($"shell {sz} is not in the {info.rev} dimension table ({(info.desc.Contains("prewired") ? "shell 8 only" : $"shells {info.minShell}-24")})");
         var c = ConnectorLookup?.Invoke(pn);
         if (c != null) f.Add(new(ins, "Insert Arrangement", $"{c.InsertArrangement}: {c.ContactCount} contacts, size {c.ContactSize}", "MIL-STD-1669A"));
         else
