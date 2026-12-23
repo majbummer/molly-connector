@@ -18,6 +18,7 @@ public class ConnectorPageModel : PageModel
     public List<ConnectorDB.Models.SeriesEquivalent> SeriesEquivalents { get; private set; } = new();
     public string FromPN { get; private set; } = "";
     public List<ConnectorService.QualifiedSource> QualifiedSources { get; private set; } = new();
+    public List<ConnectorService.NsnRow> Nsns { get; private set; } = new();
     public bool QplCovered { get; private set; }
     public (string Name, string Source)? Qpl { get; private set; }
     public List<dynamic> Backshells { get; private set; } = new();
@@ -49,6 +50,7 @@ public class ConnectorPageModel : PageModel
         SeriesEquivalents = result.seriesEquivalents;
         FromPN      = Request.Query["from"].ToString();
         Qpl = ConnectorDB.Services.ConnectorService.QplFor((string)Connector!.partNumber);
+        Nsns = _svc.GetNsns((string)Connector!.partNumber);
         QplCovered  = Qpl != null;
         Backshells = _svc.GetBackshellsFor((string)Connector!.partNumber, (string?)Connector.spec, (string?)Connector.series);
         if (QplCovered) QualifiedSources = _svc.GetQualifiedSources((string)Connector!.partNumber);

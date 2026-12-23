@@ -91,9 +91,14 @@ app.MapGet("/api/contacts/{partNumber}", (string partNumber, ConnectorService sv
 app.MapGet("/api/prefix-guide/{**pn}", (string pn, ConnectorService svc) =>
     Results.Ok(new { source = ConnectorService.PrefixGuideSource, matches = svc.MatchPrefixGuide(pn) }));
 
-app.MapGet("/api/decode/{partNumber}", (string partNumber) =>
+app.MapGet("/api/nsn/{**pn}", (string pn, ConnectorService svc) => Results.Ok(new { source = ConnectorService.FlisSource, nsns = svc.GetNsns(Uri.UnescapeDataString(pn).Trim().ToUpperInvariant()) }));
+
+app.MapGet("/api/decode/{partNumber}", (string partNumber, ConnectorService svc) =>
 {
     var result = PartNumberDecoder.Decode(Uri.UnescapeDataString(partNumber));
+    if (result is not null && result.Fields.Count > 0)
+        foreach (var n in svc.GetNsns(result.PartNumber))
+            result.Fields.Add(new PartNumberDecoder.DecodedField(n.Nsn, "NSN", n.Item.ToLowerInvariant(), ConnectorService.FlisSource));
     return result is null ? Results.NotFound() : Results.Ok(result);
 });
 

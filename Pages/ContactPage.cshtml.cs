@@ -8,6 +8,7 @@ namespace ConnectorDB.Pages;
 public class ContactPageModel : PageModel
 {
     private readonly ConnectorService _svc;
+    public List<(ConnectorService.NsnRow Nsn, List<ConnectorService.NsnRef> Refs)> Nsns { get; private set; } = new();
     public ContactPageModel(ConnectorService svc) => _svc = svc;
 
     public dynamic? Contact { get; private set; }
@@ -40,6 +41,7 @@ public class ContactPageModel : PageModel
         Equivalents = r.equivalents;
         ToolingRefs = r.toolingRefs;
         QplSources = _svc.GetContactQplSources(mil);
+        Nsns = _svc.GetNsns(mil).Select(n => (n, _svc.GetNsnRefs(n.Nsn))).ToList();
         QplNoSource = QplSources.Count == 0 && _svc.IsQpl39029NoSource(mil);
         ConnectorTotal = _svc.CountConnectorsForContact((string)Contact.contact_size, (string)Contact.contact_type);
         FromPN = Request.Query["from"].ToString();

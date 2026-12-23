@@ -555,6 +555,31 @@ public class ConnectorService
     }
 
     public const string FlisSource = "DLA PUB LOG FLIS data (FOIA Electronic Reading Room), November 2026";
+    public class NsnRow { public string Nsn { get; set; } = ""; public string Item { get; set; } = ""; }
+    public class NsnRef { public string Ref { get; set; } = ""; public string Cage { get; set; } = ""; public string? Name { get; set; } }
+    /// <summary>NSNs DLA FLIS files against an exact military part number (connectors, contacts, backshells, D-sub hardware, M22520/M81969 tools).</summary>
+    public List<NsnRow> GetNsns(string pn)
+    {
+        try
+        {
+            using var db = Open();
+            var a = db.Query<NsnRow>("SELECT nsn AS Nsn, CAST(MIN(item_name) AS TEXT) AS Item FROM flis_pn_nsn WHERE pn = @pn GROUP BY nsn ORDER BY MIN(id)", new { pn }).ToList();
+            if (a.Count == 0) a = db.Query<NsnRow>("SELECT nsn AS Nsn, CAST(MIN(item_name) AS TEXT) AS Item FROM flis_nsn WHERE mil_pn = @pn GROUP BY nsn ORDER BY MIN(id)", new { pn }).ToList();
+            return a;
+        }
+        catch (Exception ex) { Console.Error.WriteLine("GetNsns failed: " + ex.Message); return new(); }
+    }
+    public List<NsnRef> GetNsnRefs(string nsn)
+    {
+        try
+        {
+            using var db = Open();
+            return db.Query<NsnRef>(@"SELECT r.ref AS Ref, r.cage AS Cage, n.name AS Name FROM flis_contact_refs r LEFT JOIN cage_names n ON n.cage = r.cage
+                                      WHERE r.nsn = @nsn ORDER BY r.id", new { nsn }).ToList();
+        }
+        catch { return new(); }
+    }
+
     public List<dynamic> GetFlisNsn()
     {
         try { using var db = Open(); return db.Query("SELECT * FROM flis_nsn ORDER BY id").ToList(); } catch { return new(); }

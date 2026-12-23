@@ -104,6 +104,19 @@ else
         <div class="cd-row"><span class="cd-label" style="font-size:11px">Source: @ConnectorDB.Services.ConnectorService.Qpl39029Source, cross-checked against the @ConnectorDB.Services.ConnectorService.QpdSource (QPL-AS39029). Manufacturer numbers as printed; each also looks up to this page. Confirm current status in the QPD.</span></div>
       </div>
 
+      @if (Model.Nsns.Count > 0)
+      {
+        <div class="cd-section" style="margin:12px 0">
+          <h2 class="cd-section-title">NSN</h2>
+          @foreach (var (n, refs) in Model.Nsns)
+          {
+            var makers = refs.Where(r => !System.Text.RegularExpressions.Regex.IsMatch(r.Ref, @"^(M|AS|MIL|SAE)[-\s]?\d*") && r.Cage is not ("81349" or "96906" or "0U583")).ToList();
+            <div class="cd-row"><span class="cd-label">@n.Nsn</span><span class="cd-value">@n.Item.ToLowerInvariant()@if (makers.Count > 0) { <br><small>Part numbers DLA files on this NSN: @string.Join("; ", makers.Select(r => $"{r.Ref} ({(r.Name ?? "CAGE " + r.Cage)})").Distinct())</small> }</span></div>
+          }
+          <div class="cd-row"><span class="cd-label" style="font-size:11px">Source: @ConnectorDB.Services.ConnectorService.FlisSource. The part numbers are DLA's cross references, not a qualification list - see Qualified Sources for that.</span></div>
+        </div>
+      }
+
       @if (dmc.Count > 0 || te.Count > 0)
       {
         <div class="cd-section" style="margin:12px 0">

@@ -125,6 +125,18 @@ else
         </div>
     }
 
+    @if (Model.Nsns.Count > 0)
+    {
+        <div class="cd-compat">
+            <div class="cd-compat-title">NSN <span class="cd-compat-count">@Model.Nsns.Count</span></div>
+            @foreach (var n in Model.Nsns)
+            {
+                <div class="compat-spec-row"><span class="compat-pn-link">@n.Nsn</span><span class="compat-spec-name">@n.Item.ToLowerInvariant()</span></div>
+            }
+            <div class="compat-spec-row"><span class="compat-spec-name" style="font-size:11px">NSNs DLA files against this exact part number. Source: @ConnectorDB.Services.ConnectorService.FlisSource.</span></div>
+        </div>
+    }
+
     @if (Model.Backshells.Any())
     {
         <div class="cd-compat">
