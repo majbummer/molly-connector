@@ -54,7 +54,9 @@ public static class PartNumberDecoder
             _ when pn.StartsWith("MS3110")  => DecodeMS26482(pn, "MS3110"),
             _ when pn.StartsWith("MS3111")  => DecodeMS26482(pn, "MS3111"),
             _ when pn.StartsWith("MS3112")  => DecodeMS26482(pn, "MS3112"),
+            _ when pn.StartsWith("MS3113")  => DecodeMS26482(pn, "MS3113"),
             _ when pn.StartsWith("MS3114")  => DecodeMS26482(pn, "MS3114"),
+            _ when pn.StartsWith("MS3119")  => DecodeMS26482(pn, "MS3119"),
             _ when pn.StartsWith("MS3116")  => DecodeMS26482(pn, "MS3116"),
             _ when pn.StartsWith("MS3120")  => DecodeMS26482(pn, "MS3120"),
             _ when pn.StartsWith("MS3121")  => DecodeMS26482(pn, "MS3121"),
@@ -123,12 +125,15 @@ public static class PartNumberDecoder
         fields.Add(new($"D38999/{sheet}", "Slash Sheet / Shell Style", D38999ShellStyle(sheet), s4 ? "Series IV (breech coupling)" : "Series III (threaded coupling)"));
         fields.Add(new(cls, "Class", D38999Class(cls), "MIL-DTL-38999N table II"));
         if (cls.Length > 1 ? cls is not ("AA" or "AB") : !"CFGHJKLMNRSTVWYZ".Contains(cls)) warn.Add($"class {cls} is not a series III / IV class");
+        if (sheet == "49" && cls == "X") warn.Add("MIL-DTL-38999/49B lists class X, but MIL-DTL-38999N table II defines no class X");
+        if (sheet == "49" && !"CFRTWZX".Contains(cls)) warn.Add("/49B lists classes C, F, R, T, W, X and Z");
         if (cls is "V" or "AA" or "AB") warn.Add($"class {cls} was added in MIL-DTL-38999N and is not approved for NAVAIR use (table II note 4)");
         if (sheet is "21" or "23" or "25" or "27" && !"HNY".Contains(cls)) warn.Add($"/{sheet} is a hermetic receptacle - class should be H, N or Y");
         if (sheet is not ("21" or "23" or "25" or "27") && "HNY".Contains(cls)) warn.Add($"class {cls} is a hermetic class, /{sheet} is not a hermetic sheet");
         var shell = D38999LetterToNumeric(sl);
         fields.Add(new(sl, "Shell Size", shell == "?" ? "Not a shell size letter (A-H, J)" : $"Shell size {int.Parse(shell)}", "MIL-DTL-38999N table I"));
         if (shell == "?") warn.Add($"shell letter {sl} is not A-H or J");
+        if (s4 && sl == "A") warn.Add(sheet == "49" ? "series IV has no shell size 9 (A); /49B's own PIN example D38999/49WA35PN uses shell A, but its dimension table starts at shell 11 (B)" : "series IV has no shell size 9 (A)");
         fields.Add(new(arr, "Insert Arrangement", shell == "?" ? arr : $"Arrangement {int.Parse(shell)}-{arr}", "MIL-STD-1560"));
         fields.Add(new(ct, "Contact Style", ct switch
         {
@@ -800,8 +805,48 @@ public static class PartNumberDecoder
         //                       series 2  MS<sheet><class><shell>-<insert><contact>[position]          e.g. MS3470L12-10PY
         var fields = new List<DecodedField> { new(prefix, "MS Sheet / Shell Style", MS26482PrefixInfo(prefix), "MIL-DTL-26482H Supplement 1") };
         bool s2 = prefix.StartsWith("MS347");
+        // Series 1 hermetic receptacles (class H): MS<sheet>H<shell><termination A/B/C/Y><insert><contact>[position], e.g. MS3113H12C10PW
+        var hm = System.Text.RegularExpressions.Regex.Match(pn[prefix.Length..], @"^H(\d{1,2})([ABCY])(\d{1,3})([PS])([WXYZ])?$");
+        if (!s2 && hm.Success)
+        {
+            var hw = new List<string>();
+            if (prefix is not ("MS3113" or "MS3114")) hw.Add($"{prefix} has no class H");
+            if (prefix == "MS3113" && hm.Groups[4].Value == "S") hw.Add("MS3113J shows a pin insert only");
+            fields.Add(new("H", "Class", "H - hermetic seal, solder terminations", "MIL-DTL-26482J table I"));
+            fields.Add(new(hm.Groups[1].Value, "Shell Size", $"Shell size {hm.Groups[1].Value}"));
+            fields.Add(new(hm.Groups[2].Value, "Termination / Shell Material", hm.Groups[2].Value switch
+            {
+                "A" => "A - solder cup, stainless steel shell", "B" => "B - eyelet, stainless steel shell",
+                "C" => "C - solder cup, tin-plated ferrous alloy shell", _ => "Y - eyelet, tin-plated ferrous alloy shell"
+            }, "MIL-DTL-26482J 1.2.3"));
+            fields.Add(new(hm.Groups[3].Value, "Insert Arrangement", $"Arrangement {hm.Groups[1].Value}-{hm.Groups[3].Value}", "MIL-STD-1669"));
+            fields.Add(new(hm.Groups[4].Value, "Contact Style", hm.Groups[4].Value == "P" ? "Pin contacts" : "Socket contacts"));
+            var hp = hm.Groups[5].Value;
+            fields.Add(new(hp == "" ? "(none)" : hp, "Insert Position", hp == "" ? "Normal (no letter)" : MS26482Keying(hp)));
+            hw.Add(prefix == "MS3113" ? "MS3113 is inactive for new design (10 Jun 1993) and not for Air Force use - MS3113J points to MS3443"
+                                      : "MS3114 class H is inactive for new design - MS3114M points to MS3449");
+            return new DecodeResult(pn, "MIL-DTL-26482", "MIL-DTL-26482 Series 1, hermetic", fields, "Note: " + string.Join("; ", hw) + ".");
+        }
+        if (prefix == "MS3119")
+        {
+            // MS3119E w/Amd 2: MS3119E12-3WD - adapter, no contact style; finish letter only when not W
+            var am = System.Text.RegularExpressions.Regex.Match(pn[prefix.Length..], @"^([A-Z])(\d{1,2})-(\d{1,3})([WXYZ])?(-?(?:AA|AB|[DTKVZ]))?$");
+            if (!am.Success)
+                return new DecodeResult(pn, "MIL-DTL-26482", "MIL-DTL-26482 Series 1", fields,
+                    "Does not follow the MS3119E pattern MS3119E<shell>-<insert>[W/X/Y/Z][finish], e.g. MS3119E12-3W. The sheet's PIN has no contact style letter.");
+            var aw = new List<string>();
+            if (am.Groups[1].Value != "E") aw.Add($"MS3119E lists class E only");
+            fields.Add(new(am.Groups[1].Value, "Class", MS26482Class(am.Groups[1].Value)));
+            fields.Add(new(am.Groups[2].Value, "Shell Size", $"Shell size {am.Groups[2].Value}"));
+            fields.Add(new(am.Groups[3].Value, "Insert Arrangement", $"Arrangement {am.Groups[2].Value}-{am.Groups[3].Value}", "MIL-STD-1669"));
+            var apos = am.Groups[4].Value;
+            fields.Add(new(apos == "" ? "(none)" : apos, "Insert Position", apos == "" ? "Normal (no letter)" : MS26482Keying(apos)));
+            fields.Add(new(am.Groups[5].Value == "" ? "(none)" : am.Groups[5].Value, "Finish", am.Groups[5].Value == "" ? "W - cadmium (default, no letter)" : $"Finish {am.Groups[5].Value.TrimStart('-')}", "MIL-DTL-26482J 3.3.9.4"));
+            aw.Add("MS3119 is inactive for new design (15 Dec 1998)");
+            return new DecodeResult(pn, "MIL-DTL-26482", "MIL-DTL-26482 Series 1, thru-bulkhead adapter", fields, "Note: " + string.Join("; ", aw) + ".");
+        }
         var m = System.Text.RegularExpressions.Regex.Match(pn[prefix.Length..], s2 ? @"^([A-Z])(\d{1,2})-(\d{1,3})([PSABC])([WXYZ])?$"
-                                                                                : @"^([A-Z])(\d{1,2})-(\d{1,3})([PSABC])([WXYZ])?([DTK])?$");
+                                                                                : @"^([A-Z])(\d{1,2})-(\d{1,3})([PSABC])([WXYZ])?(-?(?:AA|AB|[DTKVZ]))?$");
         if (!m.Success)
             return new DecodeResult(pn, "MIL-DTL-26482", "MIL-DTL-26482", fields,
                 s2 ? "Does not follow the series 2 pattern MS<sheet> class shell-insert contact [W/X/Y/Z], e.g. MS3470L12-10PY."
@@ -810,6 +855,8 @@ public static class PartNumberDecoder
         string cls = m.Groups[1].Value;
         fields.Add(new(cls, "Class", MS26482Class(cls)));
         var ok = s2 ? "ALWKTDSN" : "EPJFH";
+        if (s2 && cls == "E") warn.Add("series 2 class E was cancelled and superseded by class L (MS3470E; MIL-DTL-26482J table I note 1)");
+        if (s2 && cls == "Z") warn.Add("series 2 class Z was cancelled and superseded by class K (MS3470E)");
         if (!ok.Contains(cls)) warn.Add($"class {cls} is not a series {(s2 ? "2" : "1")} class");
         fields.Add(new(m.Groups[2].Value, "Shell Size", $"Shell size {m.Groups[2].Value}"));
         fields.Add(new(m.Groups[3].Value, "Insert Arrangement", $"Arrangement {m.Groups[2].Value}-{m.Groups[3].Value}", "MIL-STD-1669"));
@@ -825,9 +872,12 @@ public static class PartNumberDecoder
             var fin = m.Groups[6].Value;
             fields.Add(new(fin == "" ? "(none)" : fin, "Finish", fin switch
             {
-                "" => "W - cadmium (default, no letter)", "D" => "D - pure electrodeposited aluminum",
-                "T" => "T - nickel fluorocarbon polymer", _ => "K - zinc-nickel"
-            }, "MIL-DTL-26482H 3.3.9.4"));
+                "" => "W - cadmium (default, no letter)", "T" => "T - nickel fluorocarbon polymer", "K" => "K - zinc-nickel, black",
+                "V" => "V - tin-zinc (not approved for NAVAIR use)", "-AA" or "AA" => "AA - tri-nickel alloy (not approved for NAVAIR use)",
+                "-AB" or "AB" => "AB - tin-zinc, 1000 h salt spray (not approved for NAVAIR use)",
+                "D" => "D - pure electrodeposited aluminum (MIL-DTL-26482H); not in the MIL-DTL-26482J series 1 finish list, though MS3114M still cites it",
+                _ => "Z - cited by MS3119E; not in the MIL-DTL-26482J series 1 finish list"
+            }, "MIL-DTL-26482J 3.3.9.4"));
         }
         return new DecodeResult(pn, "MIL-DTL-26482", $"MIL-DTL-26482 Series {(s2 ? "2" : "1")}", fields,
             warn.Count > 0 ? "Check this part number: " + string.Join("; ", warn) + "." : null);
@@ -838,6 +888,46 @@ public static class PartNumberDecoder
         // MIL-DTL-5015H 6.6: MS<sheet> <class> [material S/T] <shell>-<insert> <contact> [position]   e.g. MS3400D18-10PW
         var fields = new List<DecodedField> { new(prefix, "MS Sheet / Shell Style", MS5015PrefixInfo(prefix), "MIL-DTL-5015H 6.3") };
         string series = prefix.StartsWith("MS310") ? "I (solder)" : prefix.StartsWith("MS345") ? "III (rear release crimp)" : "II (front release crimp)";
+        // Series II front-release sheets: classes listed on the last MIL revision of each sheet; all cancelled 23 Dec 2009.
+        var s2 = new Dictionary<string, (string classes, string rev, string sae)>
+        {
+            ["MS3400"] = ("D K L U W", "MS3400G", "SAE-AS34001"), ["MS3401"] = ("D L U W", "MS3401G", "SAE-AS34011"),
+            ["MS3402"] = ("D L U W", "MS3402G", "SAE-AS34021"), ["MS3404"] = ("D L U", "MS3404G", "SAE-AS34041"),
+            ["MS3406"] = ("D K L U W", "MS3406H", "SAE-AS34061"), ["MS3408"] = ("D L", "MS3408D", "SAE-AS34081"),
+            ["MS3409"] = ("D", "MS3409B", "SAE-AS34091"),
+        };
+        var djm = System.Text.RegularExpressions.Regex.Match(pn[prefix.Length..], @"^DJ(S)?(\d{2})([A-H])(\d{1,3})([PSDEAB])([WXYZ])?$");
+        if (djm.Success)
+        {
+            var dw = new List<string>();
+            var bs = prefix is "MS3408" ? "MS3188" : prefix is "MS3409" ? "MS3189" : "MS3437";
+            if (!(prefix is "MS3400" or "MS3401" or "MS3406" or "MS3408" or "MS3409")) dw.Add($"{prefix} has no class DJ assembly");
+            var code = djm.Groups[2].Value;
+            var shellName = code switch { "10" => "10S", "11" => "10SL", "13" => "12S", "15" => "14S", "17" => "16S", _ => code };
+            var djLet = new Dictionary<string, string> { ["10"] = "ABD", ["11"] = "ABD", ["12"] = "ABDE", ["13"] = "ABDE", ["14"] = "ABDE", ["15"] = "ABDE",
+                ["16"] = "ABDE", ["17"] = "ABDE", ["18"] = "ABEF", ["20"] = "ABEFG", ["22"] = "ABDEFGH", ["24"] = "ABDEFG", ["28"] = "ABDE", ["32"] = "ABDE",
+                ["36"] = "ABDEFG", ["40"] = "ABDEF", ["44"] = "ABDEF", ["48"] = "ABDE" };
+            if (!djLet.TryGetValue(code, out var lets)) dw.Add($"{code} is not a class DJ shell code");
+            else
+            {
+                if (prefix is "MS3408" or "MS3409" && code == "24") lets = "ADEFG";
+                if (!lets.Contains(djm.Groups[3].Value)) dw.Add($"sealing letter {djm.Groups[3].Value} is not listed for shell {code} on the {prefix} assembly table (listed: {string.Join(", ", lets.ToCharArray())})");
+            }
+            fields.Add(new("DJ", "Class", "DJ - high-impact shock, connector with backshell assembly for jacketed cable", "MIL-DTL-5015H table XIX"));
+            if (djm.Groups[1].Value != "") fields.Add(new("S", "Shell Material", "Stainless steel"));
+            fields.Add(new(code, "Shell Size", $"Shell size {shellName} (DJ code {code}, MIL-DTL-5015H 6.6.3)"));
+            fields.Add(new(djm.Groups[3].Value, "Sealing Range", $"Cable sealing range letter {djm.Groups[3].Value} of the {bs} backshell - see the {prefix} assembly table"));
+            fields.Add(new(djm.Groups[4].Value, "Insert Arrangement", $"Arrangement {shellName}-{djm.Groups[4].Value}", "MIL-STD-1651"));
+            fields.Add(new(djm.Groups[5].Value, "Contact Designator", djm.Groups[5].Value switch
+            {
+                "P" => "Pin contacts", "S" => "Socket contacts", "D" => "16-22 pin contacts in lieu of 16-16 (or 12-16 in lieu of 12-12)",
+                "E" => "16-22 socket contacts in lieu of 16-16 (or 12-16 in lieu of 12-12)", "A" => "Less pin contacts", _ => "Less socket contacts"
+            }));
+            var dp = djm.Groups[6].Value;
+            fields.Add(new(dp == "" ? "(none)" : dp, "Insert Position", dp == "" ? "Normal" : $"Alternate insert position {dp} (MIL-STD-1651)"));
+            if (s2.TryGetValue(prefix, out var di)) dw.Add($"{prefix} was cancelled 23 Dec 2009 and superseded by {di.sae}; last MIL revision {di.rev}. The connector itself is marked with the class D number");
+            return new DecodeResult(pn, "MIL-DTL-5015", "MIL-DTL-5015 Series II (front release crimp), class DJ assembly", fields, "Note: " + string.Join("; ", dw) + ".");
+        }
         var m = System.Text.RegularExpressions.Regex.Match(pn[prefix.Length..],
             @"^(DJ|[A-Z])([ST])?(\d{1,2}(?:SL|S)?)([-CY])(\d{1,3})([PSCDEAB])([WXYZ])?$");
         if (!m.Success)
@@ -850,6 +940,11 @@ public static class PartNumberDecoder
         bool solderSheet = prefix.StartsWith("MS310");
         if (solderSheet && cls is "L" or "U" or "W" or "DJ") warn.Add($"class {cls} is a crimp-contact class but {prefix} is a solder sheet");
         if (!solderSheet && cls is "A" or "B" or "C" or "E" or "F" or "P") warn.Add($"class {cls} is a solder-contact class but {prefix} is a crimp sheet");
+        if (s2.TryGetValue(prefix, out var si))
+        {
+            if (!si.classes.Split(' ').Contains(cls)) warn.Add($"class {cls} is not listed on {si.rev} (classes {si.classes.Replace(" ", ", ")})");
+            warn.Add($"{prefix} was cancelled 23 Dec 2009 and superseded by {si.sae}; last MIL revision {si.rev}");
+        }
         if (m.Groups[2].Value != "")
             fields.Add(new(m.Groups[2].Value, "Shell Material", m.Groups[2].Value == "S" ? "Stainless steel" : "Ferrous alloy (cadmium, or fused tin for class H)"));
         fields.Add(new(m.Groups[3].Value, "Shell Size", $"Shell size {m.Groups[3].Value}"));
@@ -1774,7 +1869,7 @@ public static class PartNumberDecoder
         "29" => "Lanyard release plug, pin contacts", "30" => "Lanyard release plug, socket contacts",
         "31" => "Lanyard release plug for MIL-STD-1760",
         "40" => "Wall mount receptacle (series IV)", "42" => "Box mount receptacle (series IV)",
-        "44" => "Jam nut receptacle (series IV)", "46" => "Receptacle (series IV) - see slash sheet",
+        "44" => "Jam nut receptacle (series IV)", "46" => "Straight plug, EMI grounding (series IV)", "49" => "In-line cable receptacle (series IV), mates with /46 and /47",
         "47" => "Straight plug (series IV)",
         _ => $"Slash sheet /{code} - not in the decoder; check the slash sheet"
     };
@@ -1844,7 +1939,9 @@ public static class PartNumberDecoder
         "MS3110" => "Series 1 solder - wall mount receptacle",
         "MS3111" => "Series 1 solder - cable connecting (in-line) receptacle; classes E, F, J, P",
         "MS3112" => "Series 1 solder - box mount (flange) receptacle",
+        "MS3113" => "Series 1 hermetic solder-mount receptacle; class H (MS3113J)",
         "MS3114" => "Series 1 solder - jam nut receptacle; classes E, F, H, P",
+        "MS3119" => "Series 1 thru-bulkhead adapter; class E (MS3119E)",
         "MS3116" => "Series 1 solder - straight plug",
         "MS3120" => "Series 1 crimp - wall mount (flange, 4 holes) receptacle; classes E, F, P",
         "MS3121" => "Series 1 crimp - cable connecting (in-line) receptacle; classes E, F, P",
