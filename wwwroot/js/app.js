@@ -84,23 +84,45 @@ async function doSearch() {
   if (type)   params.set('type', type);
   params.set('limit', '100');
 
-  const data = await fetchJson('/api/search?' + params) ?? [];
-  renderResults(data, q);
+  const [data, contacts] = await Promise.all([
+    fetchJson('/api/search?' + params).then(d => d ?? []),
+    q ? fetchJson('/api/contact-search?q=' + encodeURIComponent(q)).then(d => d ?? []) : Promise.resolve([])
+  ]);
+  renderResults(data, q, contacts);
 }
 
-function renderResults(rows, q = '') {
-  const count = rows.length;
+// Contacts that match the search (part number, superseded number or maker equivalent), shown above the connectors
+function contactHitsHtml(hits, q) {
+  if (!hits || !hits.length) return '';
+  const hl = s => q ? esc(s).replace(new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi'),
+      m => `<mark style="background:var(--amber-dim);color:var(--amber);border-radius:2px">${m}</mark>`) : esc(s);
+  return `<div class="contact-hits"><div class="contact-hits-title">Contacts <span>${hits.length}${hits.length === 60 ? '+' : ''}</span></div>` +
+    hits.map(h => `<a class="contact-hit" href="${h.url}">
+      <div class="result-pn">${hl(h.partNumber)}</div>
+      <div class="result-meta">
+        <span class="tag tag-contacts">${esc(h.gender || '')} · size ${esc(h.size || '?')}</span>
+        ${h.wireRange ? `<span class="contact-hit-dim">AWG ${esc(h.wireRange)}</span>` : ''}
+        ${h.crimper ? `<span class="contact-hit-dim">${esc(h.crimper)}</span>` : ''}
+      </div>
+      ${h.matchedVia ? `<div class="contact-hit-via">${h.maker === 'Superseded number' ? 'Replaces' : esc(h.maker) + ' equivalent'} ${hl(h.matchedVia)}</div>` : ''}
+    </a>`).join('') + '</div>';
+}
+
+function renderResults(rows, q = '', contacts = []) {
+  const count = rows.length, nc = contacts.length;
   document.getElementById('resultsCount').innerHTML =
-    `Showing <b>${count}</b> result${count !== 1 ? 's' : ''}${count === 100 ? ' (limit)' : ''}`;
+    `Showing <b>${count}</b> connector${count !== 1 ? 's' : ''}${count === 100 ? ' (limit)' : ''}` + (nc ? ` and <b>${nc}${nc === 60 ? '+' : ''}</b> contact${nc !== 1 ? 's' : ''}` : '');
+  const top = contactHitsHtml(contacts, q);
 
   if (!count) {
-    document.getElementById('resultsList').innerHTML =
-      `<div class="no-results"><span class="icon">🔍</span>No connectors matched.</div>`;
-    if (q) prefixGuideHtml(q).then(h => { if (h) document.getElementById('resultsList').insertAdjacentHTML('beforeend', `<div style="padding:0 16px 16px">${h}</div>`); });
+    document.getElementById('resultsList').innerHTML = top +
+      (nc ? `<div class="no-results" style="padding:16px">No connectors matched.</div>`
+          : `<div class="no-results"><span class="icon">🔍</span>No connectors or contacts matched.</div>`);
+    if (q && !nc) prefixGuideHtml(q).then(h => { if (h) document.getElementById('resultsList').insertAdjacentHTML('beforeend', `<div style="padding:0 16px 16px">${h}</div>`); });
     return;
   }
 
-  document.getElementById('resultsList').innerHTML = rows.map(r => {
+  document.getElementById('resultsList').innerHTML = top + (nc ? '<div class="contact-hits-title" style="padding:10px 16px 4px">Connectors</div>' : '') + rows.map(r => {
     const typeTag = r.connectorType === 'Plug'
       ? `<span class="tag tag-plug">PLUG</span>`
       : r.connectorType === 'Receptacle'

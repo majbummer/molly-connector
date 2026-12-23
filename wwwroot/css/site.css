@@ -703,3 +703,15 @@ h1.connector-detail-pn,h1.contact-detail-pn{margin:0}
 .site-footer a{color:var(--blue);text-decoration:none}
 
 .milspec-source{font-size:11px;color:var(--text-dim);margin:8px 0 4px;line-height:1.5;font-style:italic}
+
+/* contact hits in the homepage search */
+.contact-hits{border-bottom:1px solid var(--border);padding-bottom:6px;margin-bottom:4px}
+.contact-hits-title{font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--amber);padding:10px 16px 4px;text-transform:uppercase}
+.contact-hits-title span{color:var(--text-dim);margin-left:6px}
+.contact-hit{display:block;padding:8px 16px;border-left:2px solid transparent;text-decoration:none;color:inherit}
+.contact-hit:hover{background:var(--surface2);border-left-color:var(--amber)}
+.contact-hit-dim{color:var(--text-faint);font-size:10px;font-family:var(--mono);margin-left:6px}
+.contact-hit-via{font-size:11px;color:var(--text-dim);margin-top:3px}
+/* contacts page filter */
+.contacts-filter{display:block;margin:16px auto 4px;max-width:520px;width:100%}
+.contacts-filter-count{text-align:center;font-size:11px;color:var(--text-dim);min-height:16px;font-family:var(--mono)}

@@ -81,6 +81,7 @@ app.MapGet("/api/reference/wire", (ConnectorService svc) => svc.GetWireReference
 app.MapGet("/api/reference/torque", (ConnectorService svc) => svc.GetTorqueSpecs());
 
 app.MapGet("/api/contacts", (ConnectorService svc) => svc.GetAllContacts());
+app.MapGet("/api/contact-search", (string? q, ConnectorService svc) => svc.SearchContacts(q ?? ""));
 
 app.MapGet("/api/contacts/{partNumber}", (string partNumber, ConnectorService svc) =>
 {

@@ -780,9 +780,35 @@ public class ConnectorService
             SELECT c.*,
                    (SELECT COUNT(*) FROM connectors cn
                     WHERE cn.contact_size = c.contact_size
-                    AND cn.contact_type = c.contact_type) AS connector_count
+                    AND cn.contact_type = c.contact_type) AS connector_count,
+                   (SELECT group_concat(e.maker_pn, ' ') FROM contact_equivalents e WHERE e.mil_pn = c.part_number) AS alt_pns
             FROM contacts c
             ORDER BY c.contact_size, c.gender");
+    }
+
+    public class ContactHit
+    {
+        public string PartNumber { get; set; } = ""; public string? Size { get; set; } public string? Gender { get; set; }
+        public string? WireRange { get; set; } public string? Crimper { get; set; } public string? MatchedVia { get; set; } public string? Maker { get; set; }
+        public string Url => ConnectorDB.Pages.ContactPageModel.Url(PartNumber);
+    }
+    /// <summary>Contacts whose part number, superseded number or maker equivalent contains the query (homepage search).</summary>
+    public List<ContactHit> SearchContacts(string q)
+    {
+        var k = new string((q ?? "").ToUpperInvariant().Where(ch => !char.IsWhiteSpace(ch)).ToArray());
+        if (k.Length < 3 || !k.Any(char.IsLetter) && k.Length < 5) return new();
+        using var db = Open();
+        var direct = db.Query<ContactHit>(@"SELECT part_number AS PartNumber, contact_size AS Size, gender AS Gender, wire_gauge_range AS WireRange, crimper_tool AS Crimper
+            FROM contacts WHERE UPPER(REPLACE(part_number,' ','')) LIKE '%' || @k || '%' ORDER BY part_number LIMIT 60", new { k }).ToList();
+        var via = db.Query<ContactHit>(@"SELECT c.part_number AS PartNumber, c.contact_size AS Size, c.gender AS Gender, c.wire_gauge_range AS WireRange, c.crimper_tool AS Crimper,
+                   e.maker_pn AS MatchedVia, e.maker AS Maker
+            FROM contact_equivalents e JOIN contacts c ON c.part_number = e.mil_pn
+            WHERE UPPER(REPLACE(e.maker_pn,' ','')) LIKE '%' || @k || '%' ORDER BY e.maker = 'Superseded number' DESC, e.maker_pn LIMIT 60", new { k }).ToList();
+        var seen = new HashSet<string>(direct.Select(d => d.PartNumber));
+        // an exact match on the typed number goes first
+        var all = direct.Concat(via.Where(v => seen.Add(v.PartNumber))).ToList();
+        return all.OrderByDescending(h => string.Equals(h.PartNumber.Replace(" ", ""), k, StringComparison.OrdinalIgnoreCase)
+                                       || string.Equals((h.MatchedVia ?? "").Replace(" ", ""), k, StringComparison.OrdinalIgnoreCase)).Take(60).ToList();
     }
 
     public IEnumerable<dynamic> GetContactsForSpec(string specFragment)

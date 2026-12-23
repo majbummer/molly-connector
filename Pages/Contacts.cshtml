@@ -11,6 +11,8 @@
       M39029 crimp contacts plus Samtec and Molex terminals — wire gauge ranges, strip lengths,
       crimper tools, positioners, insertion/extraction tools, and compatible connectors.
     </p>
+    <input id="cFilter" class="bs-filter contacts-filter" placeholder="Filter: part number, old MS number, maker part number, size, crimp tool" oninput="cFilt(this.value)" autocomplete="off" />
+    <div id="cFilterCount" class="contacts-filter-count"></div>
   </div>
 
   @* Rendered on the server so search engines (and no-JS visitors) see every contact; the script only adds the detail view. *@
@@ -24,7 +26,7 @@
       {
         string pn = c.part_number; string gender = c.gender ?? "";
         var color = ContactsModel.SizeColors.TryGetValue((string)c.contact_size, out var col) ? col : "#f5a623";
-        <a class="contact-card" href="@ContactPageModel.Url(pn)">
+        <a class="contact-card" href="@ContactPageModel.Url(pn)" data-k="@($"{pn} {c.alt_pns} size{c.contact_size} {gender} {c.crimper_tool} {c.wire_gauge_range}".ToUpperInvariant())">
           <div class="contact-card-pn" style="color:@color">@pn</div>
           <div class="contact-card-type">@(gender == "Pin" ? "⊕" : "⊖") @gender · Size @c.contact_size</div>
           <div class="contact-card-wire">AWG @(c.wire_gauge_range ?? "—")</div>
@@ -48,6 +50,21 @@
 <script>
 async function fetchJson(url) {
   try { const r = await fetch(url); return r.ok ? r.json() : null; } catch { return null; }
+}
+
+// Filter the server-rendered cards; also matches superseded and maker numbers (data-k)
+function cFilt(v) {
+  const k = v.toUpperCase().replace(/\s+/g, '');
+  let shown = 0;
+  document.querySelectorAll('#contactsList .contact-group').forEach(g => {
+    let n = 0;
+    g.querySelectorAll('.contact-card').forEach(c => {
+      const ok = !k || (c.dataset.k || '').replace(/\s+/g, '').includes(k) || (c.dataset.k || '').includes(v.toUpperCase().trim());
+      c.style.display = ok ? '' : 'none'; if (ok) n++;
+    });
+    g.style.display = n ? '' : 'none'; shown += n;
+  });
+  document.getElementById('cFilterCount').textContent = k ? `${shown} contact${shown !== 1 ? 's' : ''} match` : '';
 }
 
 async function loadContacts() {
