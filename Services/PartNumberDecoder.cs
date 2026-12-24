@@ -57,6 +57,7 @@ public static class PartNumberDecoder
             _ when System.Text.RegularExpressions.Regex.IsMatch(pn, @"^MS(2002[6-9]|2733[4-7])") => DecodeMS27599(pn),
             _ when pn.StartsWith("MS3110")  => DecodeMS26482(pn, "MS3110"),
             _ when pn.StartsWith("MS3111")  => DecodeMS26482(pn, "MS3111"),
+            _ when System.Text.RegularExpressions.Regex.IsMatch(pn, @"^MS31(12|22|27)[A-DF-Z]") => DecodeMS26482(pn, pn[..6]) is { } r26 ? r26 with { Warning = ((r26.Warning ?? "").TrimEnd('.') + (string.IsNullOrEmpty(r26.Warning) ? "Note: " : "; ") + $"{pn[..6]} is class E only (sheet PIN example and QPL-26482 listings)" + ".") } : null,
             _ when pn.StartsWith("MS3112")  => DecodeMS26482(pn, "MS3112"),
             _ when pn.StartsWith("MS3113")  => DecodeMS26482(pn, "MS3113"),
             _ when pn.StartsWith("MS3114")  => DecodeMS26482(pn, "MS3114"),
@@ -1299,6 +1300,23 @@ public static class PartNumberDecoder
             fields.Add(new(m.Groups[8].Value, "Modification Letter", "C - AN/MS modification letter (marked on the part); not a class or finish", "MS3107C PIN example; MIL-DTL-5015H 6.11-6.13"));
             if (!(prefix.StartsWith("MS310"))) warn.Add("a modification letter is only shown on series I (MS310x) sheets");
             else warn.Add("MIL-DTL-5015H 6.12-6.13: the modification letter has no bearing on interchangeability of pin contact connectors; socket connectors marked AN without the letter need probe-damage certification to replace lettered parts");
+        }
+        // series I classes: one figure per class on the last revision of each sheet
+        var s1 = new Dictionary<string, (string classes, string rev)>
+        {
+            ["MS3100"] = ("A C E F K R", "MS3100F"), ["MS3101"] = ("A B E F R", "MS3101D"), ["MS3102"] = ("A C E K R", "MS3102E"),
+            ["MS3106"] = ("A E F K R", "MS3106D"), ["MS3108"] = ("A B E K R", "MS3108D"), ["MS3107"] = ("A B", "MS3107C"),
+        };
+        if (s1.TryGetValue(prefix, out var s1i) && !s1i.classes.Split(' ').Contains(cls))
+        {
+            string qpl = (prefix, cls) switch
+            {
+                ("MS3101", "C") => " - QPL-50151 lists ITT Cannon for MS3100, MS3101 and MS3102 classes A and C as one group",
+                ("MS3102", "F") => " - MIL-DTL-5015H 6.1q refers to MS3102 (F and R), and QPL-50151 groups MS3102 with class F",
+                ("MS3108", "F") => " - QPL-50151 groups MS3108 with classes R and F",
+                _ => ""
+            };
+            warn.Add($"class {cls} has no figure on {s1i.rev} (classes {s1i.classes.Replace(" ", ", ")}){qpl}");
         }
         if (series.StartsWith("I ")) warn.Add("all series I (solder) classes are cancelled or inactive for new design (MIL-DTL-5015H 6.3k) - check the MS sheet");
         return new DecodeResult(pn, "MIL-DTL-5015", $"MIL-DTL-5015 Series {series}", fields,
