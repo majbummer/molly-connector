@@ -28,6 +28,8 @@ public static class PartNumberDecoder
 
         return pn switch
         {
+            _ when System.Text.RegularExpressions.Regex.IsMatch(pn, @"^D38999/(28|32|33)(?!\d)") => DecodeD38999Acc(pn),
+            _ when System.Text.RegularExpressions.Regex.IsMatch(pn, @"^MS2750[1-46-79]|^MS2751[0-24]") => DecodeMS275Acc(pn),
             _ when pn.StartsWith("D38999/") => DecodeD38999(pn),
             _ when pn.Replace(" ", "").StartsWith("8D") => DecodeSouriau(pn.Replace(" ", "")),
             _ when pn.Replace(" ", "").StartsWith("BACC63") => DecodeBacc63(pn.Replace(" ", "")),
@@ -704,6 +706,7 @@ public static class PartNumberDecoder
         ["MS27656"] = ("Series I", "Wall mount receptacle, rear panel mount"),
         ["MS27496"] = ("Series I", "Box mount receptacle, front panel mount"),
         ["MS27505"] = ("Series I", "Box mount receptacle, rear panel mount"),
+        ["MS27515"] = ("Series I", "Wall mount receptacle, back panel mount, class E (MS27515C: inactive for new design after 7 Jul 1971, use MS27656)"),
         ["MS27470"] = ("Series I", "Jam nut receptacle, hermetic"),
         ["MS27471"] = ("Series I", "Solder mount receptacle, hermetic"),
         ["MS27472"] = ("Series II", "Wall mount receptacle"),
@@ -718,6 +721,127 @@ public static class PartNumberDecoder
         ["MS27477"] = ("Series II", "Jam nut receptacle, hermetic"),
         ["MS27478"] = ("Series II", "Solder mount receptacle, hermetic"),
     };
+
+
+    // D38999/28H w/Amd 2 (hex nut, series III and IV), /32E w/Amd 3 (plug cover, series III), /33E w/Amd 3 (receptacle cover, series III)
+    private static DecodeResult DecodeD38999Acc(string pn)
+    {
+        var w = new List<string>();
+        if (pn.StartsWith("D38999/28"))
+        {
+            var f = new List<DecodedField> { new("D38999/28", "Specification Sheet", "Nut, hexagon, connector mounting (jam nut), series III and IV, metric", "MIL-DTL-38999/28H w/Amendment 2 (11 Aug 2022)") };
+            var m = System.Text.RegularExpressions.Regex.Match(pn[9..], @"^-(\d{1,2})([A-Z])(-C)?$");
+            if (!m.Success) return new DecodeResult(pn, "MIL-DTL-38999", "MIL-DTL-38999 hardware", f, "Does not follow D38999/28-<dash><finish>[-C], e.g. D38999/28-11F-C (/28H PIN example).");
+            var dash = new Dictionary<int, (string s3, string s4, string thd, string hex)>
+            {
+                [1] = ("9", "-", "M17X1-6H (modified minor dia 16.04-16.15 mm)", "21.82-24.00"), [2] = ("11", "-", "M20X1-6H (modified minor dia 19.07-19.15 mm)", "24.99-27.00"),
+                [3] = ("13", "11", "M25X1-6H", "29.77-32.00"), [4] = ("15", "13", "M28X1-6H", "32.91-36.00"), [5] = ("-", "15", "M31X1-6H", "39.26-41.00"),
+                [6] = ("17", "-", "M32X1-6H", "36.12-37.00"), [7] = ("-", "17", "M34X1-6H", "39.25-41.00"), [8] = ("19", "-", "M35X1-6H", "39.25-41.00"),
+                [9] = ("21", "19", "M38X1-6H", "42.47-46.00"), [10] = ("23", "21", "M41X1-6H", "45.61-50.00"), [11] = ("25", "23", "M44X1-6H", "49.25-51.23"),
+                [12] = ("-", "25", "M47X1-6H", "53.54-55.00"),
+            };
+            int d = int.Parse(m.Groups[1].Value);
+            if (dash.TryGetValue(d, out var di))
+                f.Add(new("-" + d, "Dash Number", $"Series III shell {di.s3}; series IV shell {di.s4} (MIL-DTL-38999/43 and /44 only); thread {di.thd}; hex across flats {di.hex} mm; thickness 4.54 +0.29 mm", "/28H figure 1"));
+            else { f.Add(new("-" + d, "Dash Number", "Not listed (dash numbers are -1 to -12)")); w.Add("/28H lists dash numbers 1 to 12"); }
+            string fin = m.Groups[2].Value;
+            f.Add(new(fin, "Finish", fin switch
+            {
+                "C" => "Aluminum alloy, anodic (nonconductive) - for connector class C", "F" => "Aluminum alloy, electroless nickel (conductive) - for classes F, G, R",
+                "W" => "Aluminum alloy, olive drab cadmium over underplate (conductive) - for class W", "T" => "Aluminum alloy, nickel fluorocarbon polymer, non-reflective (conductive) - for class T",
+                "Z" => "Aluminum alloy, zinc nickel, non-reflective (conductive) - for class Z", "K" => "Corrosion resistant steel, passivated (conductive) - for classes K, H, Y",
+                "N" => "Corrosion resistant steel, electrodeposited nickel (conductive) - for classes N, S, L", "J" => "Resin, olive drab cadmium over underplate (conductive) - for class J",
+                "M" => "Resin, electroless nickel (conductive) - for class M", "V" => "Resin, unplated (no finish) - for classes J and M", _ => $"{fin} - not in /28H table I"
+            }, "/28H table I"));
+            if (!"CFWTZKNJMV".Contains(fin)) w.Add($"finish {fin} is not in /28H table I");
+            bool crimp = m.Groups[3].Success;
+            f.Add(new(crimp ? "-C" : "(none)", "Safety Wire Holes", crimp ? "Crimped edge safety wire openings (alternate design)" : "Standard drilled safety wire holes", "/28H note 5"));
+            return new DecodeResult(pn, "MIL-DTL-38999", "MIL-DTL-38999 hardware", f, w.Count > 0 ? "Note: " + string.Join("; ", w) + "." : null);
+        }
+        bool plug = pn.StartsWith("D38999/32");
+        string sheet = plug ? "/32E" : "/33E";
+        var g = new List<DecodedField> { new(pn[..9], "Specification Sheet", plug ? "Protective cover for series III plugs (screws into the plug coupling nut, A thread 2A)" : "Protective cover for series III receptacles (internal A thread 2B)", $"MIL-DTL-38999{sheet} w/Amendment 3 (11 Aug 2022)") };
+        var mm = System.Text.RegularExpressions.Regex.Match(pn[9..], @"^(AA-|AB-|[A-Z])(\d{1,2})([A-Z])$");
+        if (!mm.Success) return new DecodeResult(pn, "MIL-DTL-38999", "MIL-DTL-38999 hardware", g, $"Does not follow {pn[..9]}<class><shell size><style>, e.g. {pn[..9]}W15R.");
+        string cls = mm.Groups[1].Value.TrimEnd('-'), sh = mm.Groups[2].Value, st = mm.Groups[3].Value;
+        g.Add(new(cls, "Class", D38999Class(cls) + " - the cover's base material and finish follow the connector class", "MIL-DTL-38999N table II; " + sheet + " requirements"));
+        if (cls.Length > 1 ? cls is not ("AA" or "AB") : !"CFGHJKLMNRSTVWYZ".Contains(cls)) w.Add($"class {cls} is not a series III class");
+        if (cls == "F") w.Add("class F is not for Navy use and is inactive for Air Force new design (" + sheet + ")");
+        if (plug && "HNY".Contains(cls) && cls.Length == 1) w.Add($"class {cls} is a hermetic (receptacle) class; /32 covers plugs");
+        var thd = new Dictionary<string, string> { ["9"] = ".6250", ["11"] = ".7500", ["13"] = ".8750", ["15"] = "1.0000", ["17"] = "1.1875", ["19"] = "1.2500", ["21"] = "1.3750", ["23"] = "1.5000", ["25"] = "1.6250" };
+        if (thd.TryGetValue(sh, out var t)) g.Add(new(sh, "Shell Size", $"Shell size {sh}; A thread {t}-0.1P-0.3L-TS-{(plug ? "2A" : "2B")}", sheet + " figure 1"));
+        else { g.Add(new(sh, "Shell Size", $"Shell size {sh} - not listed")); w.Add($"{sheet} lists shell sizes 9 to 25 (odd)"); }
+        g.Add(new(st, "Style", st switch { "R" => "R - with rope (127 mm, +13.0/-7.0)", "N" => "N - with rope and ring", "C" => "C - cover only", _ => $"{st} - not a style (R, N or C)" }, sheet + " PIN"));
+        if (!"RNC".Contains(st)) w.Add($"style {st} is not R, N or C");
+        if (!plug) w.Add("the /33E PIN example is printed as D38999/32 - the receptacle cover is D38999/33");
+        return new DecodeResult(pn, "MIL-DTL-38999", "MIL-DTL-38999 hardware", g, w.Count > 0 ? "Note: " + string.Join("; ", w) + "." : null);
+    }
+
+    // MS27501H (series I plug cover), MS27502J (series I receptacle cover), MS27510H (series II plug cover), MS27511L (series II receptacle cover),
+    // MS27512H (series II hex nut); cancelled sheets point to their replacements
+    private static DecodeResult DecodeMS275Acc(string pn)
+    {
+        string ms = pn[..7]; var w = new List<string>();
+        var cancelled = new Dictionary<string, string>
+        {
+            ["MS27503"] = "Hermetic solder mount receptacle, series II - cancelled 4 May 1990, superseded by MS27478",
+            ["MS27504"] = "Box mount flange receptacle, crimp, series II - cancelled, superseded by MS27499",
+            ["MS27506"] = "Adapter, series I and II - cancelled 17 Feb 1988, superseded by SAE-AS85049/49",
+            ["MS27507"] = "90 degree elbow, series I and II - cancelled 17 Feb 1988, superseded by MIL-C-85049/47",
+            ["MS27509"] = "Contact assembly and disassembly tool - cancelled 30 Apr 1970, use MS27534",
+            ["MS27514"] = "Slotted hex mounting nut, series I - cancelled 26 Jul 1990, superseded by MS3186",
+        };
+        if (cancelled.TryGetValue(ms, out var cx))
+            return new DecodeResult(pn, "MIL-DTL-38999", "MIL-DTL-38999 hardware", new List<DecodedField> { new(ms, "MS Sheet", cx, "ASSIST document record") }, "Note: " + cx + ".");
+        if (ms == "MS27512")
+        {
+            var f = new List<DecodedField> { new(ms, "MS Sheet", "Nut, hexagon, connector mounting (jam nut) for MIL-DTL-38999 series II and MIL-DTL-27599 series II; reactivated after 10 Jun 2005", "MS27512H w/Amendment 1 (27 Jun 2025)") };
+            var m = System.Text.RegularExpressions.Regex.Match(pn[7..], @"^-(\d{1,2})([A-Z])(-C)?$");
+            if (!m.Success) return new DecodeResult(pn, "MIL-DTL-38999", "MIL-DTL-38999 hardware", f, "Does not follow MS27512-<shell><material/finish>[-C], e.g. MS27512-10E-C.");
+            var sz = new Dictionary<string, (string thd, string hex)>
+            {
+                ["8"] = (".8750-20 UNEF", "1.062"), ["10"] = ("1.0000-20 UNEF", "1.188"), ["12"] = ("1.1250-18 UNEF", "1.312"), ["14"] = ("1.2500-18 UNEF", "1.438"),
+                ["16"] = ("1.3750-18 UNEF", "1.562"), ["18"] = ("1.5000-18 UNEF", "1.688"), ["20"] = ("1.6250-18 UNEF", "1.812"), ["22"] = ("1.7500-18 UNS", "2.000"), ["24"] = ("1.8750-16 UN", "2.125"),
+            };
+            string s = m.Groups[1].Value, fin = m.Groups[2].Value;
+            if (sz.TryGetValue(s, out var si)) f.Add(new("-" + s, "Shell Size", $"Series II shell {s}; thread {si.thd}-2B; hex {si.hex} +.017/-.016 in", "MS27512H figure 1"));
+            else { f.Add(new("-" + s, "Shell Size", "Not listed (shells 8 to 24, even)")); w.Add("MS27512H lists shells 8 to 24 (even)"); }
+            f.Add(new(fin, "Material / Finish", fin switch
+            {
+                "A" => "Aluminum alloy, finish A and D", "B" => "Aluminum alloy, finish B", "C" => "Aluminum alloy, finish C", "F" => "Aluminum alloy, finish F",
+                "E" => "Corrosion resistant steel, passivated (finish E)", _ => $"{fin} - not in MS27512H table I"
+            } + (fin is "A" or "B" or "C" or "F" or "E" ? " (finish letters per MIL-DTL-38999 series II)" : ""), "MS27512H table I"));
+            if (!"ABCFE".Contains(fin)) w.Add($"code {fin} is not in MS27512H table I");
+            bool cr = m.Groups[3].Success;
+            f.Add(new(cr ? "-C" : "(none)", "Safety Wire Holes", cr ? "Crimped edge safety wire openings (alternate design)" : "Standard drilled safety wire holes", "MS27512H note 5"));
+            return new DecodeResult(pn, "MIL-DTL-38999", "MIL-DTL-38999 hardware", f, w.Count > 0 ? "Note: " + string.Join("; ", w) + "." : null);
+        }
+        (string desc, string ser, string styles, string lens, string rev) info = ms switch
+        {
+            "MS27501" => ("Protective cover for series I plugs (MIL-DTL-38999 and MIL-DTL-27599 series I), aluminum cap, elastomer disk", "I", "CA", "LMN", "MS27501H w/Amendment 1 (29 Oct 2024)"),
+            "MS27502" => ("Protective cover for series I receptacles (MIL-DTL-38999 and MIL-DTL-27599 series I), aluminum cover, elastomer disk", "I", "CNA", "L", "MS27502J w/Amendment 2 (29 Oct 2024)"),
+            "MS27510" => ("Protective cover for series II plugs (MIL-DTL-38999 and MIL-DTL-27599 series II); reactivated after 10 Jun 2005", "II", "CA", "LMN", "MS27510H w/Amendment 1 (27 Jun 2025)"),
+            _ => ("Protective cover for series II receptacles (MIL-DTL-38999 and MIL-DTL-27599 series II); reactivated after 10 Jun 2005", "II", "CNRA", "L", "MS27511L w/Amendment 1 (27 Jun 2025)"),
+        };
+        var g = new List<DecodedField> { new(ms, "MS Sheet", info.desc, info.rev) };
+        var mm = System.Text.RegularExpressions.Regex.Match(pn[7..], @"^([A-Z])(\d{1,2})([A-Z])([A-Z])?$");
+        if (!mm.Success) return new DecodeResult(pn, "MIL-DTL-38999", "MIL-DTL-38999 hardware", g, $"Does not follow {ms}<finish><shell><style>[chain length], e.g. {ms}A{(info.ser == "I" ? "11" : "10")}C.");
+        string fn = mm.Groups[1].Value, sh = mm.Groups[2].Value, st = mm.Groups[3].Value, ln = mm.Groups[4].Value;
+        g.Add(new(fn, "Finish", $"Finish {fn} - see MIL-DTL-38999 series {info.ser} finishes", info.rev + " note 3"));
+        int sn = int.Parse(sh); bool ok = info.ser == "I" ? sn is >= 9 and <= 25 && sn % 2 == 1 : sn is >= 8 and <= 24 && sn % 2 == 0;
+        g.Add(new(sh, "Shell Size", $"Series {info.ser} shell {sh}"));
+        if (!ok) w.Add($"series {info.ser} shells are {(info.ser == "I" ? "9-25 (odd)" : "8-24 (even)")}");
+        g.Add(new(st, "Style", st switch { "C" => "C - with chain", "N" => "N - with chain and ring", "R" => "R - with wire rope", "A" => "A - without chain" + (ms == "MS27511" ? " or rope" : ""), _ => $"{st} - not a style" }));
+        if (!info.styles.Contains(st)) w.Add($"{ms} styles are {string.Join(", ", info.styles.ToCharArray())}");
+        if (ln != "")
+        {
+            g.Add(new(ln, "Chain Length", ln switch { "L" => "5 inch chain in lieu of standard", "M" => "6 inch chain in lieu of standard", "N" => "7 inch chain in lieu of standard", _ => $"{ln} - not a length code" }));
+            if (!info.lens.Contains(ln)) w.Add($"{ms} length codes are {string.Join(", ", info.lens.ToCharArray())}");
+            if (st is "A" or "R") w.Add("the length code does not apply to style " + st);
+        }
+        w.Add("not for space-borne applications");
+        return new DecodeResult(pn, "MIL-DTL-38999", "MIL-DTL-38999 hardware", g, "Note: " + string.Join("; ", w) + ".");
+    }
 
     private static DecodeResult DecodeMS274xx(string pn, string prefix)
     {
@@ -794,6 +918,8 @@ public static class PartNumberDecoder
         if (s1 && sn == 9 && key is "B" or "C") warn.Add("positions B and C are not available in shell size 9");
         if (!s1 && sn == 8 && key is "B" or "C") warn.Add("positions B and C are not available in Series II shell size 8");
         if (!s1 && cls == "T" && box) warn.Add("class T does not apply to Series II box mount receptacles (use E)");
+        if (prefix == "MS27515" && cls != "E") warn.Add("MS27515C shows class E only");
+        if (prefix == "MS27515") warn.Add("MS27515 is inactive for new design after 7 July 1971 - use MS27656; mates with MS27467, MS27653 and MS27661");
         if (!s1 && ct is "H" or "J") warn.Add("1500-cycle contacts (H/J) are not listed for Series II in the catalogs on file");
 
         return new DecodeResult(pn, "MIL-DTL-38999", $"MIL-DTL-38999 {series}", fields,
