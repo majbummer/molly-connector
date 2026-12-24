@@ -753,7 +753,7 @@ public class ConnectorService
         if (spec == "AS95234") return ("SAE-AS95234: SAE-AS39029/123 and /124", new[] { "/123", "/124" });
         if (spec == "MIL-DTL-22992") return ("MIL-DTL-22992: SAE-AS39029/48 and /49", new[] { "/48", "/49" });
         if (spec == "MIL-DTL-26500") return ("MIL-DTL-26500: SAE-AS39029/31 and /32", new[] { "/31", "/32" });
-        if (spec == "MIL-DTL-38999") return ("MIL-DTL-38999: SAE-AS39029/56, /57, /58 (MIL-DTL-38999N 6.5)", Array.Empty<string>());
+        if (spec == "MIL-DTL-38999") return ("MIL-DTL-38999: SAE-AS39029/56, /57, /58 (MIL-DTL-38999N table XXI); size 8 twinax or coax by arrangement: /90-/91, /113-/114, /59-/60 (table IV note 3/)", Array.Empty<string>());
         return null;
     }
 
@@ -780,6 +780,36 @@ public class ConnectorService
         {
             foreach (var sz in sizes)
             {
+                if (sz == "8")
+                {
+                    // MIL-DTL-38999N w/Amd 2 table IV note 3/: the size 8 contact depends on the insert arrangement
+                    var ar = db.QueryFirstOrDefault<(string? shell, string? arr)>("SELECT shell_size_numeric, insert_arrangement FROM connectors WHERE part_number = @pn", new { pn });
+                    string key8 = $"{ar.shell}-{(ar.arr ?? "").TrimStart('0')}";
+                    string? sheet8 = key8 switch
+                    {
+                        "17-2" or "19-18" or "21-75" or "25-7" or "25-8" or "25-20" or "25-90" => contactType == "P" ? "/90" : "/91",
+                        "17-3" or "19-19" or "21-76" or "25-9" or "25-10" or "25-21" or "25-91" => contactType == "P" ? "/113" : "/114",
+                        "25-46" or "25-47" => contactType == "P" ? "/60" : "/59",
+                        _ => null
+                    };
+                    if (sheet8 != null)
+                    {
+                        var c8 = db.Query<ContactTooling>($"SELECT {cols} FROM contacts WHERE slash_sheet = @s AND contact_size = '8' ORDER BY part_number", new { s = sheet8 }).ToList();
+                        foreach (var c in c8)
+                        {
+                            c.Notes = $"Size 8 {(sheet8 is "/59" or "/60" ? "coax" : "twinax")} contact for arrangement {key8} (MIL-DTL-38999N table IV note 3/)"
+                                      + (string.IsNullOrEmpty(c.Notes) ? "" : "; " + c.Notes);
+                            list.Add(c);
+                        }
+                    }
+                    continue;
+                }
+                if (sz == "22")
+                {
+                    // plain size 22 (inactive arrangements such as 25-2): power contacts per table XXI, /58 pins and /56 sockets
+                    list.AddRange(db.Query<ContactTooling>($"SELECT {cols} FROM contacts WHERE slash_sheet = @s AND contact_size = '22' ORDER BY part_number", new { s = contactType == "P" ? "/58" : "/56" }));
+                    continue;
+                }
                 var t = db.QueryFirstOrDefault<ContactTooling>(@"SELECT mapping_key AS MappingKey, contact_part_number AS ContactPartNumber,
                        contact_size AS ContactSize, contact_type AS ContactType, wire_gauge_range AS WireGaugeRange,
                        strip_length_min AS StripLengthMin, strip_length_max AS StripLengthMax, default_strip_length AS DefaultStripLength,

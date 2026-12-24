@@ -919,6 +919,9 @@ public static class PartNumberDecoder
         if (!s1 && sn == 8 && key is "B" or "C") warn.Add("positions B and C are not available in Series II shell size 8");
         if (!s1 && cls == "T" && box) warn.Add("class T does not apply to Series II box mount receptacles (use E)");
         if (prefix == "MS27515" && cls != "E") warn.Add("MS27515C shows class E only");
+        if (prefix is "MS27496" or "MS27499" or "MS27505" or "MS27500" && cls != "E") warn.Add($"{prefix} shows class E only (figure 1 and PIN example)");
+        if (prefix is "MS27508" or "MS27513" && cls != "E") warn.Add($"{prefix} names no class other than E (PIN example)");
+        if (fin == "F" && prefix is "MS27472" or "MS27473" or "MS27474" or "MS27484" or "MS27497" or "MS27500" or "MS27513") warn.Add("finish F is not for Navy use and is inactive for new design for the Air Force (" + prefix + " restrictions)");
         if (prefix == "MS27515") warn.Add("MS27515 is inactive for new design after 7 July 1971 - use MS27656; mates with MS27467, MS27653 and MS27661");
         if (!s1 && ct is "H" or "J") warn.Add("1500-cycle contacts (H/J) are not listed for Series II in the catalogs on file");
 
