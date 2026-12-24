@@ -746,10 +746,10 @@ public class ConnectorService
         bool M(string rx) => System.Text.RegularExpressions.Regex.IsMatch(pn, rx);
         if (M(@"^MS340\d")) return ("MIL-DTL-5015 series II front release: SAE-AS39029/44 pins, /45 sockets (MIL-DTL-5015H 3.4.1.2)", new[] { "/44", "/45" });
         if (M(@"^MS345\d")) return ("MIL-DTL-5015 series III rear release: SAE-AS39029/29 pins, /30 sockets (MIL-DTL-5015H 3.4.1.2)", new[] { "/29", "/30" });
-        if (M(@"^MS347\d")) return ("MIL-DTL-26482 series 2: SAE-AS39029/4 pins, /5 sockets", new[] { "/4", "/5" });
+        if (M(@"^MS347\d")) return ("MIL-DTL-26482 series 2: SAE-AS39029/4 pins, /5 sockets; shielded /7, /8; thermocouple /9, /10; shielded solder size 12 /74, /73 (MIL-DTL-83723H 2.2.1 sheet titles)", new[] { "/4", "/5", "/7", "/8", "/9", "/10", "/73", "/74" });
         if (M(@"^MS312\d")) return ("MIL-DTL-26482 series 1 crimp: SAE-AS39029/31 and /32", new[] { "/31", "/32" });
         if (M(@"^M83723/(17|18|19|20|21|22|23|24|52|53)")) return ("MIL-DTL-83723 series II: SAE-AS39029/29 pins, /30 sockets (MIL-DTL-83723H 2.2.1)", new[] { "/29", "/30" });
-        if (M(@"^M83723/")) return ("MIL-DTL-83723 series III: SAE-AS39029/4 pins, /5 sockets (MIL-DTL-83723H 3.4.5)", new[] { "/4", "/5" });
+        if (M(@"^M83723/")) return ("MIL-DTL-83723 series III: SAE-AS39029/4 pins, /5 sockets; shielded /7, /8; thermocouple /9, /10; shielded solder size 12 /74, /73 (MIL-DTL-83723H 3.4.5)", new[] { "/4", "/5", "/7", "/8", "/9", "/10", "/73", "/74" });
         if (spec == "AS95234") return ("SAE-AS95234: SAE-AS39029/123 and /124", new[] { "/123", "/124" });
         if (spec == "MIL-DTL-22992") return ("MIL-DTL-22992: SAE-AS39029/48 and /49", new[] { "/48", "/49" });
         if (spec == "MIL-DTL-26500") return ("MIL-DTL-26500: SAE-AS39029/31 and /32", new[] { "/31", "/32" });
@@ -824,8 +824,10 @@ public class ConnectorService
                    ORDER BY CASE contact_size WHEN '0' THEN 0 WHEN '4' THEN 1 WHEN '8' THEN 2 WHEN '10' THEN 3 WHEN '12' THEN 4 WHEN '16' THEN 5 WHEN '20' THEN 6 ELSE 7 END, part_number",
                    new { g = gender, sizes, sheets = fam.Value.sheets }).ToList();
         // one row per size / wire range / tool set; variant part numbers that share the tooling are listed together
-        list = rows.GroupBy(r => (r.ContactSize, r.WireGaugeRange, r.CrimperTool, r.Positioner, r.InserterTool, r.ExtractorTool))
-                   .Select(g => { var f = g.First(); f.ContactPartNumber = string.Join(", ", g.Select(x => x.ContactPartNumber)); return f; }).ToList();
+        string Kind(string p) { var m = System.Text.RegularExpressions.Regex.Match(p ?? "", @"/(\d+)-"); return m.Success ? m.Groups[1].Value switch { "7" or "8" => "Shielded", "9" or "10" => "Thermocouple", "73" or "74" => "Shielded, solder", _ => "" } : ""; }
+        list = rows.GroupBy(r => (Kind(r.ContactPartNumber), r.ContactSize, r.WireGaugeRange, r.CrimperTool, r.Positioner, r.InserterTool, r.ExtractorTool))
+                   .Select(g => { var f = g.First(); f.ContactPartNumber = string.Join(", ", g.Select(x => x.ContactPartNumber)); var k = g.Key.Item1; if (k != "") f.Notes = k + " contact" + (string.IsNullOrEmpty(f.Notes) ? "" : "; " + f.Notes); return f; })
+                   .OrderBy(x => Kind(x.ContactPartNumber) == "" ? 0 : 1).ToList();
         return list;
     }
 

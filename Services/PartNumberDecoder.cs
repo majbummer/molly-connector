@@ -718,6 +718,7 @@ public static class PartNumberDecoder
         ["MS27513"] = ("Series II", "Box mount receptacle with grommet"),
         ["MS27508"] = ("Series II", "Box mount receptacle, rear panel mount"),
         ["MS27500"] = ("Series II", "Plug with 90 deg backshell (class E)"),
+        ["MS27480"] = ("Series II", "Straight plug, crimp, classes E and T (MS27480H: inactive for new design after 27 Jun 2012, use MS27473)"),
         ["MS27477"] = ("Series II", "Jam nut receptacle, hermetic"),
         ["MS27478"] = ("Series II", "Solder mount receptacle, hermetic"),
     };
@@ -919,6 +920,14 @@ public static class PartNumberDecoder
         if (!s1 && sn == 8 && key is "B" or "C") warn.Add("positions B and C are not available in Series II shell size 8");
         if (!s1 && cls == "T" && box) warn.Add("class T does not apply to Series II box mount receptacles (use E)");
         if (prefix == "MS27515" && cls != "E") warn.Add("MS27515C shows class E only");
+        if (prefix == "MS27480" && cls is not ("E" or "T")) warn.Add("MS27480H shows classes E and T only");
+        if (prefix == "MS27480") warn.Add("MS27480 is inactive for new design after 27 June 2012 - use MS27473");
+        // specification restrictions printed on the current MS sheets
+        if (prefix is "MS27466" or "MS27468") warn.Add($"{prefix} restrictions: Navy - entire sheet inactive for new design; Army - for ground equipment only, class E inactive for new design; Air Force - classes E and P inactive for new design");
+        if (prefix == "MS27656") warn.Add("MS27656 restrictions: Navy - class E inactive for new design; Army - for ground equipment only, class E inactive for new design; Air Force - classes E and P inactive for new design");
+        if (prefix == "MS27467" && cls is "E" or "P") warn.Add("MS27467 restrictions: classes E and P are inactive for new design for the Air Force");
+        if (prefix is "MS27472" or "MS27473" or "MS27474" or "MS27484" or "MS27497" && cls == "E") warn.Add($"{prefix} restrictions: class E is inactive for new design");
+        if (prefix is "MS27472" or "MS27473" or "MS27474" or "MS27484" or "MS27497" && cls == "P") warn.Add($"{prefix} restrictions: class P is inactive for new design for the Air Force");
         if (prefix is "MS27496" or "MS27499" or "MS27505" or "MS27500" && cls != "E") warn.Add($"{prefix} shows class E only (figure 1 and PIN example)");
         if (prefix is "MS27508" or "MS27513" && cls != "E") warn.Add($"{prefix} names no class other than E (PIN example)");
         if (fin == "F" && prefix is "MS27472" or "MS27473" or "MS27474" or "MS27484" or "MS27497" or "MS27500" or "MS27513") warn.Add("finish F is not for Navy use and is inactive for new design for the Air Force (" + prefix + " restrictions)");
