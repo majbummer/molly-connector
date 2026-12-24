@@ -70,6 +70,7 @@ public static class PartNumberDecoder
             _ when pn.StartsWith("MS3126")  => DecodeMS26482(pn, "MS3126"),
             _ when pn.StartsWith("MS3127")  => DecodeMS26482(pn, "MS3127"),
             _ when pn.StartsWith("MS3128")  => DecodeMS26482(pn, "MS3128"),
+            _ when System.Text.RegularExpressions.Regex.IsMatch(pn, @"^MS34(40|42|43|49|73|77|79)") => DecodeMS26482Herm2(pn),
             _ when pn.StartsWith("MS3470")  => DecodeMS26482(pn, "MS3470"),
             _ when pn.StartsWith("MS3474")  => DecodeMS26482(pn, "MS3474"),
             _ when pn.StartsWith("MS3471")  => DecodeMS26482(pn, "MS3471"),
@@ -707,6 +708,15 @@ public static class PartNumberDecoder
         ["MS27656"] = ("Series I", "Wall mount receptacle, rear panel mount"),
         ["MS27496"] = ("Series I", "Box mount receptacle, front panel mount"),
         ["MS27505"] = ("Series I", "Box mount receptacle, rear panel mount"),
+        ["MS27469"] = ("Series I", "Wall mount receptacle, hermetic, solder type (class Y)"),
+        ["MS27652"] = ("Series I", "Wall mount receptacle, crimp, classes E and T (inactive for new design after 13 Aug 1974, use MS27466)"),
+        ["MS27653"] = ("Series I", "Straight plug, crimp, classes E and T (inactive for new design after 13 Aug 1974, use MS27467)"),
+        ["MS27654"] = ("Series I", "Back panel wall mount receptacle, crimp, classes E and T (inactive for new design after 20 Feb 1978, use MS27656)"),
+        ["MS27661"] = ("Series I", "Lanyard release plug, fail-safe, crimp, classes E and T"),
+        ["MS27662"] = ("Series I", "Thru-bulkhead receptacle, class E, feed-through contacts"),
+        ["MS27475"] = ("Series II", "Wall mount receptacle, hermetic, solder type (class Y)"),
+        ["MS27476"] = ("Series II", "Box mount receptacle, hermetic, solder type (class Y)"),
+        ["MS27479"] = ("Series II", "Wall mount receptacle, crimp, classes E and T (inactive for new design after 27 Jun 2012, use MS27472)"),
         ["MS27515"] = ("Series I", "Wall mount receptacle, back panel mount, class E (MS27515C: inactive for new design after 7 Jul 1971, use MS27656)"),
         ["MS27470"] = ("Series I", "Jam nut receptacle, hermetic"),
         ["MS27471"] = ("Series I", "Solder mount receptacle, hermetic"),
@@ -922,6 +932,13 @@ public static class PartNumberDecoder
         if (!s1 && cls == "T" && box) warn.Add("class T does not apply to Series II box mount receptacles (use E)");
         if (prefix == "MS27515" && cls != "E") warn.Add("MS27515C shows class E only");
         if (prefix == "MS27480" && cls is not ("E" or "T")) warn.Add("MS27480H shows classes E and T only");
+        if (prefix is "MS27469" or "MS27470" or "MS27471" or "MS27475" or "MS27476" or "MS27477" or "MS27478" && cls is not ("Y" or "H")) warn.Add($"{prefix} is a hermetic receptacle - class Y (the QPL also lists space grade class H)");
+        if (prefix is "MS27652" or "MS27653" or "MS27654" or "MS27661" or "MS27479" && cls is not ("E" or "T")) warn.Add($"{prefix} shows classes E and T only");
+        if (prefix == "MS27662" && cls != "E") warn.Add("MS27662E shows class E only");
+        if (prefix is "MS27652" or "MS27653") warn.Add($"{prefix} is inactive for new design after 13 August 1974 - use {(prefix == "MS27652" ? "MS27466" : "MS27467")}");
+        if (prefix == "MS27654") warn.Add("MS27654 is inactive for new design after 20 February 1978 - use MS27656");
+        if (prefix == "MS27479") warn.Add("MS27479 is inactive for new design after 27 June 2012 - use MS27472");
+        if (prefix == "MS27661" && cls == "E") warn.Add("MS27661 restrictions: class E is inactive for new design");
         if (prefix == "MS27480") warn.Add("MS27480 is inactive for new design after 27 June 2012 - use MS27473");
         // specification restrictions printed on the current MS sheets
         if (prefix is "MS27466" or "MS27468") warn.Add($"{prefix} restrictions: Navy - entire sheet inactive for new design; Army - for ground equipment only, class E inactive for new design; Air Force - classes E and P inactive for new design");
@@ -1132,6 +1149,43 @@ public static class PartNumberDecoder
         else if (cable < 999) f.Add(new("", "Cable Temperature Rating", $"No higher than {cable} C (shield/jacket); the cable rating is the lowest of the basic wire, shield and jacket ratings", "MIL-DTL-27500H 3.8.12"));
         w.Add("MIL-DTL-27500H was cancelled 16 Apr 2001; new purchases use NEMA WC 27500, which keeps the M27500 part numbers");
         return new DecodeResult(pn, spec, fam, f, "Note: " + string.Join("; ", w) + ".");
+    }
+
+
+    // MIL-DTL-26482 series 2 hermetic receptacles: MS<sheet><class H/N><shell><termination A-D><insert><contact P/C/A><position>, e.g. MS3440H24C61PW
+    private static DecodeResult DecodeMS26482Herm2(string pn)
+    {
+        string ms = pn[..6]; var w = new List<string>();
+        var info = new Dictionary<string, (string desc, string cls, string rev)>
+        {
+            ["MS3440"] = ("Narrow flange mount receptacle, solder pin contact", "H", "MS3440D w/Amd 1"), ["MS3442"] = ("Wide flange mount receptacle, solder pin contact", "H", "MS3442C w/Amd 1"),
+            ["MS3443"] = ("Solder or welded flange mount receptacle, solder pin contact", "H", "MS3443C w/Amd 1"), ["MS3449"] = ("Single hole mount receptacle, solder pin contact", "H", "MS3449E w/Amd 1"),
+            ["MS3473"] = ("Solder mounting receptacle, hermetic, solderless (crimp) - CANCELLED, no superseding document", "N", "MS3473B"),
+            ["MS3477"] = ("Box mounting receptacle, hermetic, solderless (crimp)", "N", "MS3477B w/Amd 1"), ["MS3479"] = ("Rear mounting jam nut receptacle, hermetic, solderless (crimp)", "N", "MS3479C w/Amd 1"),
+        };
+        var i = info[ms];
+        var f = new List<DecodedField> { new(ms, "MS Sheet", "MIL-DTL-26482 series 2 " + i.desc + $", class {i.cls}", i.rev) };
+        var m = System.Text.RegularExpressions.Regex.Match(pn[6..], @"^([A-Z])(\d{1,2})([A-DY])(\d{1,3})([PSCAB])([WXYZ])?$");
+        if (!m.Success) return new DecodeResult(pn, "MIL-DTL-26482", "MIL-DTL-26482 Series 2 hermetic", f, $"Does not follow {ms}<class><shell><termination><insert><contact>[position], e.g. {ms}{i.cls}24{(i.cls == "H" ? "C" : "D")}61PW.");
+        string cls = m.Groups[1].Value, sh = m.Groups[2].Value, t = m.Groups[3].Value, ins = m.Groups[4].Value, ct = m.Groups[5].Value, pos = m.Groups[6].Value;
+        f.Add(new(cls, "Class", cls == "H" ? "H - hermetic seal, conductive" : cls == "N" ? "N - hermetic seal, crimp termination, conductive" : $"{cls} - not a hermetic class", "MIL-DTL-26482J table I"));
+        if (cls != i.cls) w.Add($"{ms} is class {i.cls}");
+        f.Add(new(sh, "Shell Size", $"Shell size {sh}"));
+        f.Add(new(t, "Termination / Shell Material", t switch
+        {
+            "A" => "A - solder cup, stainless steel shell", "B" => "B - eyelet, stainless steel shell", "C" => "C - solder cup, ferrous alloy shell",
+            "D" => "D - crimp termination, ferrous alloy shell (series 2)", _ => "Y - eyelet, ferrous alloy shell (series 1 only)"
+        }, "MIL-DTL-26482J 1.2.3"));
+        if (i.cls == "N" && t != "D") w.Add("class N receptacles use termination type D");
+        if (i.cls == "H" && t is "D" or "Y") w.Add($"termination {t} is not used on series 2 class H receptacles");
+        if (ms == "MS3443" && t is "A" or "B") w.Add("MS3443C: PIN MS3443H*C*** supersedes MS3443H*A*** and MS3443H*B***");
+        f.Add(new(ins, "Insert Arrangement", $"Arrangement {sh}-{ins}", "MIL-STD-1669"));
+        f.Add(new(ct, "Contact Style", ct switch { "P" => "Pin contacts", "S" => "Socket contacts", "C" => "Feedthrough contacts", "A" => "Less pin contacts", _ => "Less socket contacts" }, "MIL-DTL-26482J 1.2.5"));
+        f.Add(new(pos == "" ? "(none)" : pos, "Insert Position", pos == "" ? "Normal" : MS26482Keying(pos)));
+        w.Add($"mates with MS3475 and MS3476 ({i.rev})");
+        if (ms is "MS3440" or "MS3442" or "MS3443" or "MS3449") w.Add("inactive for new design after 15 December 1998");
+        if (ms == "MS3473") w.Add("MS3473 is cancelled with no superseding document");
+        return new DecodeResult(pn, "MIL-DTL-26482", "MIL-DTL-26482 Series 2 hermetic", f, "Note: " + string.Join("; ", w) + ".");
     }
 
     private static DecodeResult DecodeMS26482(string pn, string prefix)
