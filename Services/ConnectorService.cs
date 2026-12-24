@@ -389,6 +389,10 @@ public class ConnectorService
         return t.Contains("**") ? $"{what} {code}: inactive for new design for Air Force" : t.Contains('*') ? $"{what} {code}: inactive for new design" : "";
     }
     public const string Qpl50151Source = "DLA QPL-50151-29 Supplemental Information Sheet, 6 Mar 2025";
+    // Class DJ PINs put a shell code and a sealing-range letter where other classes have the dash: MS3400DJ13A4P = shell 12S, insert 4
+    // (MIL-DTL-5015H 6.6.3: 10S, 12S, 14S, 16S become 10, 13, 15, 17 and 10SL becomes 11)
+    public static readonly System.Text.RegularExpressions.Regex Qpl50151DjPn = new(@"^(MS340\d|MS3412)(DJS?)(\d{1,2})([A-Z])(\d{1,3})([PS])([WXYZ])?$");
+    private static readonly Dictionary<string, string> DjShell = new() { ["10"] = "10S", ["11"] = "10SL", ["13"] = "12S", ["15"] = "14S", ["17"] = "16S" };
     public static readonly System.Text.RegularExpressions.Regex Qpl50151Pn = new(@"^(MS310[0-8]|MS34[05]\d|MS3436|MS3507|MS25183)([A-Z]{1,3})?(\d{1,2}[A-Z]{0,2}-\d+)([PS])([WXYZ])?$");
     public const string Qpl26482Source = "DLA QPL-26482 Supplemental Information Sheet, 29 Oct 2026";
     public const string Qpl83723Source = "DLA QPL-83723 Supplemental Information Sheet, 13 Oct 2026";
@@ -400,7 +404,7 @@ public class ConnectorService
     public static readonly System.Text.RegularExpressions.Regex Qpl83723Pn = new(@"^(M83723/\d{2})([A-Z])(\d{1,2})(\d{2})([A-Z0-9])$");
     public static (string Name, string Source)? QplFor(string pn) =>
         System.Text.RegularExpressions.Regex.IsMatch(pn, @"^(MS27\d{3}|D38999/|M38999/(9|10)-)") ? ("QPL-38999", QplSource) :
-        Qpl50151Pn.IsMatch(pn) ? ("QPL-50151 (AS50151 / MIL-DTL-5015)", Qpl50151Source) :
+        Qpl50151Pn.IsMatch(pn) || Qpl50151DjPn.IsMatch(pn) ? ("QPL-50151 (AS50151 / MIL-DTL-5015)", Qpl50151Source) :
         Qpl26482Pn.IsMatch(pn) || Qpl26482HermPn.IsMatch(pn) || Qpl26482AdapterPn.IsMatch(pn) ? ("QPL-26482", Qpl26482Source) :
         Qpl83723Pn.IsMatch(pn) && (int.Parse(pn.Substring(7, 2)) >= 65 || pn.Substring(7, 2) == "37") ? ("QPL-83723", Qpl83723Source) :
         pn.StartsWith("M24308/") ? ("QPL-24308", Qpl24308Source) : null;
@@ -432,8 +436,15 @@ public class ConnectorService
     private List<QualifiedSource> GetQualifiedSources50151(string pn)
     {
         var m = Qpl50151Pn.Match(pn);
-        if (!m.Success) return new();
-        string sheet = m.Groups[1].Value, cls = m.Groups[2].Value, ins = m.Groups[3].Value;
+        string sheet, cls, ins;
+        if (m.Success) { sheet = m.Groups[1].Value; cls = m.Groups[2].Value; ins = m.Groups[3].Value; }
+        else
+        {
+            m = Qpl50151DjPn.Match(pn);
+            if (!m.Success) return new();
+            sheet = m.Groups[1].Value; cls = m.Groups[2].Value;
+            ins = (DjShell.TryGetValue(m.Groups[3].Value, out var sh) ? sh : m.Groups[3].Value) + "-" + m.Groups[5].Value;
+        }
         List<dynamic> rows;
         try { using var db = Open(); rows = db.Query("SELECT * FROM qpl_50151 WHERE sheets_json LIKE @p ORDER BY supplier", new { p = $"%\"{sheet}\"%" }).ToList(); }
         catch { return new(); }
@@ -480,7 +491,7 @@ public class ConnectorService
 
     public List<QualifiedSource> GetQualifiedSources(string pn)
     {
-        if (Qpl50151Pn.IsMatch(pn)) return GetQualifiedSources50151(pn);
+        if (Qpl50151Pn.IsMatch(pn) || Qpl50151DjPn.IsMatch(pn)) return GetQualifiedSources50151(pn);
         if (pn.StartsWith("M24308/"))
         {
             try

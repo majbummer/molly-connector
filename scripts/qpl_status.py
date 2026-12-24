@@ -34,10 +34,15 @@ r837 = re.compile(r'^(M83723/\d{2})([A-Z])(\d{1,2})(\d{2})([A-Z0-9])$')
 # MS3119 thru-bulkhead adapter: no contact style letter in the PIN (MS3119E10-6); the QPL listing gives no styles
 r3119 = re.compile(r'^(MS3119)([A-Z])(\d{1,2})-(\d{1,3})()([WXYZ])?[A-Z]?$')
 r501 = re.compile(r'^(MS310[0-8]|MS34[05]\d|MS3436|MS3507|MS25183)([A-Z]{1,3})?(\d{1,2}[A-Z]{0,2}-\d+)([PS])([WXYZ])?$')
+# 5015 class DJ: shell code + sealing-range letter in place of the dash (MS3400DJ13A4P = shell 12S, insert 4); 5015H 6.6.3
+rdj501 = re.compile(r'^(MS340\d|MS3412)(DJS?)(\d{1,2})([A-Z])(\d{1,3})([PS])([WXYZ])?$')
+DJSH = {"10": "10S", "11": "10SL", "13": "12S", "15": "14S", "17": "16S"}
 def status(pn):
     m = r501.match(pn)
-    if m:
-        sheet, cls, ins = m.group(1), m.group(2) or '-', m.group(3)
+    mdj = None if m else rdj501.match(pn)
+    if m or mdj:
+        if m: sheet, cls, ins = m.group(1), m.group(2) or '-', m.group(3)
+        else: sheet, cls, ins = mdj.group(1), mdj.group(2), DJSH.get(mdj.group(3), mdj.group(3)) + '-' + mdj.group(5)
         if sheet not in F_sheets: return 'sheet not on QPL'
         for shs, cls_, inss in F:
             if sheet in shs and (not cls_ or cls in cls_) and ins in inss: return 'qualified'

@@ -1,7 +1,7 @@
 """
 Connector sheets DLA lists that the database did not have yet, built from the sheets themselves (ASSIST):
   MS3107C (20 Aug 1992)          MIL-C-5015 quick-disconnect plug, solder; classes A (solid shell) and B (split shell),
-                                 both cancelled 30 Jun 1992; shells 8S-24 (sheet table); sheet cancelled 23 Dec 2009
+                                 both cancelled 30 Jun 1992; shells 8S-28 (sheet table; shell 28 added Dec 2026); sheet cancelled 23 Dec 2009
                                  (superseded by SAE-AS31071).
   MS3113J (4 Jun 2009)           MIL-DTL-26482 series 1 hermetic solder-mount receptacle, class H, pin insert only,
                                  shells 8-24; termination/material letter A, B, C or Y (MIL-DTL-26482J 1.2.3);
@@ -21,7 +21,7 @@ rows = []
 def add(**r): rows.append(r)
 
 # MS3107 (MIL-C-5015 series I quick-disconnect plug)
-S3107 = {"8S", "10S", "10SL", "12S", "14S", "16S", "12", "14", "16", "18", "20", "22", "24"}
+S3107 = {"8S", "10S", "10SL", "12S", "14S", "16S", "12", "14", "16", "18", "20", "22", "24", "28"}  # MS3107C table runs 8S-28
 J1651 = J("mil-std-1651b-arrangements.json")
 for key, status in J1651["active"].items():
     shell, ins = key.rsplit("-", 1)
