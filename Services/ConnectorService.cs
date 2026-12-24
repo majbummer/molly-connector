@@ -413,6 +413,20 @@ public class ConnectorService
         return res;
     }
 
+    /// <summary>The SIS prints one manufacturer designation per class, e.g. "TVP00RW (Class W), TVPS00RF (Class F)".
+    /// Keep only the designation(s) for the page's class; if the class has none printed, keep them all and say so.</summary>
+    private static string DesignationForClass(string desig, string cls, List<string> notes)
+    {
+        var parts = System.Text.RegularExpressions.Regex.Split(desig ?? "", @",\s*(?![^()]*\))").Select(p => p.Trim()).Where(p => p != "").ToList();
+        var tagged = parts.Select(p => (p, m: System.Text.RegularExpressions.Regex.Match(p, @"\(Class(?:es)?\s+([^)]*)\)"))).ToList();
+        if (!tagged.Any(t => t.m.Success)) return desig ?? "";
+        var hit = tagged.Where(t => t.m.Success && System.Text.RegularExpressions.Regex.Split(t.m.Groups[1].Value, @"[,\s]+(?:and\s+)?").Any(c => c.Trim() == cls)).Select(t => t.p).ToList();
+        hit.AddRange(tagged.Where(t => !t.m.Success).Select(t => t.p)); // untagged designations apply to every class
+        if (hit.Count > 0 && hit.Count < parts.Count) return string.Join(", ", hit);
+        if (hit.Count == 0) notes.Add($"No designation is printed for class {cls}; the designations for this supplier's other classes are shown");
+        return desig ?? "";
+    }
+
     public List<QualifiedSource> GetQualifiedSources(string pn)
     {
         if (Qpl50151Pn.IsMatch(pn)) return GetQualifiedSources50151(pn);
@@ -435,9 +449,10 @@ public class ConnectorService
         if (m.Success) { sheet = m.Groups[1].Value; cls = m.Groups[2].Value; shellKey = m.Groups[3].Value; fin = m.Groups[4].Value; ins = m.Groups[5].Value; ct = m.Groups[6].Value; }
         else
         {
-            m = System.Text.RegularExpressions.Regex.Match(pn, @"^(D38999/\d{2})([A-Z])([A-HJ])(\d{1,3})([A-Z])[A-Z]$");
+            // MIL-DTL-38999N 1.3b: two-letter classes AA and AB take a trailing hyphen, e.g. D38999/20AA-J35PN
+            m = System.Text.RegularExpressions.Regex.Match(pn, @"^(D38999/\d{2})(AA-|AB-|[A-Z])([A-HJ])(\d{1,3})([A-Z])[A-Z]$");
             if (!m.Success) return new();
-            sheet = m.Groups[1].Value; cls = m.Groups[2].Value; shellKey = m.Groups[3].Value; ins = m.Groups[4].Value; ct = m.Groups[5].Value;
+            sheet = m.Groups[1].Value; cls = m.Groups[2].Value.TrimEnd('-'); shellKey = m.Groups[3].Value; ins = m.Groups[4].Value; ct = m.Groups[5].Value;
         }
         List<dynamic> rows;
         try { using var db = Open(); rows = db.Query("SELECT * FROM qpl_listings WHERE gov_sheet = @sheet ORDER BY supplier", new { sheet }).ToList(); }
@@ -460,7 +475,7 @@ public class ConnectorService
                 else if (t.Contains('*')) notes.Add($"Insert {ins}: inactive for new design");
             }
             if (!string.IsNullOrEmpty((string?)r.note)) notes.Add((string)r.note);
-            res.Add(new((string)r.supplier, (string)r.mfr_designation, (string)r.test_ref, notes.Count > 0 ? string.Join("; ", notes) : null));
+            res.Add(new((string)r.supplier, DesignationForClass((string)r.mfr_designation, cls, notes), (string)r.test_ref, notes.Count > 0 ? string.Join("; ", notes) : null));
         }
         return res;
     }
