@@ -65,8 +65,9 @@ async function doSearch() {
   const spec   = document.getElementById('filterSpec').value;
   const series = document.getElementById('filterSeries').value;
   const type   = document.getElementById('filterType').value;
+  const qpl    = document.getElementById('filterQpl').value;
 
-  if (!q && !spec && !series && !type) {
+  if (!q && !spec && !series && !type && !qpl) {
     document.getElementById('resultsCount').textContent = 'Enter a search above';
     document.getElementById('resultsList').innerHTML =
       `<div class="no-results"><span class="icon">🔌</span>Enter a part number or select a filter above.</div>`;
@@ -82,6 +83,7 @@ async function doSearch() {
   if (spec)   params.set('spec', spec);
   if (series) params.set('series', series);
   if (type)   params.set('type', type);
+  if (qpl)    params.set('qpl', qpl);
   params.set('limit', '100');
 
   const [data, contacts] = await Promise.all([
@@ -140,6 +142,8 @@ function renderResults(rows, q = '', contacts = []) {
         <span class="tag tag-spec">${r.spec || ''}</span>
         ${typeTag}
         <span class="tag tag-contacts">${r.contactCount || '?'} contacts</span>
+        ${r.qplStatus === 'qualified' ? `<span class="tag tag-qpl" title="A qualified source is listed on the DLA QPL supplemental sheet">QPL</span>`
+          : r.qplStatus ? `<span class="tag tag-noqpl" title="${r.qplStatus === 'sheet not on QPL' ? 'This sheet has no QPL listing' : 'No QPL listing covers this class, shell and insert'}">NO QPL</span>` : ''}
         ${r.insertArrangement
           ? `<span style="color:var(--text-faint);font-size:10px;font-family:var(--mono)">INS ${r.insertArrangement}</span>`
           : ''}

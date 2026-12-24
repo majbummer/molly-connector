@@ -60,7 +60,7 @@ public class ConnectorService
 
     // ── Search ─────────────────────────────────────────────────────────────
     public IEnumerable<Connector> Search(
-        string? q, string? spec, string? series, string? type, int limit)
+        string? q, string? spec, string? series, string? type, int limit, string? qpl = null)
     {
         using var db = Open();
         var where = new List<string>();
@@ -83,13 +83,16 @@ public class ConnectorService
         if (!string.IsNullOrWhiteSpace(spec))   { where.Add("spec = @spec");             parms.Add("spec", spec); }
         if (!string.IsNullOrWhiteSpace(series))  { where.Add("series = @series");         parms.Add("series", series); }
         if (!string.IsNullOrWhiteSpace(type))    { where.Add("connector_type = @type");   parms.Add("type", type); }
+        // qpl_status is set by scripts/qpl_status.py from the DLA QPL supplemental sheets (38999, 26482, 5015, 83723 only)
+        if (qpl == "yes") where.Add("qpl_status = 'qualified'");
+        else if (qpl == "no") where.Add("qpl_status IN ('not qualified', 'sheet not on QPL')");
 
         var sql = $@"
             SELECT part_number AS PartNumber, spec AS Spec, series AS Series,
                    prefix AS Prefix, connector_type AS ConnectorType,
                    shell_style AS ShellStyle, insert_arrangement AS InsertArrangement,
                    contact_count AS ContactCount, contact_size AS ContactSize,
-                   contact_type AS ContactType
+                   contact_type AS ContactType, qpl_status AS QplStatus
             FROM connectors
             {(where.Count > 0 ? "WHERE " + string.Join(" AND ", where) : "")}
             LIMIT {limit}";

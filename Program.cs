@@ -68,9 +68,9 @@ app.MapGet("/api/summary", (ConnectorService svc) => svc.GetSummary());
 app.MapGet("/api/specs", (ConnectorService svc) => svc.GetSpecs());
 
 app.MapGet("/api/search", (
-    string? q, string? spec, string? series, string? type,
+    string? q, string? spec, string? series, string? type, string? qpl,
     int limit, ConnectorService svc) =>
-    svc.Search(q, spec, series, type, Math.Min(limit == 0 ? 50 : limit, 200)));
+    svc.Search(q, spec, series, type, Math.Min(limit == 0 ? 50 : limit, 200), qpl));
 
 // ── Reference API endpoints ──────────────────────────────────────────────────
 app.MapGet("/api/reference/milspecs", (ConnectorService svc) => svc.GetMilSpecs());

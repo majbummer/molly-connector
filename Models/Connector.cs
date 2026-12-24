@@ -23,6 +23,7 @@ public class Connector
     public string? EnvironmentType { get; set; }
     public string? Shielding { get; set; }
     public string? MatingConnectors { get; set; }
+    public string? QplStatus { get; set; }
     public string? CompatibleContactSizes { get; set; }
     public string? Notes { get; set; }
 
