@@ -22,7 +22,7 @@ COPY --from=build /app/publish .
 RUN mkdir -p /app/Data && \
     apt-get update && apt-get install -y curl && \
     curl -fL --retry 3 -o /app/Data/connectors.db.gz \
-    "https://github.com/majbummer/molly-connector/releases/download/v1.0/connectors-v75.db.gz" && \
+    "https://github.com/majbummer/molly-connector/releases/download/v1.0/connectors-v76.db.gz" && \
     gunzip -f /app/Data/connectors.db.gz && \
     head -c 15 /app/Data/connectors.db | grep -q "SQLite format 3" && \
     apt-get remove -y curl && apt-get autoremove -y && \

@@ -352,7 +352,7 @@ public class ConnectorService
     public static readonly System.Text.RegularExpressions.Regex Qpl26482HermPn = new(@"^(MS3(?:11[34]|44[0239]|47[379]))([HN])(\d{1,2})([A-DY])(\d{1,3})([PSC])([WXYZ])?$");
     public static readonly System.Text.RegularExpressions.Regex Qpl83723Pn = new(@"^(M83723/\d{2})([A-Z])(\d{1,2})(\d{2})([A-Z0-9])$");
     public static (string Name, string Source)? QplFor(string pn) =>
-        System.Text.RegularExpressions.Regex.IsMatch(pn, @"^(MS27\d{3}|D38999/)") ? ("QPL-38999", QplSource) :
+        System.Text.RegularExpressions.Regex.IsMatch(pn, @"^(MS27\d{3}|D38999/|M38999/(9|10)-)") ? ("QPL-38999", QplSource) :
         Qpl50151Pn.IsMatch(pn) ? ("QPL-50151 (AS50151 / MIL-DTL-5015)", Qpl50151Source) :
         Qpl26482Pn.IsMatch(pn) || Qpl26482HermPn.IsMatch(pn) ? ("QPL-26482", Qpl26482Source) :
         Qpl83723Pn.IsMatch(pn) && (int.Parse(pn.Substring(7, 2)) >= 65 || pn.Substring(7, 2) == "37") ? ("QPL-83723", Qpl83723Source) :
@@ -472,6 +472,25 @@ public class ConnectorService
             }
             catch { }
             return outH;
+        }
+        // M38999/9 and /10 dummy stowage receptacles: the QPL lists finishes only (no shell sizes)
+        var md = System.Text.RegularExpressions.Regex.Match(pn, @"^[MD]38999/(9|10)-?\d{1,2}([A-Z])$");
+        if (md.Success)
+        {
+            var outD = new List<QualifiedSource>();
+            try
+            {
+                using var db = Open();
+                foreach (var r in db.Query("SELECT * FROM qpl_listings WHERE gov_sheet = @s ORDER BY supplier", new { s = "M38999/" + md.Groups[1].Value }))
+                {
+                    var fins = Tok((string?)r.finishes);
+                    var x = fins.Count == 0 ? "" : Mark(fins, md.Groups[2].Value, "Finish");
+                    if (x == null) continue;
+                    outD.Add(new((string)r.supplier, (string)r.mfr_designation, (string)r.test_ref, x == "" ? null : x));
+                }
+            }
+            catch { }
+            return outD;
         }
         var mq = Qpl26482Pn.Match(pn);
         if (mq.Success) return GetQualifiedSourcesSis(mq.Groups[1].Value, mq.Groups[2].Value, mq.Groups[3].Value, mq.Groups[4].Value, mq.Groups[5].Value);

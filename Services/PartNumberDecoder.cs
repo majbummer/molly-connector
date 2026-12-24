@@ -28,6 +28,7 @@ public static class PartNumberDecoder
 
         return pn switch
         {
+            _ when System.Text.RegularExpressions.Regex.IsMatch(pn, @"^[MD]38999/(9|10)(?!\d)") => DecodeM38999Dummy(pn),
             _ when System.Text.RegularExpressions.Regex.IsMatch(pn, @"^D38999/(28|32|33)(?!\d)") => DecodeD38999Acc(pn),
             _ when System.Text.RegularExpressions.Regex.IsMatch(pn, @"^MS2750[1-46-79]|^MS2751[0-24]") => DecodeMS275Acc(pn),
             _ when pn.StartsWith("D38999/") => DecodeD38999(pn),
@@ -736,6 +737,78 @@ public static class PartNumberDecoder
 
 
     // D38999/28H w/Amd 2 (hex nut, series III and IV), /32E w/Amd 3 (plug cover, series III), /33E w/Amd 3 (receptacle cover, series III)
+    // MIL-DTL-38999/9B w/Amendment 1 (series I) and /10B w/Amendment 2 (series II): dummy stowage receptacles.
+    // Dimensions read from figure 1 of each sheet; the sheets print the PIN with the M38999 prefix (M38999/9-11B, M38999/10-10B).
+    private static DecodeResult DecodeM38999Dummy(string pn)
+    {
+        var w = new List<string>();
+        var m = System.Text.RegularExpressions.Regex.Match(pn, @"^([MD])38999/(9|10)(-?)(\d{1,2})?([A-Z])?$");
+        bool s1 = pn.Length > 7 && pn[7] == '9';
+        string sheet = s1 ? "M38999/9" : "M38999/10";
+        string src = s1 ? "MIL-DTL-38999/9B w/Amendment 1 (20 Oct 2017), validated by Notice 1 (9 Feb 2023)" : "MIL-DTL-38999/10B w/Amendment 2 (11 Aug 2022)";
+        var f = new List<DecodedField> { new(sheet, "Specification Sheet",
+            s1 ? "Dummy stowage receptacle, series I (MIL-DTL-27599 series I and MIL-DTL-38999 series I) - parks and seals an unmated plug"
+               : "Dummy stowage receptacle, series II (MIL-DTL-27599 series II and MIL-DTL-38999 series II) - parks and seals an unmated plug", src) };
+        if (!m.Success || !m.Groups[4].Success)
+            return new DecodeResult(pn, "MIL-DTL-38999", "MIL-DTL-38999 dummy stowage receptacle", f, $"Does not follow {sheet}-<shell size><finish>, e.g. {(s1 ? "M38999/9-11B" : "M38999/10-10B")} (sheet PIN example).");
+        if (m.Groups[1].Value == "D") w.Add($"the sheet and QPL-38999 print this PIN with the M38999 prefix ({sheet}-...), not D38999");
+        if (m.Groups[3].Value == "") w.Add("the sheet requires a dash between the sheet number and the shell size");
+        string sh = m.Groups[4].Value.TrimStart('0'), fin = m.Groups[5].Value;
+        if (m.Groups[4].Value.StartsWith("0")) w.Add("the sheet's PIN example shows no leading zero on the shell size");
+        bool shellOk = s1 ? new[] { "9", "11", "13", "15", "17", "19", "21", "23", "25" }.Contains(sh) : new[] { "8", "10", "12", "14", "16", "18", "20", "22", "24" }.Contains(sh);
+        if (s1)
+        {
+            var d = new Dictionary<string, (string r, string s, string x, string y)> {
+                ["9"] = (".3595", ".938", "77", "113"), ["11"] = (".406", "1.031", "67", "123"), ["13"] = (".453", "1.125", "63", "127"),
+                ["15"] = (".4845", "1.219", "61", "129"), ["17"] = (".531", "1.312", "65", "125"), ["19"] = (".578", "1.438", "65", "125"),
+                ["21"] = (".625", "1.562", "65", "125"), ["23"] = (".6875", "1.688", "69", "121"), ["25"] = (".750", "1.812", "69", "121") };
+            if (d.TryGetValue(sh, out var v))
+            {
+                int n = int.Parse(sh);
+                string k = n <= 19 ? ".085" : ".115", mm = n <= 19 ? ".727" : ".697", t = n <= 21 ? ".128" : ".147";
+                f.Add(new(m.Groups[4].Value, "Shell Size", $"Shell size {sh}: flange S {v.s} \u00b1.020 square, mounting holes {v.r} BSC from center (R), T dia {t} +.010/-.005 (4 holes)",
+                          $"K {k} +.015/-.000, M {mm} \u00b1.010, J .567 +.010/-.015; detail A angles X {v.x}\u00b0, Y {v.y}\u00b0 (TP) - /9B figure 1"));
+            }
+            else { f.Add(new(m.Groups[4].Value, "Shell Size", $"Shell size {sh} - not listed")); w.Add("/9B lists shell sizes 9 to 25 (odd, series I)"); }
+        }
+        else
+        {
+            var d = new Dictionary<string, (string r, string s, string x, string y)> {
+                ["8"] = (".297", ".828", "82", "118"), ["10"] = (".3595", ".954", "72", "128"), ["12"] = (".406", "1.047", "68", "132"),
+                ["14"] = (".453", "1.141", "66", "134"), ["16"] = (".4845", "1.234", "70", "130"), ["18"] = (".531", "1.328", "70", "130"),
+                ["20"] = (".578", "1.453", "70", "130"), ["22"] = (".625", "1.578", "74", "126"), ["24"] = (".6875", "1.703", "74", "126") };
+            if (d.TryGetValue(sh, out var v))
+            {
+                string t = sh == "24" ? ".147" : ".120";
+                f.Add(new(m.Groups[4].Value, "Shell Size", $"Shell size {sh}: flange S {v.s} max square, mounting holes {v.r} BSC from center (R), T dia {t} +.010/-.005 (4 holes)",
+                          $"Detail A angles X {v.x}\u00b0, Y {v.y}\u00b0 (TYP) - /10B figure 1"));
+                if (sh == "8") w.Add("the sheet's only PIN example is shell 10, so it does not show whether shell 8 is written 8 or 08");
+            }
+            else { f.Add(new(m.Groups[4].Value, "Shell Size", $"Shell size {sh} - not listed")); w.Add("/10B lists shell sizes 8 to 24 (even, series II)"); }
+        }
+        string okFin = s1 ? "BTZ" : "B";
+        if (fin == "") { f.Add(new("(none)", "Finish", "Missing - the PIN ends with the finish letter")); w.Add("no finish letter"); }
+        else
+        {
+            f.Add(new(fin, "Finish", fin switch
+            {
+                "B" => "Aluminum alloy, olive drab cadmium (conductive)",
+                "T" => "Aluminum alloy, nickel fluorocarbon polymer (conductive)",
+                "Z" => "Aluminum alloy, zinc-nickel (conductive)",
+                _ => $"{fin} - not a finish on this sheet"
+            }, s1 ? "/9B: aluminum alloy per MIL-DTL-38999 with finishes B, T or Z" : "/10B: aluminum alloy per MIL-DTL-38999 with finish B (the only finish on the sheet)"));
+            if (!okFin.Contains(fin)) w.Add($"finish {fin} is not on {(s1 ? "/9B (B, T, Z)" : "/10B (B only)")}");
+        }
+        f.Add(new("Mates", "Mates With", s1 ? "MS27467, MS27653 and MS27661 plugs of the same shell size, any polarization" : "MS27473, MS27480, MS27484 and MS27500 plugs of the same shell size, any polarization",
+                  (s1 ? "/9B" : "/10B") + " requirements (\"Fits all polarization positions\")"));
+        f.Add(new("Build", "Construction", "No insert or contacts; solid flange with a non-corrosive silicone or fluorosilicone sealing gasket",
+                  s1 ? "Air leakage no more than 1 atmospheric cubic inch per hour at 10 psi, mated to a plug with its contacts or insert removed (EIA-364-02, 10 s minimum)" : "Qualified by dynamic salt spray, altitude immersion, coupling torque and coupling pin strength"));
+        var q = shellOk && fin != "" ? Qpl24308Lookup?.Invoke($"{sheet}-{sh}{fin}") ?? new() : new();
+        foreach (var (s, mf) in q) f.Add(new(mf, "Qualified Source", s, "QPL-38999 Supplemental Information Sheet (29 Oct 2026); the listing gives finishes only, not shell sizes"));
+        if (q.Count == 0 && shellOk && fin != "" && okFin.Contains(fin)) w.Add($"no qualified source on QPL-38999 lists finish {fin} for {sheet}");
+        return new DecodeResult(pn, "MIL-DTL-38999", "MIL-DTL-38999 dummy stowage receptacle", f, w.Count > 0 ? "Note: " + string.Join("; ", w) + "." : null);
+    }
+
     private static DecodeResult DecodeD38999Acc(string pn)
     {
         var w = new List<string>();

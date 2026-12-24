@@ -113,6 +113,7 @@ for sheet, (ser, style, mount, kind, rev) in INFO.items():
                 r["environment_type"] = "Hermetic" if kind == "herm" else r["environment_type"]
                 r["notes"] = f"{ser}, class {cls}; finish {fz} ({plat.lower()}); contact style {s} ({sdesc}). {rev}."
             r["prefix"] = sheet; r["class"] = cls; r["series"] = ser; r["shell_style"] = style; r["mounting_type"] = mount
+            r["connector_type"] = "Plug" if "Plug" in style else "Receptacle"  # template rows can be either gender
             r["contact_type"] = ct; r["mating_connectors"] = None; r["qpl_status"] = "qualified"
             r["verified_source"] = f"QPL-built: {rev} PIN + {'QPL-26482' if kind == 'h26' else 'QPL-38999'} supplemental information sheet listing (class, {'termination' if kind == 'h26' else 'finish'}, contact style, shell and insert) + {'MIL-STD-1669A' if kind == 'h26' else 'MIL-STD-1560C'} arrangement"
             rows.append(r)
