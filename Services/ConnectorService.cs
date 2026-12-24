@@ -59,27 +59,30 @@ public class ConnectorService
     }
 
     // ── Search ─────────────────────────────────────────────────────────────
+    // Distinct prefixes, read once: the "prefix contains the text" test runs in memory and becomes an indexed IN lookup
+    private static string[]? _prefixes;
+    private static readonly object _prefixLock = new();
+    private static string[] Prefixes(System.Data.IDbConnection db)
+    {
+        if (_prefixes != null) return _prefixes;
+        lock (_prefixLock) return _prefixes ??= db.Query<string>("SELECT DISTINCT prefix FROM connectors WHERE prefix IS NOT NULL").ToArray();
+    }
+
+    // Search. With a text query and no filters, the matching part numbers come from narrow index-only queries
+    // (part number LIKE scans the primary-key index, not the full rows) joined with UNION ALL so the LIMIT stops
+    // them early; only the matched rows are then read. SQLite's LIKE is already case-insensitive for ASCII.
     public IEnumerable<Connector> Search(
         string? q, string? spec, string? series, string? type, int limit, string? qpl = null)
     {
         using var db = Open();
         var where = new List<string>();
         var parms = new DynamicParameters();
+        const string cols = @"part_number AS PartNumber, spec AS Spec, series AS Series,
+                   prefix AS Prefix, connector_type AS ConnectorType,
+                   shell_style AS ShellStyle, insert_arrangement AS InsertArrangement,
+                   contact_count AS ContactCount, contact_size AS ContactSize,
+                   contact_type AS ContactType, qpl_status AS QplStatus";
 
-        if (!string.IsNullOrWhiteSpace(q))
-        {
-            var uq = q.Trim().ToUpperInvariant();
-            // Molex numbers are often written without dashes and with leading zeros (39-01-2020 = 39012020 = 0039012020)
-            var digits = System.Text.RegularExpressions.Regex.IsMatch(uq, @"^\d{8,10}$") ? uq.TrimStart('0') : null;
-            where.Add("(UPPER(part_number) LIKE @q OR UPPER(insert_arrangement) = @exact OR UPPER(prefix) LIKE @q" +
-                      (digits != null ? " OR (spec IN ('Molex Mini-Fit Jr.','Molex MLX') AND REPLACE(part_number,'-','') LIKE @digits)" : "") + ")");
-            parms.Add("q", $"%{uq}%");
-            parms.Add("exact", uq);
-            if (digits != null) parms.Add("digits", $"%{digits}");
-            // Souriau 8D / Amphenol TV numbers: also find the MIL-DTL-38999 equivalent
-            var mil = CrossReference.ToMil(uq).MilPn;
-            if (mil != null) { where[^1] = where[^1].TrimEnd(')') + " OR part_number = @mil)"; parms.Add("mil", mil); }
-        }
         if (!string.IsNullOrWhiteSpace(spec))   { where.Add("spec = @spec");             parms.Add("spec", spec); }
         if (!string.IsNullOrWhiteSpace(series))  { where.Add("series = @series");         parms.Add("series", series); }
         if (!string.IsNullOrWhiteSpace(type))    { where.Add("connector_type = @type");   parms.Add("type", type); }
@@ -87,12 +90,54 @@ public class ConnectorService
         if (qpl == "yes") where.Add("qpl_status = 'qualified'");
         else if (qpl == "no") where.Add("qpl_status IN ('not qualified', 'sheet not on QPL')");
 
+        if (!string.IsNullOrWhiteSpace(q))
+        {
+            var raw = q.Trim();
+            var uq = raw.ToUpperInvariant();
+            parms.Add("q", $"%{uq}%");
+            parms.Add("exact", uq);
+            parms.Add("raw", raw);
+            var pfx = Prefixes(db).Where(p => p.Contains(uq, StringComparison.OrdinalIgnoreCase)).Take(2000).ToList();
+            parms.Add("pfx", pfx);
+            // Molex numbers are often written without dashes and with leading zeros (39-01-2020 = 39012020 = 0039012020)
+            var digits = System.Text.RegularExpressions.Regex.IsMatch(uq, @"^\d{8,10}$") ? uq.TrimStart('0') : null;
+            if (digits != null) parms.Add("digits", $"%{digits}");
+            // Souriau 8D / Amphenol TV numbers: also find the MIL-DTL-38999 equivalent
+            var mil = CrossReference.ToMil(uq).MilPn;
+            if (mil != null) parms.Add("mil", mil);
+
+            var molex = "spec IN ('Molex Mini-Fit Jr.','Molex MLX') AND REPLACE(part_number,'-','') LIKE @digits";
+            var b = new List<string> {
+                "SELECT part_number FROM connectors WHERE part_number LIKE @q",
+                "SELECT part_number FROM connectors WHERE insert_arrangement IN (@exact, @raw) AND part_number NOT LIKE @q" };
+            if (pfx.Count > 0) b.Add("SELECT part_number FROM connectors WHERE prefix IN @pfx AND part_number NOT LIKE @q");
+            if (digits != null) b.Add("SELECT part_number FROM connectors WHERE " + molex);
+            if (mil != null) b.Add("SELECT part_number FROM connectors WHERE part_number = @mil");
+            if (where.Count > 0)
+            {
+                // With filters: count the text matches (capped). None -> nothing to read. Up to 50,000 -> read only
+                // those rows and apply the filters to them. More than that -> the filtered table scan below.
+                var union = string.Join(" UNION ALL ", b);
+                var n = db.ExecuteScalar<int>($"SELECT COUNT(*) FROM (SELECT 1 FROM ({union}) LIMIT 50001)", parms);
+                if (n == 0) return Enumerable.Empty<Connector>();
+                if (n <= 50000)
+                    return db.Query<Connector>($@"SELECT {cols} FROM connectors
+                        WHERE part_number IN (SELECT part_number FROM ({union})) AND {string.Join(" AND ", where)}
+                        LIMIT {limit}", parms);
+            }
+            else
+            {
+                var fast = $@"SELECT {cols} FROM connectors
+                    WHERE part_number IN (SELECT part_number FROM ({string.Join(" UNION ALL ", b)}) LIMIT {limit * 2})
+                    LIMIT {limit}";
+                return db.Query<Connector>(fast, parms);
+            }
+            where.Add("(part_number LIKE @q OR insert_arrangement IN (@exact, @raw)" + (pfx.Count > 0 ? " OR prefix IN @pfx" : "") +
+                      (digits != null ? " OR (" + molex + ")" : "") + (mil != null ? " OR part_number = @mil" : "") + ")");
+        }
+
         var sql = $@"
-            SELECT part_number AS PartNumber, spec AS Spec, series AS Series,
-                   prefix AS Prefix, connector_type AS ConnectorType,
-                   shell_style AS ShellStyle, insert_arrangement AS InsertArrangement,
-                   contact_count AS ContactCount, contact_size AS ContactSize,
-                   contact_type AS ContactType, qpl_status AS QplStatus
+            SELECT {cols}
             FROM connectors
             {(where.Count > 0 ? "WHERE " + string.Join(" AND ", where) : "")}
             LIMIT {limit}";
