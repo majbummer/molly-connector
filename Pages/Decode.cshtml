@@ -114,6 +114,10 @@ function tryExample(pn) {
   runDecode();
 }
 
+// /decode?pn=... (linked from the search page for hardware that is decoded rather than stored)
+const pnParam = new URLSearchParams(location.search).get('pn');
+if (pnParam) { document.getElementById('decodeInput').value = pnParam; runDecode(); }
+
 async function runDecode() {
   const pn = document.getElementById('decodeInput').value.trim();
   if (!pn) return;

@@ -86,11 +86,32 @@ async function doSearch() {
   if (qpl)    params.set('qpl', qpl);
   params.set('limit', '100');
 
-  const [data, contacts] = await Promise.all([
+  const [data, contacts, hw] = await Promise.all([
     fetchJson('/api/search?' + params).then(d => d ?? []),
-    q ? fetchJson('/api/contact-search?q=' + encodeURIComponent(q)).then(d => d ?? []) : Promise.resolve([])
+    q ? fetchJson('/api/contact-search?q=' + encodeURIComponent(q)).then(d => d ?? []) : Promise.resolve([]),
+    q && HW_RE.test(q) ? fetchJson('/api/decode/' + encodeURIComponent(q)) : Promise.resolve(null)
   ]);
-  renderResults(data, q, contacts);
+  renderResults(data, q, contacts, hw);
+}
+
+// Hardware that the decoder covers but the connector table does not hold (dummy stowage receptacles,
+// jam nuts and protective covers): show the decoded part above the results, linked to the Decode page.
+const HW_RE = /^([MD]38999\/(9|10)(?!\d)|D38999\/(28|32|33)(?!\d)|MS2750[1-46-79]|MS2751[0-24])/i;
+function escH(s) { return String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
+function hardwareHtml(d) {
+  if (!d || !d.fields?.length) return '';
+  const sheet = d.fields.find(f => f.fieldName === 'Specification Sheet');
+  const qs = d.fields.filter(f => f.fieldName === 'Qualified Source').length;
+  const lines = d.fields.filter(f => f.fieldName !== 'Specification Sheet' && f.fieldName !== 'Qualified Source').slice(0, 4)
+    .map(f => `<div class="contact-hit-dim"><b>${escH(f.fieldName)}:</b> ${escH(f.description)}</div>`).join('');
+  return `<div class="contact-hits"><div class="contact-hits-title">Hardware <span>decoded</span></div>
+    <a class="contact-hit" href="/decode?pn=${encodeURIComponent(d.partNumber)}">
+      <div class="result-pn">${escH(d.partNumber)}</div>
+      <div class="result-meta"><span class="tag tag-spec">${escH(d.specName)}</span>${qs ? `<span class="tag tag-qpl" title="Qualified sources listed on the QPL">QPL ${qs}</span>` : ''}</div>
+      ${sheet ? `<div class="contact-hit-via">${escH(sheet.description)}</div>` : ''}
+      ${lines}
+      ${d.warning ? `<div class="contact-hit-dim" style="color:var(--amber)">${escH(d.warning)}</div>` : ''}
+    </a></div>`;
 }
 
 // Contacts that match the search (part number, superseded number or maker equivalent), shown above the connectors
@@ -110,17 +131,18 @@ function contactHitsHtml(hits, q) {
     </a>`).join('') + '</div>';
 }
 
-function renderResults(rows, q = '', contacts = []) {
-  const count = rows.length, nc = contacts.length;
+function renderResults(rows, q = '', contacts = [], hw = null) {
+  const count = rows.length, nc = contacts.length, hwHtml = hardwareHtml(hw);
   document.getElementById('resultsCount').innerHTML =
-    `Showing <b>${count}</b> connector${count !== 1 ? 's' : ''}${count === 100 ? ' (limit)' : ''}` + (nc ? ` and <b>${nc}${nc === 60 ? '+' : ''}</b> contact${nc !== 1 ? 's' : ''}` : '');
-  const top = contactHitsHtml(contacts, q);
+    `Showing <b>${count}</b> connector${count !== 1 ? 's' : ''}${count === 100 ? ' (limit)' : ''}` + (nc ? ` and <b>${nc}${nc === 60 ? '+' : ''}</b> contact${nc !== 1 ? 's' : ''}` : '')
+    + (hwHtml ? ' and <b>1</b> hardware part' : '');
+  const top = hwHtml + contactHitsHtml(contacts, q);
 
   if (!count) {
     document.getElementById('resultsList').innerHTML = top +
-      (nc ? `<div class="no-results" style="padding:16px">No connectors matched.</div>`
+      (nc || hwHtml ? `<div class="no-results" style="padding:16px">No connectors matched.</div>`
           : `<div class="no-results"><span class="icon">🔍</span>No connectors or contacts matched.</div>`);
-    if (q && !nc) prefixGuideHtml(q).then(h => { if (h) document.getElementById('resultsList').insertAdjacentHTML('beforeend', `<div style="padding:0 16px 16px">${h}</div>`); });
+    if (q && !nc && !hwHtml) prefixGuideHtml(q).then(h => { if (h) document.getElementById('resultsList').insertAdjacentHTML('beforeend', `<div style="padding:0 16px 16px">${h}</div>`); });
     return;
   }
 
