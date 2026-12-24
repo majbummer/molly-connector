@@ -31,6 +31,8 @@ r27 = re.compile(r'^(MS27\d{3})([A-Z])(\d{1,2})([A-Z])(\d{1,3})([A-Z])[A-D]?$')
 r389 = re.compile(r'^(D38999/\d{2})(AA-|AB-|[A-Z])([A-HJ])(\d{1,3})([A-Z])[A-Z]$')
 r264 = re.compile(r'^(MS31[12]\d|MS34[47]\d)([A-Z])(\d{1,2})-(\d{1,3})([PS])([WXYZ])?[A-Z]?$')
 r837 = re.compile(r'^(M83723/\d{2})([A-Z])(\d{1,2})(\d{2})([A-Z0-9])$')
+# MS3119 thru-bulkhead adapter: no contact style letter in the PIN (MS3119E10-6); the QPL listing gives no styles
+r3119 = re.compile(r'^(MS3119)([A-Z])(\d{1,2})-(\d{1,3})()([WXYZ])?[A-Z]?$')
 r501 = re.compile(r'^(MS310[0-8]|MS34[05]\d|MS3436|MS3507|MS25183)([A-Z]{1,3})?(\d{1,2}[A-Z]{0,2}-\d+)([PS])([WXYZ])?$')
 def status(pn):
     m = r501.match(pn)
@@ -50,7 +52,7 @@ def status(pn):
             if lst is None and (not terms or term in terms): lst = shells.get(shell.lstrip('0'))
             if lst and any(x.isdigit() and int(x) == int(ins) for x in lst): return 'qualified'
         return 'not qualified'
-    m = r264.match(pn) or r837.match(pn)
+    m = r264.match(pn) or r3119.match(pn) or r837.match(pn)
     if m:
         sheet, cls, shell, ins = m.group(1), m.group(2), m.group(3), m.group(4)
         style = m.group(5) if pn.startswith('MS') else None

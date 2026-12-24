@@ -350,11 +350,13 @@ public class ConnectorService
     // MS3110F12-3PW (26482 Series 1 / Series 2 MS347x, MS344x) and M83723/72W0808N (83723 Series III)
     public static readonly System.Text.RegularExpressions.Regex Qpl26482Pn = new(@"^(MS31[12]\d|MS34[47]\d)([A-Z])(\d{1,2})-(\d{1,3})([PS])([WXYZ])?[A-Z]?$");
     public static readonly System.Text.RegularExpressions.Regex Qpl26482HermPn = new(@"^(MS3(?:11[34]|44[0239]|47[379]))([HN])(\d{1,2})([A-DY])(\d{1,3})([PSC])([WXYZ])?$");
+    // MS3119E10-6: the thru-bulkhead adapter PIN has no contact style letter
+    public static readonly System.Text.RegularExpressions.Regex Qpl26482AdapterPn = new(@"^(MS3119)([A-Z])(\d{1,2})-(\d{1,3})([WXYZ])?[A-Z]?$");
     public static readonly System.Text.RegularExpressions.Regex Qpl83723Pn = new(@"^(M83723/\d{2})([A-Z])(\d{1,2})(\d{2})([A-Z0-9])$");
     public static (string Name, string Source)? QplFor(string pn) =>
         System.Text.RegularExpressions.Regex.IsMatch(pn, @"^(MS27\d{3}|D38999/|M38999/(9|10)-)") ? ("QPL-38999", QplSource) :
         Qpl50151Pn.IsMatch(pn) ? ("QPL-50151 (AS50151 / MIL-DTL-5015)", Qpl50151Source) :
-        Qpl26482Pn.IsMatch(pn) || Qpl26482HermPn.IsMatch(pn) ? ("QPL-26482", Qpl26482Source) :
+        Qpl26482Pn.IsMatch(pn) || Qpl26482HermPn.IsMatch(pn) || Qpl26482AdapterPn.IsMatch(pn) ? ("QPL-26482", Qpl26482Source) :
         Qpl83723Pn.IsMatch(pn) && (int.Parse(pn.Substring(7, 2)) >= 65 || pn.Substring(7, 2) == "37") ? ("QPL-83723", Qpl83723Source) :
         pn.StartsWith("M24308/") ? ("QPL-24308", Qpl24308Source) : null;
     public const string Qpl24308Source = "DLA QPD, QPL-24308 (published 17 Oct 2026, MIL-DTL-24308K(1)), report pulled 22 Dec 2026";
@@ -494,6 +496,8 @@ public class ConnectorService
         }
         var mq = Qpl26482Pn.Match(pn);
         if (mq.Success) return GetQualifiedSourcesSis(mq.Groups[1].Value, mq.Groups[2].Value, mq.Groups[3].Value, mq.Groups[4].Value, mq.Groups[5].Value);
+        mq = Qpl26482AdapterPn.Match(pn);
+        if (mq.Success) return GetQualifiedSourcesSis(mq.Groups[1].Value, mq.Groups[2].Value, mq.Groups[3].Value, mq.Groups[4].Value, null);
         mq = Qpl83723Pn.Match(pn);
         if (mq.Success) return GetQualifiedSourcesSis(mq.Groups[1].Value, mq.Groups[2].Value, mq.Groups[3].Value, mq.Groups[4].Value, null);
         string sheet, cls, shellKey, ins, ct; string? fin = null;
