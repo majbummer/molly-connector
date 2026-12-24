@@ -56,6 +56,12 @@ rows = []; skipped = defaultdict(int); built_from_std = defaultdict(int)
 here_ = os.path.dirname(os.path.abspath(__file__))
 A1560 = {(str(a["shell"]), str(a["insert"]), a["series"]): a for a in json.load(open(os.path.join(here_, "mil-std-1560c-inserts.json")))["arrangements"]}
 A1669 = {(str(a["shell"]), str(a["insert"])): a for a in json.load(open(os.path.join(here_, "mil-std-1669a-inserts.json")))["arrangements"]}
+# MIL-STD-1560C arrangements marked "Applicable to MIL-DTL-27599 only" (left out of the 1560C file) that QPL-38999 lists on these
+# shared 27599/38999 MS sheets: contacts as printed in 1560C figures 1, 10 and 14
+ONLY27599 = {("8", "3", "II"): (3, "20"), ("8", "44", "II"): (4, "22"), ("16", "42", "II"): (42, "22"), ("9", "3", "I/III/IV"): (3, "20")}
+for (sh_, in_, se_), (n_, sz_) in ONLY27599.items():
+    A1560.setdefault((sh_, in_, se_), {"shell": int(sh_), "insert": int(in_), "series": se_, "inactive": False, "only27599": True,
+                                        "contacts": [{"count": n_, "size": sz_}], "total": n_})
 for sheet, (ser, style, mount, kind, rev) in INFO.items():
     combos = set()
     if kind == "h26":
@@ -112,6 +118,7 @@ for sheet, (ser, style, mount, kind, rev) in INFO.items():
                 r["termination_type"] = "Solder cup" if kind == "herm" and s in "PS" else "Eyelet" if s in "XZ" else "Feed-through" if s in "CD" else "Crimp"
                 r["environment_type"] = "Hermetic" if kind == "herm" else r["environment_type"]
                 r["notes"] = f"{ser}, class {cls}; finish {fz} ({plat.lower()}); contact style {s} ({sdesc}). {rev}."
+                if arrsrc and a.get("only27599"): r["notes"] += f" Insert arrangement {shell}-{ins} is marked 'Applicable to MIL-DTL-27599 only' in MIL-STD-1560C, but QPL-38999 lists it for {sheet}."
             r["prefix"] = sheet; r["class"] = cls; r["series"] = ser; r["shell_style"] = style; r["mounting_type"] = mount
             r["connector_type"] = "Plug" if "Plug" in style else "Receptacle"  # template rows can be either gender
             r["contact_type"] = ct; r["mating_connectors"] = None; r["qpl_status"] = "qualified"
