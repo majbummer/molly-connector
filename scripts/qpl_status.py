@@ -18,6 +18,11 @@ for sheet, cl, fi, st, ins in db.execute("SELECT gov_sheet, classes, finishes, s
 S = defaultdict(list)
 for sheet, cl, st, sh in db.execute("SELECT gov_sheet, classes, styles, shells_json FROM qpl_sis"):
     S[sheet].append(({Bare(x) for x in Tok(cl)}, {Bare(x) for x in Tok(st)}, {k: {Bare(x) for x in v} for k, v in json.loads(sh or '{}').items()}))
+SH = defaultdict(list)
+for sheet, cl, st, sh in db.execute("SELECT gov_sheet, classes, styles, shells_json FROM qpl_sis WHERE classes LIKE '%Terminal%'"):
+    parts = (cl or '').split(':'); SH[sheet].append((parts[0].split()[0], [x.strip() for x in parts[1].split(',')] if len(parts) > 1 else [],
+        {Bare(x) for x in Tok(st)}, {k: {Bare(x) for x in v} for k, v in json.loads(sh or '{}').items()}))
+r26h = re.compile(r'^(MS3(?:11[34]|44[0239]|47[379]))([HN])(\d{1,2})([A-DY])(\d{1,3})([PSC])([WXYZ])?$')
 F = []
 for sh, cl, ins in db.execute("SELECT sheets_json, classes_json, inserts_json FROM qpl_50151"):
     F.append((set(json.loads(sh)), set(json.loads(cl)), {x.rstrip('*') for x in json.loads(ins)}))
@@ -34,6 +39,16 @@ def status(pn):
         if sheet not in F_sheets: return 'sheet not on QPL'
         for shs, cls_, inss in F:
             if sheet in shs and (not cls_ or cls in cls_) and ins in inss: return 'qualified'
+        return 'not qualified'
+    m = r26h.match(pn)
+    if m:  # 26482 hermetic: classes 'H Terminal Type: A, B, C'; shells keyed '8' or '8C'
+        sheet, cls, shell, term, ins, st = m.groups()[:6]
+        if not SH.get(sheet): return 'sheet not on QPL'
+        for c0, terms, sts, shells in SH[sheet]:
+            if c0 != cls or (sts and st not in sts): continue
+            lst = shells.get(shell.lstrip('0') + term)
+            if lst is None and (not terms or term in terms): lst = shells.get(shell.lstrip('0'))
+            if lst and any(x.isdigit() and int(x) == int(ins) for x in lst): return 'qualified'
         return 'not qualified'
     m = r264.match(pn) or r837.match(pn)
     if m:
@@ -70,7 +85,7 @@ if 'qpl_status' not in cols and APPLY: db.execute("ALTER TABLE connectors ADD CO
 upd = []; cnt = Counter(); fam = Counter()
 for pn, spec in db.execute("SELECT part_number, spec FROM connectors"):
     s = status(pn) if spec != 'MIL-DTL-27599' else None  # MIL-DTL-27599 has no QPL on file
-    cnt[s] += 1; fam[(spec, s)] += 1; cnt[s] += 1; fam[(spec, s)] += 1
+    cnt[s] += 1; fam[(spec, s)] += 1
     upd.append((s, pn))
 print(cnt)
 for k in sorted(fam, key=lambda k: (str(k[0]), str(k[1]))): print(k, fam[k])

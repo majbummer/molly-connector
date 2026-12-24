@@ -52,7 +52,10 @@ def templates(prefix, rx):
 r38 = re.compile(r'^[A-Z](?P<sh>\d{1,2})[A-Z](?P<ar>\d{1,3})(?P<ct>[A-Z])(?P<pos>[A-D])?$')
 r26 = re.compile(r'^[A-Z]{1,2}(?P<sh>\d{1,2})-(?P<ar>\d{1,3})(?P<ct>[PS])(?P<pos>[WXYZ])?$')
 T = {"I": templates("MS27466", r38), "II": templates("MS27472", r38), "2": templates("MS3470", r26)}
-rows = []; skipped = defaultdict(int)
+rows = []; skipped = defaultdict(int); built_from_std = defaultdict(int)
+here_ = os.path.dirname(os.path.abspath(__file__))
+A1560 = {(str(a["shell"]), str(a["insert"]), a["series"]): a for a in json.load(open(os.path.join(here_, "mil-std-1560c-inserts.json")))["arrangements"]}
+A1669 = {(str(a["shell"]), str(a["insert"])): a for a in json.load(open(os.path.join(here_, "mil-std-1669a-inserts.json")))["arrangements"]}
 for sheet, (ser, style, mount, kind, rev) in INFO.items():
     combos = set()
     if kind == "h26":
@@ -75,8 +78,25 @@ for sheet, (ser, style, mount, kind, rev) in INFO.items():
     for cls, fz, s, shell, ins in sorted(combos):
         ct, sdesc = STY.get(s, (s, s))
         key = (shell, ins, ct)
-        if key not in tmpl: skipped[sheet] += 1; continue
-        for pos, t in tmpl[key].items():
+        if key in tmpl: entries = tmpl[key]; arrsrc = None
+        else:
+            # arrangement not on the template sheet: take contacts from MIL-STD-1560C / 1669A and shell-level fields from any template row of that shell
+            if kind == "h26": a = A1669.get((shell, ins)); poss = [""] + (a or {}).get("alternates", []) if a else []
+            else:
+                a = A1560.get((shell, ins, "II" if ser == "Series II" else "I/III/IV"))
+                poss = ["", "A", "D"] if shell in ("8", "9") else ["", "A", "B", "C", "D"]
+            base = next((v for k, v in tmpl.items() if k[0] == shell and k[2] == ct), None)
+            if not a or not base: skipped[sheet] += 1; continue
+            t0 = dict(next(iter(base.values())))
+            sizes = [c["size"] for c in a["contacts"]]
+            t0["insert_arrangement"] = ins; t0["contact_size"] = "; ".join(dict.fromkeys(sizes)); t0["compatible_contact_sizes"] = t0["contact_size"]
+            t0["contact_count"] = a["total"]
+            entries = {}
+            for p_ in poss:
+                e = dict(t0); e["keying"] = p_ or ("N" if kind != "h26" else None); entries[p_] = e
+            arrsrc = "MIL-STD-1669A" if kind == "h26" else "MIL-STD-1560C"
+            built_from_std[sheet] += 1
+        for pos, t in entries.items():
             r = dict(t)
             if kind == "h26":
                 r["part_number"] = f"{sheet}{cls}{shell}{fz}{ins}{s}{pos}"
@@ -97,7 +117,7 @@ for sheet, (ser, style, mount, kind, rev) in INFO.items():
             r["verified_source"] = f"QPL-built: {rev} PIN + {'QPL-26482' if kind == 'h26' else 'QPL-38999'} supplemental information sheet listing (class, {'termination' if kind == 'h26' else 'finish'}, contact style, shell and insert) + {'MIL-STD-1669A' if kind == 'h26' else 'MIL-STD-1560C'} arrangement"
             rows.append(r)
 from collections import Counter
-print(Counter(r["prefix"] for r in rows)); print("skipped (no template arrangement):", dict(skipped))
+print(Counter(r["prefix"] for r in rows)); print("combos built from the arrangement standard:", dict(built_from_std)); print("skipped (arrangement not in the standard file):", dict(skipped))
 print(rows[0]["part_number"], rows[-1]["part_number"])
 if APPLY and rows:
     cols = list(rows[0].keys())
