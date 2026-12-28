@@ -24,7 +24,7 @@ builder.Services.AddRazorPages();
 builder.Services.ConfigureHttpJsonOptions(opts =>
     opts.SerializerOptions.PropertyNameCaseInsensitive = true);
 builder.Services.AddSingleton<ConnectorService>();
-builder.Services.AddSingleton<ConnectorDB.Services.GitHubIssueService>();
+builder.Services.AddSingleton<CorrectionMailer>();
 // gzip/brotli for HTML, JSON and the multi-MB sitemap files (application/xml is in the defaults)
 builder.Services.AddResponseCompression(o => o.EnableForHttps = true);
 
@@ -109,32 +109,48 @@ app.MapGet("/api/connector/{partNumber}", (string partNumber, ConnectorService s
     return result is null ? Results.NotFound() : Results.Ok(result);
 });
 
-app.MapPost("/api/correction", (
-    System.Text.Json.JsonElement body,
-    ConnectorService svc,
-    ConnectorDB.Services.GitHubIssueService github) =>
+// Correction reports are emailed to the corrections mailbox through Microsoft Graph (Services/CorrectionMailer.cs).
+// Nothing is kept on the server, and nothing is published: the submitter's email only goes into Reply-To.
+var corrHits = new System.Collections.Concurrent.ConcurrentDictionary<string, List<DateTime>>();
+app.MapPost("/api/correction", async (HttpContext ctx, System.Text.Json.JsonElement body, CorrectionMailer mailer) =>
 {
-    string? GetProp(string a, string b) {
-        if (body.TryGetProperty(a, out var v) && v.ValueKind == System.Text.Json.JsonValueKind.String) return v.GetString();
-        if (body.TryGetProperty(b, out var v2) && v2.ValueKind == System.Text.Json.JsonValueKind.String) return v2.GetString();
-        return null;
+    string P(string name, int max)
+    {
+        var s = body.TryGetProperty(name, out var v) && v.ValueKind == System.Text.Json.JsonValueKind.String ? (v.GetString() ?? "").Trim() : "";
+        return s.Length > max ? s[..max] : s;
     }
-
-    var partNumber     = GetProp("PartNumber",     "partNumber");
-    var fieldName      = GetProp("FieldName",      "fieldName") ?? "";
-    var oldValue       = GetProp("OldValue",       "oldValue");
-    var correctedValue = GetProp("CorrectedValue", "correctedValue");
-    var notes          = GetProp("Notes",          "notes");
-
-    if (string.IsNullOrWhiteSpace(partNumber) || string.IsNullOrWhiteSpace(correctedValue))
-        return Results.BadRequest();
-
-    // Save locally and open a GitHub issue; one failing must not block the other.
-    try { svc.SubmitCorrection(partNumber, fieldName, oldValue, correctedValue, notes); }
-    catch (Exception ex) { Console.WriteLine($"Correction save failed: {ex.Message}"); }
-    _ = github.CreateCorrectionIssueAsync(partNumber, fieldName, oldValue, correctedValue, notes);
-
-    return Results.Ok(new { message = "Correction submitted. Thank you!" });
+    var pn = P("partNumber", 80); var field = P("fieldName", 40); var oldV = P("oldValue", 500); var newV = P("correctedValue", 2000);
+    var src = P("source", 500); var notes = P("notes", 2000); var email = P("email", 200);
+    // spam: a filled hidden field or a form sent within 3 seconds of loading gets a quiet "ok" and is dropped
+    if (P("website", 200) != "" || (long.TryParse(P("stamp", 20), out var st) && DateTimeOffset.UtcNow.ToUnixTimeSeconds() - st < 3))
+        return Results.Ok(new { message = "sent" });
+    if (newV == "" || src == "") return Results.BadRequest(new { message = "Please fill in what it should be and the source." });
+    if (email != "" && !System.Text.RegularExpressions.Regex.IsMatch(email, @"^[^@\s]+@[^@\s]+\.[^@\s]+$"))
+        return Results.BadRequest(new { message = "That email address doesn't look right." });
+    var ip = ctx.Request.Headers["X-Forwarded-For"].ToString().Split(',')[0].Trim();
+    if (ip == "") ip = ctx.Connection.RemoteIpAddress?.ToString() ?? "?";
+    var hits = corrHits.GetOrAdd(ip, _ => new List<DateTime>());
+    lock (hits)
+    {
+        hits.RemoveAll(t => t < DateTime.UtcNow.AddHours(-1));
+        if (hits.Count >= 5) return Results.Json(new { message = "Too many reports from this connection - please try again in an hour." }, statusCode: 429);
+        hits.Add(DateTime.UtcNow);
+    }
+    var link = pn != "" ? $"https://mollyconnector.com/connector/{Uri.EscapeDataString(pn).Replace("%2F", "/")}" : "(general report)";
+    var text = $"Molly Connector correction report\n\nPart number:  {(pn == "" ? "(none)" : pn)}\nPage:         {link}\nWhat's wrong: {field}\n\n" +
+               $"The site says:\n{(oldV == "" ? "(not given)" : oldV)}\n\nIt should be:\n{newV}\n\nSource:\n{src}\n\nNotes:\n{(notes == "" ? "(none)" : notes)}\n\n" +
+               $"Reply to: {(email == "" ? "(no email given)" : email)}\nSubmitted: {DateTime.UtcNow:yyyy-MM-dd HH:mm} UTC";
+    try
+    {
+        await mailer.SendAsync($"[Molly Connector] Correction: {(pn == "" ? "general" : pn)} - {field}", text, email == "" ? null : email);
+        return Results.Ok(new { message = "sent" });
+    }
+    catch (Exception ex)
+    {
+        // last resort: the report is in the Railway log
+        Console.WriteLine($"CORRECTION NOT SENT ({ex.Message})\n{text}");
+        return Results.Json(new { message = "The report could not be sent right now. Please try again later." }, statusCode: 503);
+    }
 });
 
 // ── Extended reference API endpoints ──────────────────────────────────────────

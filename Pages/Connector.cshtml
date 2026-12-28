@@ -35,7 +35,7 @@
                 @if (Model.SheetPrefix != null) { <a href="@SheetPageModel.Url(Model.SheetPrefix)" class="back-btn">Valid @Model.SheetPrefix arrangements →</a> }
                 <a href="/?pn=@Uri.EscapeDataString(Model.Hidden.Prefix ?? Model.RequestedPN)" class="back-btn">Search @(Model.Hidden.Prefix ?? "it") →</a>
             </p>
-            <p style="font-size:12px;color:var(--text-dim)">If you have a drawing, catalog or QPL listing that shows this part number, it may be a document error worth recording - see the Sources page.</p>
+            <p style="font-size:12px;color:var(--text-dim)">If you have a drawing, catalog or QPL listing that shows this part number, <a href="/correction?pn=@Uri.EscapeDataString(Model.RequestedPN)&amp;field=hidden" rel="nofollow">report it</a> - it may be a real part, or a document error worth recording.</p>
         }
         else
         {
@@ -59,6 +59,7 @@ else
         </div>
         <a href="/?pn=@Uri.EscapeDataString(pn)" class="view-interactive-btn">Open in Search →</a>
         @if (Model.SheetPrefix != null) { <a href="@SheetPageModel.Url(Model.SheetPrefix)" class="view-interactive-btn">All @Model.SheetPrefix arrangements →</a> }
+        <a href="/correction?pn=@Uri.EscapeDataString(pn)" class="view-interactive-btn" rel="nofollow">Report a correction →</a>
         @if (Model.CanonicalTwin != null)
         {
             <div class="connector-detail-spec" style="margin-top:8px">Same connector as <a class="compat-pn-link" href="/connector/@Uri.EscapeDataString(Model.CanonicalTwin).Replace("%2F", "/")">@Model.CanonicalTwin</a>. MIL-STD-1560C writes the insert arrangement without the leading zero; both spellings appear on DLA FLIS records.</div>

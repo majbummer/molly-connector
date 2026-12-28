@@ -1,0 +1,64 @@
+@page "/correction"
+@model CorrectionPageModel
+@{
+    ViewData["Title"] = Model.Pn != "" ? $"Report a correction - {Model.Pn}" : "Report a correction";
+    ViewData["Description"] = "Report a data error on Molly Connector, or a discrepancy you found in a MIL-spec document. Every report is checked against the source before anything changes.";
+    ViewData["Robots"] = Model.Pn != "" ? "noindex, follow" : null;
+    ViewData["Canonical"] = "/correction";
+    ViewData["BodyClass"] = "page-scroll";
+    var fields = new (string v, string t)[] {
+        ("contact", "Contact part number or contact size"), ("tooling", "Crimp tool, positioner, insertion/removal tool"),
+        ("strip", "Wire range or strip length"), ("mating", "Mating connectors"), ("arrangement", "Insert arrangement or contact count"),
+        ("class", "Class, finish or material"), ("qpl", "QPL status or qualified sources"), ("decode", "Part number decode"),
+        ("hidden", "This part number was removed but it is real"), ("missing", "A part number is missing from the site"),
+        ("document", "An error in the spec, QPL or drawing itself"), ("other", "Something else") };
+}
+
+<div class="connector-page">
+    <div class="connector-detail-header">
+        <h1 class="connector-detail-pn">Report a Correction</h1>
+        <div class="connector-detail-spec">Every report is checked against the spec sheet, QPL, catalog or drawing before anything on the site changes.</div>
+    </div>
+
+    <div class="cd-compat" style="max-width:760px">
+        @if (Model.Summary != null) { <div class="cd-row"><span class="cd-label">Part on the site</span><span class="cd-value"><a class="compat-pn-link" href="/connector/@Uri.EscapeDataString(Model.Pn).Replace("%2F", "/")">@Model.Pn</a> - @Model.Summary</span></div> }
+        @if (Model.HiddenReason != null) { <div class="cd-row"><span class="cd-label">Removed because</span><span class="cd-value">@Model.HiddenReason</span></div> }
+
+        <form id="corrForm" class="correction-form-inner" onsubmit="return sendCorrection(event)" style="margin-top:10px">
+            <div class="cf-row"><label for="cfPn">Part number</label><input type="text" id="cfPn" maxlength="80" value="@Model.Pn" placeholder="Part number, spec sheet or page (leave blank for a general report)"></div>
+            <div class="cf-row"><label for="cfField">What's wrong</label>
+                <select id="cfField">
+                    @foreach (var (v, t) in fields) { <option value="@v" selected="@(v == Model.Field)">@t</option> }
+                </select></div>
+            <div class="cf-row"><label for="cfOld">The site says</label><input type="text" id="cfOld" maxlength="500" placeholder="What is shown now (optional)"></div>
+            <div class="cf-row"><label for="cfNew">It should be</label><textarea id="cfNew" rows="3" maxlength="2000" required placeholder="The correct value, or what you found"></textarea></div>
+            <div class="cf-row"><label for="cfSrc">Source</label><input type="text" id="cfSrc" maxlength="500" required placeholder="Document, revision and page or figure - e.g. MS27467H w/Amd 1, figure 2"></div>
+            <div class="cf-row"><label for="cfNotes">Notes</label><textarea id="cfNotes" rows="2" maxlength="2000" placeholder="Anything else (optional)"></textarea></div>
+            <div class="cf-row"><label for="cfEmail">Your email</label><input type="email" id="cfEmail" maxlength="200" placeholder="Only if you want a reply - never published (optional)"></div>
+            <div style="position:absolute;left:-5000px" aria-hidden="true"><label>Leave this empty<input type="text" id="cfWebsite" tabindex="-1" autocomplete="off"></label></div>
+            <input type="hidden" id="cfStamp" value="@Model.Stamp">
+            <div class="cf-actions"><span class="cf-saved" id="cfSaved"></span><button type="submit" class="cf-submit" id="cfSend">Send report</button></div>
+        </form>
+        <p style="font-size:12px;color:var(--text-dim);margin-top:12px">A source is required because the site only changes data that a standard, QPL, catalog or drawing supports. Document errors that turn out to be real are listed on the <a href="/sources#errors">Sources</a> page.</p>
+    </div>
+</div>
+
+@section Scripts {
+<script>
+async function sendCorrection(e) {
+  e.preventDefault();
+  const v = id => document.getElementById(id).value.trim();
+  const btn = document.getElementById('cfSend'), msg = document.getElementById('cfSaved');
+  btn.disabled = true; msg.textContent = 'Sending…';
+  try {
+    const r = await fetch('/api/correction', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ partNumber: v('cfPn'), fieldName: v('cfField'), oldValue: v('cfOld'), correctedValue: v('cfNew'),
+                             source: v('cfSrc'), notes: v('cfNotes'), email: v('cfEmail'), website: v('cfWebsite'), stamp: v('cfStamp') }) });
+    const d = await r.json().catch(() => ({}));
+    if (r.ok) { document.getElementById('corrForm').innerHTML = '<div class="correction-form-title">Thank you - your report was sent.</div><div class="correction-form-sub">It will be checked against the source you gave.</div>'; return false; }
+    msg.textContent = d.message || 'The report could not be sent. Please try again later.';
+  } catch { msg.textContent = 'The report could not be sent. Please try again later.'; }
+  btn.disabled = false; return false;
+}
+</script>
+}

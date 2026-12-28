@@ -303,7 +303,7 @@ async function renderDetail(d) {
         <td>${t.crimperTool || '-'}</td><td>${t.positioner || '-'}</td><td>${t.inserterTool || '-'}</td><td>${t.extractorTool || '-'}</td><td>${sl(t)}</td></tr>`).join('')}</tbody></table>
       <div class="correction-bar">
         <span class="correction-hint">Contact or tooling data incorrect for this connector?</span>
-        <button class="correction-btn" onclick="showCorrectionForm('${esc(d.partNumber)}', '${esc(opts[0].contactPartNumber||'')}')">Suggest Correction</button>
+        <a class="correction-btn" href="/correction?pn=${encodeURIComponent(d.partNumber)}&field=contact">Suggest Correction</a>
       </div>
     </div>`;
   } else if ((d.terminationType || '').includes('Crimp')) {

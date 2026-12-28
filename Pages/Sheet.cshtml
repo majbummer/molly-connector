@@ -33,6 +33,7 @@
             @if (i.Qualified > 0) { <span class="ctag">@i.Qualified.ToString("N0") with a qualified source</span> }
         </div>
         <a href="/?pn=@Uri.EscapeDataString(i.Prefix)" class="view-interactive-btn">Open in Search →</a>
+        <a href="/correction?pn=@Uri.EscapeDataString(i.Prefix)" class="view-interactive-btn" rel="nofollow">Report a correction →</a>
     </div>
 
     <div class="connector-detail-grid">
