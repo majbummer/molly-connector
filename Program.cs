@@ -167,6 +167,7 @@ app.MapMethods("/sitemap.xml", getHead, (ConnectorService svc) => Xml("index", (
     var chunks = (int)Math.Ceiling(svc.GetConnectorCount() / (double)SitemapChunk);
     var sb = new System.Text.StringBuilder(Head).Append($"<sitemapindex {Ns}>");
     sb.Append($"<sitemap><loc>{SiteUrl}/sitemap-pages.xml</loc><lastmod>{sitemapDate}</lastmod></sitemap>");
+    sb.Append($"<sitemap><loc>{SiteUrl}/sitemap-sheets.xml</loc><lastmod>{sitemapDate}</lastmod></sitemap>");
     sb.Append($"<sitemap><loc>{SiteUrl}/sitemap-contacts.xml</loc><lastmod>{sitemapDate}</lastmod></sitemap>");
     for (int i = 0; i < chunks; i++)
         sb.Append($"<sitemap><loc>{SiteUrl}/sitemap-connectors-{i}.xml</loc><lastmod>{sitemapDate}</lastmod></sitemap>");
@@ -175,11 +176,19 @@ app.MapMethods("/sitemap.xml", getHead, (ConnectorService svc) => Xml("index", (
 
 app.MapMethods("/sitemap-pages.xml", getHead, () => Xml("pages", () =>
 {
-    string[] paths = { "/", "/decode", "/guides", "/d38999", "/dsub", "/samtec-minimate", "/molex", "/builder", "/fai", "/contacts", "/reference", "/backshells", "/crimp-tools", "/prefix-guide", "/donate" };
-    string[] priorities = { "1.0", "0.9", "0.8", "0.9", "0.9", "0.8", "0.8", "0.9", "0.9", "0.8", "0.8", "0.8", "0.8", "0.5" };
+    // (the old version had 15 paths and 14 priorities and threw - this file returned 500. Google ignores priority anyway.)
+    string[] paths = { "/", "/decode", "/guides", "/d38999", "/dsub", "/samtec-minimate", "/molex", "/builder", "/fai", "/contacts", "/reference", "/backshells", "/crimp-tools", "/prefix-guide", "/sources", "/sheet", "/donate" };
     var sb = new System.Text.StringBuilder(Head).Append($"<urlset {Ns}>");
-    for (int i = 0; i < paths.Length; i++)
-        sb.Append($"<url><loc>{SiteUrl}{paths[i]}</loc><lastmod>{sitemapDate}</lastmod><priority>{priorities[i]}</priority></url>");
+    foreach (var path in paths)
+        sb.Append($"<url><loc>{SiteUrl}{path}</loc><lastmod>{sitemapDate}</lastmod></url>");
+    return sb.Append("</urlset>").ToString();
+}));
+
+app.MapMethods("/sitemap-sheets.xml", getHead, (ConnectorService svc) => Xml("sheets", () =>
+{
+    var sb = new System.Text.StringBuilder(Head).Append($"<urlset {Ns}>");
+    foreach (var s in svc.GetSheets())
+        sb.Append($"<url><loc>{SiteUrl}/sheet/{Uri.EscapeDataString(s.Prefix).Replace("%2F", "/")}</loc><lastmod>{sitemapDate}</lastmod></url>");
     return sb.Append("</urlset>").ToString();
 }));
 
@@ -187,7 +196,7 @@ app.MapMethods("/sitemap-contacts.xml", getHead, (ConnectorService svc) => Xml("
 {
     var sb = new System.Text.StringBuilder(Head).Append($"<urlset {Ns}>");
     foreach (var pn in svc.GetContactPartNumbers())
-        sb.Append($"<url><loc>{SiteUrl}/contact/{Uri.EscapeDataString(pn).Replace("%2F", "/")}</loc><lastmod>{sitemapDate}</lastmod><priority>0.7</priority></url>");
+        sb.Append($"<url><loc>{SiteUrl}/contact/{Uri.EscapeDataString(pn).Replace("%2F", "/")}</loc></url>");
     return sb.Append("</urlset>").ToString();
 }));
 
@@ -198,7 +207,8 @@ app.MapMethods("/sitemap-connectors-{chunk:int}.xml", getHead, (int chunk, Conne
     {
         var sb = new System.Text.StringBuilder(Head).Append($"<urlset {Ns}>");
         foreach (var pn in svc.GetPartNumbersForSitemap(chunk * SitemapChunk, SitemapChunk))
-            sb.Append($"<url><loc>{SiteUrl}/connector/{Uri.EscapeDataString(pn).Replace("%2F", "/")}</loc><lastmod>{sitemapDate}</lastmod></url>");
+            if (ConnectorService.UnpaddedTwin(pn) == null)   // zero-padded D38999 spellings point their canonical at the twin
+            sb.Append($"<url><loc>{SiteUrl}/connector/{Uri.EscapeDataString(pn).Replace("%2F", "/")}</loc></url>");  // no lastmod: there is no per-row date, and the file date changed every row on every deploy
         return sb.Append("</urlset>").ToString();
     });
 });

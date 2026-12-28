@@ -59,6 +59,105 @@ public class ConnectorService
     }
 
     // ── Search ─────────────────────────────────────────────────────────────
+    // ── Hidden part numbers (rows moved to connectors_unverified with a reason) ─────────────
+    // The live database keeps them as hidden_parts + hidden_reasons (scripts/make_deploy_db.py); the master copy has the full table.
+    public class HiddenPart { public string PartNumber { get; set; } = ""; public string? Prefix { get; set; } public string? Reason { get; set; } }
+    public HiddenPart? GetHidden(string pn)
+    {
+        using var db = Open();
+        try { return db.QueryFirstOrDefault<HiddenPart>("SELECT h.part_number AS PartNumber, h.prefix AS Prefix, r.reason AS Reason FROM hidden_parts h LEFT JOIN hidden_reasons r ON r.id = h.reason_id WHERE h.part_number = @pn", new { pn }); }
+        catch { }
+        try { return db.QueryFirstOrDefault<HiddenPart>("SELECT part_number AS PartNumber, prefix AS Prefix, hidden_reason AS Reason FROM connectors_unverified WHERE part_number = @pn", new { pn }); }
+        catch { return null; }
+    }
+
+    // ── Sheet pages: one page per MIL/AS slash or MS sheet with 20+ parts ───────────────────────
+    public class SheetInfo { public string Prefix { get; set; } = ""; public string Spec { get; set; } = ""; public string? Series { get; set; } public string? ShellStyle { get; set; } public int Parts { get; set; } public int Qualified { get; set; } }
+    private static List<SheetInfo>? _sheets;
+    public List<SheetInfo> GetSheets()
+    {
+        if (_sheets != null) return _sheets;
+        using var db = Open();
+        try
+        {   // precomputed by scripts/make_deploy_db.py on the live database
+            _sheets = db.Query<SheetInfo>("SELECT prefix AS Prefix, spec AS Spec, series AS Series, shell_style AS ShellStyle, parts AS Parts, qualified AS Qualified FROM sheet_index ORDER BY spec, prefix").ToList();
+            return _sheets;
+        }
+        catch { }
+        _sheets = db.Query<SheetInfo>(@"SELECT prefix AS Prefix, MIN(spec) AS Spec, MIN(series) AS Series, MIN(shell_style) AS ShellStyle,
+                COUNT(*) AS Parts, COALESCE(SUM(qpl_status = 'qualified'), 0) AS Qualified
+            FROM connectors WHERE prefix IS NOT NULL AND spec NOT LIKE 'Molex%' GROUP BY prefix HAVING COUNT(*) >= 20 ORDER BY MIN(spec), prefix").ToList();
+        return _sheets;
+    }
+    public class SheetArr { public string Shell { get; set; } = ""; public string? Ins { get; set; } public int? Contacts { get; set; } public string? Size { get; set; } public int Parts { get; set; } public int Qualified { get; set; } public string? PinEx { get; set; } public string? SockEx { get; set; } }
+    public class SheetSource { public string Supplier { get; set; } = ""; public string? Designation { get; set; } }
+    public record SheetDetail(SheetInfo Info, List<(string Label, string Values)> Facts, List<SheetArr> Arrangements, List<string> MateSheets,
+                              List<SheetSource> QplSources, string? QplName, List<(string Reason, int Count)> Hidden, List<string> Sources);
+    private static readonly System.Collections.Concurrent.ConcurrentDictionary<string, Lazy<SheetDetail>> _sheetCache = new();
+    public SheetDetail? GetSheet(string prefix)
+    {
+        var info = GetSheets().FirstOrDefault(s => s.Prefix.Equals(prefix, StringComparison.OrdinalIgnoreCase));
+        if (info == null) return null;
+        // the data is read-only between deploys, so each sheet page is built once
+        return _sheetCache.GetOrAdd(info.Prefix, _ => new Lazy<SheetDetail>(() => BuildSheet(info))).Value;
+    }
+    private SheetDetail BuildSheet(SheetInfo info)
+    {
+        using var db = Open();
+        var p = new { p = info.Prefix };
+        string Distinct(string col) => string.Join(", ", db.Query<string>($"SELECT {col} FROM connectors WHERE prefix = @p AND {col} IS NOT NULL AND {col} <> '' GROUP BY {col} ORDER BY COUNT(*) DESC LIMIT 12", p));
+        var facts = new List<(string, string)>
+        {
+            ("Specification", info.Spec), ("Series", Distinct("series")), ("Connector type", Distinct("connector_type")),
+            ("Shell style", Distinct("shell_style")), ("Mounting", Distinct("mounting_type")), ("Termination", Distinct("termination_type")),
+            ("Environment", Distinct("environment_type")),
+            ("Classes", string.Join(", ", db.Query<(string c, int n)>("SELECT class, COUNT(*) FROM connectors WHERE prefix = @p AND class IS NOT NULL GROUP BY class ORDER BY class", p).Select(x => $"{x.c} ({x.n:N0})"))),
+            ("Finishes / plating", Distinct("shell_plating")), ("Contact sizes", Distinct("contact_size")),
+        };
+        facts = facts.Where(f => !string.IsNullOrEmpty(f.Item2)).ToList();
+        // one example pin and socket part per shell/insert: qualified first, then the normal-position P/S part, then the shortest
+        var rowsA = db.Query<(string? num, string? let, string? ins, long? n, string? sz, string? ct, string? q, string pn)>(
+            "SELECT shell_size_numeric, shell_size_letter, insert_arrangement, contact_count, contact_size, contact_type, qpl_status, part_number FROM connectors WHERE prefix = @p", p).ToList();
+        string Shell((string? num, string? let, string? ins, long? n, string? sz, string? ct, string? q, string pn) r) =>
+            r.num != null && r.let != null ? $"{r.num} ({r.let})" : r.num ?? r.let ?? "";
+        string? Pick(IEnumerable<(string? num, string? let, string? ins, long? n, string? sz, string? ct, string? q, string pn)> g, string ct) =>
+            g.Where(r => r.ct == ct).OrderBy(r => r.q == "qualified" ? 0 : 1).ThenBy(r => r.pn.EndsWith(ct) || r.pn.EndsWith(ct + "N") ? 0 : 1)
+             .ThenBy(r => r.pn.Length).ThenBy(r => r.pn, StringComparer.Ordinal).Select(r => r.pn).FirstOrDefault();
+        // "06" and "6" are the same MIL-STD-1560 arrangement (both spellings are in the data and in DLA FLIS records)
+        static string? Ins0(string? s) => s != null && s.Length > 1 && s[0] == '0' && s.All(char.IsDigit) ? s.TrimStart('0') : s;
+        var arr = rowsA.GroupBy(r => (Shell(r), Ins0(r.ins))).Select(g => new SheetArr {
+            Shell = g.Key.Item1, Ins = g.Key.Item2, Contacts = (int?)g.Max(r => r.n), Size = g.Select(r => r.sz).FirstOrDefault(x => x != null),
+            Parts = g.Count(), Qualified = g.Count(r => r.q == "qualified"), PinEx = Pick(g, "P"), SockEx = Pick(g, "S") }).ToList();
+        static (int, string) ShellKey(string s) { var m = System.Text.RegularExpressions.Regex.Match(s, @"^\d+"); return m.Success ? (int.Parse(m.Value), s) : (s.Length == 1 ? s[0] - 'A' : 999, s); }
+        static int InsKey(string? s) { var m = System.Text.RegularExpressions.Regex.Match(s ?? "", @"\d+$"); return m.Success ? int.Parse(m.Value) : 9999; }
+        arr = arr.OrderBy(a => ShellKey(a.Shell)).ThenBy(a => InsKey(a.Ins)).ThenBy(a => a.Ins).ToList();
+        // mating sheets: prefixes of the parts named in mating_connectors on a sample of rows
+        var matePns = db.Query<string>("SELECT mating_connectors FROM connectors WHERE prefix = @p AND mating_connectors IS NOT NULL LIMIT 400", p)
+            .SelectMany(m => m.Split(';').Select(x => x.Trim())).Where(x => x != "").Distinct().Take(2000).ToList();
+        var mates = matePns.Count == 0 ? new List<string>() : db.Query<string>("SELECT DISTINCT prefix FROM connectors WHERE part_number IN @m", new { m = matePns }).OrderBy(x => x).ToList();
+        var qpl = QplForSheet(db, info.Prefix, out var qplName);
+        List<(string, int)> hidden;
+        try { hidden = db.Query<(string, int)>("SELECT r.reason, COUNT(*) FROM hidden_parts h JOIN hidden_reasons r ON r.id = h.reason_id WHERE h.prefix = @p GROUP BY r.reason ORDER BY 2 DESC LIMIT 8", p).ToList(); }
+        catch { try { hidden = db.Query<(string, int)>("SELECT hidden_reason, COUNT(*) FROM connectors_unverified WHERE prefix = @p GROUP BY 1 ORDER BY 2 DESC LIMIT 8", p).ToList(); } catch { hidden = new(); } }
+        var sources = db.Query<string>("SELECT verified_source FROM connectors WHERE prefix = @p AND verified_source IS NOT NULL GROUP BY 1 ORDER BY COUNT(*) DESC LIMIT 4", p).ToList();
+        return new SheetDetail(info, facts, arr, mates, qpl, qplName, hidden, sources);
+    }
+    private List<SheetSource> QplForSheet(System.Data.IDbConnection db, string prefix, out string? name)
+    {
+        name = null;
+        try
+        {
+            var a = db.Query<SheetSource>("SELECT supplier AS Supplier, mfr_designation AS Designation FROM qpl_listings WHERE gov_sheet = @p GROUP BY supplier, mfr_designation ORDER BY supplier", new { p = prefix }).ToList();
+            if (a.Count > 0) { name = "QPL-38999"; return a; }
+            a = db.Query<SheetSource>("SELECT supplier AS Supplier, mfr_designation AS Designation FROM qpl_sis WHERE gov_sheet = @p GROUP BY supplier, mfr_designation ORDER BY supplier", new { p = prefix }).ToList();
+            if (a.Count > 0) { name = prefix.StartsWith("M83723") ? "QPL-83723" : "QPL-26482"; return a; }
+            a = db.Query<SheetSource>("SELECT supplier AS Supplier, NULL AS Designation FROM qpl_50151 WHERE sheets_json LIKE @p GROUP BY supplier ORDER BY supplier", new { p = $"%\"{prefix}\"%" }).ToList();
+            if (a.Count > 0) { name = "QPL-50151"; return a; }
+        }
+        catch { }
+        return new();
+    }
+
     // Distinct prefixes, read once: the "prefix contains the text" test runs in memory and becomes an indexed IN lookup
     private static string[]? _prefixes;
     private static readonly object _prefixLock = new();
@@ -402,6 +501,11 @@ public class ConnectorService
     // MS3119E10-6: the thru-bulkhead adapter PIN has no contact style letter
     public static readonly System.Text.RegularExpressions.Regex Qpl26482AdapterPn = new(@"^(MS3119)([A-Z])(\d{1,2})-(\d{1,3})([WXYZ])?[A-Z]?$");
     public static readonly System.Text.RegularExpressions.Regex Qpl83723Pn = new(@"^(M83723/\d{2})([A-Z])(\d{1,2})(\d{2})([A-Z0-9])$");
+    // D38999/20WB05PN is the same connector as D38999/20WB5PN: MIL-STD-1560C writes the arrangement 11-5, but both
+    // spellings appear on DLA FLIS records, so both stay searchable and the padded page names the other as canonical
+    public static readonly System.Text.RegularExpressions.Regex D38999Padded = new(@"^(D38999/\d\d(?:AA-|AB-|[A-Z]))([A-HJ])0(\d)([A-Z]{2})$");
+    public static string? UnpaddedTwin(string pn) { var m = D38999Padded.Match(pn); return m.Success ? m.Groups[1].Value + m.Groups[2].Value + m.Groups[3].Value + m.Groups[4].Value : null; }
+
     public static (string Name, string Source)? QplFor(string pn) =>
         System.Text.RegularExpressions.Regex.IsMatch(pn, @"^(MS27\d{3}|D38999/|M38999/(9|10)-)") ? ("QPL-38999", QplSource) :
         Qpl50151Pn.IsMatch(pn) || Qpl50151DjPn.IsMatch(pn) ? ("QPL-50151 (AS50151 / MIL-DTL-5015)", Qpl50151Source) :

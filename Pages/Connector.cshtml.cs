@@ -24,6 +24,9 @@ public class ConnectorPageModel : PageModel
     public bool QplCovered { get; private set; }
     public (string Name, string Source)? Qpl { get; private set; }
     public List<dynamic> Backshells { get; private set; } = new();
+    public ConnectorService.HiddenPart? Hidden { get; private set; }
+    public string? SheetPrefix { get; private set; }
+    public string? CanonicalTwin { get; private set; }
 
     public IActionResult OnGet(string partNumber)
     {
@@ -41,7 +44,10 @@ public class ConnectorPageModel : PageModel
             var (mil, _) = CrossReference.ToMil(RequestedPN);
             if (mil != null && _svc.GetConnectorBasic(mil) != null)
                 return Redirect("/connector/" + Uri.EscapeDataString(mil).Replace("%2F", "/") + "?from=" + Uri.EscapeDataString(RequestedPN));
-            Response.StatusCode = 404;
+            // A part number that was built once and then hidden with a reason: say why (410 Gone), instead of a bare 404
+            Hidden = _svc.GetHidden(RequestedPN.ToUpperInvariant()) ?? _svc.GetHidden(RequestedPN);
+            if (Hidden?.Prefix != null && _svc.GetSheets().Any(s => s.Prefix == Hidden.Prefix)) SheetPrefix = Hidden.Prefix;
+            Response.StatusCode = Hidden != null ? 410 : 404;
             return Page();
         }
 
@@ -58,6 +64,10 @@ public class ConnectorPageModel : PageModel
         QplCovered  = Qpl != null;
         Backshells = _svc.GetBackshellsFor((string)Connector!.partNumber, (string?)Connector.spec, (string?)Connector.series);
         if (QplCovered) QualifiedSources = _svc.GetQualifiedSources((string)Connector!.partNumber);
+        var twin = ConnectorService.UnpaddedTwin((string)Connector!.partNumber);
+        if (twin != null && _svc.GetConnectorBasic(twin) != null) CanonicalTwin = twin;
+        var pre = (string?)Connector!.prefix;
+        if (pre != null && _svc.GetSheets().Any(s => s.Prefix == pre)) SheetPrefix = pre;
         return Page();
     }
 }

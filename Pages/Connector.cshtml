@@ -5,7 +5,7 @@
     var pn = c != null ? (string)c.partNumber : "Not Found";
     ViewData["Title"] = c != null
         ? $"{pn} — {c.spec} {c.connectorType}"
-        : "Connector Not Found";
+        : Model.Hidden != null ? $"{Model.RequestedPN} - not a valid part number" : "Connector Not Found";
     ViewData["Description"] = c != null
         ? $"{pn} is a {c.spec} {c.connectorType}, {c.shellStyle}. {c.contactCount} contacts, size {c.contactSize}, insert arrangement {c.insertArrangement}. Search MIL-spec connectors at Molly Connector."
         : "Connector not found in the Molly Connector database.";
@@ -16,7 +16,7 @@
             @"M39029/\d+-\d+|CC79[LR]-\d{4}-01-[FL]|T1M74-[LR]-0[12]-[FL]|39-00-00(?:39|41)|02-08-(?:1002|2004)",
             m => $"<a class=\"compat-pn-link\" href=\"{ContactPageModel.Url(m.Value)}\">{m.Value}</a>");
     // One canonical URL per part number, encoded the same way as the sitemap (slashes kept literal)
-    if (c != null) ViewData["Canonical"] = "/connector/" + Uri.EscapeDataString(pn).Replace("%2F", "/");
+    if (c != null) ViewData["Canonical"] = "/connector/" + Uri.EscapeDataString(Model.CanonicalTwin ?? pn).Replace("%2F", "/");
     else ViewData["Robots"] = "noindex, follow";
 }
 
@@ -25,9 +25,24 @@
 @if (c == null)
 {
     <div class="connector-not-found">
-        <h1>Connector Not Found</h1>
-        <p>Part number <strong>@Model.RequestedPN</strong> was not found in the database.</p>
-        <a href="/?pn=@Uri.EscapeDataString(Model.RequestedPN)" class="back-btn">Search for it →</a>
+        @if (Model.Hidden != null)
+        {
+            <h1>@Model.RequestedPN is not a valid part number</h1>
+            <p>This part number was in an earlier build of the database and was removed after checking it against the sheet:</p>
+            <p><strong>@(Model.Hidden.Reason ?? "No reason recorded")</strong></p>
+            <p>
+                <a href="/decode?pn=@Uri.EscapeDataString(Model.RequestedPN)" class="back-btn">Decode it field by field →</a>
+                @if (Model.SheetPrefix != null) { <a href="@SheetPageModel.Url(Model.SheetPrefix)" class="back-btn">Valid @Model.SheetPrefix arrangements →</a> }
+                <a href="/?pn=@Uri.EscapeDataString(Model.Hidden.Prefix ?? Model.RequestedPN)" class="back-btn">Search @(Model.Hidden.Prefix ?? "it") →</a>
+            </p>
+            <p style="font-size:12px;color:var(--text-dim)">If you have a drawing, catalog or QPL listing that shows this part number, it may be a document error worth recording - see the Sources page.</p>
+        }
+        else
+        {
+            <h1>Connector Not Found</h1>
+            <p>Part number <strong>@Model.RequestedPN</strong> was not found in the database.</p>
+            <a href="/?pn=@Uri.EscapeDataString(Model.RequestedPN)" class="back-btn">Search for it →</a>
+        }
     </div>
 }
 else
@@ -43,6 +58,11 @@ else
             { <span class="ctag">@c.environmentType</span> }
         </div>
         <a href="/?pn=@Uri.EscapeDataString(pn)" class="view-interactive-btn">Open in Search →</a>
+        @if (Model.SheetPrefix != null) { <a href="@SheetPageModel.Url(Model.SheetPrefix)" class="view-interactive-btn">All @Model.SheetPrefix arrangements →</a> }
+        @if (Model.CanonicalTwin != null)
+        {
+            <div class="connector-detail-spec" style="margin-top:8px">Same connector as <a class="compat-pn-link" href="/connector/@Uri.EscapeDataString(Model.CanonicalTwin).Replace("%2F", "/")">@Model.CanonicalTwin</a>. MIL-STD-1560C writes the insert arrangement without the leading zero; both spellings appear on DLA FLIS records.</div>
+        }
     </div>
 
     <div class="connector-detail-grid">

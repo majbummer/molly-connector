@@ -1,0 +1,134 @@
+@page "/sheet/{*prefix}"
+@model SheetPageModel
+@{
+    var d = Model.Detail;
+    ViewData["BodyClass"] = "page-scroll";
+    if (d != null)
+    {
+        var i = d.Info;
+        ViewData["Title"] = $"{i.Prefix} - {i.Spec} {i.Series} {i.ShellStyle}: insert arrangements, classes, mates and QPL sources";
+        ViewData["Description"] = $"{i.Prefix} ({i.Spec}, {i.Series}): {i.ShellStyle}. {i.Parts:N0} part numbers across {d.Arrangements.Count} shell and insert arrangements"
+            + (d.QplSources.Count > 0 ? $", {d.QplSources.Select(s => s.Supplier).Distinct().Count()} qualified sources on {d.QplName}" : "") + ". Molly Connector.";
+        ViewData["Canonical"] = SheetPageModel.Url(i.Prefix);
+    }
+    else if (Model.IsIndex)
+    {
+        ViewData["Title"] = "MIL-spec connector sheets - MIL-DTL-38999, 26482, 5015, 83723 and more";
+        ViewData["Description"] = "Every MIL-spec and AS connector sheet in Molly Connector, with its insert arrangements, classes, mating sheets and QPL sources.";
+        ViewData["Canonical"] = "/sheet";
+    }
+    else { ViewData["Title"] = "Sheet not found"; ViewData["Robots"] = "noindex, follow"; }
+}
+
+<div class="connector-page">
+@if (d != null)
+{
+    var i = d.Info;
+    <div class="connector-detail-header">
+        <h1 class="connector-detail-pn">@i.Prefix</h1>
+        <div class="connector-detail-spec">@i.Spec — @i.Series</div>
+        <div class="connector-detail-tags">
+            @if (!string.IsNullOrEmpty(i.ShellStyle)) { <span class="ctag">@i.ShellStyle</span> }
+            <span class="ctag">@i.Parts.ToString("N0") part numbers</span>
+            @if (i.Qualified > 0) { <span class="ctag">@i.Qualified.ToString("N0") with a qualified source</span> }
+        </div>
+        <a href="/?pn=@Uri.EscapeDataString(i.Prefix)" class="view-interactive-btn">Open in Search →</a>
+    </div>
+
+    <div class="connector-detail-grid">
+        <div class="cd-section">
+            <div class="cd-section-title">Sheet Summary</div>
+            @foreach (var (label, values) in d.Facts)
+            { <div class="cd-row"><span class="cd-label">@label</span><span class="cd-value">@values</span></div> }
+        </div>
+        @if (d.QplSources.Count > 0)
+        {
+            <div class="cd-section">
+                <div class="cd-section-title">Qualified Sources (@d.QplName)</div>
+                @foreach (var s in d.QplSources)
+                { <div class="cd-row"><span class="cd-label">@s.Supplier</span><span class="cd-value">@(s.Designation ?? "")</span></div> }
+                <div class="cd-row"><span class="cd-value" style="font-size:11px;color:var(--text-dim)">Sheet-level listing. Each part page shows which of these cover that exact class, shell and insert. Qualification can change - confirm in the QPD.</span></div>
+            </div>
+        }
+        @if (d.MateSheets.Count > 0)
+        {
+            <div class="cd-section">
+                <div class="cd-section-title">Mates With</div>
+                <div class="cd-row"><span class="cd-value">
+                @foreach (var m in d.MateSheets)
+                {
+                    if (Model.SheetSet.Contains(m)) { <a class="compat-pn-link" href="@SheetPageModel.Url(m)">@m</a> } else { <span>@m</span> }
+                    <text> </text>
+                }
+                </span></div>
+            </div>
+        }
+    </div>
+
+    <div class="cd-compat">
+        <div class="cd-compat-title">Shell and Insert Arrangements (@d.Arrangements.Count)</div>
+        <table class="mates-table">
+            <thead><tr><th>Shell</th><th>Insert</th><th>Contacts</th><th>Size</th><th>Part numbers</th><th>Qualified</th><th>Pin</th><th>Socket</th></tr></thead>
+            <tbody>
+            @foreach (var a in d.Arrangements)
+            {
+                <tr>
+                    <td>@a.Shell</td><td>@(a.Ins ?? "—")</td><td>@(a.Contacts?.ToString() ?? "—")</td><td>@(a.Size ?? "—")</td>
+                    <td>@a.Parts</td><td>@(a.Qualified > 0 ? a.Qualified.ToString() : "—")</td>
+                    <td>@if (a.PinEx != null) { <a class="compat-pn-link" href="@SheetPageModel.PartUrl(a.PinEx)">@a.PinEx</a> }</td>
+                    <td>@if (a.SockEx != null) { <a class="compat-pn-link" href="@SheetPageModel.PartUrl(a.SockEx)">@a.SockEx</a> }</td>
+                </tr>
+            }
+            </tbody>
+        </table>
+        <div style="font-size:11px;color:var(--text-dim);padding:6px 0">One example part per arrangement; every class, finish and insert position is on that part's page and in search.</div>
+    </div>
+
+    @if (d.Hidden.Count > 0)
+    {
+        <div class="cd-compat">
+            <div class="cd-compat-title">Part Numbers Not Listed</div>
+            @foreach (var (reason, n) in d.Hidden)
+            { <div class="cd-row"><span class="cd-label">@n.ToString("N0")</span><span class="cd-value">@reason</span></div> }
+        </div>
+    }
+    @if (d.Sources.Count > 0)
+    {
+        <div class="cd-compat">
+            <div class="cd-compat-title">How These Rows Were Built</div>
+            @foreach (var s in d.Sources) { <div class="cd-row"><span class="cd-value">@s</span></div> }
+        </div>
+    }
+}
+else if (Model.IsIndex)
+{
+    <div class="connector-detail-header">
+        <h1 class="connector-detail-pn">Connector Sheets</h1>
+        <div class="connector-detail-spec">@Model.Sheets.Count MIL-spec and AS sheets</div>
+    </div>
+    @foreach (var g in Model.Sheets.GroupBy(s => s.Spec))
+    {
+        <div class="cd-compat">
+            <div class="cd-compat-title">@g.Key</div>
+            <table class="mates-table">
+                <thead><tr><th>Sheet</th><th>Series</th><th>Shell style</th><th>Part numbers</th><th>Qualified</th></tr></thead>
+                <tbody>
+                @foreach (var s in g)
+                {
+                    <tr><td><a class="compat-pn-link" href="@SheetPageModel.Url(s.Prefix)">@s.Prefix</a></td><td>@s.Series</td><td>@s.ShellStyle</td>
+                        <td>@s.Parts.ToString("N0")</td><td>@(s.Qualified > 0 ? s.Qualified.ToString("N0") : "—")</td></tr>
+                }
+                </tbody>
+            </table>
+        </div>
+    }
+}
+else
+{
+    <div class="connector-not-found">
+        <h1>Sheet Not Found</h1>
+        <p><strong>@Model.Requested</strong> is not a sheet in the database.</p>
+        <a href="/sheet" class="back-btn">All sheets →</a>
+    </div>
+}
+</div>
